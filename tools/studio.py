@@ -166,7 +166,7 @@ def gallery():
     out = []
     for d in glob.glob(os.path.join(ROOT, 'reel_*')):
         v = final_video(d)
-        if not v: continue
+        if not v or os.path.basename(d) == 'reel_studio_test': continue
         th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); f = os.path.join(d, 'out', v)
         out.append({'name': os.path.basename(d), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
                     'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d),
