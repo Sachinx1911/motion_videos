@@ -166,6 +166,108 @@ def tweak(d, b):
     tweaks_write(d, tw); return tw
 
 
+# ---------- pipeline: topic -> script -> voice -> look -> images -> scenes -> render -> delivery ----------
+JOBS = {}
+TOPICS = os.path.join(ROOT, 'research', 'topics.json')
+
+
+def pj_load(d):
+    p = os.path.join(d, 'pipeline.json'); return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+
+def pj_save(d, j): json.dump(j, open(os.path.join(d, 'pipeline.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def topics_load(): return json.load(open(TOPICS, encoding='utf-8')) if os.path.exists(TOPICS) else []
+
+
+def image_prompts(d):
+    p = os.path.join(d, 'image_prompts.md'); out = []
+    if not os.path.exists(p): return None
+    sec = ''
+    for ln in open(p, encoding='utf-8').read().split('\n'):
+        if ln.startswith('## '): sec = ln[3:].strip(); continue
+        m = re.match(r'^[-*\s]*`?([A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+)`?\s*(\([^)]*\))?\s*:\s*(.{30,})$', ln)
+        if not m: continue
+        i = m.group(1); have = sorted(glob.glob(os.path.join(d, 'site', 'a', i + '.*'))) or sorted(glob.glob(os.path.join(d, 'raw', i + '.*')))
+        out.append({'id': i, 'size': (m.group(2) or '').strip('()'), 'sec': sec, 'prompt': m.group(3).strip(), 'have': bool(have),
+                    'img': ('/r/%s/%s/%s' % (os.path.basename(d), 'site/a' if '/site/a/' in have[0] else 'raw', os.path.basename(have[0]))) if have else None})
+    return out
+
+
+def pipeline(d):
+    reel = os.path.basename(d); pj = pj_load(d); ex = lambda *a: os.path.exists(os.path.join(d, *a)); nm = reel.replace('reel_', '')
+    sc = os.path.join(d, 'site', 'scenes.js'); code = open(sc, encoding='utf-8').read() if os.path.exists(sc) else ''
+    theme = (json.load(open(os.path.join(d, 'theme.json')))['theme'] if ex('theme.json') else None)
+    pr = image_prompts(d); v = final_video(d); notes = [n for n in notes_load(d) if n.get('status') != 'fixed']
+    dur = WAVE[d][2] if d in WAVE and len(WAVE[d]) > 2 else None
+    th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); job = JOBS.get(reel)
+    built = bool(code) and 'Claude writes the scenes here' not in code
+    fresh = bool(v) and os.path.getmtime(os.path.join(d, 'out', v)) >= os.path.getmtime(sc) - 2
+    need = [x for x in (pr or []) if not x['have']]
+    st = [
+        {'id': 'topic', 'name': 'विषय', 'who': 'तुम्ही', 'done': bool(pj.get('topic')) or ex('script.md'), 'info': pj.get('topic') or ('script वरून ठरलेला' if ex('script.md') else 'अजून विषय निवडलेला नाही'),
+         'ask': 'mala viral topics de (5-6), pratyek sathi hook ani ka chalel te sang; topics research/topics.json madhe tak mhanje Studio madhe distil'},
+        {'id': 'script', 'name': 'Script', 'who': 'Claude → तुमची मंजुरी', 'done': ex('script.md') and bool(pj.get('script_ok') or ex('vo.mp3')), 'has': ex('script.md'),
+         'info': ('script.md तयार · ' + ('मंजूर ✓' if (pj.get('script_ok') or ex('vo.mp3')) else 'तुमची मंजुरी बाकी')) if ex('script.md') else 'script अजून नाही',
+         'ask': f"{nm}: ya topic var script de — Promise → Value 1 → Loop 1 → Value 2 → Loop 2 → Value 3 → CTA, fact table sobat, alt hooks ani caption sobat" + (f" (topic: {pj.get('topic')})" if pj.get('topic') else '')},
+        {'id': 'voice', 'name': 'आवाज', 'who': 'तुम्ही (ElevenLabs)', 'done': ex('vo.mp3') and ex('vo_t.wav') and ex('cue_words.json'), 'has': ex('vo.mp3'), 'job': job,
+         'info': ('vo.mp3 ✓ · ' + ('pauses कापले ✓ · ' if ex('vo_t.wav') else 'trim बाकी · ') + ('शब्दांची वेळ ✓' if ex('cue_words.json') else 'शब्दांची वेळ बाकी')) if ex('vo.mp3') else 'ElevenLabs मधून mp3 काढून इथे टाका',
+         'ask': f"{nm}: voice file takli ahe (vo.mp3) — cue words tapas ani pudhe ja"},
+        {'id': 'look', 'name': 'Look', 'who': 'तुम्ही', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'ठरलेला' if built else 'look निवडलेला नाही'), 'ask': ''},
+        {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → तुम्ही images', 'done': (pr is not None and not need) or (pr is None and (theme == 'documentary' or built)), 'prompts': pr,
+         'info': (f"{len(pr) - len(need)} / {len(pr)} images आल्या" if pr is not None else ('या look ला images लागत नाहीत' if theme == 'documentary' else 'image prompts अजून नाहीत')),
+         'ask': f"{nm}: image prompts de — pratyek prompt vegla, copy button sobat, image_prompts.md madhe tak" if pr is None else f"{nm}: images taklya ahet (raw/) — watermark/cut-out karun site/a madhe ghe"},
+        {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes तयार · ' + (f'{len(notes)} notes open' if notes else 'notes नाहीत')) if built else 'scenes अजून लिहिलेले नाहीत',
+         'ask': f"{nm}: video banav (scenes lihi) — voice cue nusar, safe zone madhe" if not built else f"{nm}: Studio notes fix kar"},
+        {'id': 'render', 'name': 'Render', 'who': 'तुम्ही (Render बटण)', 'done': fresh, 'info': (v + (' · ताजा' if fresh else ' · code नंतर बदलला, पुन्हा render करा')) if v else 'अजून render नाही', 'ask': ''},
+        {'id': 'delivery', 'name': 'Delivery', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗')),
+         'ask': f"{nm}: thumbnail ani caption de"},
+    ]
+    seen = False
+    for x in st:
+        x['state'] = 'done' if x['done'] else ('wait' if seen else 'now')
+        if not x['done']: seen = True
+    return {'stages': st, 'topic': pj.get('topic'), 'job': job}
+
+
+def voice_job(d):
+    """after a voice upload: trim pauses (never speed up), then word timings with Whisper"""
+    reel = os.path.basename(d); JOBS[reel] = {'state': 'run', 'step': 'pauses कापतोय', 't0': time.time()}
+    try:
+        for f in ('vo_t.f32', 'vo_t.wav', 'cue_words.json'):
+            fp = os.path.join(d, f)
+            if os.path.exists(fp): os.replace(fp, fp + '.prev')
+        out = run([PY, os.path.join(TOOLS, 'trim.py')], d); JOBS[reel]['step'] = 'शब्दांची वेळ काढतोय (Whisper)'
+        try:
+            run([PY, os.path.join(TOOLS, 'cues.py')], d); JOBS[reel] = {'state': 'done', 'step': 'आवाज तयार', 'msg': out.strip()[-80:]}
+        except Exception as e:
+            JOBS[reel] = {'state': 'done', 'step': 'pauses कापले; शब्दांची वेळ Claude काढेल', 'msg': str(e)[-200:]}
+        WAVE.pop(d, None)
+    except Exception as e:
+        JOBS[reel] = {'state': 'error', 'step': 'error', 'msg': str(e)[-300:]}
+
+
+def upload(d, kind, name, data):
+    stamp = time.strftime('%m%d_%H%M%S')
+    if kind == 'voice':
+        if not name.lower().endswith(('.mp3', '.wav', '.m4a')): raise ValueError('mp3 / wav / m4a file टाका')
+        dst = os.path.join(d, 'vo.mp3')
+        if os.path.exists(dst): os.replace(dst, os.path.join(d, f'vo_prev_{stamp}.mp3'))
+        if name.lower().endswith('.mp3'): open(dst, 'wb').write(data)
+        else:
+            tmp = os.path.join(d, 'vo_upload' + os.path.splitext(name)[1]); open(tmp, 'wb').write(data)
+            run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:a', 'libmp3lame', '-b:a', '192k', dst], d); os.remove(tmp)
+        threading.Thread(target=voice_job, args=(d,), daemon=True).start(); return {'ok': 1, 'file': 'vo.mp3'}
+    if kind == 'image':
+        i = re.sub(r'[^A-Za-z0-9_]', '', name.rsplit('.', 1)[0]); ext = name.rsplit('.', 1)[-1].lower()
+        if ext not in ('jpg', 'jpeg', 'png', 'webp') or not i: raise ValueError('jpg / png / webp image टाका')
+        os.makedirs(os.path.join(d, 'raw'), exist_ok=True)
+        for old in glob.glob(os.path.join(d, 'raw', i + '.*')): os.replace(old, os.path.join(d, 'raw', f'{i}_prev_{stamp}' + os.path.splitext(old)[1]))
+        open(os.path.join(d, 'raw', f'{i}.{ext}'), 'wb').write(data); return {'ok': 1, 'file': f'raw/{i}.{ext}'}
+    raise ValueError('bad kind')
+
+
 def caption(d):
     p = os.path.join(d, 'script.md')
     if not os.path.exists(p): return ''
@@ -322,6 +424,7 @@ class H(BaseHTTPRequestHandler):
             u = urlparse(self.path); p = unquote(u.path); q = parse_qs(u.query); seg = [s for s in p.split('/') if s]
             if p == '/': return self.file(os.path.join(TOOLS, 'studio', 'ui.html'))
             if p == '/api/reels': return self.send(200, reels())
+            if p == '/api/topics': return self.send(200, topics_load())
             if p == '/api/gallery': return self.send(200, gallery())
             if p == '/api/sfx': return self.send(200, sfx_list())
             if seg[0] == 'sfx':
@@ -343,6 +446,7 @@ class H(BaseHTTPRequestHandler):
                 if k == 'timeline':
                     end = float(q.get('end', ['60'])[0]); return self.send(200, {'clips': clips(d, end), 'wave': wave(d)})
                 if k == 'mtime': return self.send(200, {'m': site_mtime(d)})
+                if k == 'pipeline': return self.send(200, pipeline(d))
                 if k == 'notes': return self.send(200, notes_view(d))
                 if k == 'ba': return self.file(os.path.join(ba_dir(d), os.path.basename(seg[3])))
                 if k == 'tweaks':
@@ -360,13 +464,32 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            seg = [s for s in unquote(urlparse(self.path).path).split('/') if s]; b = self.body()
-            if seg[1] == 'new_reel': return self.send(200, {'name': new_reel(b['name'], b['theme'])})
+            u = urlparse(self.path); seg = [s for s in unquote(u.path).split('/') if s]
+            if len(seg) > 2 and seg[2] == 'upload':  # raw file body
+                q = parse_qs(u.query); n = int(self.headers.get('Content-Length', 0))
+                if n > 80 * 1024 * 1024: return self.send(413, {'error': 'file खूप मोठी आहे'})
+                return self.send(200, upload(rdir(seg[1]), q['kind'][0], q['name'][0], self.rfile.read(n)))
+            b = self.body()
+            if seg[1] == 'new_reel':
+                nm = new_reel(b['name'], b['theme'])
+                if b.get('topic'):
+                    pj_save(rdir(nm), {'topic': b['topic'], 'topic_id': b.get('topic_id')}); tp = topics_load()
+                    for t in tp:
+                        if t.get('id') == b.get('topic_id'): t['status'] = 'picked'; t['reel'] = nm
+                    if tp: json.dump(tp, open(TOPICS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                return self.send(200, {'name': nm})
+            if seg[1] == 'topic_status':
+                tp = topics_load()
+                for t in tp:
+                    if t.get('id') == b.get('id'): t['status'] = b.get('status', 'new')
+                json.dump(tp, open(TOPICS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return self.send(200, tp)
             d = rdir(seg[1])
             if seg[2] == 'notes':
                 n = notes_load(d); b['id'] = max([x['id'] for x in n], default=0) + 1; b['status'] = 'open'; b['reply'] = ''; b['made'] = time.strftime('%Y-%m-%d %H:%M')
                 n.append(b); notes_save(d, n); ba_shot(d, b['id'], b['t'], 'before'); return self.send(200, b)
             if seg[2] == 'tweak': return self.send(200, tweak(d, b))
+            if seg[2] == 'pipeline':
+                j = pj_load(d); j.update({k: b[k] for k in ('script_ok', 'topic') if k in b}); pj_save(d, j); return self.send(200, pipeline(d))
             if seg[2] in ('approve', 'reopen'):
                 n = notes_load(d)
                 for x in n:
