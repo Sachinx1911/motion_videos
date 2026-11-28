@@ -7,7 +7,7 @@ sound effects / voice, circle a frame + note for Claude, render clip by clip wit
 re-rendered), delivery tab (final video, thumbnail, caption), themes -> new reel from a theme.
 Notes: <reel>/.review/notes.json (same file tools/review.py uses). Clips: <reel>/site/clips.json or auto from cue_words.json.
 """
-import json, os, re, sys, time, glob, shutil, threading, subprocess, mimetypes
+import json, os, re, sys, io, time, glob, shutil, threading, subprocess, mimetypes, wave as wavemod
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
 from concurrent.futures import ThreadPoolExecutor
@@ -35,9 +35,9 @@ def reels():
     out = []
     for d in sorted(glob.glob(os.path.join(ROOT, 'reel_*'))):
         if not os.path.isfile(os.path.join(d, 'site', 'index.html')) or not os.path.isfile(os.path.join(d, 'site', 'scenes.js')): continue
-        n = os.path.basename(d); v = final_video(d)
-        out.append({'name': n, 'mtime': os.path.getmtime(os.path.join(d, 'site', 'scenes.js')), 'script': os.path.exists(os.path.join(d, 'script.md')),
-                    'voice': os.path.exists(os.path.join(d, 'vo.mp3')), 'video': bool(v), 'thumb': bool(glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')))})
+        n = os.path.basename(d); v = final_video(d); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); m = os.path.getmtime(os.path.join(d, 'site', 'scenes.js'))
+        out.append({'name': n, 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
+                    'voice': os.path.exists(os.path.join(d, 'vo.mp3')), 'video': bool(v), 'thumb': bool(th), 'thumbFile': os.path.basename(max(th, key=os.path.getmtime)) if th else None})
     return sorted(out, key=lambda r: -r['mtime'])
 
 
@@ -161,6 +161,48 @@ def render(reel, end, cl, only):
         st.update(state='error', msg=str(e)[-500:])
 
 
+def gallery():
+    """every reel that has a final video (newest first)"""
+    out = []
+    for d in glob.glob(os.path.join(ROOT, 'reel_*')):
+        v = final_video(d)
+        if not v: continue
+        th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); f = os.path.join(d, 'out', v)
+        out.append({'name': os.path.basename(d), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
+                    'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d),
+                    'studio': os.path.isfile(os.path.join(d, 'site', 'index.html')) and os.path.isfile(os.path.join(d, 'site', 'scenes.js'))})
+    return sorted(out, key=lambda r: -r['mtime'])
+
+
+SFXLIB = {}
+SFX_MR = {'whoosh': 'हवेचा झोत', 'swoosh': 'हलका झोत', 'rewind': 'मागे फिरवणे', 'impact': 'जोरदार आपटणे', 'boom': 'धमाका', 'thud': 'धप्प', 'stamp': 'शिक्का', 'pop': 'पॉप', 'coin': 'नाणं',
+          'coins': 'नाणी', 'paper': 'कागद', 'ticks': 'आकडे मोजणे', 'buzz': 'चूक', 'alert': 'इशारा', 'ding': 'बरोबर', 'chime': 'घंटी', 'question': 'प्रश्न', 'reveal': 'उलगडा',
+          'scratch': 'खरवडणे', 'riser': 'चढता आवाज', 'heart': 'ठोका', 'clock': 'घड्याळ', 'pen': 'पेन', 'click': 'क्लिक', 'cheer': 'जल्लोष', 'chisel': 'छिन्नी', 'brush': 'ब्रश',
+          'tutari': 'तुतारी', 'dhol': 'ढोल', 'bell': 'घंटा', 'rumble': 'गडगड', 'sparkle': 'चमक', 'wind': 'वारा', 'rain': 'पाऊस', 'thunder': 'वीज'}
+
+
+def sfx_ns():
+    if 'ns' not in SFXLIB:  # only the synth part of tools/audio.py (everything before the mix section)
+        src = open(os.path.join(TOOLS, 'audio.py'), encoding='utf-8').read().split('\nimport os; END=')[0]
+        ns = {}; exec(compile(src, 'audio_synth', 'exec'), ns); SFXLIB['ns'] = ns; SFXLIB['names'] = re.findall(r"if name=='(\w+)'", src); SFXLIB['wav'] = {}
+    return SFXLIB
+
+
+def sfx_wav(name):
+    import numpy as np
+    L = sfx_ns()
+    if name not in L['names']: return None
+    if name not in L['wav']:
+        x = np.asarray(L['ns']['S'](name), dtype=np.float64); x = x / max(1e-6, float(np.abs(x).max())) * .8
+        b = io.BytesIO(); w = wavemod.open(b, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(L['ns']['SR']); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
+        L['wav'][name] = (b.getvalue(), round(len(x) / L['ns']['SR'], 2))
+    return L['wav'][name]
+
+
+def sfx_list():
+    L = sfx_ns(); return [{'name': n, 'mr': SFX_MR.get(n, ''), 'dur': sfx_wav(n)[1]} for n in L['names']]
+
+
 def new_reel(name, theme):
     name = 'reel_' + re.sub(r'[^a-z0-9_]', '', name.lower().replace(' ', '_').replace('reel_', ''))
     d = os.path.join(ROOT, name); th = next(t for t in THEMES if t['id'] == theme); src = os.path.join(ROOT, th['dir'])
@@ -211,6 +253,11 @@ class H(BaseHTTPRequestHandler):
             u = urlparse(self.path); p = unquote(u.path); q = parse_qs(u.query); seg = [s for s in p.split('/') if s]
             if p == '/': return self.file(os.path.join(TOOLS, 'studio', 'ui.html'))
             if p == '/api/reels': return self.send(200, reels())
+            if p == '/api/gallery': return self.send(200, gallery())
+            if p == '/api/sfx': return self.send(200, sfx_list())
+            if seg[0] == 'sfx':
+                w = sfx_wav(seg[1].replace('.wav', ''))
+                return self.send(200, w[0], 'audio/wav') if w else self.send(404, 'no', 'text/plain')
             if p == '/api/themes': return self.send(200, [dict(t, ok=os.path.exists(os.path.join(ROOT, t['dir'], t['index']))) for t in THEMES])
             if seg[0] == 'r':
                 d = rdir(seg[1])
@@ -246,6 +293,10 @@ class H(BaseHTTPRequestHandler):
             if seg[2] == 'notes':
                 n = notes_load(d); b['id'] = max([x['id'] for x in n], default=0) + 1; b['status'] = 'open'; b['reply'] = ''; b['made'] = time.strftime('%Y-%m-%d %H:%M')
                 n.append(b); notes_save(d, n); return self.send(200, b)
+            if seg[2] == 'reveal':  # show the file in Finder
+                f = os.path.normpath(os.path.join(d, 'out', os.path.basename(b.get('file', ''))))
+                if not os.path.isfile(f): return self.send(404, {'error': 'file सापडली नाही'})
+                subprocess.run(['open', '-R', f] if sys.platform == 'darwin' else ['explorer', '/select,', f]); return self.send(200, {'path': f})
             if seg[2] == 'render':
                 if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'render चालू आहे'})
                 threading.Thread(target=render, args=(seg[1], float(b['end']), b['clips'], b.get('only')), daemon=True).start(); return self.send(200, {'ok': 1})

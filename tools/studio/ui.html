@@ -100,16 +100,38 @@ select.pick{background:#141317;color:var(--tx);border:0;box-shadow:inset 0 0 0 1
 .rend .st{font:500 10.5px var(--fm);color:var(--mu);margin-top:2px}.rend .err{color:#ff8f8f;word-break:break-word}
 .btn[disabled]{opacity:.45;cursor:default}.th.off{opacity:.4}
 .stagewrap{border-color:rgba(242,103,43,.28)!important}
+
+/* ---- project picker, render overlay, gallery, sounds, done animation ---- */
+.pk{position:relative;margin-bottom:10px}.pkb{width:100%;display:flex;align-items:center;gap:9px;background:#141317;color:var(--tx);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;font:600 13px var(--fb);cursor:pointer;text-align:left}
+.pkb:hover{box-shadow:inset 0 0 0 1px rgba(242,103,43,.45)}.pkb img,.ri img,.pkb .noi,.ri .noi{width:30px;height:40px;border-radius:6px;object-fit:cover;background:#26242b;flex:none}.pkb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkb small{display:block;font:400 10px var(--fm);color:var(--mu)}
+.pkl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#1D1C21;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 50px rgba(0,0,0,.7);padding:8px;display:none;max-height:62vh;overflow:auto}.pkl.on{display:block}
+.pkl input{width:100%;background:#141317;color:var(--tx);border:0;outline:0;border-radius:9px;padding:9px 10px;font:13px var(--fb);margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ri{display:flex;align-items:center;gap:9px;padding:6px;border-radius:10px;cursor:pointer;font:500 12.5px var(--fb)}.ri:hover,.ri.k{background:rgba(255,255,255,.07)}.ri.on{box-shadow:inset 0 0 0 1.5px var(--ac)}.ri div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ri small{display:block;font:400 10px var(--fm);color:var(--mu)}.ri b{font:600 9px var(--fm);padding:3px 6px;border-radius:999px;color:var(--ok);background:rgba(123,224,174,.1)}.ri b.n{color:var(--pe);background:rgba(242,103,43,.14)}
+#rov{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:min(520px,calc(100% - 36px));background:rgba(25,24,29,.94);backdrop-filter:blur(10px);border-radius:16px;padding:14px 16px 13px;box-shadow:0 0 0 1px rgba(242,103,43,.45),0 20px 50px rgba(0,0,0,.65);display:none}
+#rov .r1{display:flex;justify-content:space-between;align-items:baseline;font:600 13px var(--fb)}#rov .big{font:700 30px/1 var(--fd);color:var(--pe);letter-spacing:-.02em}#rov .bar2{height:10px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 9px}
+#rov .bar2 i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#F2672B,#FFB892);box-shadow:0 0 14px rgba(242,103,43,.8);transition:width .6s linear;position:relative;overflow:hidden}#rov .bar2 i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);animation:shn 1.2s linear infinite}@keyframes shn{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#rov .r2{display:flex;justify-content:space-between;font:500 11.5px var(--fm);color:var(--mu)}#rov .r2 b{color:var(--tx);font-weight:600}
+#cele{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(10,9,12,.72);backdrop-filter:blur(6px)}#cele canvas{position:absolute;inset:0;width:100%;height:100%}
+#cele .card{position:relative;text-align:center;padding:34px 46px 30px;border-radius:26px;background:linear-gradient(180deg,#232127,#19181D);box-shadow:0 0 0 1.5px rgba(242,103,43,.6),0 0 90px -10px rgba(242,103,43,.7),0 30px 80px rgba(0,0,0,.7);animation:cin .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cin{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}#cele .ok{width:86px;height:86px;border-radius:50%;margin:0 auto 14px;background:var(--ac);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(242,103,43,.18),0 0 50px rgba(242,103,43,.8);animation:pul 1s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 0 0 20px rgba(242,103,43,.08),0 0 70px rgba(242,103,43,.9)}}#cele .ok svg{width:46px;height:46px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .3s ease-out forwards}@keyframes dr{to{stroke-dashoffset:0}}
+#cele h2{margin:0;font:700 34px/1.1 var(--fd);letter-spacing:-.03em}#cele p{margin:8px 0 0;color:var(--mu);font:500 12.5px var(--fm)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.gc{cursor:pointer;border-radius:14px;overflow:hidden;background:#141317;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .15s,box-shadow .15s}.gc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--ac),0 14px 30px rgba(0,0,0,.5)}
+.gc .im{aspect-ratio:9/16;background:#000;position:relative}.gc img,.gc video{width:100%;height:100%;object-fit:cover;display:block}.gc .pl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff}.gc .nm{padding:8px 10px 9px;font:600 12px/1.3 var(--fb);word-break:break-word}.gc small{display:block;font:400 10px var(--fm);color:var(--mu);margin-top:2px}
+.ghd{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:700 18px var(--fd)}.ghd small{font:500 11px var(--fm);color:var(--mu)}
+.files{margin-top:14px;white-space:normal}.files a{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;color:var(--tx);cursor:pointer;font:500 12px var(--fm);word-break:break-all}.files a:hover{background:rgba(242,103,43,.14);color:var(--pe)}.files small{display:block;padding:4px 9px 0;color:var(--mu);font:400 10.5px var(--fm)}
+.sfxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.sx{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#141317;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);cursor:pointer;transition:box-shadow .15s}.sx:hover,.sx.pl{box-shadow:inset 0 0 0 1.5px var(--ac),0 0 18px -4px rgba(242,103,43,.6)}
+.sx .pb2{width:34px;height:34px;border-radius:50%;background:#EDEAE4;color:#141317;display:flex;align-items:center;justify-content:center;flex:none}.sx.pl .pb2{background:var(--ac);color:#fff}.sx div{flex:1;min-width:0;font:600 13px var(--fb)}.sx small{display:block;font:400 10.5px var(--fm);color:var(--mu)}.sx b{font:600 9.5px var(--fm);color:var(--ok);background:rgba(123,224,174,.1);padding:3px 7px;border-radius:999px}
 </style></head><body><div class="chatcol"><div class="eyebrow"><i></i>Claude</div>
- <select class="pick" id="reelPick" aria-label="Reel"></select>
+ <div class="pk"><button class="pkb" id="pkb" aria-haspopup="listbox"><span id="pkn">Project निवडा</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pkl" id="pkl"><input id="pkq" placeholder="Project शोधा…" aria-label="Project शोधा"><div id="pki"></div></div></div>
  <div class="msgs"><h4 style="margin-top:4px">Notes <span id="ncount"></span></h4><div id="nlist"></div></div>
  <button class="btn" id="copyBtn" style="width:100%;justify-content:center;margin-top:8px">Claude साठी message copy करा</button>
  <div class="inp"><textarea id="chat" placeholder="Claude साठी note लिहा (Enter), किंवा N दाबून frame वर गोल काढा…"></textarea><div class="row2"><span><kbd>N</kbd> note &nbsp; <kbd>Enter</kbd> save</span><button class="dot" id="chatSend" aria-label="Note save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0l-5 5m5-5l5 5"/></svg></button></div></div></div>
 <div class="main">
- <div class="bar"><div class="title">Reel <span>Studio</span></div><div class="seg" id="tabs"><span class="on" data-t="preview" tabindex="0">Preview</span><span data-t="script" tabindex="0">Script</span><span data-t="assets" tabindex="0">Assets</span><span data-t="code" tabindex="0">Code</span><span data-t="delivery" tabindex="0">Delivery</span></div><div class="sp"></div>
+ <div class="bar"><div class="title">Reel <span>Studio</span></div><div class="seg" id="tabs"><span class="on" data-t="preview" tabindex="0">Preview</span><span data-t="script" tabindex="0">Script</span><span data-t="assets" tabindex="0">Assets</span><span data-t="code" tabindex="0">Code</span><span data-t="delivery" tabindex="0">Delivery</span><span data-t="gallery" tabindex="0">Gallery</span><span data-t="sounds" tabindex="0">Sounds</span></div><div class="sp"></div>
   <div class="pipe" id="pipe"></div>
   <button class="btn" id="safeBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM10 6.5h4"/></svg>Safe area</button><button class="btn" id="noteBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15z"/></svg>Note <kbd>N</kbd></button><button class="btn blk" id="renderBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span id="renderLbl">Render</span></button></div>
- <div class="stage"><div class="stagewrap"><span class="live" id="live">LIVE</span><div class="center"><div id="ph"><iframe id="fr" title="Reel preview"></iframe><div id="safe"><i style="left:0;right:0;top:0"></i><i style="left:0;right:0;bottom:0"></i><i style="right:0"></i></div><div id="ov"></div><div id="nbox"><textarea id="ntext" placeholder="काय बदलायचं ते लिहा · Enter = save · Esc = रद्द"></textarea></div></div></div><div id="panel"></div></div>
+ <div class="stage"><div class="stagewrap"><span class="live" id="live">LIVE</span><div class="center"><div id="ph"><iframe id="fr" title="Reel preview"></iframe><div id="safe"><i style="left:0;right:0;top:0"></i><i style="left:0;right:0;bottom:0"></i><i style="right:0"></i></div><div id="ov"></div><div id="nbox"><textarea id="ntext" placeholder="काय बदलायचं ते लिहा · Enter = save · Esc = रद्द"></textarea></div></div></div><div id="panel"></div><div id="rov"><div class="r1"><span><b>Render चालू</b> · <span id="ovstep"></span></span><span class="big" id="ovpct">0%</span></div><div class="bar2"><i id="ovbar"></i></div><div class="r2"><span id="ovclips"></span><span><b id="ovel">0:00</b> झाले · अंदाजे <b id="oveta">–</b> बाकी</span></div></div></div>
   <div class="side"><div class="eyebrow"><i></i>Themes</div><div id="themes"></div>
    <button class="btn" id="newBtn" style="width:100%;justify-content:center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>नवीन reel</button>
    <div class="rend" id="rend"><div class="rowx"><span><b>Render</b> <span id="rstep">· तयार</span></span><span class="pct" id="rpct"></span></div><div class="pb"><i id="rbar" style="width:0"></i></div><div class="st" id="rmsg">Render दाबा. Clip वर double-click = फक्त ती clip पुन्हा.</div></div></div></div>
@@ -118,7 +140,7 @@ select.pick{background:#141317;color:var(--tx);border:0;box-shadow:inset 0 0 0 1
   <div class="tracks"><div class="lab"><div style="height:20px"></div><div style="height:62px"><span class="sw2" style="background:var(--c-clip)"></span>Clips</div><div style="height:38px"><span class="sw2" style="background:var(--c-fx2)"></span>Effects</div><div style="height:66px"><span class="sw2" style="background:var(--c-vo)"></span>Voice</div></div>
    <div class="area" id="ar"><div id="inner"><div class="ruler" id="ru"></div><div class="row" id="rc" style="height:62px"></div><div class="row" id="rf" style="height:38px"></div><div class="row" id="rv" style="height:66px"></div><div id="head"></div></div></div></div></div>
 </div>
-<div class="toast" id="toast"></div><audio id="au" preload="auto"></audio>
+<div id="cele"><canvas id="cfx"></canvas><div class="card"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Video तयार!</h2><p id="celep"></p></div></div><div class="toast" id="toast"></div><audio id="sfxau"></audio><audio id="au" preload="auto"></audio>
 <i class="grain"></i>
 
 <script>
@@ -132,19 +154,27 @@ function fit(){const c=$('.stagewrap');S=Math.min((c.clientHeight-28)/1920,(c.cl
  const sa=$('#safe').children;sa[0].style.height=250*S+'px';sa[1].style.height=320*S+'px';sa[2].style.cssText+=`;top:${880*S}px;height:${820*S}px;width:${220*S}px`;drawMarks()}
 addEventListener('resize',fit);
 // ---------- reels ----------
-async function loadReels(keep){const rs=await api('/api/reels');const p=$('#reelPick');p.innerHTML=rs.map(r=>`<option value="${r.name}">${r.video?'✓ ':'● '}${r.name.replace('reel_','')}</option>`).join('');
- const want=keep||localStorage.studioReel;openReel(rs.find(r=>r.name===want)?want:rs[0].name)}
-$('#reelPick').onchange=e=>openReel(e.target.value);
-async function openReel(n){play(false);reel=n;localStorage.studioReel=n;$('#reelPick').value=n;dirty.clear();sel=-1;t=0;codeChanged=false;mt=(await api(`/api/${n}/mtime`)).m;
- fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();loadNotes();pollRender(true);setTab('preview')}
+let reelsAll=[];
+async function loadReels(keep){reelsAll=await api('/api/reels');drawPick();const want=keep||localStorage.studioReel;openReel(reelsAll.find(r=>r.name===want)?want:reelsAll[0].name)}
+const rthumb=r=>r.thumbFile?`<img loading="lazy" src="/r/${r.name}/out/${r.thumbFile}">`:'<i class="noi"></i>';
+function drawPick(){const q=$('#pkq').value.trim().toLowerCase();$('#pki').innerHTML=reelsAll.filter(r=>!q||r.name.toLowerCase().includes(q)).map(r=>`<div class="ri${r.name===reel?' on':''}" data-n="${r.name}" role="option">${rthumb(r)}<div>${esc(r.name.replace('reel_',''))}<small>${r.date}</small></div><b class="${r.video?'':'n'}">${r.video?'VIDEO':'काम चालू'}</b></div>`).join('')||'<div style="color:var(--mu);padding:8px">सापडलं नाही</div>';
+ const c=reelsAll.find(r=>r.name===reel);if(c)$('#pkn').innerHTML=`${esc(c.name.replace('reel_',''))}<small>${reelsAll.length} projects · बदलण्यासाठी click</small>`}
+function pickOpen(on){$('#pkl').classList.toggle('on',on);if(on){$('#pkq').value='';drawPick();$('#pkq').focus();$('#pki .on')?.scrollIntoView({block:'center'})}}
+$('#pkb').onclick=e=>{e.stopPropagation();pickOpen(!$('#pkl').classList.contains('on'))};$('#pkq').oninput=drawPick;
+$('#pkq').onkeydown=e=>{if(e.key==='Escape')pickOpen(false);if(e.key==='Enter'){const f=$('#pki .ri');if(f){pickOpen(false);openReel(f.dataset.n)}}};
+$('#pki').onclick=e=>{const d=e.target.closest('.ri');if(d){pickOpen(false);openReel(d.dataset.n)}};addEventListener('click',e=>{if(!e.target.closest('.pk'))pickOpen(false)});
+let openK=0;
+async function openReel(n){const my=++openK;play(false);reel=n;localStorage.studioReel=n;dirty.clear();sel=-1;t=0;codeChanged=false;clips=[];notes=[];cur=null;drawPick();$('#rc').innerHTML=$('#rf').innerHTML=$('#rv').innerHTML='';
+ const m=(await api(`/api/${n}/mtime`)).m;if(my!==openK)return;mt=m;
+ fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();if(my!==openK)return;loadNotes();pollRender(true);setTab('preview')}
 au.addEventListener('error',()=>hasAudio=false);
 async function loadInfo(){info=await api(`/api/${reel}/info`);const rs=await api('/api/reels');const r=rs.find(x=>x.name===reel)||{};
  const st=[['Script',r.script],['Voice',r.voice],['Scenes',true],['Render',r.video],['Thumbnail',r.thumb]];let seen=false;
  $('#pipe').innerHTML=st.map(([n,ok])=>{if(ok)return `<i class="ok">${CHK}${n}</i>`;if(!seen){seen=true;return `<i class="now"><b></b>${n}</i>`}return `<i>${n}</i>`}).join('');
  theme=info.theme||theme;drawThemes()}
-function ready(){const w=fr.contentWindow;if(!w||!w.READY)return setTimeout(ready,150);END=w.END||60;try{sfxs=w.eval('SFX')}catch(e){sfxs=[]}fit();seek(Math.min(t,END));loadTimeline()}
+function ready(){const w=fr.contentWindow;if(!fr.src.includes('/r/'+reel+'/'))return;if(!w||!w.READY)return setTimeout(ready,150);END=w.END||60;try{sfxs=w.eval('SFX')}catch(e){sfxs=[]}fit();seek(Math.min(t,END));loadTimeline()}
 fr.addEventListener('load',ready);
-async function loadTimeline(){const d=await api(`/api/${reel}/timeline?end=${END}`);clips=d.clips;drawTimeline(d.wave)}
+async function loadTimeline(){const r=reel,d=await api(`/api/${r}/timeline?end=${END}`);if(r!==reel)return;clips=d.clips;drawTimeline(d.wave)}
 // live reload when Claude changes the code
 setInterval(async()=>{if(!reel||rendering)return;const m=(await api(`/api/${reel}/mtime`)).m;if(m>mt){mt=m;codeChanged=true;const keep=t,was=playing;play(false);fr.src=`/r/${reel}/site/index.html?v=${m}`;t=keep;toast('Code बदलला · preview refresh झाला');$('#live').textContent='LIVE · UPDATED';setTimeout(()=>$('#live').textContent='LIVE',1800);loadInfo();updRenderLbl()}},1200);
 setInterval(()=>{if(reel&&!noteMode&&!cur)loadNotes()},4000);
@@ -155,7 +185,7 @@ function seek(v){t=Math.max(0,Math.min(END,v));try{fr.contentWindow.seek(t)}catc
 function play(on){playing=on;$('#ppi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5.5v13l11-6.5z');if(on){if(t>=END-.05)t=0;t0=performance.now();p0=t;if(hasAudio){au.currentTime=t;au.play().catch(()=>hasAudio=false)}loop()}else au.pause()}
 function loop(){if(!playing)return;const v=(hasAudio&&!au.paused)?au.currentTime:p0+(performance.now()-t0)/1000;if(v>=END){seek(END);play(false);return}seek(v);requestAnimationFrame(loop)}
 $('#pp').onclick=()=>play(!playing);
-addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();play(!playing)}
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(tab!=='preview'&&e.code!=='Escape')return;if(e.code==='Space'){e.preventDefault();play(!playing)}
  if(e.key==='ArrowRight'){play(false);seek(t+(e.shiftKey?10:1)/30)}if(e.key==='ArrowLeft'){play(false);seek(t-(e.shiftKey?10:1)/30)}if(e.key==='n'||e.key==='N')setNoteMode(true);if(e.key==='Escape')setNoteMode(false)});
 // ---------- timeline ----------
 function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s=0;s<=END;s+=step){const e=document.createElement('span');e.style.left=pc(s);e.textContent=s+'s';$('#ru').appendChild(e)}
@@ -166,7 +196,7 @@ function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s
 $('#inner').onclick=e=>{const r=$('#inner').getBoundingClientRect();play(false);seek((e.clientX-r.left)/r.width*END)};
 $('#zoom').oninput=e=>{$('#inner').style.width=(e.target.value*100)+'%'};
 // ---------- notes ----------
-async function loadNotes(){notes=await api(`/api/${reel}/notes`);const o=notes.filter(n=>n.status!=='fixed').length;$('#ncount').textContent=notes.length?`· ${o} open / ${notes.length}`:'';
+async function loadNotes(){const r0=reel,nn=await api(`/api/${r0}/notes`);if(r0!==reel)return;notes=nn;const o=notes.filter(n=>n.status!=='fixed').length;$('#ncount').textContent=notes.length?`· ${o} open / ${notes.length}`:'';
  $('#nlist').innerHTML=notes.length?notes.map(n=>`<div class="note${n.status==='fixed'?' f':''}" data-id="${n.id}"><div class="hd"><small>#${n.id}${n.clip?' · '+esc(n.clip):''} · ${(+n.t).toFixed(1)} s</small><span><span class="chipst">${n.status==='fixed'?'FIXED':'OPEN'}</span><a data-del="${n.id}">delete</a></span></div>${esc(n.text)}${n.reply?`<div class="r">${esc(n.reply)}</div>`:''}</div>`).join(''):'<div style="color:#7d7984">अजून notes नाहीत. Video थांबवा, <kbd>N</kbd> दाबा आणि चुकीच्या जागेभोवती गोल ओढा.</div>';drawMarks()}
 $('#nlist').onclick=e=>{const d=e.target.dataset.del;if(d){fetch(`/api/${reel}/notes?id=${d}`,{method:'DELETE'}).then(loadNotes);return}const n=e.target.closest('.note');if(n){const x=notes.find(k=>k.id==n.dataset.id);setTab('preview');play(false);seek(+x.t)}};
 function drawMarks(){ov.querySelectorAll('.mark').forEach(e=>e.remove());const show=notes.filter(n=>n.w&&Math.abs(n.t-t)<.06);if(cur)show.push(cur);
@@ -186,7 +216,21 @@ $('#copyBtn').onclick=()=>{const o=notes.filter(n=>n.status!=='fixed');const m=`
 function setTab(x){tab=x;document.querySelectorAll('#tabs span').forEach(e=>e.classList.toggle('on',e.dataset.t===x));const p=$('#panel');p.style.display=x==='preview'?'none':'block';if(x!=='preview')play(false);
  if(x==='script')p.innerHTML='<pre>'+esc(info.script||'script.md नाही')+'</pre>';if(x==='code')p.innerHTML='<pre>'+esc(info.code||'')+'</pre>';
  if(x==='assets')p.innerHTML='<div class="grid">'+(info.assets||[]).map(a=>`<div><img loading="lazy" src="/r/${reel}/site/a/${a}">${a}</div>`).join('')+'</div>';
- if(x==='delivery')p.innerHTML=info.video?`<div class="dv"><video controls src="/r/${reel}/out/${info.video}?v=${Date.now()}"></video>${info.thumb?`<img src="/r/${reel}/out/${info.thumb}?v=${Date.now()}">`:''}<div class="cap"><div class="eyebrow"><i></i>Caption</div>${esc(info.caption||'script.md मध्ये "## Short caption" नाही')}<br><br><button class="btn" onclick="navigator.clipboard.writeText(info.caption||'');toast('Caption copy झालं')">Copy caption</button><div class="rend" style="margin-top:14px">${info.video}<br>${reel}/out/</div></div></div>`:'<div style="color:var(--mu)">अजून final video नाही. Render दाबा.</div>'}
+ if(x==='delivery')p.innerHTML=info.video?dvHTML(reel,info.video,info.thumb,info.caption,false):'<div style="color:var(--mu)">अजून final video नाही. Render दाबा.</div>';
+ if(x==='gallery')drawGallery();if(x==='sounds')drawSounds()}
+let lastCap='',gal=[],sfxLib=null;
+function dvHTML(r,v,th,cap,back){lastCap=cap||'';const k=Date.now();return `${back?`<div class="ghd"><button class="btn" data-gback="1"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Gallery</button>${esc(r.replace('reel_',''))}${back.studio?`<button class="btn" data-gopen="${r}">Studio मध्ये उघडा</button>`:''}</div>`:''}<div class="dv"><video controls ${back?'autoplay':''} src="/r/${r}/out/${v}?v=${k}"></video>${th?`<img src="/r/${r}/out/${th}?v=${k}">`:''}<div class="cap"><div class="eyebrow"><i></i>Caption</div>${esc(cap||'script.md मध्ये "## Short caption" नाही')}<br><br><button class="btn" data-copy="1">Copy caption</button><div class="rend files"><a data-rv="${v}" data-r="${r}" title="Finder मध्ये दाखवा"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/></svg>${v}</a>${th?`<a data-rv="${th}" data-r="${r}" title="Finder मध्ये दाखवा"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/></svg>${th}</a>`:''}<small>${r}/out/ · नावावर click = Finder मध्ये folder उघडतो</small></div></div></div>`}
+async function drawGallery(){const p=$('#panel');p.innerHTML='<div style="color:var(--mu)">Videos load होत आहेत…</div>';gal=await api('/api/gallery');if(tab!=='gallery')return;
+ p.innerHTML=`<div class="ghd">Gallery <small>${gal.length} videos · click = video + thumbnail + caption</small></div><div class="gal">`+gal.map((g,i)=>`<div class="gc" data-g="${i}" tabindex="0"><div class="im">${g.thumb?`<img loading="lazy" src="/r/${g.name}/out/${g.thumb}">`:`<video muted preload="metadata" src="/r/${g.name}/out/${g.video}#t=1"></video>`}<span class="pl"><svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><div class="nm">${esc(g.name.replace('reel_',''))}<small>${g.date} · ${g.size} MB</small></div></div>`).join('')+'</div>'}
+async function drawSounds(){const p=$('#panel');if(!sfxLib){p.innerHTML='<div style="color:var(--mu)">Sounds तयार होत आहेत…</div>';sfxLib=await api('/api/sfx')}if(tab!=='sounds')return;const used={};sfxs.forEach(f=>used[f.type]=(used[f.type]||0)+1);
+ p.innerHTML=`<div class="ghd">Sound effects <small>${sfxLib.length} आवाज · click = ऐका · या reel मध्ये वापरलेले हिरव्या chip ने</small></div><div class="sfxg">`+sfxLib.map(x=>`<div class="sx" data-sfx="${x.name}" tabindex="0"><span class="pb2"><svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><div>${x.name}<small>${esc(x.mr)} · ${x.dur} s</small></div>${used[x.name]?`<b>×${used[x.name]}</b>`:''}</div>`).join('')+`</div><div style="color:var(--mu);font:500 11.5px var(--fm);margin-top:14px">Note मध्ये नाव लिहा, उदा. "12.5 s ला ding टाक" — Claude तो आवाज त्या जागी लावेल.</div>`}
+$('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
+ if(d=q('data-rv')){const r=await api(`/api/${d.dataset.r}/reveal`,{method:'POST',body:JSON.stringify({file:d.dataset.rv})});toast(r.error||'Finder मध्ये उघडलं');return}
+ if(q('data-copy')){navigator.clipboard.writeText(lastCap);toast('Caption copy झालं');return}
+ if(q('data-gback')){setTab('gallery');return}
+ if(d=q('data-gopen')){await openReel(d.dataset.gopen);setTab('delivery');return}
+ if(d=q('data-g')){const g=gal[+d.dataset.g];$('#panel').innerHTML=dvHTML(g.name,g.video,g.thumb,g.caption,g);$('#panel').scrollTop=0;return}
+ if(d=q('data-sfx')){const a=$('#sfxau');document.querySelectorAll('.sx.pl').forEach(x=>x.classList.remove('pl'));d.classList.add('pl');a.src='/sfx/'+d.dataset.sfx+'.wav';a.play();a.onended=()=>d.classList.remove('pl')}};
 $('#tabs').onclick=e=>{if(e.target.dataset.t)setTab(e.target.dataset.t)};
 $('#safeBtn').onclick=()=>{const s=$('#safe');s.style.display=s.style.display==='block'?'none':'block'};
 // ---------- themes ----------
@@ -196,19 +240,33 @@ $('#themes').onclick=e=>{const d=e.target.closest('.th');if(d&&!d.classList.cont
 $('#newBtn').onclick=async()=>{const th=themes.find(x=>x.id===theme);const n=prompt(`नवीन reel चं नाव (English, उदा. oc_certificate)\nTheme: ${th.name}`);if(!n)return;const r=await api('/api/new_reel',{method:'POST',body:JSON.stringify({name:n,theme})});if(r.error)return alert(r.error);toast('नवीन reel तयार: '+r.name);loadReels(r.name)};
 // ---------- render ----------
 function updRenderLbl(){$('#renderLbl').textContent=dirty.size?`Render (${dirty.size} clip)`:'Render'}
-$('#renderBtn').onclick=async()=>{if(rendering||!clips.length)return;const only=dirty.size&&!codeChangedAll()?[...dirty]:null;if(!confirm(only?`फक्त ${only.length} clip पुन्हा render करून video जोडायचा?`:`पूर्ण video render करायचा? (${clips.length} clips, ${END.toFixed(0)} s)`))return;
- play(false);const r=await api(`/api/${reel}/render`,{method:'POST',body:JSON.stringify({end:END,clips:clips.map(c=>[c[0],c[1]]),only})});if(r.error)return alert(r.error);rendering=true;codeChanged=false;pollRender()};
-function codeChangedAll(){return false}
+$('#renderBtn').onclick=async()=>{if(rendering||!clips.length)return;const only=dirty.size?[...dirty]:null;if(!confirm(only?`फक्त ${only.length} clip पुन्हा render करून video जोडायचा?`:`पूर्ण video render करायचा? (${clips.length} clips, ${END.toFixed(0)} s)`))return;
+ play(false);const r=await api(`/api/${reel}/render`,{method:'POST',body:JSON.stringify({end:END,clips:clips.map(c=>[c[0],c[1]]),only})});if(r.error)return alert(r.error);rendering=true;codeChanged=false;sawRun=reel;setTab('preview');pollRender(true)};
 const STEP={audio:'आवाज mix',video:'clips render',join:'जोडणी',encode:'final encode',check:'तपासणी',done:'पूर्ण'};
-async function pollRender(once){const s=await api(`/api/${reel}/render`);const run=s.state==='running';rendering=run;$('#renderBtn').disabled=run;
- if(s.state==='idle'){$('#rstep').textContent='· तयार';$('#rpct').textContent='';$('#rbar').style.width='0';return}
- const cs=s.clips||[];const done=cs.reduce((a,c)=>a+(c.frac||0),0);let p=cs.length?done/cs.length:0;const base={audio:.03,video:.05+.8*p,join:.87,encode:.92,check:.98,done:1}[s.step]||0;
- $('#rbar').style.width=(base*100).toFixed(0)+'%';$('#rpct').textContent=(base*100).toFixed(0)+'%';$('#rstep').textContent='· '+(STEP[s.step]||s.step);
- const el=Math.round((Date.now()/1000)-(s.t0||0));
+const mmss=v=>Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0');
+let pollId=0,sawRun=null,etaS=null;
+async function pollRender(first){if(first)pollId++;const my=pollId,r0=reel;const s=await api(`/api/${r0}/render`);if(my!==pollId||r0!==reel)return;const run=s.state==='running';rendering=run;$('#renderBtn').disabled=run;$('#rov').style.display=run?'block':'none';
+ if(s.state==='idle'){$('#rstep').textContent='· तयार';$('#rpct').textContent='';$('#rbar').style.width='0';$('#rmsg').textContent='Render दाबा. Clip वर double-click = फक्त ती clip पुन्हा.';return}
+ const cs=s.clips||[];const act=cs.filter(c=>!c.kept);const done=act.reduce((a,c)=>a+(c.frac||0),0);let p=act.length?done/act.length:1;const base={audio:.02,video:.03+.82*p,join:.86,encode:.88,check:.98,done:1}[s.step]||0;
+ const el=Math.max(0,Date.now()/1000-(s.t0||0));
+ // encode step has no clip progress: move the bar by time (about 22% of the clip time)
+ let b2=base;if(run&&s.step==='encode'){if(!pollRender.e0)pollRender.e0={t:el};const est=Math.max(15,pollRender.e0.t*.22);b2=.88+.1*Math.min(.97,(el-pollRender.e0.t)/est)}else if(s.step!=='check')pollRender.e0=null;
+ const pct=Math.round(b2*100);$('#rbar').style.width=pct+'%';$('#rpct').textContent=pct+'%';$('#rstep').textContent='· '+(STEP[s.step]||s.step);
  document.querySelectorAll('.clip').forEach((e,i)=>{const c=cs[i];if(!c)return;e.querySelector('.st').innerHTML=c.state==='done'?CHK:c.state==='run'?Math.round(c.frac*100)+'%':'';e.querySelector('.pr').style.width=c.state==='run'?(c.frac*100)+'%':'0'});
- if(run){const k=cs.findIndex(c=>c.state==='run');$('#rmsg').innerHTML=`${cs.filter(c=>c.state==='done').length} / ${cs.length} clips · ${Math.floor(el/60)}:${String(el%60).padStart(2,'0')} झाले`+(base>.08?` · ~${Math.max(0,Math.round(el/base-el))} s बाकी`:'');
-  if(k>=0&&clips[k]&&tab==='preview'&&!playing)seek(clips[k][0]+(clips[k][1]-clips[k][0])*cs[k].frac);if(!once)setTimeout(pollRender,700);else setTimeout(pollRender,700)}
- else if(s.state==='done'){$('#rmsg').innerHTML=`${CHK} ${s.file}<br>${s.size} MB · ${s.lufs} LUFS · ${s.rendered} clips render · ${s.took} s`;if(!once){dirty.clear();document.querySelectorAll('.clip.dirty').forEach(e=>e.classList.remove('dirty'));updRenderLbl();toast('Render पूर्ण');await loadInfo();au.src=`/r/${reel}/audio?v=${Date.now()}`;setTab('delivery')}}
- else if(s.state==='error'){$('#rmsg').innerHTML='<span class="err">Error: '+esc(s.msg)+'</span>'}}
+ if(run){sawRun=r0;const k=cs.findIndex(c=>c.state==='run');const left=b2>.06?Math.max(0,el/b2-el):null;etaS=left==null?null:(etaS==null?left:etaS*.7+left*.3);const nd=cs.filter(c=>c.state==='done').length;
+  $('#rmsg').innerHTML=`${nd} / ${cs.length} clips · ${mmss(el)} झाले`+(etaS!=null?` · ~${mmss(etaS)} बाकी`:'');
+  $('#ovstep').textContent=STEP[s.step]||s.step;$('#ovpct').textContent=pct+'%';$('#ovbar').style.width=pct+'%';$('#ovclips').textContent=`${nd} / ${cs.length} clips`;$('#ovel').textContent=mmss(el);$('#oveta').textContent=etaS!=null?mmss(etaS):'मोजतोय…';document.title=pct+'% · Render · SRS Reel Studio';
+  if(k>=0&&clips[k]&&tab==='preview'&&!playing)seek(clips[k][0]+(clips[k][1]-clips[k][0])*cs[k].frac);setTimeout(()=>{if(my===pollId)pollRender()},700)}
+ else if(s.state==='done'){etaS=null;document.title='SRS Reel Studio';$('#rmsg').innerHTML=`${CHK} ${s.file}<br>${s.size} MB · ${s.lufs} LUFS · ${s.rendered} clips render · ${mmss(s.took)}`;
+  if(sawRun===r0){sawRun=null;dirty.clear();document.querySelectorAll('.clip.dirty').forEach(e=>e.classList.remove('dirty'));updRenderLbl();await loadInfo();reelsAll=await api('/api/reels');drawPick();au.src=`/r/${reel}/audio?v=${Date.now()}`;celebrate(`${s.file} · ${s.size} MB · ${mmss(s.took)} मध्ये`,()=>setTab('delivery'))}}
+ else if(s.state==='error'){etaS=null;sawRun=null;document.title='SRS Reel Studio';$('#rmsg').innerHTML='<span class="err">Error: '+esc(s.msg)+'</span>';toast('Render मध्ये error')}}
+// a render started from outside (Claude) is picked up too
+setInterval(()=>{if(reel&&!rendering)pollRender(true)},3000);
+// ---------- done animation ----------
+function celebrate(msg,then){const c=$('#cele'),cv=$('#cfx'),x=cv.getContext('2d');$('#celep').textContent=msg;c.style.display='flex';const W=cv.width=innerWidth,H=cv.height=innerHeight;const cols=['#F2672B','#FFB892','#F5C453','#EDEAE4','#7BE0AE','#6EA8FF'];
+ const P=Array.from({length:170},(_,i)=>{const a=Math.random()*Math.PI*2,v=6+Math.random()*15;return{x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,r:Math.random()*6,w:6+Math.random()*8,c:cols[i%cols.length],s:Math.random()*.4-.2}});const t0=performance.now();let closed=false;
+ try{const a=$('#sfxau');a.src='/sfx/cheer.wav';a.volume=.6;a.play().catch(()=>{})}catch(e){}
+ const end=()=>{if(closed)return;closed=true;c.style.display='none';c.onclick=null;then&&then()};c.onclick=end;
+ (function f(){if(closed)return;const el=(performance.now()-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-el/2.6);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w*.35,p.w,p.w*.7);x.restore()}if(el<2.6)requestAnimationFrame(f);else end()})()}
 loadReels();
 </script></body></html>
