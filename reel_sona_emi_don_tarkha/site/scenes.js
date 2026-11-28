@@ -13,12 +13,22 @@ DA({t0:0,t1:S[10],x:850,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<di
 
 // ============ 0 · HOOK (navy): what Maharashtra searched ============
 PAPER(-.2,S[1],DOC.navy);
-DA({t0:0,t1:S[1],x:540,y:470,w:1000,cls:'chipw noshadow',z:30,din:.01,html:`<div style="display:inline-block;font:800 62px/1.2 P;color:#fff;padding-bottom:14px;border-bottom:6px solid ${DOC.red}">महाराष्ट्राने काय शोधलं?</div>`});
-// two search bars: home loan (tiny) vs gold price (40x)
-DA({t0:L(1.4),t1:S[1],x:540,y:760,w:860,z:26,enter:'up',din:.3,sfx:'pop',sfxv:.4,html:`<div style="font:700 40px/1 P;color:#cfd6e6;text-align:left;margin-bottom:14px">होम लोन</div><div style="height:46px;border:3px solid #cfd6e6;border-radius:8px;position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:2.3%;background:#cfd6e6"></i></div>`});
+// "गेल्या आठवड्यात": seven day tiles tick in (22-28 Nov), then the question lands on "महाराष्ट्राने"
+DA({t0:0,t1:L(1.4),x:540,y:520,w:900,z:28,din:.01,dout:.15,sfx:'ticks',sfxv:.4,html:`<div style="font:700 34px/1 P;letter-spacing:.2em;color:#9aa3b8;text-align:center;margin-bottom:22px">गेला आठवडा · NOV</div><div style="display:flex;gap:14px;justify-content:center">${[22,23,24,25,26,27,28].map(d=>`<div class="d" style="width:104px;height:120px;border-radius:14px;border:4px solid #cfd6e6;font:800 56px/116px P;color:#fff;text-align:center;transform:scale(0)">${d}</div>`).join('')}</div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.d').forEach((d,i)=>{const p=clamp((lt-i*.085)/.16);d.style.transform=`scale(${E.back(p)})`;const on=lt>i*.085+.16;d.style.background=on?'#cfd6e6':'none';d.style.color=on?'#0B1424':'#fff'})}});
+DA({t0:L(.8),t1:L(1.4),x:540,y:860,w:1000,cls:'chipw noshadow',z:30,enter:'zoom',din:.25,dout:.12,sfx:'impact',sfxv:.45,html:`<div style="font:800 96px/1.15 P;color:#fff">महाराष्ट्राने<br><span style="color:${DOC.gold}">काय शोधलं?</span></div>`});punch(L(.8),.05);
+DA({t0:L(1.4),t1:S[1],x:540,y:470,w:1000,cls:'chipw noshadow',z:30,enter:'down',din:.25,html:`<div style="display:inline-block;font:800 62px/1.2 P;color:#fff;padding-bottom:14px;position:relative">महाराष्ट्राने काय शोधलं?<i class="ul" style="position:absolute;left:0;right:0;bottom:0;height:6px;background:${DOC.red};transform:scaleX(0);transform-origin:0 50%"></i></div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelector('.ul').style.transform=`scaleX(${E.out(clamp((lt-.15)/.4))})`}});
+// two search bars: the words get typed, then the bar fills. home loan (tiny) vs gold price (40x)
+const SEARCH=(t0,t1,y,txt,col,pct,o={})=>DA(Object.assign({t0,t1,x:540,y,w:860,z:26,enter:'up',din:.25,html:`<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px"><svg viewBox="0 0 40 40" width="44" height="44" class="mg"><circle cx="17" cy="17" r="11" fill="none" stroke="${col}" stroke-width="4"/><path d="M26 26 L36 36" stroke="${col}" stroke-width="5" stroke-linecap="round"/></svg><div class="tx" style="font:${o.wt||700} ${o.fs||42}px/1 P;color:${col};text-align:left;white-space:nowrap"></div><i class="cr" style="width:4px;height:44px;background:${col}"></i><span style="flex:1"></span><div class="v" style="font:800 46px/1 P;color:${col};opacity:0"></div></div>
+   <div style="height:46px;border:3px solid ${col};border-radius:8px;position:relative;overflow:hidden"><i class="f" style="position:absolute;left:0;top:0;bottom:0;width:0;background:${col}"></i></div>`,
+  draw:(t,lt,oo)=>{const q=s=>oo.el.querySelector(s),ch=[...txt],n=Math.round(ch.length*clamp((lt-.1)/(o.type||.45)));q('.tx').textContent=ch.slice(0,n).join('');q('.cr').style.opacity=n<ch.length||Math.sin(lt*10)>0?1:0;
+    const p=E.out(clamp((lt-(o.type||.45)-.1)/(o.fill||.5)));q('.f').style.width=(pct*p)+'%';const v=q('.v');v.style.opacity=clamp((lt-(o.type||.45))/.2);v.textContent=Math.round(o.val*p);
+    q('.mg').style.transform=`rotate(${8*Math.sin(lt*4)}deg) scale(${1+.06*Math.sin(lt*5)})`},
+  fn:o.fn},o));
+SEARCH(L(1.4),S[1],760,'होम लोन','#cfd6e6',2.3,{val:1,sfx:'pen',sfxv:.4,fn:(t)=>{const u=t-L(3.1);return {dx:u>0?10*Math.sin(u*40)*Math.exp(-u*5):0,o:u>0?lerp(1,.6,clamp(u/.4)):1}}});
 DA({t0:L(3.1),t1:S[1],x:540,y:1010,w:1000,cls:'chipw noshadow',z:32,enter:'zoom',din:.28,sfx:'impact',sfxv:.55,html:`<div style="font:800 230px/1 P;color:${DOC.gold};letter-spacing:-.02em">40<span style="font-size:150px">×</span></div>`});punch(L(3.1),.06);
-DA({t0:L(4.9),t1:S[1],x:540,y:1290,w:860,z:26,enter:'up',din:.3,sfx:'riser',sfxv:.3,html:`<div style="font:800 46px/1 P;color:${DOC.gold};text-align:left;margin-bottom:14px">सोन्याचा भाव</div><div style="height:46px;border:3px solid ${DOC.gold};border-radius:8px;position:relative;overflow:hidden"><i class="f" style="position:absolute;left:0;top:0;bottom:0;width:0;background:${DOC.gold}"></i></div>`,
-  draw:(t,lt,oo)=>{oo.el.querySelector('.f').style.width=(100*E.out(clamp((lt-.1)/.8)))+'%'}});
+SEARCH(L(4.9),S[1],1290,'सोन्याचा भाव',DOC.gold,100,{val:44,wt:800,fs:48,type:.4,fill:.7,sfx:'riser',sfxv:.3});sfx(L(4.9)+.9,'ding',.4);
 CHIP(L(1.4),S[1],'Google Trends · Maharashtra · 22–28 Nov 2026',1480);
 
 // ============ 1 · gold + EMI -> 2 dates (ivory) ============
@@ -38,10 +48,23 @@ DA({t0:L(14.4)+.15,t1:S[3],x:720,y:1300,w:520,z:30,cls:'noshadow',enter:'up',din
 
 // ============ 3 · why: inflation crossed 6% (navy) ============
 PAPER(S[3],S[4],DOC.navy);
-LABEL(L(16.6),S[4],500,'महागाई · ऑक्टोबर',{col:'#fff',ul:DOC.red});
-THERMO(L(16.9),S[4],540,1010,{from:5.54,to:6.09,max:7,limit:6,limitTxt:'मर्यादा 6%',dur:1.5,h:520});sfx(L(17.3),'riser',.35);sfx(L(18.7),'impact',.5);punch(L(18.7),.05);
-ICON(L(19.2),S[4],270,1420,120,'up');SUB(L(19.2)+.1,S[4],1420,'दर वाढण्याचा अंदाज',{col:'#fff',fs:46,x:610,w:560});
-CHIP(L(17.3),S[4],'CPI ऑक्टोबर 2026: 6.09% · स्रोत: MoSPI',1540);
+LABEL(L(16.6),S[4],480,'महागाई',{col:'#fff',ul:DOC.red});
+// two months as bars on a labelled 4%-6.5% scale; the dashed 6% limit draws on "सहा टक्क्यांच्या", October goes red when it crosses ("वर गेली")
+{const H=560,f=v=>(v-4)/2.5*H,T0=L(16.9);
+DA({t0:T0,t1:S[4],x:540,y:980,w:760,z:24,enter:'fade',din:.25,html:`<div style="position:relative;height:${H}px;border-bottom:4px solid #cfd6e6;margin-left:90px">
+   ${[4,5,6].map(v=>`<div style="position:absolute;left:-90px;bottom:${f(v)-14}px;font:600 28px/1 P;color:#9aa3b8;width:70px;text-align:right">${v}%</div>${v>4&&v<6?`<div style="position:absolute;left:0;right:0;bottom:${f(v)}px;border-top:2px solid rgba(207,214,230,.18)"></div>`:''}`).join('')}
+   <div class="lim" style="position:absolute;left:0;right:0;bottom:${f(6)}px;border-top:5px dashed ${DOC.red};transform:scaleX(0);transform-origin:0 50%"></div><div class="lt" style="position:absolute;left:0;bottom:${f(6)+14}px;font:700 30px/1 P;color:${DOC.red};opacity:0">RBI मर्यादा 6%</div>
+   <div style="position:absolute;left:16%;width:26%;bottom:0;height:${f(5.54)}px"><div class="b1" style="position:absolute;inset:0;background:#cfd6e6;border-radius:10px 10px 0 0;transform:scaleY(0);transform-origin:bottom"></div><div class="v1" style="position:absolute;left:-40px;right:-40px;top:-64px;text-align:center;font:800 46px/1 P;color:#cfd6e6;opacity:0">5.54%</div></div>
+   <div class="c2" style="position:absolute;left:58%;width:26%;bottom:0;height:0"><div class="b2" style="position:absolute;inset:0;background:#cfd6e6;border-radius:10px 10px 0 0"></div><div class="v2" style="position:absolute;left:-60px;right:-60px;top:-78px;text-align:center;font:800 62px/1 P;color:#fff;opacity:0">0%</div></div></div>
+  <div style="display:flex;margin-left:90px;font:700 34px/2 P;color:#cfd6e6"><span style="margin-left:16%;width:26%;text-align:center">सप्टेंबर</span><span style="margin-left:16%;width:26%;text-align:center;color:#fff">ऑक्टोबर</span></div>`,
+  draw:(t,lt,oo)=>{const q=s=>oo.el.querySelector(s);q('.b1').style.transform=`scaleY(${E.out(clamp((lt-.1)/.4))})`;q('.v1').style.opacity=clamp((lt-.45)/.2);
+    q('.lim').style.transform=`scaleX(${E.out(clamp((t-L(17.8))/.45))})`;q('.lt').style.opacity=clamp((t-L(17.8)-.3)/.2);
+    const p=clamp((t-L(17.3))/(L(18.7)-L(17.3))),v=lerp(4,6.09,E.inout(p)),over=v>=6;q('.c2').style.height=f(v)+'px';q('.b2').style.background=over?DOC.red:'#cfd6e6';
+    const e=q('.v2');e.style.opacity=clamp((t-L(17.3))/.15);e.textContent=v.toFixed(2)+'%';e.style.color=over?DOC.red:'#fff';e.style.transform=`scale(${1+(over?.25*Math.exp(-Math.max(0,t-L(18.7))*6):0)})`}});
+sfx(T0+.1,'pop',.35);}
+sfx(L(17.3),'riser',.35);sfx(L(18.7),'impact',.5);punch(L(18.7),.05);shake(L(18.75),6);
+ICON(L(19.2),S[4],270,1440,110,'up');SUB(L(19.2)+.1,S[4],1440,'दर वाढण्याचा अंदाज',{col:'#fff',fs:46,x:610,w:560});
+CHIP(L(17.3),S[4],'CPI: सप्टें 5.54% → ऑक्टो 6.09% (2026) · स्रोत: MoSPI',1560);
 
 // ============ 4 · if +0.25% (pale blue) ============
 PAPER(S[4],S[5],DOC.blue);
