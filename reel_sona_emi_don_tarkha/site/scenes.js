@@ -6,7 +6,7 @@ const END=60.7;window.END=END;BOKEH_ON=()=>0;
 const L=t=>t-.12;
 const S=[0,6.0,11.7,16.6,20.8,24.3,33.1,36.9,40.6,49.7,56.6,END];
 HOOKS.push(t=>{let i=0;while(i<S.length-2&&t>=S[i+1])i++;const p=clamp((t-S[i])/(S[i+1]-S[i]));document.getElementById('stage').style.transform=`scale(${1+.035*p})`});
-for(let i=1;i<S.length-1;i++)sfx(S[i]-.08,'swoosh',.3);
+for(let i=1;i<S.length-1;i++)sfx(S[i]-.12,'whoosh',.4);
 const CHIP=(t0,t1,txt,y=1500)=>DA({t0,t1,x:540,y,w:940,z:30,cls:'chipw noshadow',enter:'fade',din:.3,html:`<div style="font:600 24px/1.4 P;letter-spacing:.02em;color:${docInk(t0)===DOC.ink?'#7d776b':'#9aa3b8'}">${txt}</div>`});
 DOCLOGO(S[10]);
 DA({t0:0,t1:S[10],x:850,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<div class="c" style="text-align:right;font:600 21px/1 P;letter-spacing:.03em">आर्थिक सल्ला नाही</div>`,draw:(t,lt,oo)=>{oo.el.querySelector('.c').style.color=docInk(t)===DOC.ink?'#8C867A':'#8f98ad'}});
@@ -26,15 +26,15 @@ const SEARCH=(t0,t1,y,txt,col,pct,o={})=>DA(Object.assign({t0,t1,x:540,y,w:860,z
     const p=E.out(clamp((lt-(o.type||.45)-.1)/(o.fill||.5)));q('.f').style.width=(pct*p)+'%';const v=q('.v');v.style.opacity=clamp((lt-(o.type||.45))/.2);v.textContent=Math.round(o.val*p);
     q('.mg').style.transform=`rotate(${8*Math.sin(lt*4)}deg) scale(${1+.06*Math.sin(lt*5)})`},
   fn:o.fn},o));
-SEARCH(L(1.4),S[1],760,'होम लोन','#cfd6e6',2.3,{val:1,sfx:'pen',sfxv:.4,fn:(t)=>{const u=t-L(3.1);return {dx:u>0?10*Math.sin(u*40)*Math.exp(-u*5):0,o:u>0?lerp(1,.6,clamp(u/.4)):1}}});
+SEARCH(L(1.4),S[1],760,'होम लोन','#cfd6e6',2.3,{val:1,sfx:'ticks',sfxv:.35,fn:(t)=>{const u=t-L(3.1);return {dx:u>0?10*Math.sin(u*40)*Math.exp(-u*5):0,o:u>0?lerp(1,.6,clamp(u/.4)):1}}});
 DA({t0:L(3.1),t1:S[1],x:540,y:1010,w:1000,cls:'chipw noshadow',z:32,enter:'zoom',din:.28,sfx:'impact',sfxv:.55,html:`<div style="font:800 230px/1 P;color:${DOC.gold};letter-spacing:-.02em">40<span style="font-size:150px">×</span></div>`});punch(L(3.1),.06);
-SEARCH(L(4.9),S[1],1290,'सोन्याचा भाव',DOC.gold,100,{val:44,wt:800,fs:48,type:.4,fill:.7,sfx:'riser',sfxv:.3});sfx(L(4.9)+.9,'ding',.4);
+SEARCH(L(4.9),S[1],1290,'सोन्याचा भाव',DOC.gold,100,{val:44,wt:800,fs:48,type:.4,fill:.7,sfx:'ticks',sfxv:.4});sfx(L(4.9)+.95,'ding',.5);
 CHIP(L(1.4),S[1],'Google Trends · Maharashtra · 22–28 Nov 2026',1480);
 
 // ============ 1 · gold + EMI -> 2 dates (ivory) ============
 PAPER(S[1],S[2],DOC.ivory);
-ICON(L(6.6),L(10.0),330,760,330,'goldbar',{label:'24K',ly:122,ls:26});sfx(L(6.6),'pen',.45);SUB(L(6.6)+.3,L(10.0),990,'तुमचं सोनं',{x:330,w:420,fs:40});
-ICON(L(7.7),L(10.0),750,760,300,'receipt',{label:'₹',ly:136,ls:64});sfx(L(7.7),'pen',.45);SUB(L(7.7)+.3,L(10.0),990,'तुमचा EMI',{x:750,w:420,fs:40});
+ICON(L(6.6),L(10.0),330,760,330,'goldbar',{label:'24K',ly:122,ls:26});sfx(L(6.6),'pop',.5);SUB(L(6.6)+.3,L(10.0),990,'तुमचं सोनं',{x:330,w:420,fs:40});
+ICON(L(7.7),L(10.0),750,760,300,'receipt',{label:'₹',ly:136,ls:64});sfx(L(7.7),'pop',.5);SUB(L(7.7)+.3,L(10.0),990,'तुमचा EMI',{x:750,w:420,fs:40});
 BIGNUM(L(10.3),S[2],760,'2',{sans:true,fs:420,col:DOC.red,enter:'zoom',din:.28});sfx(L(10.3),'impact',.55);punch(L(10.3),.06);
 LABEL(L(10.7),S[2],1090,'तारखांवर ठरणार',{fs:56});
 
@@ -42,7 +42,7 @@ LABEL(L(10.7),S[2],1090,'तारखांवर ठरणार',{fs:56});
 PAPER(S[2],S[3],DOC.tan);
 LABEL(L(11.7),S[3],500,'पहिली तारीख');
 CAL(L(12.3),S[3],540,810,'DEC','4',{w:340});sfx(L(12.3),'pop',.5);punch(L(12.3),.05);
-SUB(L(13.2),S[3],1090,'सकाळी 10:00',{fs:50});sfx(L(13.2),'click',.45);
+SUB(L(13.2),S[3],1090,'सकाळी 10:00',{fs:50});sfx(L(13.2),'pop',.4);
 ICON(L(14.4),S[3],290,1320,230,'bank',{dur:.4});
 DA({t0:L(14.4)+.15,t1:S[3],x:720,y:1300,w:520,z:30,cls:'noshadow',enter:'up',din:.3,html:`<div style="font:800 86px/1 P;color:${DOC.ink};text-align:left">RBI</div><div style="font:600 36px/1.3 P;color:${DOC.ink};text-align:left;margin-top:8px">व्याजदराचा निर्णय</div>`});
 
@@ -62,7 +62,7 @@ DA({t0:T0,t1:S[4],x:540,y:980,w:760,z:24,enter:'fade',din:.25,html:`<div style="
     const p=clamp((t-L(17.3))/(L(18.7)-L(17.3))),v=lerp(4,6.09,E.inout(p)),over=v>=6;q('.c2').style.height=f(v)+'px';q('.b2').style.background=over?DOC.red:'#cfd6e6';
     const e=q('.v2');e.style.opacity=clamp((t-L(17.3))/.15);e.textContent=v.toFixed(2)+'%';e.style.color=over?DOC.red:'#fff';e.style.transform=`scale(${1+(over?.25*Math.exp(-Math.max(0,t-L(18.7))*6):0)})`}});
 sfx(T0+.1,'pop',.35);}
-sfx(L(17.3),'riser',.35);sfx(L(18.7),'impact',.5);punch(L(18.7),.05);shake(L(18.75),6);
+sfx(L(17.3),'ticks',.4);sfx(L(18.7),'stamp',.6);punch(L(18.7),.05);shake(L(18.75),6);
 ICON(L(19.2),S[4],270,1440,110,'up');SUB(L(19.2)+.1,S[4],1440,'दर वाढण्याचा अंदाज',{col:'#fff',fs:46,x:610,w:560});
 CHIP(L(17.3),S[4],'CPI: सप्टें 5.54% → ऑक्टो 6.09% (2026) · स्रोत: MoSPI',1560);
 
@@ -73,17 +73,17 @@ BIGNUM(L(20.8)+.25,S[5],720,'5.50%',{col:DOC.bl,sans:true,fs:180,cnt:{from:5.5,t
   draw:(t,lt,oo)=>{const v=lerp(5.5,5.75,E.out(clamp((t-L(21.6))/.7)));oo.el.querySelector('.n').textContent=v.toFixed(2)+'%'}});
 TAG(L(21.6),S[5],700,940,'+0.25% ?',{col:DOC.red,fs:54});sfx(L(21.6),'ticks',.4);punch(L(21.6),.05);
 ICON(L(22.9),S[5],540,1240,210,'receipt',{ink:'#2B2E6B',label:'₹',ly:136,ls:64});
-SUB(L(22.9)+.2,S[5],1440,'तुमच्या खिशातून किती?',{col:'#2B2E6B',fs:50});sfx(L(22.9),'question',.4);
+SUB(L(22.9)+.2,S[5],1440,'तुमच्या खिशातून किती?',{col:'#2B2E6B',fs:50});sfx(L(22.9),'pop',.45);
 CHIP(L(20.8)+.3,S[5],'सध्या 5.50% · "वाढला तर" हा अंदाज आहे',1550);
 
 // ============ 5 · EMI maths (ivory) ============
 PAPER(S[5],S[6],DOC.ivory);
 LABEL(L(24.3),L(29.9),500,'कर्जाचा हिशोब');
-ICON(L(24.3),L(27.3),330,800,300,'house');sfx(L(24.3),'pen',.4);
+ICON(L(24.3),L(27.3),330,800,300,'house');sfx(L(24.3)+.2,'pop',.45);
 TAG(L(24.3)+.35,L(27.3),720,720,'₹50 लाख',{col:DOC.bl,fs:60});
 SUB(L(25.6),L(27.3),930,'20 वर्षं',{x:720,w:400,fs:54});sfx(L(25.6),'pop',.4);
 // EMI slip with the number counting up
-DA({t0:L(27.3),t1:L(29.9),x:540,y:860,w:640,z:26,enter:'rise',din:.4,sfx:'paper',sfxv:.45,rot:-2,html:`<div style="background:#fff;border:4px solid ${DOC.ink};padding:36px 30px 44px;text-align:center;box-shadow:10px 12px 0 rgba(0,0,0,.08)"><div style="font:700 34px/1 P;letter-spacing:.14em;color:${DOC.ink}">MONTHLY EMI</div><div class="n" style="font:800 124px/1.3 P;color:${DOC.ink}">₹43,391</div><div style="font:600 30px/1 P;color:#8C867A">दर महिन्याला</div></div>`,
+DA({t0:L(27.3),t1:L(29.9),x:540,y:860,w:640,z:26,enter:'rise',din:.4,sfx:'pop',sfxv:.45,rot:-2,html:`<div style="background:#fff;border:4px solid ${DOC.ink};padding:36px 30px 44px;text-align:center;box-shadow:10px 12px 0 rgba(0,0,0,.08)"><div style="font:700 34px/1 P;letter-spacing:.14em;color:${DOC.ink}">MONTHLY EMI</div><div class="n" style="font:800 124px/1.3 P;color:${DOC.ink}">₹43,391</div><div style="font:600 30px/1 P;color:#8C867A">दर महिन्याला</div></div>`,
   draw:(t,lt,oo)=>{const p=E.out(clamp((t-L(28.4))/.8)),e=oo.el.querySelector('.n');e.textContent='₹'+Math.round(lerp(43391,44186,p)).toLocaleString('en-IN');e.style.color=p>0?DOC.red:DOC.ink}});
 sfx(L(28.4),'ticks',.45);
 TAG(L(28.8),L(29.9),720,1190,'+₹794',{fs:66,enter:'pop',din:.25});punch(L(28.8),.06);sfx(L(28.8),'thud',.5);
@@ -96,16 +96,16 @@ CHIP(L(27.3),S[6],'उदाहरण: ₹50 लाख · 20 वर्षं · 
 
 // ============ 6 · but gold is not decided by RBI (navy) ============
 PAPER(S[6],S[7],DOC.navy);
-ICON(L(33.1),S[7],330,780,340,'goldbar',{label:'24K',ly:122,ls:26});sfx(L(33.1),'pen',.4);
+ICON(L(33.1),S[7],330,780,340,'goldbar',{label:'24K',ly:122,ls:26});sfx(L(33.1)+.2,'pop',.45);
 ICON(L(34.3),S[7],760,790,280,'bank',{dur:.35});SUB(L(34.3)+.1,S[7],1000,'RBI',{x:760,w:300,col:'#fff',fs:50});
 // red cross over the bank on "ठरवत नाही"
-DA({t0:L(34.8),t1:S[7],x:760,y:790,w:320,z:40,enter:'fade',din:.05,sfx:'buzz',sfxv:.4,html:`<svg viewBox="0 0 200 200" width="320" height="320" style="overflow:visible"><path class="x" d="M30 30 L170 170 M170 30 L30 170" pathLength="1" stroke="${DOC.red}" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,
+DA({t0:L(34.8),t1:S[7],x:760,y:790,w:320,z:40,enter:'fade',din:.05,sfx:'stamp',sfxv:.55,html:`<svg viewBox="0 0 200 200" width="320" height="320" style="overflow:visible"><path class="x" d="M30 30 L170 170 M170 30 L30 170" pathLength="1" stroke="${DOC.red}" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.x').style.strokeDashoffset=1-E.out(clamp(lt/.35))}});shake(L(34.85),6);
 LABEL(L(35.5),S[7],1260,'दुसरी तारीख',{col:DOC.gold,ul:DOC.gold,fs:66});sfx(L(35.5),'pop',.45);
 
 // ============ 7 · date 2: 9 Dec, US Fed (tan) ============
 PAPER(S[7],S[8],DOC.tan);
-CAL(L(36.9),S[8],540,700,'DEC','9',{w:340});sfx(L(36.9),'pop',.5);punch(L(36.9),.05);
+CAL(L(36.9),S[8],540,700,'DEC','9',{w:340});sfx(L(36.9)+.15,'pop',.5);punch(L(36.9),.05);
 ICON(L(37.8),S[8],270,1210,230,'bank',{dur:.4});
 DA({t0:L(37.8)+.15,t1:S[8],x:720,y:1190,w:560,z:30,cls:'noshadow',enter:'up',din:.3,html:`<div style="font:600 36px/1.3 P;color:${DOC.ink};text-align:left">अमेरिकेची मध्यवर्ती बँक</div><div class="f" style="font:800 96px/1.1 P;color:${DOC.ink};text-align:left;opacity:0">US FED</div>`,
   draw:(t,lt,oo)=>{const e=oo.el.querySelector('.f'),u=t-L(39.5);e.style.opacity=clamp(u/.15);e.style.transform=`scale(${1+.18*Math.exp(-Math.max(0,u)*7)})`;e.style.transformOrigin='0 50%'}});sfx(L(39.5),'thud',.45);
@@ -123,9 +123,9 @@ SUB(L(47.6),S[9],1400,'पण दिशा साधारण हीच',{fs:46}
 // ============ 9 · recap + question (tan) ============
 PAPER(S[9],S[10],DOC.tan);
 CAL(L(50.0),S[10],320,640,'DEC','4',{w:290});sfx(L(50.0),'pop',.45);
-DA({t0:L(51.0),t1:S[10],x:320,y:900,w:380,z:30,cls:'chipw noshadow',enter:'up',din:.25,sfx:'click',sfxv:.4,html:`<div style="font:800 76px/1 P;color:${DOC.ink}">EMI</div>`});
+DA({t0:L(51.0),t1:S[10],x:320,y:900,w:380,z:30,cls:'chipw noshadow',enter:'up',din:.25,sfx:'thud',sfxv:.45,html:`<div style="font:800 76px/1 P;color:${DOC.ink}">EMI</div>`});
 CAL(L(51.6),S[10],760,640,'DEC','9',{w:290});sfx(L(51.6),'pop',.45);
-DA({t0:L(52.4),t1:S[10],x:760,y:900,w:380,z:30,cls:'chipw noshadow',enter:'up',din:.25,sfx:'click',sfxv:.4,html:`<div style="font:800 76px/1.15 P;color:#9A7012">सोनं</div>`});
+DA({t0:L(52.4),t1:S[10],x:760,y:900,w:380,z:30,cls:'chipw noshadow',enter:'up',din:.25,sfx:'thud',sfxv:.45,html:`<div style="font:800 76px/1.15 P;color:#9A7012">सोनं</div>`});
 LABEL(L(52.8),S[10],1100,'तुम्ही कशावर लक्ष ठेवणार?',{fs:50});
 COMMENT_BOX(L(55.6),S[10]-.05,L(55.8),56.4,'सोनं',{y:1330,typeDur:.35});
 
