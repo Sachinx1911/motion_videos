@@ -47,19 +47,17 @@ A({t0:L(1.0),t1:L(3.2),x:330,y:1330,w:270,img:'O50_vijay.png',enter:'left',din:.
 A({t0:L(1.25),t1:L(3.2),x:750,y:1340,w:225,img:'O51_amit.png',enter:'right',din:.4,sfx:null,float:0,z:44,fn:ALIVE(1.2)});
 GP(L(1.9),L(3.2),540,870,'🏠 एकच flat',92,{pad:'30px 58px 22px'});punch(L(1.9),.09);speedlines(L(1.9),L(1.9)+.55);flash(L(1.9),.25,'#fff4dc');
 // the two choices
-A({t0:L(3.2),t1:SEC[1],x:270,y:1080,w:460,cls:'noshadow',html:`<div style="width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(242,223,182,.55),rgba(242,223,182,0) 68%)"></div>`,enter:'fade',din:.4,float:0,z:40,fn:(t)=>({s:1+.08*Math.sin(t*2.4)})});
-A({t0:L(4.4),t1:SEC[1],x:800,y:1080,w:460,cls:'noshadow',html:`<div style="width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 68%)"></div>`,enter:'fade',din:.4,float:0,z:40,fn:(t)=>({s:1+.08*Math.sin(t*2.4+1.5)})});
-MAN('O50_vijay.png',L(3.2),SEC[1],270,1150,390,{enter:'left',sfx:'whoosh',sfxv:.45,fn:(t)=>({s:(t>=L(8.4)?.94:1)*(1+.012*Math.sin(t*2.3)),r:Math.sin(t*1.25),dy:5*Math.sin(t*1.7)})});
+MAN('O50_vijay.png',L(3.2),SEC[1],270,1150,390,{enter:'left',sfx:'whoosh',sfxv:.45,fn:(t)=>({s:lerp(1,.84,E.inout(clamp((t-L(8.4))/.35)))*(1+.012*Math.sin(t*2.3)),r:Math.sin(t*1.25),dy:5*Math.sin(t*1.7)+90*E.inout(clamp((t-L(8.4))/.35))})});
 TAG(L(3.7),L(8.4),300,1470,'विजय · विकत घेतला','p-gold',{fs:36});
-MAN('O51_amit.png',L(4.4),SEC[1],800,1160,320,{enter:'right',sfx:'whoosh',sfxv:.45,fn:(t)=>({s:(t>=L(8.4)?.94:1)*(1+.012*Math.sin(t*2.3+2)),r:Math.sin(t*1.25+2),dy:5*Math.sin(t*1.7+2)})});
+MAN('O51_amit.png',L(4.4),SEC[1],800,1160,320,{enter:'right',sfx:'whoosh',sfxv:.45,fn:(t)=>({s:lerp(1,.84,E.inout(clamp((t-L(8.4))/.35)))*(1+.012*Math.sin(t*2.3+2)),r:Math.sin(t*1.25+2),dy:5*Math.sin(t*1.7+2)+90*E.inout(clamp((t-L(8.4))/.35))})});
 TAG(L(5.1),L(8.4),775,1470,'अमित · भाड्याने','p-glass',{fs:36});
 A({t0:L(4.7),t1:L(8.4),x:540,y:1060,w:150,cls:'noshadow',html:`<div style="width:150px;height:150px;border-radius:50%;background:linear-gradient(180deg,#ff7d6e,#e8382a);box-shadow:0 0 0 8px rgba(255,255,255,.9),0 16px 40px rgba(0,0,0,.5);font:900 62px/158px P;color:#fff;text-align:center">VS</div>`,enter:'stamp',din:.3,sfx:'stamp',sfxv:.6,z:64,float:0,fn:(t)=>({s:1+.07*Math.sin(t*5),r:6*Math.sin(t*2.2)})});shake(L(4.75),8);
 A({t0:L(5.8),t1:L(8.4),x:540,y:500,w:1000,cls:'chipw',html:`<div style="font:900 100px/1.1 P;color:#f2dfb6;${SH}"><span class="n">0</span> वर्षांनी</div>`,enter:'zoom',din:.28,sfx:'ticks',sfxv:.45,z:60,float:.25,
   draw:(t,lt,oo)=>{oo.el.querySelector('.n').textContent=Math.round(20*E.out(clamp((t-L(5.8))/.7)))}});punch(L(5.8),.06);
 TXT(L(6.6),L(8.4),540,640,`<div style="font:800 66px/1.2 P;color:#fff;${SH}">कोण जास्त श्रीमंत?</div>`,{enter:'up',din:.3,sfx:'pop',sfxv:.45,float:.25,z:60});
 // note 2: clean two-line lock-up, same centre line, one-line gold pill
-TXT(L(8.4),SEC[1],540,500,`<div style="font:800 64px/1.2 P;color:#fff;letter-spacing:.5px;${SH}">उत्तर ऐकून</div>`,{enter:'down',din:.3,sfx:null,float:.2,z:60});
-GP(L(8.8),SEC[1],540,660,'चकित व्हाल!',104,{pad:'34px 64px 24px',sfxv:.65});punch(L(8.8),.08);flash(L(8.8),.25,'#fff4dc');
+TXT(L(8.4),SEC[1],540,490,`<div style="font:800 58px/1.2 P;color:#fff;letter-spacing:.5px;${SH}">उत्तर ऐकून</div>`,{enter:'down',din:.3,sfx:null,float:.2,z:60});
+GP(L(8.8),SEC[1],540,635,'चकित व्हाल!',80,{pad:'26px 52px 19px',sfxv:.65});punch(L(8.8),.08);flash(L(8.8),.25,'#fff4dc');
 
 // ================= 1 · विजय · घर घेतलं (10.1 - 20.3) =================
 PH('R1_flat_building.jpg',SEC[1],SEC[2],{dark:true,s0:1.3,s1:1.16,filter:'brightness(.6) saturate(.85)'});
@@ -97,10 +95,10 @@ GP(L(30.6),SEC[4],540,900,'खरंच?',120,{pad:'34px 64px 24px',din:.25});pu
 // ================= 4 · भाडं +5% → ₹1 कोटी → स्कोअर (31.2 - 42.6) =================
 PH('R3_rented_flat.jpg',SEC[4],SEC[5],{dark:true,s0:1.25,s1:1.4,filter:'brightness(.5) saturate(.8)'});
 RULE('4 · भाडं दर वर्षी +5%',SEC[4]+.05,SEC[5],'20 वर्षांत एकूण भाडं',L(33.6),{tt1:L(40.1)});
-GL(L(32.6),L(40.1),540,950,840,`<div style="display:flex;align-items:flex-end;gap:8px;height:280px">${Array.from({length:20},(_,i)=>`<div class="bb" style="flex:1;height:${(25000*1.05**i)/66332*100}%;background:linear-gradient(180deg,#f2dfb6,#c9a66f);border-radius:6px 6px 0 0;transform:scaleY(0);transform-origin:bottom"></div>`).join('')}</div>
+GL(L(32.6),L(40.1),540,950,840,`<div style="display:flex;align-items:flex-end;gap:8px;height:280px">${Array.from({length:20},(_,i)=>`<div class="bb" style="flex:1;height:${(25000*1.05**i)/66332*100}%;background:linear-gradient(180deg,#c9a66f 0,#c9a66f 12px,#24406e 12px,#0d1a33);border-radius:6px 6px 0 0;transform:scaleY(0);transform-origin:bottom"></div>`).join('')}</div>
   <div style="display:flex;justify-content:space-between;font:700 27px P;color:#6b5a45;margin-top:10px"><span>वर्ष 1 · ₹25,000</span><span>वर्ष 20 · ₹63,000</span></div>
   <div class="n" style="font:900 104px/1.2 P;color:${INK};visibility:hidden">≈ ₹1 कोटी</div>`,{white:true,pad:'26px 28px',enter:'zoom',din:.35,float:.2,
-  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.bb').forEach((e,i)=>{const g=E.out(clamp((t-L(33.6)-i*.1)/.3));e.style.transform=`scaleY(${g*(1+.035*Math.sin(t*4-i*.55))})`;e.style.filter=`brightness(${1+.22*Math.max(0,Math.sin(t*3-i*.45))})`});const n=oo.el.querySelector('.n');n.style.visibility=t>=L(36.3)?'visible':'hidden';const v=99.2*E.out(clamp((t-L(36.3))/.7));n.textContent=v>=99?'≈ ₹1 कोटी':'₹'+Math.round(v)+' लाख'}});
+  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.bb').forEach((e,i)=>{const g=E.out(clamp((t-L(33.6)-i*.1)/.3));e.style.transform=`scaleY(${g*(1+.035*Math.sin(t*4-i*.55))})`;e.style.filter=`brightness(${1+.45*Math.max(0,Math.sin(t*3-i*.45))})`});const n=oo.el.querySelector('.n');n.style.visibility=t>=L(36.3)?'visible':'hidden';const v=99.2*E.out(clamp((t-L(36.3))/.7));n.textContent=v>=99?'≈ ₹1 कोटी':'₹'+Math.round(v)+' लाख'}});
 sfx(L(33.6),'ticks',.45);sfx(L(36.9),'impact',.6);punch(L(36.9),.07);
 A({t0:L(38.6),t1:L(40.1),x:540,y:1330,w:1000,cls:'chipw',html:`<span class="pill p-red" style="font:900 62px/1.15 P;padding:24px 44px 18px;transform:rotate(-4deg);display:inline-block">स्वतःची वीट: 0</span>`,enter:'stamp',din:.3,sfx:'stamp',sfxv:.85,z:60,float:0,fn:(t)=>({s:1+.03*Math.sin(t*6)})});shake(L(38.65),10);
 GL(L(40.1),SEC[5],540,930,820,`<div style="font:700 36px P;color:#6b5a45">स्कोअर</div><div style="display:flex;align-items:center;justify-content:space-around;margin-top:8px"><div><div style="font:800 44px P;color:${INK}">विजय</div><div class="s1" style="font:900 170px/1 P;color:#b8935f">0</div></div><div style="font:900 90px P;color:#c9c2b6">:</div><div><div style="font:800 44px P;color:${INK}">अमित</div><div style="font:900 170px/1 P;color:${INK}">0</div></div></div>`,{white:true,pad:'28px 30px',enter:'zoom',din:.3,float:.3,
