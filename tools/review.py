@@ -150,9 +150,11 @@ def shots(reel):
             f = os.path.join(out, f"note_{n['id']}.jpg")
             pg.evaluate(f"seek({n['t']})"); pg.wait_for_timeout(150); pg.screenshot(path=f, type='jpeg', quality=85)
             im = Image.open(f); d = ImageDraw.Draw(im); col = (46, 204, 113) if n['status'] == 'fixed' else (255, 59, 48)
-            for k in range(6): d.ellipse((n['x'] - k, n['y'] - k, n['x'] + n['w'] + k, n['y'] + n['h'] + k), outline=col)
+            for k in range(6):
+                if n.get('w'): (d.rectangle if n.get('el') else d.ellipse)((n['x'] - k, n['y'] - k, n['x'] + n['w'] + k, n['y'] + n['h'] + k), outline=col)
             im.save(f, quality=85)
-            print(f"#{n['id']} [{n['status']}] t={n['t']}s box=({n['x']},{n['y']},{n['w']}x{n['h']}) {n['text']}" + (f"  -> {n['reply']}" if n.get('reply') else '') + f"  [{f}]")
+            el = n.get('el') or {}
+            print(f"#{n['id']} [{n['status']}]{' [नेहमीसाठी नियम]' if n.get('rule') else ''} t={n['t']}s box=({n.get('x')},{n.get('y')},{n.get('w')}x{n.get('h')})" + (f" ELEMENT {el.get('desc')} t0={el.get('sig', {}).get('t0')} scenes.js:~{el.get('line')}" if el else '') + f" :: {n['text']}" + (f"  -> {n['reply']}" if n.get('reply') else '') + f"  [{f}]")
         b.close()
 
 

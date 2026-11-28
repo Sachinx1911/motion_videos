@@ -98,6 +98,74 @@ def notes_save(d, n):
     json.dump(n, open(npath(d), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+# ---------- before / after frame of every note ----------
+SHOTLOCK = threading.Lock(); BA_BUSY = set()
+
+
+def ba_dir(d): return os.path.join(d, '.review', 'ba')
+
+
+def ba_shot(d, nid, t, kind):
+    key = (d, nid, kind)
+    if key in BA_BUSY: return
+    BA_BUSY.add(key)
+
+    def work():
+        out = ba_dir(d); tmp = os.path.join(out, f'tmp_{nid}_{kind}')
+        try:
+            with SHOTLOCK:
+                os.makedirs(tmp, exist_ok=True)
+                run([PY, os.path.join(TOOLS, 'render.py'), 'shots', f'{float(t):.3f}', 'x', tmp], d)
+                fs = glob.glob(os.path.join(tmp, '*.jpg'))
+                if fs: shutil.move(fs[0], os.path.join(out, f'{nid}_{kind}.jpg'))
+        except Exception as e:
+            print('ba_shot', e, flush=True)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True); BA_BUSY.discard(key)
+    threading.Thread(target=work, daemon=True).start()
+
+
+def notes_view(d):
+    n = notes_load(d)
+    for x in n:
+        b = os.path.exists(os.path.join(ba_dir(d), f"{x['id']}_before.jpg")); a = os.path.exists(os.path.join(ba_dir(d), f"{x['id']}_after.jpg"))
+        if x.get('status') == 'fixed' and b and not a: ba_shot(d, x['id'], x['t'], 'after')
+        x['ba'] = {'before': b, 'after': a}
+    return n
+
+
+# ---------- instant tweaks (move / resize / hide one element) kept in site/tweaks.json + a managed block at the end of scenes.js ----------
+TW_A, TW_B = '/*STUDIO-TWEAKS-BEGIN', '/*STUDIO-TWEAKS-END*/'
+
+
+def tweaks_write(d, tw):
+    json.dump(tw, open(os.path.join(d, 'site', 'tweaks.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    p = os.path.join(d, 'site', 'scenes.js'); src = open(p, encoding='utf-8').read()
+    if TW_A in src: src = src[:src.index(TW_A)].rstrip() + '\n'
+    live = [t for t in tw if t.get('dx') or t.get('dy') or t.get('hide') or abs(t.get('s', 1) - 1) > 1e-6]
+    if live:
+        src += ("\n" + TW_A + " (Reel Studio makes this block from site/tweaks.json - do not edit by hand; Claude folds these into the code above)*/\n"
+                ";(function(){const T=" + json.dumps(live, ensure_ascii=False) + ";const B=buildScenes;buildScenes=function(){B.apply(this,arguments);"
+                "const tx=o=>(o.html||'').replace(/<[^>]*>/g,'').replace(/\\s+/g,' ').trim().slice(0,24);"
+                "for(const k of T){const g=k.sig,o=ITEMS.find(o=>!o._tw&&Math.abs(o.t0-g.t0)<.011&&Math.abs(o.x-g.x)<1&&Math.abs(o.y-g.y)<1&&(g.img?o.img===g.img:tx(o)===g.txt));if(!o)continue;"
+                "o._tw=1;o._ox=o.x;o._oy=o.y;o.x+=k.dx||0;o.y+=k.dy||0;if(o.moves)o.moves.forEach(m=>{if(m.x!==undefined)m.x+=k.dx||0;if(m.y!==undefined)m.y+=k.dy||0});"
+                "if(k.s&&k.s!==1){const f=o.fn;o.fn=(t,lt,oo)=>{const z=(f&&f(t,lt,oo))||{};z.s=(z.s||1)*k.s;return z}}if(k.hide)o.t1=o.t0-1}}})();\n" + TW_B + "\n")
+    open(p, 'w', encoding='utf-8').write(src)
+
+
+def tweak(d, b):
+    p = os.path.join(d, 'site', 'tweaks.json'); tw = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+    g = b['sig']; key = lambda t: (round(t['sig']['t0'], 2), t['sig'].get('img'), t['sig'].get('txt'), round(t['sig']['x']), round(t['sig']['y']))
+    cur = next((t for t in tw if key(t) == key({'sig': g})), None)
+    if b.get('reset'):
+        tw = [t for t in tw if t is not cur]
+    else:
+        if not cur: cur = {'sig': g, 'desc': b.get('desc', ''), 'dx': 0, 'dy': 0, 's': 1, 'hide': False}; tw.append(cur)
+        cur['dx'] += b.get('dx', 0); cur['dy'] += b.get('dy', 0); cur['s'] = round(max(.3, min(3, cur['s'] * b.get('s', 1))), 4)
+        if 'hide' in b: cur['hide'] = bool(b['hide'])
+    tweaks_write(d, tw); return tw
+
+
 def caption(d):
     p = os.path.join(d, 'script.md')
     if not os.path.exists(p): return ''
@@ -273,7 +341,10 @@ class H(BaseHTTPRequestHandler):
                 if k == 'timeline':
                     end = float(q.get('end', ['60'])[0]); return self.send(200, {'clips': clips(d, end), 'wave': wave(d)})
                 if k == 'mtime': return self.send(200, {'m': site_mtime(d)})
-                if k == 'notes': return self.send(200, notes_load(d))
+                if k == 'notes': return self.send(200, notes_view(d))
+                if k == 'ba': return self.file(os.path.join(ba_dir(d), os.path.basename(seg[3])))
+                if k == 'tweaks':
+                    tp = os.path.join(d, 'site', 'tweaks.json'); return self.send(200, json.load(open(tp, encoding='utf-8')) if os.path.exists(tp) else [])
                 if k == 'render': return self.send(200, STATUS.get(seg[1], {'state': 'idle'}))
                 if k == 'info':
                     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); sp = os.path.join(d, 'script.md'); sc = os.path.join(d, 'site', 'scenes.js')
@@ -292,7 +363,18 @@ class H(BaseHTTPRequestHandler):
             d = rdir(seg[1])
             if seg[2] == 'notes':
                 n = notes_load(d); b['id'] = max([x['id'] for x in n], default=0) + 1; b['status'] = 'open'; b['reply'] = ''; b['made'] = time.strftime('%Y-%m-%d %H:%M')
-                n.append(b); notes_save(d, n); return self.send(200, b)
+                n.append(b); notes_save(d, n); ba_shot(d, b['id'], b['t'], 'before'); return self.send(200, b)
+            if seg[2] == 'tweak': return self.send(200, tweak(d, b))
+            if seg[2] in ('approve', 'reopen'):
+                n = notes_load(d)
+                for x in n:
+                    if x['id'] == int(b['id']):
+                        if seg[2] == 'approve': x['ok'] = True
+                        else:
+                            x['status'] = 'open'; x['ok'] = False; x['text'] += '\n↩ परत: ' + (b.get('reason') or 'अजून बरोबर नाही'); x['reply'] = ''
+                            af = os.path.join(ba_dir(d), f"{x['id']}_after.jpg")
+                            if os.path.exists(af): os.remove(af)
+                notes_save(d, n); return self.send(200, {'ok': 1})
             if seg[2] == 'reveal':  # show the file in Finder
                 f = os.path.normpath(os.path.join(d, 'out', os.path.basename(b.get('file', ''))))
                 if not os.path.isfile(f): return self.send(404, {'error': 'file सापडली नाही'})
