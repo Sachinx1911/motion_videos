@@ -18,7 +18,7 @@ PY = sys.executable
 STATUS, WAVE = {}, {}
 
 THEMES = [
-    {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
+    {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_duel.html'},
     {'id': 'navy', 'name': 'Navy + Gold', 'sub': 'Photo look', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_bank_loan/site', 'index': 'index.html'},
     {'id': 'appui', 'name': 'App UI', 'sub': 'हलका, tutorial', 'sw': '#f2f6fc', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_lightui.html'},
     {'id': 'navycards', 'name': 'Navy cards', 'sub': 'Cards, photos शिवाय', 'sw': 'linear-gradient(160deg,#1b2a45,#060b16)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_navy.html'},
