@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reel-review",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/review.py", "reel_rent_vs_buy", "--port", "4546"],
+      "port": 4546
+    }
+  ]
+}
