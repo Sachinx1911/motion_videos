@@ -1,0 +1,83 @@
+[
+ {
+  "id": "t2911g",
+  "slug": "rbi_4dec_emi",
+  "type": "बातमी · 4 Dec · Gold look",
+  "title": "4 डिसेंबर: तुमचा home loan EMI वाढणार का?",
+  "hook": "4 डिसेंबर, सकाळी 10 वाजता — एक निर्णय, आणि तुमचा EMI बदलू शकतो.",
+  "why": "RBI ची बैठक 2-4 Dec, निर्णय 4 Dec ला. महागाई 6% च्या वर गेल्याने दरवाढीची चर्चा. प्रत्येक कर्जदाराला लागू; 2-3 Dec ला post केला तर वेळेवर. तुम्ही दिलेल्या दोन्ही reference videos सारखाच विषय.",
+  "status": "new"
+ },
+ {
+  "id": "t2911h",
+  "slug": "emi_vadhla_kay_karave",
+  "type": "बातमी + उपाय · Gold look",
+  "title": "EMI वाढला तर काय करायचं? 3 पर्याय",
+  "hook": "Bank चा SMS आला: 'तुमचा व्याजदर बदलला'. आता EMI वाढवायचा, मुदत वाढवायची, की थोडं कर्ज फेडायचं?",
+  "why": "4 Dec च्या निर्णयानंतरही चालेल (निर्णय काहीही असो); हिशोब मी पूर्ण तपासू शकतो; save होणारा विषय.",
+  "status": "new"
+ },
+ {
+  "id": "t2911i",
+  "slug": "1dec_badal",
+  "type": "बातमी · 1 Dec · Documentary look",
+  "title": "1 डिसेंबरपासून काय बदलतंय?",
+  "hook": "1 डिसेंबरपासून तुमच्या खिशावर परिणाम करणारे बदल.",
+  "why": "दर महिन्याला चालणारा प्रकार; पण यावेळी ठोस बदल कमी आहेत (LPG दर आढावा, SBI Card शुल्क) आणि real estate शी थेट संबंध कमी — म्हणून मी याची शिफारस करत नाही.",
+  "status": "new"
+ },
+ {
+  "id": "t2911a",
+  "slug": "extra_emi",
+  "type": "हिशोब · Gold look",
+  "title": "दरवर्षी फक्त 1 EMI जास्त भरला तर?",
+  "hook": "₹50 लाखाचं home loan — दरवर्षी फक्त एक हप्ता जास्त भरला, तर किती वर्षं आणि किती लाख वाचतात?",
+  "why": "प्रत्येक कर्जदाराला लागू; आकडा धक्का देतो; save आणि share होतो. bank_loan reel चा पुढचा भाग.",
+  "status": "rejected"
+ },
+ {
+  "id": "t2911b",
+  "slug": "flat_real_cost",
+  "type": "हिशोब · Documentary look",
+  "title": "₹80 लाखाचा flat प्रत्यक्षात किती रुपयांना पडतो?",
+  "hook": "Agreement वर ₹80 लाख लिहिलंय. पण 20 वर्षांत तुमच्या खिशातून प्रत्यक्षात किती जातात?",
+  "why": "व्याज + stamp duty + GST + maintenance + property tax यांची बेरीज कोणी सांगत नाही; 'मला माहीत नव्हतं' असा विषय.",
+  "status": "rejected"
+ },
+ {
+  "id": "t2911c",
+  "slug": "oc_nahi",
+  "type": "धोका · Documentary look",
+  "title": "OC नसलेल्या building मध्ये flat घेतला तर काय होतं?",
+  "hook": "Flat तुमच्या नावावर, ताबा पण मिळाला — तरी तुम्ही कायद्याने तिथे राहू शकत नाही?",
+  "why": "खरेदीदाराचा धोका; भीती + उपाय; comment मध्ये 'आमच्या building ला OC नाही' असे अनुभव येतात.",
+  "status": "rejected"
+ },
+ {
+  "id": "t2911d",
+  "slug": "under_construction_vs_ready",
+  "type": "तुलना · दोन lanes / Gold",
+  "title": "Under-construction की ready possession — कोणता स्वस्त?",
+  "hook": "Under-construction flat ₹10 लाखांनी स्वस्त दिसतो. पण ताबा मिळेपर्यंत भाडं + EMI दोन्ही भरल्यावर?",
+  "why": "विजय vs अमित सारखी तुलना; प्रत्येक खरेदीदाराचा पहिला प्रश्न; comment मध्ये वाद होतो.",
+  "status": "rejected"
+ },
+ {
+  "id": "t2911e",
+  "slug": "token_amount",
+  "type": "धोका · Index II look",
+  "title": "Token amount दिला आणि deal रद्द झाली — पैसे परत मिळतात का?",
+  "hook": "₹1 लाख token दिला. दुसऱ्या दिवशी विचार बदलला. Builder म्हणतो 'परत मिळणार नाही' — खरं आहे का?",
+  "why": "जवळजवळ प्रत्येक खरेदीत घडतं; सोपा, छोटा, लगेच उपयोगी.",
+  "status": "rejected"
+ },
+ {
+  "id": "t2911f",
+  "slug": "maintenance_sqft",
+  "type": "वाद · Documentary look",
+  "title": "Maintenance सगळ्यांना समान, की sq.ft प्रमाणे?",
+  "hook": "1 BHK आणि 3 BHK — दोघांनी समान maintenance भरायचा का? Society मधला सर्वात मोठा वाद.",
+  "why": "प्रत्येक society मध्ये हा वाद आहे; दोन्ही बाजूचे लोक comment करतात; share होतो.",
+  "status": "rejected"
+ }
+]
