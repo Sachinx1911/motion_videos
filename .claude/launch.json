@@ -2,9 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "reel-review",
+      "name": "reel-studio",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["tools/review.py", "reel_rent_vs_buy", "--port", "4546"],
+      "runtimeArgs": [
+        "tools/studio.py",
+        "--port",
+        "4546"
+      ],
       "port": 4546
     }
   ]

@@ -1,0 +1,264 @@
+"""SRS Reel Studio - local studio for our HTML reel engine (everything runs on this Mac, no tokens).
+
+  python3 tools/studio.py [--port 4546]        then open http://localhost:4546
+
+What it does: pick a reel, watch it LIVE from site/ code (auto-reloads when the code changes), timeline with clips /
+sound effects / voice, circle a frame + note for Claude, render clip by clip with live progress (only chosen clips are
+re-rendered), delivery tab (final video, thumbnail, caption), themes -> new reel from a theme.
+Notes: <reel>/.review/notes.json (same file tools/review.py uses). Clips: <reel>/site/clips.json or auto from cue_words.json.
+"""
+import json, os, re, sys, time, glob, shutil, threading, subprocess, mimetypes
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, unquote, parse_qs
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+TOOLS = os.path.join(ROOT, 'tools')
+PY = sys.executable
+STATUS, WAVE = {}, {}
+
+THEMES = [
+    {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
+    {'id': 'navy', 'name': 'Navy + Gold', 'sub': 'Photo look', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_bank_loan/site', 'index': 'index.html'},
+    {'id': 'appui', 'name': 'App UI', 'sub': 'हलका, tutorial', 'sw': '#f2f6fc', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_lightui.html'},
+    {'id': 'navycards', 'name': 'Navy cards', 'sub': 'Cards, photos शिवाय', 'sw': 'linear-gradient(160deg,#1b2a45,#060b16)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_navy.html'},
+]
+
+
+def rdir(reel):
+    p = os.path.normpath(os.path.join(ROOT, reel))
+    if not p.startswith(ROOT) or not re.fullmatch(r'[A-Za-z0-9_\-]+', reel): raise ValueError('bad reel')
+    return p
+
+
+def reels():
+    out = []
+    for d in sorted(glob.glob(os.path.join(ROOT, 'reel_*'))):
+        if not os.path.isfile(os.path.join(d, 'site', 'index.html')) or not os.path.isfile(os.path.join(d, 'site', 'scenes.js')): continue
+        n = os.path.basename(d); v = final_video(d)
+        out.append({'name': n, 'mtime': os.path.getmtime(os.path.join(d, 'site', 'scenes.js')), 'script': os.path.exists(os.path.join(d, 'script.md')),
+                    'voice': os.path.exists(os.path.join(d, 'vo.mp3')), 'video': bool(v), 'thumb': bool(glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')))})
+    return sorted(out, key=lambda r: -r['mtime'])
+
+
+def final_video(d):
+    fs = [f for f in glob.glob(os.path.join(d, 'out', 'SRS_*.mp4'))]
+    return os.path.basename(max(fs, key=os.path.getmtime)) if fs else None
+
+
+def site_mtime(d):
+    fs = glob.glob(os.path.join(d, 'site', '*.js')) + glob.glob(os.path.join(d, 'site', '*.html'))
+    return max((os.path.getmtime(f) for f in fs if '_studio_mock' not in f), default=0)
+
+
+def wave(d, n=600):
+    src = next((os.path.join(d, f) for f in ('vo_t.wav', 'vo.mp3') if os.path.exists(os.path.join(d, f))), None)
+    if not src: return []
+    key = (src, os.path.getmtime(src))
+    if WAVE.get(d, (None,))[0] != key:
+        import numpy as np
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+        seg = max(1, len(x) // n); WAVE[d] = (key, [round(float(np.abs(x[i * seg:(i + 1) * seg]).max()), 2) for i in range(n)], len(x) / 8000)
+    return WAVE[d][1]
+
+
+def clips(d, end):
+    p = os.path.join(d, 'site', 'clips.json')
+    if os.path.exists(p):
+        c = json.load(open(p, encoding='utf-8'))
+    else:
+        c = []; cw = os.path.join(d, 'cue_words.json')
+        if os.path.exists(cw):
+            w = json.load(open(cw, encoding='utf-8')); start = 0.0; words = []
+            for i, x in enumerate(w):
+                words.append(x['w']); nxt = w[i + 1]['s'] if i + 1 < len(w) else end
+                brk = re.search(r'[।.?!]$', x['w']) or nxt - x.get('e', x['s']) > 0.3
+                if brk and nxt - start >= 2.0 and i + 1 < len(w):
+                    c.append([round(start, 2), round(nxt - 0.1, 2), ' '.join(words[:4])]); start = round(nxt - 0.1, 2); words = []
+            c.append([round(start, 2), end, ' '.join(words[:4]) or 'शेवट'])
+        else:
+            k = 0.0
+            while k < end: c.append([k, min(end, k + 6), f'{k:.0f}-{min(end, k + 6):.0f} s']); k += 6
+    c = [x for x in c if x[0] < end]
+    if c: c[-1][1] = end
+    return c
+
+
+def npath(d): return os.path.join(d, '.review', 'notes.json')
+
+
+def notes_load(d):
+    return json.load(open(npath(d), encoding='utf-8')) if os.path.exists(npath(d)) else []
+
+
+def notes_save(d, n):
+    os.makedirs(os.path.dirname(npath(d)), exist_ok=True)
+    gi = os.path.join(d, '.review', '.gitignore')
+    if not os.path.exists(gi): open(gi, 'w').write('*\n')
+    json.dump(n, open(npath(d), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def caption(d):
+    p = os.path.join(d, 'script.md')
+    if not os.path.exists(p): return ''
+    m = re.search(r'## Short caption\s*\n(.*?)(?:\n## |\n---|\Z)', open(p, encoding='utf-8').read(), re.S)
+    return m.group(1).strip() if m else ''
+
+
+def run(cmd, cwd, env=None):
+    r = subprocess.run(cmd, cwd=cwd, env=dict(os.environ, **(env or {})), capture_output=True, text=True)
+    if r.returncode: raise RuntimeError((r.stderr or r.stdout)[-600:])
+    return r.stdout + r.stderr
+
+
+def render(reel, end, cl, only):
+    d = rdir(reel); st = STATUS[reel] = {'state': 'running', 'step': 'audio', 't0': time.time(), 'msg': '', 'clips': [{'state': 'wait', 'frac': 0} for _ in cl]}
+    try:
+        out = os.path.join(d, 'out'); cdir = os.path.join(out, 'clips'); os.makedirs(cdir, exist_ok=True)
+        if not os.path.exists(os.path.join(d, 'vo_t.f32')) and os.path.exists(os.path.join(d, 'vo.mp3')): run([PY, os.path.join(TOOLS, 'trim.py')], d)
+        novoice = not os.path.exists(os.path.join(d, 'vo_t.f32'))
+        run([PY, os.path.join(TOOLS, 'render.py'), 'sfx', '0', '0', 'out/sfx.json'], d)
+        if novoice:  # no voice yet: silent track so the render still works
+            run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', str(end), '-c:a', 'aac', '-b:a', '128k', 'out/mix.m4a'], d)
+        else:
+            run([PY, os.path.join(TOOLS, 'audio.py')], d, {'END': str(end), 'FXG': '0.24', 'DUCK': '0.4'})
+        st['step'] = 'video'
+        mp = os.path.join(cdir, 'meta.json'); meta = json.load(open(mp)) if os.path.exists(mp) else {}
+        todo = []
+        for i, c in enumerate(cl):
+            f = os.path.join(cdir, f'c_{i:02d}.mp4')
+            if (only is None or i in only) or not os.path.exists(f) or meta.get(str(i)) != [c[0], c[1]]: todo.append(i)
+            else: st['clips'][i] = {'state': 'done', 'frac': 1, 'kept': True}
+
+        def one(i):
+            a, b = cl[i][0], cl[i][1]; st['clips'][i] = {'state': 'run', 'frac': 0}
+            p = subprocess.Popen([PY, os.path.join(TOOLS, 'render.py'), 'video', str(a), str(b), f'out/clips/c_{i:02d}.mp4'], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for line in p.stdout:
+                m = re.match(r'(\d+) ', line)
+                if m: st['clips'][i]['frac'] = max(0, min(.99, (int(m.group(1)) - a * 30) / max(1, (b - a) * 30)))
+                if 'PAGEERR' in line: st['msg'] = line.strip()[:200]
+            if p.wait(): raise RuntimeError(f'clip {i} failed')
+            st['clips'][i] = {'state': 'done', 'frac': 1}; meta[str(i)] = [a, b]
+
+        with ThreadPoolExecutor(3) as ex: list(ex.map(one, todo))
+        json.dump(meta, open(mp, 'w'))
+        st['step'] = 'join'
+        open(os.path.join(cdir, 'list.txt'), 'w').write(''.join(f"file c_{i:02d}.mp4\n" for i in range(len(cl))))
+        run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', 'list.txt', '-c', 'copy', '../full.mp4'], cdir)
+        st['step'] = 'encode'
+        name = final_video(d) or f"SRS_Dwell_{reel.replace('reel_', '')}.mp4"
+        br = f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
+        vf = ['-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv']
+        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', '/dev/null'], out)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-i', 'mix.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '2', *vf,
+             '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', name], out)
+        st['step'] = 'check'
+        r = subprocess.run(['ffmpeg', '-i', name, '-af', 'ebur128', '-f', 'null', '-'], cwd=out, capture_output=True, text=True).stderr
+        m = re.findall(r'I:\s+(-?[\d.]+) LUFS', r)
+        st.update(state='done', step='done', file=name, size=round(os.path.getsize(os.path.join(out, name)) / 1e6, 1), lufs=float(m[-1]) if m else None,
+                  took=round(time.time() - st['t0']), rendered=len(todo))
+    except Exception as e:
+        st.update(state='error', msg=str(e)[-500:])
+
+
+def new_reel(name, theme):
+    name = 'reel_' + re.sub(r'[^a-z0-9_]', '', name.lower().replace(' ', '_').replace('reel_', ''))
+    d = os.path.join(ROOT, name); th = next(t for t in THEMES if t['id'] == theme); src = os.path.join(ROOT, th['dir'])
+    if os.path.exists(d): raise ValueError('या नावाचा reel आधीच आहे')
+    if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme च्या files सापडल्या नाहीत')
+    os.makedirs(os.path.join(d, 'site', 'a')); os.makedirs(os.path.join(d, 'out')); os.makedirs(os.path.join(d, 'raw'))
+    shutil.copy(os.path.join(src, th['index']), os.path.join(d, 'site', 'index.html'))
+    for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js'):
+        if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(d, 'site', f))
+    for f in glob.glob(os.path.join(src, 'a', '*.ttf')) + glob.glob(os.path.join(src, 'a', 'logo_*.png')): shutil.copy(f, os.path.join(d, 'site', 'a'))
+    open(os.path.join(d, 'site', 'scenes.js'), 'w', encoding='utf-8').write(
+        "const CURSOR='';\n// new reel from theme: %s. Claude writes the scenes here.\nfunction buildScenes(){\nconst END=10;window.END=END;\n"
+        "A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style=\"font:900 80px/1.2 P,sans-serif;color:#fff\">नवीन reel<br><span style=\"font-size:44px;opacity:.7\">%s · theme: %s</span></div>`,enter:'zoom',din:.4,float:0,z:50});\n}\n" % (th['id'], name, th['name']))
+    open(os.path.join(d, 'theme.json'), 'w').write(json.dumps({'theme': theme}))
+    return name
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+    def send(self, code, body, ct='application/json; charset=utf-8'):
+        if not isinstance(body, (bytes, str)): body = json.dumps(body, ensure_ascii=False)
+        if isinstance(body, str): body = body.encode('utf-8')
+        self.send_response(code); self.send_header('Content-Type', ct); self.send_header('Content-Length', str(len(body))); self.send_header('Cache-Control', 'no-store'); self.end_headers(); self.wfile.write(body)
+
+    def file(self, path):
+        if not os.path.isfile(path): return self.send(404, 'not found', 'text/plain')
+        size = os.path.getsize(path); ct = mimetypes.guess_type(path)[0] or 'application/octet-stream'; rng = self.headers.get('Range'); a, b = 0, size - 1; code = 200
+        if rng and rng.startswith('bytes='):
+            x, y = rng[6:].split('-'); a = int(x or 0); b = int(y) if y else size - 1; code = 206
+        self.send_response(code); self.send_header('Content-Type', ct); self.send_header('Accept-Ranges', 'bytes'); self.send_header('Cache-Control', 'no-store')
+        if code == 206: self.send_header('Content-Range', f'bytes {a}-{b}/{size}')
+        self.send_header('Content-Length', str(b - a + 1)); self.end_headers()
+        with open(path, 'rb') as f:
+            f.seek(a); left = b - a + 1
+            while left > 0:
+                chunk = f.read(min(1 << 16, left))
+                if not chunk: break
+                try: self.wfile.write(chunk)
+                except Exception: return
+                left -= len(chunk)
+
+    def body(self):
+        n = int(self.headers.get('Content-Length', 0)); return json.loads(self.rfile.read(n) or b'{}')
+
+    def do_GET(self):
+        try:
+            u = urlparse(self.path); p = unquote(u.path); q = parse_qs(u.query); seg = [s for s in p.split('/') if s]
+            if p == '/': return self.file(os.path.join(TOOLS, 'studio', 'ui.html'))
+            if p == '/api/reels': return self.send(200, reels())
+            if p == '/api/themes': return self.send(200, [dict(t, ok=os.path.exists(os.path.join(ROOT, t['dir'], t['index']))) for t in THEMES])
+            if seg[0] == 'r':
+                d = rdir(seg[1])
+                if seg[2] == 'audio':
+                    for f in ('out/mix.m4a', 'vo_t.wav', 'vo.mp3'):
+                        if os.path.exists(os.path.join(d, f)): return self.file(os.path.join(d, f))
+                    return self.send(404, 'no audio', 'text/plain')
+                full = os.path.normpath(os.path.join(d, *seg[2:]))
+                if not full.startswith(d) or seg[2] not in ('site', 'out'): return self.send(403, 'no', 'text/plain')
+                return self.file(full)
+            if seg[0] == 'api':
+                d = rdir(seg[1]); k = seg[2]
+                if k == 'timeline':
+                    end = float(q.get('end', ['60'])[0]); return self.send(200, {'clips': clips(d, end), 'wave': wave(d)})
+                if k == 'mtime': return self.send(200, {'m': site_mtime(d)})
+                if k == 'notes': return self.send(200, notes_load(d))
+                if k == 'render': return self.send(200, STATUS.get(seg[1], {'state': 'idle'}))
+                if k == 'info':
+                    th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); sp = os.path.join(d, 'script.md'); sc = os.path.join(d, 'site', 'scenes.js')
+                    assets = sorted(os.path.basename(f) for f in glob.glob(os.path.join(d, 'site', 'a', '*')) if f.lower().endswith(('.jpg', '.png')))
+                    return self.send(200, {'video': final_video(d), 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'caption': caption(d),
+                                           'script': open(sp, encoding='utf-8').read() if os.path.exists(sp) else '', 'code': open(sc, encoding='utf-8').read(), 'assets': assets,
+                                           'theme': (json.load(open(os.path.join(d, 'theme.json')))['theme'] if os.path.exists(os.path.join(d, 'theme.json')) else None)})
+            self.send(404, 'not found', 'text/plain')
+        except Exception as e:
+            self.send(500, {'error': str(e)})
+
+    def do_POST(self):
+        try:
+            seg = [s for s in unquote(urlparse(self.path).path).split('/') if s]; b = self.body()
+            if seg[1] == 'new_reel': return self.send(200, {'name': new_reel(b['name'], b['theme'])})
+            d = rdir(seg[1])
+            if seg[2] == 'notes':
+                n = notes_load(d); b['id'] = max([x['id'] for x in n], default=0) + 1; b['status'] = 'open'; b['reply'] = ''; b['made'] = time.strftime('%Y-%m-%d %H:%M')
+                n.append(b); notes_save(d, n); return self.send(200, b)
+            if seg[2] == 'render':
+                if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'render चालू आहे'})
+                threading.Thread(target=render, args=(seg[1], float(b['end']), b['clips'], b.get('only')), daemon=True).start(); return self.send(200, {'ok': 1})
+            self.send(404, 'not found', 'text/plain')
+        except Exception as e:
+            self.send(500, {'error': str(e)})
+
+    def do_DELETE(self):
+        seg = [s for s in unquote(urlparse(self.path).path).split('/') if s]; d = rdir(seg[1]); i = int(parse_qs(urlparse(self.path).query)['id'][0])
+        notes_save(d, [x for x in notes_load(d) if x['id'] != i]); self.send(200, {})
+
+
+if __name__ == '__main__':
+    port = int(sys.argv[sys.argv.index('--port') + 1]) if '--port' in sys.argv else 4546
+    print(f'SRS Reel Studio -> http://localhost:{port}', flush=True)
+    ThreadingHTTPServer(('127.0.0.1', port), H).serve_forever()
