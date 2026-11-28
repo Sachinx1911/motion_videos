@@ -21,6 +21,7 @@ THEMES = [  # only the looks the user actually uses (rejected: light app UI, nav
     {'id': 'index2', 'name': 'Index II v3b', 'sub': 'मुख्य look · navy + gold, photos, cut-outs', 'use': 'बहुतेक सर्व reels', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
     {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B, photos शिवाय', 'use': 'दोन पर्यायांची तुलना', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_duel.html'},
     {'id': 'documentary', 'name': 'Documentary', 'sub': 'कागदी रंग, पातळ रेषांची चित्रं, एक मोठा आकडा · photos नाहीत', 'use': 'बातमी / आकडेवारी / data समजावणं', 'sw': 'linear-gradient(90deg,#0B1424 33%,#ECEADF 33% 66%,#CDB48C 66%)', 'dir': 'reel_theme_documentary/site', 'index': 'index.html'},
+    {'id': 'gold', 'name': 'Gold', 'sub': 'एकच कागदी background, चमकदार सोनेरी वस्तू, काळे pills, हिरवे/लाल badges · photos नाहीत', 'use': 'पैसा / दर / गुंतवणूक / "घ्यायचं की थांबायचं"', 'sw': 'linear-gradient(160deg,#F4F1E6,#E9C75E)', 'dir': 'reel_theme_gold/site', 'index': 'index.html'},
     {'id': 'ivory', 'name': 'Ivory', 'sub': 'हलका look · ivory + gold cards', 'use': 'कायदा / प्रकरण समजावणं', 'sw': 'linear-gradient(160deg,#f6f1e7,#d9cfbd)', 'dir': 'reel_stalled_redev/site', 'index': 'index.html'},
 ]
 
@@ -215,8 +216,8 @@ def pipeline(d):
          'info': ('vo.mp3 ✓ · ' + ('pauses कापले ✓ · ' if ex('vo_t.wav') else 'trim बाकी · ') + ('शब्दांची वेळ ✓' if ex('cue_words.json') else 'शब्दांची वेळ बाकी')) if ex('vo.mp3') else 'ElevenLabs मधून mp3 काढून इथे टाका',
          'ask': f"{nm}: voice file takli ahe (vo.mp3) — cue words tapas ani pudhe ja"},
         {'id': 'look', 'name': 'Look', 'who': 'तुम्ही', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'ठरलेला' if built else 'look निवडलेला नाही'), 'ask': ''},
-        {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → तुम्ही images', 'done': (pr is not None and not need) or (pr is None and (theme == 'documentary' or built)), 'prompts': pr,
-         'info': (f"{len(pr) - len(need)} / {len(pr)} images आल्या" if pr is not None else ('या look ला images लागत नाहीत' if theme == 'documentary' else 'image prompts अजून नाहीत')),
+        {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → तुम्ही images', 'done': (pr is not None and not need) or (pr is None and (theme in ('documentary', 'gold') or built)), 'prompts': pr,
+         'info': (f"{len(pr) - len(need)} / {len(pr)} images आल्या" if pr is not None else ('या look ला images लागत नाहीत' if theme in ('documentary', 'gold') else 'image prompts अजून नाहीत')),
          'ask': f"{nm}: image prompts de — pratyek prompt vegla, copy button sobat, image_prompts.md madhe tak" if pr is None else f"{nm}: images taklya ahet (raw/) — watermark/cut-out karun site/a madhe ghe"},
         {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes तयार · ' + (f'{len(notes)} notes open' if notes else 'notes नाहीत')) if built else 'scenes अजून लिहिलेले नाहीत',
          'ask': f"{nm}: video banav (scenes lihi) — voice cue nusar, safe zone madhe" if not built else f"{nm}: Studio notes fix kar"},
@@ -380,7 +381,7 @@ def new_reel(name, theme):
     if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme च्या files सापडल्या नाहीत')
     os.makedirs(os.path.join(d, 'site', 'a')); os.makedirs(os.path.join(d, 'out')); os.makedirs(os.path.join(d, 'raw'))
     shutil.copy(os.path.join(src, th['index']), os.path.join(d, 'site', 'index.html'))
-    for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js', 'doc.js'):
+    for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js', 'doc.js', 'gold.js'):
         if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(d, 'site', f))
     if not os.path.exists(os.path.join(d, 'site', 'cues.js')): open(os.path.join(d, 'site', 'cues.js'), 'w').close()
     for f in glob.glob(os.path.join(src, 'a', '*.ttf')) + glob.glob(os.path.join(src, 'a', 'logo_*.png')): shutil.copy(f, os.path.join(d, 'site', 'a'))
