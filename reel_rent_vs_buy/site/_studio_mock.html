@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>SRS Reel Studio (mockup v4)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"><style>
+<!doctype html><html><head><meta charset="utf-8"><title>SRS Reel Studio (mockup v5)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"><style>
 :root{--ac:#F2672B;--pe:#FFB892;--mu:#8E8A93;--tx:#EDEAE4;--fd:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--fb:"Geist","Helvetica Neue",Arial,sans-serif;--fm:"Geist Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}body{margin:0;height:100vh;display:flex;gap:10px;padding:12px;background:#111014;color:var(--tx);font:13px/1.45 var(--fb);overflow:hidden;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:fixed;left:-10vw;top:-20vh;width:70vw;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(242,103,43,.15),rgba(242,103,43,.05) 42%,rgba(242,103,43,0))}
@@ -71,13 +71,25 @@ kbd{font:500 .86em/1 var(--fm);color:var(--mu);padding:.32em .45em .28em;border-
 .wv{background:var(--c-vo);opacity:.8}
 .tag{bottom:254px}
 .title,.btn,.seg span,.pipe i{white-space:nowrap}.tag{position:absolute!important;right:14px!important;top:10px;bottom:auto!important;z-index:4}.pipe{flex-shrink:1;overflow:hidden}
+
+/* ---- v5: ONE glowing frame glides from tile to tile and wakes it up ---- */
+.stagewrap{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 1px 2px rgba(0,0,0,.35)!important;border-color:rgba(255,255,255,.06)!important}
+.gl-tile{transition:none}.gl-tile>*{will-change:opacity}
+#gframe{position:fixed;left:0;top:0;width:10px;height:10px;z-index:40;pointer-events:none;border-radius:18px;will-change:transform,width,height;
+ box-shadow:0 0 0 1px rgba(242,103,43,.07),0 0 18px -3px rgba(242,103,43,.38),0 0 70px -8px rgba(242,103,43,.26),inset 0 0 28px -10px rgba(242,103,43,.34)}
+#gframe .ring{position:absolute;inset:-.5px;border-radius:inherit;padding:1.5px;--ang:135deg;
+ background:linear-gradient(var(--ang),#F2672B 0%,#FFB892 30%,rgba(255,184,146,0) 70%) border-box,linear-gradient(rgba(242,103,43,.2),rgba(242,103,43,.2)) border-box;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#gframe .spot{position:absolute;inset:0;border-radius:inherit;mix-blend-mode:screen;--sx:50px;--sy:40px;background:radial-gradient(16em circle at var(--sx) var(--sy),rgba(255,168,118,.10),rgba(242,103,43,.04) 38%,rgba(242,103,43,0) 70%)}
+#gframe .flash{position:absolute;inset:0;border-radius:inherit;opacity:0;box-shadow:0 0 0 1.5px rgba(255,196,160,.85),0 0 34px -2px rgba(242,103,43,.7)}
+.typing{display:inline-flex;gap:4px;margin-left:6px}.typing i{width:5px;height:5px;border-radius:50%;background:var(--pe);opacity:.3}
 </style></head><body><div class="chatcol"><div class="eyebrow"><i></i>Claude</div><div class="proj">विजय vs अमित<small>reel_rent_vs_buy · दोन lanes</small></div>
  <div class="msgs"><div class="me">विजयचा मनोरा अमितसोबतच वर येऊ दे</div>
   <div>दोन्ही मनोरे आता एकाच वेळी वर येतात (56.1 s). Clip "दोन मनोरे" पुन्हा render केली.</div><div class="done"><i></i>DONE · 1 CLIP · 1:40</div>
   <h4>Notes</h4>
   <div class="note f"><div class="hd"><small>#1 · EMI · 19.9 s</small><span class="chipst">FIXED</span></div>EMI चा आकडा थोडा मोठा कर<div class="r">✓ 96 → 110 px केला</div></div>
   <div class="note"><div class="hd"><small>#2 · दोन मनोरे · 58.0 s</small><span class="chipst">OPEN</span></div>इथे रुपयाचं चिन्ह कापलं जातंय</div></div>
- <div class="inp"><span>Claude ला सांगा, किंवा frame वर गोल काढा…</span><div class="row2"><span><kbd>N</kbd> note &nbsp; <kbd>⌘J</kbd> Claude</span><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 19V6m0 0l-5 5m5-5l5 5"/></svg></span></div></div></div>
+ <div class="inp"><span>Claude ला सांगा, किंवा frame वर गोल काढा…<span class="typing"><i></i><i></i><i></i></span></span><div class="row2"><span><kbd>N</kbd> note &nbsp; <kbd>⌘J</kbd> Claude</span><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 19V6m0 0l-5 5m5-5l5 5"/></svg></span></div></div></div>
 <div class="main">
  <div class="bar"><div class="title">Reel <span>Studio</span></div><div class="seg"><span class="on">Preview</span><span>Code</span><span>Script</span><span>Assets</span></div><div class="sp"></div>
   <div class="pipe"><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Script</i><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Voice</i><i class="now"><b></b>Scenes</i><i>Render</i><i>Caption</i><i>Thumbnail</i></div>
@@ -94,7 +106,7 @@ kbd{font:500 .86em/1 var(--fm);color:var(--mu);padding:.32em .45em .28em;border-
   <div class="tracks"><div class="lab"><div style="height:20px"></div><div style="height:62px"><span class="sw2" style="background:var(--c-clip)"></span>Clips</div><div style="height:38px"><span class="sw2" style="background:var(--c-fx2)"></span>Effects</div><div style="height:66px"><span class="sw2" style="background:var(--c-vo)"></span>Voice</div></div>
    <div class="area" id="ar"><div class="ruler" id="ru"></div><div class="row" id="rc" style="height:62px"></div><div class="row" id="rf" style="height:38px"></div><div class="row" id="rv" style="height:66px"></div><div id="head"></div></div></div></div>
 </div>
-<i class="grain"></i>
+<div id="gframe" aria-hidden="true"><i class="spot"></i><i class="ring"></i><i class="flash"></i></div><i class="grain"></i>
 <script>
 const END=75.6,CL=[[0, 5.8, "एकच flat · दोन मित्र"], [5.8, 10.1, "कोण श्रीमंत?"], [10.1, 12.3, "₹80 लाख"], [12.3, 16.7, "विजय: सुरुवातीचे पैसे"], [16.7, 20.3, "EMI ₹55,541"], [20.3, 23.6, "अमित: भाडं"], [23.6, 31.2, "नातेवाईकांचे टोमणे"], [31.2, 40.1, "भाडं +5% → ₹1 कोटी"], [40.1, 42.6, "स्कोअर 1:0"], [42.6, 46.5, "पण… एक गोष्ट"], [46.5, 53.9, "गुंतवणूक"], [53.9, 63.0, "दोन मनोरे"], [63.0, 64.3, "अमित पुढे"], [64.3, 69.2, "अट"], [69.2, 75.6, "CTA · Follow"]],FX=[{"t": 1.78, "type": "whoosh", "vol": 0.3}, {"t": 3.58, "type": "click", "vol": 0.6}, {"t": 4.48, "type": "click", "vol": 0.6}, {"t": 5.68, "type": "swoosh", "vol": 0.25}, {"t": 8.28, "type": "whoosh", "vol": 0.3}, {"t": 9.98, "type": "swoosh", "vol": 0.25}, {"t": 10.48, "type": "pop", "vol": 0.4}, {"t": 12.18, "type": "pop", "vol": 0.35}, {"t": 12.18, "type": "swoosh", "vol": 0.25}, {"t": 12.68, "type": "whoosh", "vol": 0.3}, {"t": 12.68, "type": "pop", "vol": 0.4}, {"t": 14.38, "type": "pop", "vol": 0.4}, {"t": 15.58, "type": "pop", "vol": 0.4}, {"t": 16.58, "type": "swoosh", "vol": 0.25}, {"t": 17.68, "type": "whoosh", "vol": 0.3}, {"t": 18.98, "type": "ticks", "vol": 0.4}, {"t": 20.18, "type": "pop", "vol": 0.35}, {"t": 20.18, "type": "swoosh", "vol": 0.25}, {"t": 21.48, "type": "whoosh", "vol": 0.3}, {"t": 22.68, "type": "ticks", "vol": 0.4}, {"t": 23.48, "type": "swoosh", "vol": 0.25}, {"t": 23.78, "type": "whoosh", "vol": 0.3}, {"t": 24.98, "type": "pop", "vol": 0.5}, {"t": 28.48, "type": "pop", "vol": 0.5}, {"t": 31.08, "type": "pop", "vol": 0.35}, {"t": 31.08, "type": "swoosh", "vol": 0.25}, {"t": 32.48, "type": "whoosh", "vol": 0.3}, {"t": 33.48, "type": "ticks", "vol": 0.4}, {"t": 36.18, "type": "pop", "vol": 0.55}, {"t": 38.08, "type": "swoosh", "vol": 0.25}, {"t": 39.98, "type": "whoosh", "vol": 0.3}, {"t": 40.98, "type": "ding", "vol": 0.5}, {"t": 42.48, "type": "pop", "vol": 0.35}, {"t": 42.48, "type": "swoosh", "vol": 0.25}, {"t": 43.68, "type": "pop", "vol": 0.5}, {"t": 46.38, "type": "pop", "vol": 0.35}, {"t": 46.38, "type": "swoosh", "vol": 0.25}, {"t": 47.68, "type": "whoosh", "vol": 0.3}, {"t": 47.68, "type": "pop", "vol": 0.4}, {"t": 48.98, "type": "pop", "vol": 0.4}, {"t": 51.68, "type": "pop", "vol": 0.4}, {"t": 51.03, "type": "click", "vol": 0.6}, {"t": 53.78, "type": "pop", "vol": 0.35}, {"t": 53.78, "type": "swoosh", "vol": 0.25}, {"t": 55.98, "type": "ticks", "vol": 0.45}, {"t": 61.58, "type": "ticks", "vol": 0.45}, {"t": 62.88, "type": "swoosh", "vol": 0.25}, {"t": 63.48, "type": "sparkle", "vol": 0.5}, {"t": 64.18, "type": "pop", "vol": 0.35}, {"t": 64.18, "type": "swoosh", "vol": 0.25}, {"t": 64.68, "type": "pop", "vol": 0.45}, {"t": 66.78, "type": "whoosh", "vol": 0.3}, {"t": 69.08, "type": "swoosh", "vol": 0.25}, {"t": 70.18, "type": "whoosh", "vol": 0.35}, {"t": 70.38, "type": "ticks", "vol": 0.35}, {"t": 71.1, "type": "click", "vol": 0.8}, {"t": 71.41, "type": "pop", "vol": 0.5}, {"t": 71.48, "type": "swoosh", "vol": 0.25}, {"t": 72.28, "type": "pop", "vol": 0.4}, {"t": 74.08, "type": "click", "vol": 0.6}, {"t": 74.88, "type": "click", "vol": 0.6}],WV=[0.63, 0.66, 0.45, 0.31, 0.26, 0.08, 0.5, 0.42, 0.46, 0.62, 0.2, 0.02, 0.31, 0.6, 0.57, 0.33, 0.12, 0.01, 0.39, 0.7, 0.53, 0.39, 0.57, 0.31, 0.46, 0.01, 0.48, 0.34, 0.39, 0.53, 0.56, 0.05, 0.07, 0.43, 0.4, 0.48, 0.52, 0.23, 0.06, 0.27, 0.68, 0.67, 0.46, 0.45, 0.37, 0.25, 0.04, 0.28, 0.55, 0.48, 0.48, 0.4, 0.56, 0.36, 0.58, 0.34, 0.03, 0.57, 0.36, 0.48, 0.57, 0.44, 0.3, 0.39, 0.42, 0.6, 0.75, 0.09, 0.05, 0.51, 0.85, 0.48, 0.41, 0.61, 0.61, 0.55, 0.35, 0.39, 0.26, 0.31, 0.01, 0.52, 0.5, 0.41, 0.48, 0.3, 0.04, 0.33, 0.24, 0.31, 0.51, 0.51, 0.12, 0.5, 0.42, 0.48, 0.6, 0.56, 0.59, 0.46, 0.62, 0.62, 0.34, 0.07, 0.58, 0.44, 0.5, 0.17, 0.27, 0.56, 0.43, 0.59, 0.58, 0.42, 0.08, 0.4, 0.34, 0.39, 0.37, 0.31, 0.66, 0.31, 0.51, 0.61, 0.42, 0.04, 0.54, 0.4, 0.35, 0.34, 0.37, 0.33, 0.06, 0.29, 0.35, 0.5, 0.42, 0.57, 0.49, 0.59, 0.25, 0.02, 0.2, 0.2, 0.47, 0.5, 0.36, 0.01, 0.25, 0.51, 0.63, 0.51, 0.47, 0.26, 0.04, 0.37, 0.4, 0.59, 0.65, 0.48, 0.08, 0.05, 0.42, 0.61, 0.36, 0.59, 0.54, 0.51, 0.64, 0.44, 0.25, 0.0, 0.34, 0.46, 0.21, 0.0, 0.17, 0.61, 0.47, 0.44, 0.51, 0.39, 0.23, 0.38, 0.32, 0.3, 0.44, 0.26, 0.04, 0.37, 0.36, 0.42, 0.5, 0.61, 0.32, 0.4, 0.34, 0.52, 0.33, 0.06, 0.48, 0.47, 0.38, 0.01, 0.29, 0.19, 0.26, 0.51, 0.45, 0.64, 0.57, 0.42, 0.02, 0.37, 0.37, 0.55, 0.03, 0.24, 0.38, 0.33, 0.31, 0.21, 0.54, 0.5, 0.19, 0.08, 0.25, 0.44, 0.57, 0.7, 0.68, 0.63, 0.07, 0.32, 0.33, 0.4, 0.3, 0.4, 0.01, 0.48, 0.31, 0.34, 0.48, 0.14, 0.26, 0.4, 0.21, 0.25, 0.31, 0.43, 0.41, 0.29, 0.33, 0.17, 0.14, 0.09, 0.22, 0.23, 0.56, 0.51, 0.29, 0.2, 0.08, 0.06, 0.54, 0.68, 0.46, 0.56, 0.53, 0.51, 0.4, 0.46, 0.46, 0.26, 0.31, 0.52, 0.37, 0.5, 0.41, 0.4, 0.7, 0.4, 0.04, 0.28, 0.29, 0.45, 0.3, 0.54, 0.26, 0.24, 0.03, 0.49, 0.67, 0.47, 0.44, 0.38, 0.61, 0.45, 0.64, 0.27, 0.34, 0.36, 0.28, 0.32, 0.49, 0.43, 0.4, 0.46, 0.49, 0.32, 0.02, 0.36, 0.6, 0.4, 0.04, 0.37, 0.36, 0.45, 0.2, 0.21, 0.37, 0.26, 0.59, 0.55, 0.09, 0.09, 0.61, 0.69, 0.49, 0.57, 0.46, 0.52, 0.36, 0.3, 0.41, 0.51, 0.43, 0.44, 0.4, 0.47, 0.56, 0.52, 0.45, 0.06, 0.28, 0.24, 0.45, 0.26, 0.26, 0.18, 0.7, 0.49, 0.14, 0.03, 0.19, 0.63, 0.18, 0.54, 0.44, 0.88, 0.45, 0.32, 0.46, 0.52, 0.5, 0.14, 0.06, 0.36, 0.51, 0.37, 0.11, 0.5, 0.51, 0.18, 0.1, 0.29, 0.52, 0.69, 0.38, 0.49, 0.56, 0.1, 0.33, 0.18, 0.72, 0.47, 0.25, 0.12, 0.24, 0.61, 0.79, 0.76, 0.06, 0.62, 0.55, 0.03, 0.61, 0.62, 0.64, 0.53, 0.1, 0.48, 0.33, 0.45, 0.38, 0.55, 0.51, 0.53, 0.71, 0.33, 0.13, 0.5, 0.6, 0.4, 0.53, 0.53, 0.56, 0.75, 0.47, 0.01];const fr=document.getElementById('fr'),ph=document.getElementById('ph');let t=19.9,playing=false,t0=0,p0=0,S=1;
 const cols=['#5b4636','#1f4d43','#3b3f63','#5a3d2a','#6a3a2c','#1f5a4c','#4a4160','#1f5a4c','#444a58','#1f5a4c','#1f5a4c','#3b3f63','#1f5a4c','#5a4a1f','#3b3f63'];
@@ -112,4 +124,52 @@ function play(on){playing=on;if(on){t0=performance.now();p0=t;loop()}}
 document.getElementById('pp').onclick=()=>play(!playing);
 document.getElementById('ar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();play(false);seek((e.clientX-r.left)/r.width*END)};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();play(!playing)}if(e.key==='ArrowRight')seek(t+1/30);if(e.key==='ArrowLeft')seek(t-1/30)});
+</script>
+<script>
+(function(){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tiles=[...document.querySelectorAll('.chatcol,.main>.bar,.stagewrap,.side,.tl')];tiles.forEach(e=>{e.classList.add('gl-tile');e.tabIndex=0});
+ const TOUR=[2,3,4,0,1],DWELL=[2.6,2.0,3.4,2.4,3.0];   // preview -> themes -> timeline -> chat -> bar (clockwise)
+ const F=document.getElementById('gframe'),ring=F.querySelector('.ring'),spot=F.querySelector('.spot'),flash=F.querySelector('.flash');
+ const sp=()=>({k:220,d:26,value:0,target:0,v:0,step(dt){const n=Math.max(1,Math.ceil(dt/.008)),hh=dt/n;for(let i=0;i<n;i++){const a=-this.k*(this.value-this.target)-this.d*this.v;this.v+=a*hh;this.value+=this.v*hh}return this.value}});
+ const E={l:sp(),t:sp(),r:sp(),b:sp()};let rects=[],cur=2,lit=-1,d0=1,glow=0,mode=RM?'calm':'tour',tourT=0,idle=0,ptr=null;
+ const wp=tiles.map(()=>0),lt=tiles.map(()=>0);
+ const dist=()=>Math.abs(E.l.value-E.l.target)+Math.abs(E.t.value-E.t.target)+Math.abs(E.r.value-E.r.target)+Math.abs(E.b.value-E.b.target);
+ function measure(){rects=tiles.map(e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}});snap(cur)}
+ function snap(i){const b=rects[i];E.l.value=E.l.target=b.x;E.t.value=E.t.target=b.y;E.r.value=E.r.target=b.x+b.w;E.b.value=E.b.target=b.y+b.h;for(const k in E)E[k].v=0}
+ function go(i){if(i<0||i===cur)return;const a=rects[cur],b=rects[i],dx=(b.x+b.w/2)-(a.x+a.w/2),dy=(b.y+b.h/2)-(a.y+a.h/2);
+  const kd=(s,v)=>{s.k=v[0];s.d=v[1]},LEAD=[262,27],TRAIL=[182,24],MID=[220,26];
+  kd(E.r,dx>2?LEAD:dx<-2?TRAIL:MID);kd(E.l,dx>2?TRAIL:dx<-2?LEAD:MID);kd(E.b,dy>2?LEAD:dy<-2?TRAIL:MID);kd(E.t,dy>2?TRAIL:dy<-2?LEAD:MID);
+  E.l.target=b.x;E.t.target=b.y;E.r.target=b.x+b.w;E.b.target=b.y+b.h;cur=i;d0=Math.max(1,dist());tourT=0;if(RM)snap(i)}
+ const hit=p=>rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);
+ addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};mode='live';idle=0;go(hit(ptr))});
+ document.documentElement.addEventListener('pointerleave',()=>{ptr=null});
+ tiles.forEach((e,i)=>e.addEventListener('focus',()=>{if(e.matches(':focus-visible')){mode='live';idle=0;go(i)}}));
+ addEventListener('resize',measure);measure();setTimeout(measure,600);
+ // minis: one small living moment per tile
+ const dots=[...document.querySelectorAll('.typing i')],pct=document.querySelector('.rend .pct'),pb=document.querySelector('.rend .pb i'),now=document.querySelector('.pipe i.now b');
+ function minis(i,x,on,t){
+  if(i===0)dots.forEach((d,k)=>{d.style.opacity=on?(.3+.7*Math.max(0,Math.sin(t*6-k*.9))).toFixed(2):.3});
+  if(i===3){const v=Math.round(58+Math.min(1,x/1.6)*14);pct.textContent=v+'%';pb.style.width=v+'%'}
+  if(i===1&&now)now.style.transform='scale('+(on?1+.5*Math.max(0,Math.sin(t*5)):1).toFixed(2)+')';
+ }
+ let last=0,sx=0,sy=0,ax=.6,ay=.8,vis=true,previewT=58;
+ document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();requestAnimationFrame(loop)}});
+ function loop(nowMs){if(!vis)return;const dt=Math.min(.05,(nowMs-last)/1000||.016);last=nowMs;const t=nowMs/1000;
+  if(mode==='tour'){tourT+=dt;if(tourT>DWELL[TOUR.indexOf(cur)]){go(TOUR[(TOUR.indexOf(cur)+1)%TOUR.length])}}
+  else if(mode==='live'){idle+=dt;if((!ptr&&idle>4)||idle>12){mode='tour';tourT=0;ptr=null}}
+  const l=E.l.step(dt),tp=E.t.step(dt),r=E.r.step(dt),b=E.b.step(dt),fw=Math.max(8,r-l),fh=Math.max(8,b-tp);
+  F.style.transform='translate3d('+l.toFixed(2)+'px,'+tp.toFixed(2)+'px,0)';F.style.width=fw.toFixed(2)+'px';F.style.height=fh.toFixed(2)+'px';
+  const prog=1-dist()/(d0||1);if(lit!==cur&&(prog>=.7||d0<=1)){lit=cur;glow=1}
+  glow=Math.max(0,glow-dt*2.2);flash.style.opacity=RM?0:(glow*glow*.55).toFixed(3);
+  let tx,ty;if(ptr&&hit(ptr)===cur){tx=ptr.x-l;ty=ptr.y-tp}else{tx=fw*(.5+.34*Math.sin(t*.9));ty=fh*(.42+.3*Math.cos(t*.7))}
+  const kk=1-Math.exp(-dt/.09);sx+=(tx-sx)*kk;sy+=(ty-sy)*kk;let vx=fw/2-sx,vy=fh/2-sy;const vl=Math.hypot(vx,vy)||1;vx/=vl;vy/=vl;ax+=(vx-ax)*kk;ay+=(vy-ay)*kk;
+  spot.style.setProperty('--sx',sx.toFixed(1)+'px');spot.style.setProperty('--sy',sy.toFixed(1)+'px');ring.style.setProperty('--ang',(Math.atan2(ax,-ay)*180/Math.PI).toFixed(1)+'deg');
+  tiles.forEach((e,i)=>{const on=i===lit&&i===cur;wp[i]=Math.max(0,Math.min(1,wp[i]+(on?dt:-dt)/.25));lt[i]=RM?(on?9:0):on?lt[i]+dt:Math.max(0,lt[i]-dt*3);
+   const w=RM?(on?1:0):wp[i];e.style.opacity=(.62+.38*w).toFixed(3);minis(i,lt[i],on,t)});
+  // preview and timeline minis: the reel plays while either is awake
+  if(!RM&&(lit===2||lit===4)&&typeof seek==='function'&&typeof playing!=='undefined'&&!playing){previewT+=dt;if(previewT>75)previewT=0;seek(previewT)}
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(t=>{last=t;loop(t)});
+})();
 </script></body></html>
