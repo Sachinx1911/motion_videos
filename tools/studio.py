@@ -20,6 +20,7 @@ STATUS, WAVE = {}, {}
 THEMES = [  # only the looks the user actually uses (rejected: light app UI, navy cards without photos)
     {'id': 'index2', 'name': 'Index II v3b', 'sub': 'मुख्य look · navy + gold, photos, cut-outs', 'use': 'बहुतेक सर्व reels', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
     {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B, photos शिवाय', 'use': 'दोन पर्यायांची तुलना', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_duel.html'},
+    {'id': 'documentary', 'name': 'Documentary', 'sub': 'कागदी रंग, पातळ रेषांची चित्रं, एक मोठा आकडा · photos नाहीत', 'use': 'बातमी / आकडेवारी / data समजावणं', 'sw': 'linear-gradient(90deg,#0B1424 33%,#ECEADF 33% 66%,#CDB48C 66%)', 'dir': 'reel_theme_documentary/site', 'index': 'index.html'},
     {'id': 'ivory', 'name': 'Ivory', 'sub': 'हलका look · ivory + gold cards', 'use': 'कायदा / प्रकरण समजावणं', 'sw': 'linear-gradient(160deg,#f6f1e7,#d9cfbd)', 'dir': 'reel_stalled_redev/site', 'index': 'index.html'},
 ]
 
@@ -277,13 +278,13 @@ def new_reel(name, theme):
     if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme च्या files सापडल्या नाहीत')
     os.makedirs(os.path.join(d, 'site', 'a')); os.makedirs(os.path.join(d, 'out')); os.makedirs(os.path.join(d, 'raw'))
     shutil.copy(os.path.join(src, th['index']), os.path.join(d, 'site', 'index.html'))
-    for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js'):
+    for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js', 'doc.js'):
         if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(d, 'site', f))
     if not os.path.exists(os.path.join(d, 'site', 'cues.js')): open(os.path.join(d, 'site', 'cues.js'), 'w').close()
     for f in glob.glob(os.path.join(src, 'a', '*.ttf')) + glob.glob(os.path.join(src, 'a', 'logo_*.png')): shutil.copy(f, os.path.join(d, 'site', 'a'))
     open(os.path.join(d, 'site', 'scenes.js'), 'w', encoding='utf-8').write(
         "const CURSOR='';\n// new reel from theme: %s. Claude writes the scenes here.\nfunction buildScenes(){\nconst END=10;window.END=END;\n"
-        "A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style=\"font:900 80px/1.2 P,sans-serif;color:#fff\">नवीन reel<br><span style=\"font-size:44px;opacity:.7\">%s · theme: %s</span></div>`,enter:'zoom',din:.4,float:0,z:50});\n}\n" % (th['id'], name, th['name']))
+        "A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style=\"font:900 80px/1.2 P,sans-serif;color:#C8323C\">नवीन reel<br><span style=\"font-size:44px;opacity:.7\">%s · theme: %s</span></div>`,enter:'zoom',din:.4,float:0,z:50});\n}\n" % (th['id'], name, th['name']))
     open(os.path.join(d, 'theme.json'), 'w').write(json.dumps({'theme': theme}))
     return name
 
