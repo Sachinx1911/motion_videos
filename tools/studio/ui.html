@@ -157,6 +157,7 @@ select.pick{background:#141317;color:var(--tx);border:0;box-shadow:inset 0 0 0 1
 .tt{display:flex;justify-content:space-between;margin-bottom:6px;font:600 9.5px var(--fm);letter-spacing:.1em;text-transform:uppercase}.tt span{color:var(--mu)}.tt em{color:var(--ok);font-style:normal}.ta{display:flex;gap:8px;margin-top:10px}.ta .btn{min-height:32px}
 #rov{padding-right:44px}#rovx{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.08);color:var(--tx);font:600 13px/1 var(--fb)}#rovx:hover{background:rgba(242,103,43,.35)}
 #rend.run{cursor:pointer;box-shadow:inset 0 0 0 1px rgba(242,103,43,.45)}#rend.run:hover{background:#19181D}#rend.run .st:after{content:" · मोठा bar: click";color:var(--pe)}
+.qcl{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}.qcl div{display:flex;align-items:baseline;gap:8px;font:500 12.5px var(--fb)}.qcl b{width:14px}.qcl .ok b{color:var(--ok)}.qcl .no{color:#ff9d9d}.qcl small{margin-left:auto;color:var(--mu);font:400 10.5px var(--fm)}
 </style></head><body><div class="chatcol"><div class="eyebrow"><i></i>Claude</div>
  <div class="pk"><button class="pkb" id="pkb" aria-haspopup="listbox"><span id="pkn">Project निवडा</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pkl" id="pkl"><input id="pkq" placeholder="Project शोधा…" aria-label="Project शोधा"><div id="pki"></div></div></div>
  <div class="msgs"><h4 style="margin-top:4px">Notes <span id="ncount"></span></h4><div id="nlist"></div></div>
@@ -295,6 +296,7 @@ $('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
  if(q('data-copy')){navigator.clipboard.writeText(lastCap);toast('Caption copy झालं');return}
  if(q('data-gback')){setTab('gallery');return}
  if(d=q('data-ask')){copyAsk(d.dataset.ask);return}
+ if(d=q('data-pj')){await api(`/api/${reel}/pipeline`,{method:'POST',body:d.dataset.pj});toast('नोंद केली');drawPipeline();return}
  if(d=q('data-go')){setTab(d.dataset.go);return}
  if(q('data-scriptok')){await api(`/api/${reel}/pipeline`,{method:'POST',body:JSON.stringify({script_ok:true})});toast('Script final म्हणून नोंद केली');drawPipeline();return}
  if(d=q('data-pcopy')){const pr=pipe.stages.find(x=>x.id==='images').prompts[+d.dataset.pcopy];navigator.clipboard.writeText(pr.prompt);toast(pr.id+' prompt copy झाला');return}
@@ -330,9 +332,11 @@ async function drawPipeline(quiet){const r0=reel,pp=await api(`/api/${r0}/pipeli
   if(x.id==='scenes')h+=`<button class="btn" data-go="preview">Preview बघा</button>`;
   if(x.id==='render'&&x.state!=='wait')h+=`<button class="btn blk" data-render="1">Render सुरू करा</button>`;
   if(x.id==='delivery'&&x.state!=='wait')h+=`<button class="btn" data-go="delivery">Delivery उघडा</button>`;
+  if(x.id==='qc'&&x.checks){h+=`<div class="qcl">`+x.checks.map(c=>`<div class="${c.ok?'ok':'no'}"><b>${c.ok?'✓':'✗'}</b>${esc(c.name)}<small>${esc(c.info||'')}</small></div>`).join('')+`</div>`;if(x.state!=='wait')h+=`<button class="btn" data-go="delivery">Video बघा</button><button class="btn okb" data-pj='{"watched":true}'>✓ मी आवाजासह बघितला</button>`}
+  if(x.id==='publish'&&x.state!=='wait')h+=`<button class="btn okb" data-pj='{"posted":"${new Date().toISOString().slice(0,10)}"}'>✓ Post झाला</button>`;
   if(x.ask&&x.state!=='done')h+=`<button class="btn nob" data-ask="${esc(x.ask).replace(/"/g,'&quot;')}">Claude ला सांगा (copy)</button>`;return h};
  P.innerHTML=`<div class="ghd">Pipeline <small>${esc(reel.replace('reel_',''))} · ${nd} / ${pp.stages.length} टप्पे पूर्ण</small></div>`+(now?`<div class="nxt"><b>पुढचं काम:</b> ${now.name} — ${esc(now.info)} <span>(${now.who})</span></div>`:`<div class="nxt ok"><b>सगळे टप्पे पूर्ण.</b> Delivery मधून video घ्या.</div>`)+
-  `<div class="pl">`+pp.stages.map((x,i)=>`<div class="stg ${x.state}"><div class="num">${x.state==='done'?CHK:i+1}</div><div class="sb"><div class="sh"><b>${x.name}</b><span class="who">${x.who}</span></div><div class="si">${esc(x.info)}</div><div class="sa">${x.state==='wait'&&x.id!=='images'&&x.id!=='voice'?'':body(x)}</div></div></div>`).join('')+`</div>`;
+  `<div class="pl">`+pp.stages.map((x,i)=>`<div class="stg ${x.state}"><div class="num">${x.state==='done'?CHK:i+1}</div><div class="sb"><div class="sh"><b>${x.name}</b><span class="who">${x.who}</span></div><div class="si">${esc(x.info)}</div><div class="sa">${x.state==='wait'&&x.id!=='images'&&x.id!=='voice'&&x.id!=='qc'?'':body(x)}</div></div></div>`).join('')+`</div>`;
  P.scrollTop=sc;if(pp.job&&pp.job.state==='run')setTimeout(()=>{if(tab==='pipeline')drawPipeline(true)},1500)}
 async function sendFile(kind,file,id){if(!file)return;const name=kind==='image'?id+'.'+file.name.split('.').pop():file.name;toast('Upload होतोय…');const r=await fetch(`/api/${reel}/upload?kind=${kind}&name=${encodeURIComponent(name)}`,{method:'POST',body:file}).then(r=>r.json());if(r.error)return toast(r.error);toast(kind==='voice'?'आवाज आला · pauses कापतोय':'Image save झाली: '+r.file);if(kind==='voice')au.src=`/r/${reel}/audio?v=${Date.now()}`;drawPipeline()}
 $('#panel').addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.file;if(f)sendFile(f,e.target.files[0],e.target.dataset.id)});

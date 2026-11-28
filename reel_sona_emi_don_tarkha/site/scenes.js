@@ -33,7 +33,7 @@ CHIP(L(1.4),S[1],'Google Trends · Maharashtra · 22–28 Nov 2026',1480);
 
 // ============ 1 · gold + EMI -> 2 dates (ivory) ============
 PAPER(S[1],S[2],DOC.ivory);
-ICON(L(6.6),L(10.0),330,760,330,'goldbar',{label:'24K',ly:122,ls:26});sfx(L(6.6),'pop',.5);SUB(L(6.6)+.3,L(10.0),990,'तुमचं सोनं',{x:330,w:420,fs:40});
+ICON(S[1]+.05,L(10.0),330,760,330,'goldbar',{label:'24K',ly:122,ls:26,dur:.45});sfx(L(6.6),'pop',.5);SUB(L(6.6)+.3,L(10.0),990,'तुमचं सोनं',{x:330,w:420,fs:40});
 ICON(L(7.7),L(10.0),750,760,300,'receipt',{label:'₹',ly:136,ls:64});sfx(L(7.7),'pop',.5);SUB(L(7.7)+.3,L(10.0),990,'तुमचा EMI',{x:750,w:420,fs:40});
 BIGNUM(L(10.3),S[2],760,'2',{sans:true,fs:420,col:DOC.red,enter:'zoom',din:.28});sfx(L(10.3),'impact',.55);punch(L(10.3),.06);
 LABEL(L(10.7),S[2],1090,'तारखांवर ठरणार',{fs:56});

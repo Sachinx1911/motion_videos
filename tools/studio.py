@@ -196,6 +196,36 @@ def image_prompts(d):
     return out
 
 
+QC_CACHE = {}
+
+
+def qc_checks(d):
+    """automatic quality gate for the final video: every item must be green before publishing"""
+    v = final_video(d); out = []; sp = os.path.join(d, 'script.md'); txt = open(sp, encoding='utf-8').read() if os.path.exists(sp) else ''
+    cap = caption(d); tags = re.findall(r'#\S+', cap); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg'))
+    opn = [n for n in notes_load(d) if n.get('status') != 'fixed']; sc = os.path.join(d, 'site', 'scenes.js')
+    out.append({'name': 'Fact-check table', 'ok': bool(re.search(r'fact-?check', txt, re.I)), 'info': 'script.md मध्ये' if txt else 'script.md नाही'})
+    out.append({'name': 'ElevenLabs block', 'ok': '## ElevenLabs' in txt, 'info': ''})
+    if v:
+        f = os.path.join(d, 'out', v); key = (f, os.path.getmtime(f))
+        if QC_CACHE.get(d, (None,))[0] != key:
+            dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
+            r = subprocess.run(['ffmpeg', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            m = re.findall(r'I:\s+(-?[\d.]+) LUFS', r); wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(',')
+            QC_CACHE[d] = (key, dur, float(m[-1]) if m else None, wh)
+        _, dur, lufs, wh = QC_CACHE[d]
+        out.append({'name': 'Video 1080x1920', 'ok': wh == '1080,1920', 'info': wh.replace(',', 'x')})
+        out.append({'name': 'लांबी 30-90 s', 'ok': 30 <= dur <= 90, 'info': f'{dur:.1f} s'})
+        out.append({'name': 'आवाज -17 ते -13 LUFS', 'ok': lufs is not None and -17 <= lufs <= -13, 'info': f'{lufs} LUFS'})
+        out.append({'name': 'Video code नंतरचा (ताजा)', 'ok': os.path.getmtime(f) >= os.path.getmtime(sc) - 2, 'info': ''})
+    else:
+        out.append({'name': 'Final video', 'ok': False, 'info': 'अजून render नाही'})
+    out.append({'name': 'Open notes 0', 'ok': not opn, 'info': f'{len(opn)} open'})
+    out.append({'name': 'Thumbnail', 'ok': bool(th), 'info': os.path.basename(th[0]) if th else 'नाही'})
+    out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'caption नाही'})
+    return out
+
+
 def pipeline(d):
     reel = os.path.basename(d); pj = pj_load(d); ex = lambda *a: os.path.exists(os.path.join(d, *a)); nm = reel.replace('reel_', '')
     sc = os.path.join(d, 'site', 'scenes.js'); code = open(sc, encoding='utf-8').read() if os.path.exists(sc) else ''
@@ -204,6 +234,7 @@ def pipeline(d):
     dur = WAVE[d][2] if d in WAVE and len(WAVE[d]) > 2 else None
     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); job = JOBS.get(reel)
     built = bool(code) and 'Claude writes the scenes here' not in code
+    qc = qc_checks(d) if built else [{'name': 'Final video', 'ok': False, 'info': 'अजून नाही'}]
     fresh = bool(v) and os.path.getmtime(os.path.join(d, 'out', v)) >= os.path.getmtime(sc) - 2
     need = [x for x in (pr or []) if not x['have']]
     st = [
@@ -222,8 +253,13 @@ def pipeline(d):
         {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes तयार · ' + (f'{len(notes)} notes open' if notes else 'notes नाहीत')) if built else 'scenes अजून लिहिलेले नाहीत',
          'ask': f"{nm}: video banav (scenes lihi) — voice cue nusar, safe zone madhe" if not built else f"{nm}: Studio notes fix kar"},
         {'id': 'render', 'name': 'Render', 'who': 'तुम्ही (Render बटण)', 'done': fresh, 'info': (v + (' · ताजा' if fresh else ' · code नंतर बदलला, पुन्हा render करा')) if v else 'अजून render नाही', 'ask': ''},
-        {'id': 'delivery', 'name': 'Delivery', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗')),
+        {'id': 'delivery', 'name': 'Thumbnail + caption', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗')),
          'ask': f"{nm}: thumbnail ani caption de"},
+        {'id': 'qc', 'name': 'QC तपासणी', 'who': 'आपोआप + तुम्ही एकदा बघा', 'checks': qc, 'done': all(c['ok'] for c in qc) and bool(pj.get('watched')),
+         'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} तपासण्या पास" + (' · तुम्ही बघितला ✓' if pj.get('watched') else ' · तुम्ही आवाजासह एकदा बघणं बाकी'),
+         'ask': f"{nm}: QC madhe lal aslele mudde fix kar: " + ', '.join(c['name'] for c in qc if not c['ok'])},
+        {'id': 'publish', 'name': 'Publish', 'who': 'तुम्ही सांगाल तेव्हाच', 'done': bool(pj.get('posted')), 'info': ('post झाला ✓ ' + str(pj.get('posted'))) if pj.get('posted') else 'git push आणि Instagram — फक्त तुमच्या होकारानंतर',
+         'ask': f"{nm}: git push kar"},
     ]
     seen = False
     for x in st:
@@ -490,7 +526,7 @@ class H(BaseHTTPRequestHandler):
                 n.append(b); notes_save(d, n); ba_shot(d, b['id'], b['t'], 'before'); return self.send(200, b)
             if seg[2] == 'tweak': return self.send(200, tweak(d, b))
             if seg[2] == 'pipeline':
-                j = pj_load(d); j.update({k: b[k] for k in ('script_ok', 'topic') if k in b}); pj_save(d, j); return self.send(200, pipeline(d))
+                j = pj_load(d); j.update({k: b[k] for k in ('script_ok', 'topic', 'watched', 'posted') if k in b}); pj_save(d, j); return self.send(200, pipeline(d))
             if seg[2] in ('approve', 'reopen'):
                 n = notes_load(d)
                 for x in n:

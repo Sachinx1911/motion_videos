@@ -5,10 +5,12 @@ const DOC={ivory:'#ECEADF',tan:'#CDB48C',blue:'#CBD3EA',navy:'#0B1424',ink:'#2B1
 const SERIF="Didot,'Bodoni 72','Playfair Display',PF,serif"; // single quotes only: this goes inside style="..."
 const dev=s=>/[ऀ-ॿ]/.test(s);
 let DOCBG=[];const docInk=t=>{let c=DOC.ivory;for(const b of DOCBG)if(t>=b.t0)c=b.col;return c===DOC.navy?'#F3F0E6':DOC.ink};
-const DA=o=>A(Object.assign({enter:'fade',exit:'fade',din:.22,dout:.18,float:0,sfx:null,cls:'noshadow',z:20},o));
+// items leave 0.12 s BEFORE their end time, so nothing ghosts over the next paper colour (papers themselves, z:1, cross-cut)
+const DA=o=>{o=Object.assign({enter:'fade',exit:'fade',din:.22,dout:.1,float:0,sfx:null,cls:'noshadow',z:20},o);if(o.z!==1&&o.t1-o.t0>.5)o.t1-=.12;return A(o)};
 // full-screen paper. Changing paper = the "cut" between ideas.
-function PAPER(t0,t1,col){DOCBG.push({t0,col});DOCBG.sort((a,b)=>a.t0-b.t0);const lite={[DOC.ivory]:'#F4F2E9',[DOC.tan]:'#D8C19B',[DOC.blue]:'#DCE2F3',[DOC.navy]:'#101B30'}[col]||col;
-  return DA({t0,t1,x:540,y:960,w:1080,z:1,din:.18,html:`<div style="width:1080px;height:1920px;background:radial-gradient(ellipse 75% 55% at 50% 38%,${lite},${col} 90%)"></div>`})}
+function PAPER(t0,t1,col){t0-=.12;t1-=.12; // paper turns 0.12 s before the spoken cue, together with the first item of the new idea
+  DOCBG.push({t0,col});DOCBG.sort((a,b)=>a.t0-b.t0);const lite={[DOC.ivory]:'#F4F2E9',[DOC.tan]:'#D8C19B',[DOC.blue]:'#DCE2F3',[DOC.navy]:'#101B30'}[col]||col;
+  return DA({t0,t1,x:540,y:960,w:1080,z:1,din:.1,dout:.1,html:`<div style="width:1080px;height:1920px;background:radial-gradient(ellipse 75% 55% at 50% 38%,${lite},${col} 90%)"></div>`})}
 // small spaced label with an underline that draws from the left
 function LABEL(t0,t1,y,txt,o={}){const col=o.col||docInk(t0),fs=o.fs||46;return DA(Object.assign({t0,t1,x:o.x||540,y,w:1000,cls:'chipw noshadow',z:30,
   html:`<div style="display:inline-block;font:600 ${fs}px/1.2 P;letter-spacing:${dev(txt)?'.03em':'.16em'};text-transform:uppercase;color:${col};padding-bottom:10px;position:relative">${txt}<i class="ul" style="position:absolute;left:0;right:0;bottom:0;height:4px;background:${o.ul||col};transform:scaleX(0);transform-origin:0 50%"></i></div>`,
