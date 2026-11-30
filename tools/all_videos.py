@@ -23,7 +23,7 @@ def pick(names):
 
 def git_files(reel):
     r = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', f'{reel}/out/'], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    return [f for f in r if f.count('/') == 2]
+    return [f for f in r if os.path.dirname(f) == f'{reel}/out']
 
 
 def git_date(path):
@@ -41,10 +41,12 @@ def place(src_local, git_path, dst):
 
 
 def sync_reel(reel, use_git=True):
-    if reel in SKIP or reel.startswith('reel_theme_'): return None
+    """reel = folder name under ROOT (reel_x) or a path relative to ROOT (video_creation/reels/reel_x)"""
+    name = os.path.basename(reel.rstrip('/'))
+    if name in SKIP or name.startswith('reel_theme_'): return None
     d = os.path.join(ROOT, reel); out = os.path.join(d, 'out')
     loc_v = [os.path.basename(f) for f in glob.glob(os.path.join(out, 'SRS_*.mp4'))]
-    loc_t = [os.path.basename(f) for f in glob.glob(os.path.join(out, '*thumbnail*.jpg'))]
+    loc_t = [os.path.basename(f) for f in glob.glob(os.path.join(out, '*thumbnail*.jpg'))] or [os.path.basename(f) for f in glob.glob(os.path.join(out, 'cover*_1080x1920.jpg'))]
     gv = gt = None
     if use_git:
         gf = git_files(reel)
@@ -55,7 +57,7 @@ def sync_reel(reel, use_git=True):
     if not v: return None
     lv = os.path.join(out, v) if v in loc_v else None
     date = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(lv))) if lv else git_date(f'{reel}/out/{v}')
-    topic = reel.replace('reel_', '')
+    topic = name.replace('reel_', '')
     for fd in (VID, THU):
         os.makedirs(fd, exist_ok=True)
         for f in os.listdir(fd):  # older entry of this reel (other date)
@@ -68,7 +70,7 @@ def sync_reel(reel, use_git=True):
 
 
 if __name__ == '__main__':
-    reels = sys.argv[1:] or sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'reel_*')) if os.path.isdir(p))
+    reels = sys.argv[1:] or sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'reel_*')) + glob.glob(os.path.join(ROOT, 'video_creation', 'reels', 'reel_*')) if os.path.isdir(p))
     for r in reels:
         s = sync_reel(r)
         if s: print(s)
