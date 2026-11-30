@@ -222,6 +222,7 @@ def qc_checks(d):
         out.append({'name': 'Final video', 'ok': False, 'info': 'अजून render नाही'})
     out.append({'name': 'Open notes 0', 'ok': not opn, 'info': f'{len(opn)} open'})
     out.append({'name': 'Thumbnail', 'ok': bool(th), 'info': os.path.basename(th[0]) if th else 'नाही'})
+    yt = youtube(d); out.append({'name': 'YouTube title + description + tags', 'ok': all(yt.values()), 'info': f"title {len(yt['title'])} अक्षरे" if yt['title'] else 'script.md मध्ये ## YouTube नाही'})
     out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'caption नाही'})
     return out
 
@@ -253,7 +254,7 @@ def pipeline(d):
         {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes तयार · ' + (f'{len(notes)} notes open' if notes else 'notes नाहीत')) if built else 'scenes अजून लिहिलेले नाहीत',
          'ask': f"{nm}: video banav (scenes lihi) — voice cue nusar, safe zone madhe" if not built else f"{nm}: Studio notes fix kar"},
         {'id': 'render', 'name': 'Render', 'who': 'तुम्ही (Render बटण)', 'done': fresh, 'info': (v + (' · ताजा' if fresh else ' · code नंतर बदलला, पुन्हा render करा')) if v else 'अजून render नाही', 'ask': ''},
-        {'id': 'delivery', 'name': 'Thumbnail + caption', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗')),
+        {'id': 'delivery', 'name': 'Thumbnail + caption', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)) and all(youtube(d).values()), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗') + ' · YouTube ' + ('✓' if all(youtube(d).values()) else '✗')),
          'ask': f"{nm}: thumbnail ani caption de"},
         {'id': 'qc', 'name': 'QC तपासणी', 'who': 'आपोआप + तुम्ही एकदा बघा', 'checks': qc, 'done': all(c['ok'] for c in qc) and bool(pj.get('watched')),
          'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} तपासण्या पास" + (' · तुम्ही बघितला ✓' if pj.get('watched') else ' · तुम्ही आवाजासह एकदा बघणं बाकी'),
@@ -310,6 +311,18 @@ def caption(d):
     if not os.path.exists(p): return ''
     m = re.search(r'## Short caption\s*\n(.*?)(?:\n## |\n---|\Z)', open(p, encoding='utf-8').read(), re.S)
     return m.group(1).strip() if m else ''
+
+
+def youtube(d):
+    """'## YouTube' in script.md with '### Title' / '### Description' / '### Tags' -> dict (empty strings if missing)"""
+    p = os.path.join(d, 'script.md'); out = {'title': '', 'description': '', 'tags': ''}
+    if not os.path.exists(p): return out
+    m = re.search(r'## YouTube\s*\n(.*?)(?:\n## |\Z)', open(p, encoding='utf-8').read(), re.S)
+    if not m: return out
+    for k in out:
+        n = re.search(r'### ' + k + r'\s*\n(.*?)(?:\n### |\Z)', m.group(1), re.S | re.I)
+        if n: out[k] = n.group(1).strip()
+    return out
 
 
 def run(cmd, cwd, env=None):
@@ -376,7 +389,7 @@ def gallery():
         if not v or os.path.basename(d) == 'reel_studio_test': continue
         th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); f = os.path.join(d, 'out', v)
         out.append({'name': os.path.basename(d), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
-                    'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d),
+                    'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d), 'youtube': youtube(d),
                     'studio': os.path.isfile(os.path.join(d, 'site', 'index.html')) and os.path.isfile(os.path.join(d, 'site', 'scenes.js'))})
     return sorted(out, key=lambda r: -r['mtime'])
 
@@ -492,7 +505,7 @@ class H(BaseHTTPRequestHandler):
                 if k == 'info':
                     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); sp = os.path.join(d, 'script.md'); sc = os.path.join(d, 'site', 'scenes.js')
                     assets = sorted(os.path.basename(f) for f in glob.glob(os.path.join(d, 'site', 'a', '*')) if f.lower().endswith(('.jpg', '.png')))
-                    return self.send(200, {'video': final_video(d), 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'caption': caption(d),
+                    return self.send(200, {'video': final_video(d), 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'caption': caption(d), 'youtube': youtube(d),
                                            'script': open(sp, encoding='utf-8').read() if os.path.exists(sp) else '', 'code': open(sc, encoding='utf-8').read(), 'assets': assets,
                                            'theme': (json.load(open(os.path.join(d, 'theme.json')))['theme'] if os.path.exists(os.path.join(d, 'theme.json')) else None)})
             self.send(404, 'not found', 'text/plain')

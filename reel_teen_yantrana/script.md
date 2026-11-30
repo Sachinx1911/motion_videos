@@ -64,3 +64,26 @@ No numbers in the voice except ordinals (पहिला/दुसरा/ति�
 तुम्ही यातलं काय तपासलं होतं? कमेंट करा. Save करा, घर घेणाऱ्या मित्राला पाठवा.
 * CIDCO चा अधिकृत video नाही · कायदेशीर सल्ला नाही
 #RealEstateMarathi #MaharashtraRealEstate #MahaRERA #NaviMumbai #SRSDwell
+
+## YouTube
+### Title
+फ्लॅटमागच्या 3 यंत्रणा: CIDCO, महानगरपालिका, MahaRERA | फ्लॅट घेण्याआधी हे 4 कागद तपासा #Shorts
+### Description
+फ्लॅट बुक केला, पूर्ण पैसे भरले, किल्ली हातात आली... पण त्यामागे तीन सरकारी यंत्रणा काम करत असतात.
+
+◾ सिडको / नियोजन प्राधिकरण - जमिनीचा विकास आणि परवानग्या
+◾ महानगरपालिका - आपल्या हद्दीत बांधकाम आणि वापराची परवानगी
+◾ MahaRERA - ग्राहकांचे अधिकार आणि बिल्डरच्या जबाबदाऱ्या
+
+फ्लॅट घेण्याआधी हे 4 कागद तपासा: RERA नोंदणी, मंजूर आराखडा, CC (Commencement Certificate), OC (Occupancy Certificate).
+प्रोजेक्टची RERA नोंदणी इथे तपासा: maharera.maharashtra.gov.in
+
+तुम्ही फ्लॅट घेताना यातलं काय तपासलं होतं? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* CIDCO चा अधिकृत video नाही. ही सर्वसाधारण माहिती आहे, कायदेशीर सल्ला नाही. माहिती दि. 30 नोव्हें 2026 पर्यंत.
+स्रोत: RERA कायदा 2016 (कलम 3, 11(4)(b)), MRTP कायदा 1966.
+
+#Shorts #MahaRERA #NaviMumbai #RealEstateMarathi #SRSDwell
+### Tags
+CIDCO, MahaRERA, RERA, Navi Mumbai, Navi Mumbai real estate, महानगरपालिका, occupancy certificate, OC certificate, commencement certificate, flat buying tips, home buying checklist, RERA registration check, real estate Marathi, फ्लॅट खरेदी, घर खरेदी टिप्स, सिडको, महारेरा, Maharashtra real estate, SRS Dwell
