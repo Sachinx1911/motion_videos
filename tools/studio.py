@@ -331,6 +331,56 @@ def run(cmd, cwd, env=None):
     return r.stdout + r.stderr
 
 
+# ---------- "Claude ला पाठवा": the Studio hands the open notes straight to Claude Code (headless `claude -p`) ----------
+CLAUDE = {}
+CLAUDE_TOOLS = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3 tools/review.py:*)', 'Bash(python3 tools/render.py:*)']
+
+
+def claude_bin():
+    return shutil.which('claude') or next((f for f in (os.path.expanduser('~/.local/bin/claude'), '/opt/homebrew/bin/claude', '/usr/local/bin/claude') if os.path.exists(f)), None)
+
+
+def claude_run(reel, msg):
+    d = rdir(reel); st = CLAUDE[reel] = {'state': 'running', 't0': time.time(), 'step': 'Claude सुरू होतोय…', 'reply': '', 'tools': 0}
+    exe = claude_bin()
+    if not exe:
+        st.update(state='error', reply='claude CLI सापडला नाही. Terminal मध्ये Claude Code install करा.'); return
+    prompt = (msg + "\n\n---\nहे Reel Studio मधून थेट पाठवलं आहे (सर ने 'Claude ला पाठवा' दाबलं). प्रत्येक open note fix कर: आधी "
+              f"python3 tools/review.py notes {reel} ने frames बघ, मग {reel}/site/ मधला code बदल, आणि प्रत्येक note साठी "
+              f"python3 tools/review.py fix {reel} <id> \"छोटं मराठी उत्तर\" चालव. Render करू नकोस, git commit/push करू नकोस. "
+              "शेवटी सर साठी 2-3 ओळींचा मराठी सारांश दे (◾ bullets, bold नाही).")
+    env = {k: v for k, v in os.environ.items() if not k.startswith('CLAUDE') and k != 'ANTHROPIC_BASE_URL'}
+    env['PATH'] = env.get('PATH', '/usr/bin:/bin') + ':' + os.path.expanduser('~/.local/bin') + ':/opt/homebrew/bin'
+    os.makedirs(os.path.join(d, '.review'), exist_ok=True); log = open(os.path.join(d, '.review', 'claude_log.jsonl'), 'a', encoding='utf-8')
+    try:
+        pr = st['proc'] = subprocess.Popen([exe, '-p', prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', *CLAUDE_TOOLS],
+                                           cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in pr.stdout:
+            log.write(line)
+            try: ev = json.loads(line)
+            except ValueError: st['step'] = line.strip()[:160] or st['step']; continue
+            if ev.get('type') == 'assistant':
+                for c in ev.get('message', {}).get('content', []):
+                    if c.get('type') == 'text' and c.get('text', '').strip(): st['step'] = c['text'].strip().splitlines()[0][:160]
+                    if c.get('type') == 'tool_use':
+                        st['tools'] += 1; i = c.get('input', {})
+                        st['step'] = c.get('name', '') + ' · ' + os.path.basename(str(i.get('file_path') or i.get('command') or i.get('pattern') or ''))[:120]
+            if ev.get('type') == 'result':
+                st['reply'] = ev.get('result') or ''; st['state'] = 'error' if ev.get('is_error') else 'done'
+        pr.wait()
+        if st['state'] == 'running': st.update(state='error' if pr.returncode else 'done', reply=st['reply'] or st['step'])
+        if st['state'] == 'error' and any(k in st['reply'] for k in ('Not logged in', '/login', 'authenticate', 'OAuth')):
+            st.update(state='error', reply='Claude CLI चं login संपलं आहे. Terminal मध्ये एकदा claude चालवून /login करा, मग पुन्हा पाठवा.')
+    except Exception as e:
+        st.update(state='error', reply=str(e)[-300:])
+    finally:
+        log.close(); st.pop('proc', None); st['took'] = round(time.time() - st['t0'])
+
+
+def claude_view(reel):
+    st = CLAUDE.get(reel, {'state': 'idle'}); return {k: v for k, v in st.items() if k != 'proc'}
+
+
 def render(reel, end, cl, only):
     d = rdir(reel); st = STATUS[reel] = {'state': 'running', 'step': 'audio', 't0': time.time(), 'msg': '', 'clips': [{'state': 'wait', 'frac': 0} for _ in cl]}
     try:
@@ -504,6 +554,7 @@ class H(BaseHTTPRequestHandler):
                 if k == 'tweaks':
                     tp = os.path.join(d, 'site', 'tweaks.json'); return self.send(200, json.load(open(tp, encoding='utf-8')) if os.path.exists(tp) else [])
                 if k == 'render': return self.send(200, STATUS.get(seg[1], {'state': 'idle'}))
+                if k == 'claude': return self.send(200, claude_view(seg[1]))
                 if k == 'info':
                     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); sp = os.path.join(d, 'script.md'); sc = os.path.join(d, 'site', 'scenes.js')
                     assets = sorted(os.path.basename(f) for f in glob.glob(os.path.join(d, 'site', 'a', '*')) if f.lower().endswith(('.jpg', '.png')))
@@ -556,6 +607,14 @@ class H(BaseHTTPRequestHandler):
                 f = os.path.normpath(os.path.join(d, 'out', os.path.basename(b.get('file', ''))))
                 if not os.path.isfile(f): return self.send(404, {'error': 'file सापडली नाही'})
                 subprocess.run(['open', '-R', f] if sys.platform == 'darwin' else ['explorer', '/select,', f]); return self.send(200, {'path': f})
+            if seg[2] == 'claude':
+                if CLAUDE.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'Claude आधीच काम करतोय'})
+                if not (b.get('msg') or '').strip(): return self.send(400, {'error': 'message रिकामा आहे'})
+                threading.Thread(target=claude_run, args=(seg[1], b['msg']), daemon=True).start(); return self.send(200, {'ok': 1})
+            if seg[2] == 'claude_stop':
+                pr = CLAUDE.get(seg[1], {}).get('proc')
+                if pr: pr.terminate()
+                return self.send(200, {'ok': 1})
             if seg[2] == 'render':
                 if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'render चालू आहे'})
                 threading.Thread(target=render, args=(seg[1], float(b['end']), b['clips'], b.get('only')), daemon=True).start(); return self.send(200, {'ok': 1})
