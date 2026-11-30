@@ -28,19 +28,27 @@ const CHIP=(t0,t1,txt,y=1440)=>DA({t0,t1,x:540,y,w:900,z:30,cls:'chipw noshadow'
 const WORD=(t0,t1,y,txt,o={})=>DA(Object.assign({t0,t1,x:540,y,w:1000,cls:'chipw noshadow',z:32,enter:'up',din:.3,html:`<div style="font:800 ${o.fs||120}px/1.15 P;color:${o.col||docInk(t0)}">${txt}</div>`},o));
 const LINEW=(t0,t1,y,txt,o={})=>DA(Object.assign({t0,t1,x:540,y,w:900,cls:'chipw noshadow',z:30,enter:'up',din:.3,sfx:'pop',sfxv:.35,html:`<div style="font:700 ${o.fs||46}px/1.3 P;color:${o.col||docInk(t0)}">${txt}</div>`},o));
 DOCLOGO(S[18]);
-DA({t0:0,t1:S[18],x:840,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<div class="c" style="text-align:right;font:600 21px/1 P">कायदेशीर सल्ला नाही</div>`,draw:(t,lt,oo)=>{oo.el.querySelector('.c').style.color=docInk(t)===DOC.ink?'#8C867A':'#8f98ad'}});
+DA({t0:-.2,t1:S[18],x:840,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<div class="c" style="text-align:right;font:600 21px/1 P">कायदेशीर सल्ला नाही</div>`,draw:(t,lt,oo)=>{oo.el.querySelector('.c').style.color=docInk(t)===DOC.ink?'#8C867A':'#8f98ad'}});
 
 // ============ 0 · HOOK (navy): booking -> money -> key. Who is behind the key? ============
 PAPER(-.2,S[1],DOC.navy);
-DA({t0:0,t1:S[1],x:540,y:480,w:1000,cls:'chipw noshadow',z:30,din:.01,html:`<div style="font:800 88px/1.15 P;color:#fff">किल्लीमागे <span style="color:${DOC.gold}">कोण?</span></div>`});punch(.05,.05);
-[[.58,'doc','बुकिंग',270],[3.54,'key','किल्ली',790]].forEach(([c,ic,tx,x])=>{ICON(L(c),S[1],x,760,180,ic,{dur:.4});sfx(L(c),'pop',.4);SUB(L(c)+.2,S[1],900,tx,{x,w:300,fs:34,col:'#cfd6e6'})});
+// headline follows the voice: booked -> paid -> key. Starts mid-zoom so frame 1 already moves
+{const H=h=>`<div style="font:800 92px/1.15 P;color:#fff;white-space:nowrap">${h}</div>`;
+DA({t0:-.15,t1:S[1],x:540,y:480,w:1000,cls:'chipw noshadow',z:30,enter:'zoom',din:.35,html:'',
+  texts:[[-.15,H(`फ्लॅट <span style="color:${DOC.gold}">बुक</span> केला`)],[L(1.26),H(`पूर्ण <span style="color:${DOC.gold}">पैसे</span> भरले`)],[L(3.54),H(`<span style="color:${DOC.gold}">किल्ली</span> हातात!`)]]});}
+punch(.02,.06);sfx(0,'whoosh',.45);punch(L(1.26),.04);punch(L(3.54),.05);
+ICON(-.45,S[1],270,760,180,'doc',{dur:.45});SUB(-.1,S[1],900,'बुकिंग',{x:270,w:300,fs:34,col:'#cfd6e6'});
+DA({t0:L(.58),t1:S[1],x:300,y:700,w:220,z:40,cls:'chipw noshadow',enter:'stamp',din:.2,sfx:'stamp',sfxv:.45,html:`<span style="display:inline-block;font:800 34px/1 P;color:${DOC.red};border:4px solid ${DOC.red};border-radius:8px;padding:10px 14px 6px;background:rgba(255,255,255,.9);transform:rotate(-10deg)">BOOKED ✓</span>`});
+const ARW=(t0,x)=>SKETCH(t0,S[1],x,760,80,80,40,[{d:'M2 20 H74 M58 6 L76 20 L58 34',c:'#cfd6e6',w:5,dur:.3}],{din:.01,z:24});
+ARW(L(1.26)-.1,405);ARW(L(3.54)-.25,665);
+ICON(L(3.54),S[1],790,760,180,'key',{dur:.35,fn:(t,lt)=>({r:22*Math.sin(lt*7)*Math.exp(-lt*2.2),s:1+.12*Math.exp(-lt*5)})});sfx(L(3.54),'pop',.45);SUB(L(3.54)+.2,S[1],900,'किल्ली',{x:790,w:300,fs:34,col:'#cfd6e6'});
+SKETCH(L(3.94),S[1],790,760,260,260,260,[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,c=Math.cos(a),n=Math.sin(a);return {d:`M${130+c*100} ${130+n*100} L${130+c*125} ${130+n*125}`,c:DOC.gold,w:6,dur:.2,t:L(3.94)}}),{din:.01,z:23,fn:(t,lt)=>({o:1-clamp((lt-.5)/.4)})});
 // cash bundles drop one on top of another on "पूर्ण पैसे भरता"
 {const NB=5,TB=L(1.26),G=.16,BH=34;
 DA({t0:TB,t1:S[1],x:540,y:760,w:220,z:26,din:.01,html:`<div style="position:relative;height:200px">${Array.from({length:NB},(_,i)=>`<div class="bn" style="position:absolute;left:${[14,4,20,8,16][i]}px;bottom:${i*BH}px;width:186px;height:${BH-4}px;border:3px solid #F3F0E6;border-radius:5px;background:#5C8A63;opacity:0;box-sizing:border-box"><i style="position:absolute;left:78px;top:-3px;bottom:-3px;width:26px;background:${DOC.gold};border:2px solid #F3F0E6;box-sizing:border-box"></i></div>`).join('')}</div>`,
   draw:(t,lt,oo)=>{oo.el.querySelectorAll('.bn').forEach((b,i)=>{const p=clamp((lt-i*G)/.28);b.style.opacity=p>0?1:0;b.style.transform=`translateY(${-(1-E.bounce(p))*320}px) rotate(${(1-p)*(i%2?8:-8)}deg)`})}});
 for(let i=0;i<NB;i++)sfx(TB+i*G+.2,'thud',.25);
 SUB(L(1.70)+.4,S[1],900,'पूर्ण पैसे',{x:540,w:300,fs:34,col:'#cfd6e6'});}
-punch(L(3.94),.04);
 
 // ============ 1 · just builder <-> you? (ivory) ============
 PAPER(S[1],S[2],DOC.ivory);
@@ -140,7 +148,7 @@ BIGNUM(L(57.32),S[11],800,'OC',{col:DOC.red,fs:260});sfx(L(57.32),'thud',.5);pun
 // door draws, the key slides into the lock and turns, door swings open a little
 SKETCH(L(58.80),S[11],420,1170,240,200,260,[{d:'M20 250 V20 H180 V250',w:5,f:'#F5F1E4'},{d:'M138 140 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0',w:4,f:'#2B1E16'}],{z:24,
   fn:(t)=>({ry:-28*E.inout(clamp((t-L(60.02))/.5))})});
-ICON(L(59.20),S[11],720,1175,170,'key',{dur:.35,fn:(t)=>{const p=E.inout(clamp((t-L(59.62))/.4)),q=E.inout(clamp((t-L(59.62)-.45)/.3));return {dx:-p*190,r:180+q*-90}}});sfx(L(59.62),'swoosh',.4);sfx(L(59.62)+.5,'click',.6);
+ICON(L(59.20),S[11],720,1175,170,'key',{dur:.35,fn:(t)=>{const p=E.inout(clamp((t-L(59.62))/.4)),q=E.inout(clamp((t-L(59.62)-.45)/.3));return {dx:-p*100,r:180+q*-90}}});sfx(L(59.62),'swoosh',.4);sfx(L(59.62)+.5,'click',.6);
 LABEL(L(59.62),S[11],1410,'त्यानंतरच ताबा',{fs:48,col:DOC.red,ul:DOC.red});
 
 // ============ 11 · pattern interrupt: done? (navy) ============

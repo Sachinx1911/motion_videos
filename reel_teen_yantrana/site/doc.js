@@ -66,7 +66,7 @@ function THERMO(t0,t1,x,y,d,o={}){const H=d.h||560,ink=docInk(t0),f=v=>v/d.max*H
 // blue "look here" ring
 const RING=(t0,t1,x,y,o={})=>DA(Object.assign({t0,t1,x,y,w:120,z:40,enter:'pop',din:.25,html:`<div style="width:120px;height:120px;border-radius:50%;border:10px solid ${DOC.bl};box-sizing:border-box;background:rgba(255,255,255,.75)"></div>`,fn:(t,lt)=>({s:1+.08*Math.sin(lt*6)})},o));
 // small logo, top-left inside the safe zone
-const DOCLOGO=(t1)=>DA({t0:0,t1,x:190,y:300,w:150,z:600,din:.01,html:`<img class="lg" src="a/logo_white.png" style="width:150px;display:block">`,
+const DOCLOGO=(t1)=>DA({t0:-.2,t1,x:190,y:300,w:150,z:600,din:.01,html:`<img class="lg" src="a/logo_white.png" style="width:150px;display:block">`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.lg').style.filter=docInk(t)===DOC.ink?'brightness(0) opacity(.72)':'none'}}); // dark ink logo on light paper, white on navy
 // ---- added for reel_sona_emi_don_tarkha ----
 ICONS.goldbar=[['M62 66 H138 L178 142 H22 Z','#E6CF8F'],['M22 142 H178 V154 H22 Z','#CFB36A'],['M54 100 H146 L156 126 H44 Z',null]];
