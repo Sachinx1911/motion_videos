@@ -2,13 +2,14 @@
 
 usage: python3 tools/all_videos.py            # every reel (missing local videos are taken from git HEAD)
        python3 tools/all_videos.py reel_x     # one reel (Studio runs this after each render)
-Names: <date>_<topic>.mp4 and <date>_<topic>_thumbnail.jpg (date = video date), so the folder sorts by date.
+Two sub-folders, same name for both files: Videos/<date>_<topic>.mp4 and Thumbnails/<date>_<topic>.jpg (date = video date).
 Local files are hard-linked (no extra disk space); a re-render replaces the old entry of that reel.
 """
 import os, re, sys, glob, time, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.path.join(ROOT, 'All videos & thumbnails')
+VID, THU = os.path.join(DST, 'Videos'), os.path.join(DST, 'Thumbnails')
 SKIP = {'reel_studio_test', 'reel_new_reel'}
 
 
@@ -55,11 +56,14 @@ def sync_reel(reel, use_git=True):
     lv = os.path.join(out, v) if v in loc_v else None
     date = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(lv))) if lv else git_date(f'{reel}/out/{v}')
     topic = reel.replace('reel_', '')
-    os.makedirs(DST, exist_ok=True)
-    for f in os.listdir(DST):  # older entry of this reel (other date)
+    for fd in (VID, THU):
+        os.makedirs(fd, exist_ok=True)
+        for f in os.listdir(fd):  # older entry of this reel (other date)
+            if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
+    for f in os.listdir(DST):  # files from the old flat layout
         if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'(\.mp4|_thumbnail\.jpg)', f): os.remove(os.path.join(DST, f))
-    place(lv, f'{reel}/out/{v}', os.path.join(DST, f'{date}_{topic}.mp4'))
-    if t: place(os.path.join(out, t) if t in loc_t else None, f'{reel}/out/{t}', os.path.join(DST, f'{date}_{topic}_thumbnail.jpg'))
+    place(lv, f'{reel}/out/{v}', os.path.join(VID, f'{date}_{topic}.mp4'))
+    if t: place(os.path.join(out, t) if t in loc_t else None, f'{reel}/out/{t}', os.path.join(THU, f'{date}_{topic}.jpg'))
     return f'{date}_{topic}' + ('' if lv else '  (git मधून)') + ('' if t else '  · thumbnail नाही')
 
 
