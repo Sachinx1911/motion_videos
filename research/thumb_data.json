@@ -1,0 +1,580 @@
+[
+  {
+    "reel": "reel_carpet_area",
+    "title": [
+      "एक हजार फुटाचा",
+      "फ्लॅट, तीन शे",
+      "फूट गेले कुठे?"
+    ],
+    "stats": [
+      {
+        "value": "एक हजार",
+        "label": "स्क्वेअर फूट"
+      },
+      {
+        "value": "10 ते 20 टक्के",
+        "label": "बिल्टअप जास्त"
+      }
+    ],
+    "bg": [
+      "B01_empty_flat.jpg",
+      "B00_living_room.jpg",
+      "B13_rera_book.jpg"
+    ],
+    "source": "reel_carpet_area/cue_words.json (no script file; voiceover words)"
+  },
+  {
+    "reel": "reel_300sqft",
+    "title": [
+      "दोनशे फुटाचा",
+      "फ्लॅट? रीडेव्हमध्ये",
+      "तीनशे होणार?"
+    ],
+    "stats": [
+      {
+        "value": "30 टक्के",
+        "label": "FSI इन्सेंटिव"
+      }
+    ],
+    "bg": [
+      "B02_small_flat.jpg",
+      "B01_old_society.jpg",
+      "B03_new_flat.jpg"
+    ],
+    "source": "reel_300sqft/cue_words.json (no script file; voiceover words)"
+  },
+  {
+    "reel": "reel_redevelopment",
+    "title": [
+      "सोसायटी रिडेव्ह?",
+      "सात नवे नियम",
+      "आधी ऐका!"
+    ],
+    "stats": [
+      {
+        "value": "एक्कावन्न टक्के",
+        "label": "सभासद हजर हवेत"
+      },
+      {
+        "value": "दोन वर्षात",
+        "label": "इमारत पूर्ण"
+      }
+    ],
+    "bg": [
+      "B01_old_building.jpg",
+      "B03_meeting.jpg",
+      "B02_tower.jpg"
+    ],
+    "source": "reel_redevelopment/script.txt"
+  },
+  {
+    "reel": "reel_tdr",
+    "title": [
+      "TDR की premium",
+      "FSI? पनवेलचा",
+      "निकाल अडकला"
+    ],
+    "stats": [
+      {
+        "value": "75%",
+        "label": "premium ने वापरता येते"
+      }
+    ],
+    "bg": [
+      "B01_plot_topdown.jpg",
+      "B04_officer.jpg",
+      "B05_rulebook.jpg"
+    ],
+    "source": "reel_tdr/research.md"
+  },
+  {
+    "reel": "reel_udcpr_intro",
+    "title": [
+      "घर किती मोठं?",
+      "एका पुस्तकात",
+      "ठरतं! UDCPR"
+    ],
+    "stats": [
+      {
+        "value": "पंधरा प्रकरणं",
+        "label": "नियमावलीची"
+      }
+    ],
+    "bg": [
+      "B02_tower.jpg",
+      "B06_blueprint.jpg",
+      "B05_city.jpg"
+    ],
+    "source": "reel_udcpr_intro/script.txt"
+  },
+  {
+    "reel": "reel_bedroom",
+    "title": [
+      "बेडरूम किती",
+      "लहान असते?",
+      "शंभर चौ. फुटात"
+    ],
+    "stats": [],
+    "bg": [
+      "B01_small_bedroom.jpg",
+      "B06_bedroom_front.jpg",
+      "B10_premium_bedroom.jpg"
+    ],
+    "source": "reel_bedroom/script.md (stub only; title from site/scenes.js text)"
+  },
+  {
+    "reel": "reel_cidco",
+    "title": [
+      "सिडकोची लीज",
+      "आता फ्री होल्ड",
+      "होणार?"
+    ],
+    "stats": [
+      {
+        "value": "60 वर्षं",
+        "label": "लीजचा कालावधी"
+      }
+    ],
+    "bg": [
+      "C01_aerial_a.jpg",
+      "C08_documents.jpg",
+      "C04_sepia_1970.jpg"
+    ],
+    "source": "reel_cidco/research.md"
+  },
+  {
+    "reel": "reel_cidco_tender",
+    "title": [
+      "2,125 कोटींची बोली",
+      "पण प्लॉट विकला",
+      "गेला नाही!"
+    ],
+    "stats": [
+      {
+        "value": "2,125 कोटी",
+        "label": "बोली रक्कम"
+      }
+    ],
+    "bg": [
+      "B01_navi_mumbai_aerial.jpg",
+      "B02_empty_plot.jpg",
+      "B10_cidco_plot_board.jpg"
+    ],
+    "source": "reel_cidco_tender/script.md"
+  },
+  {
+    "reel": "reel_redev_karar",
+    "title": [
+      "करारात या 7",
+      "गोष्टी नसतील तर",
+      "सही करू नका!"
+    ],
+    "stats": [
+      {
+        "value": "7",
+        "label": "गोष्टी करारात हव्यात"
+      },
+      {
+        "value": "दोन वर्षात",
+        "label": "बांधकाम मुदत"
+      }
+    ],
+    "bg": [
+      "N01_hook_sign.jpg",
+      "B08_lawyer_desk.jpg",
+      "N11_floorplan.jpg"
+    ],
+    "source": "reel_redev_karar/script.md"
+  },
+  {
+    "reel": "reel_stamp_duty_women",
+    "title": [
+      "पत्नीच्या नावावर",
+      "घर, थेट ₹50,000",
+      "वाचवा!"
+    ],
+    "stats": [
+      {
+        "value": "₹50,000",
+        "label": "थेट बचत"
+      },
+      {
+        "value": "1%",
+        "label": "stamp duty सूट"
+      }
+    ],
+    "bg": [
+      "N01_hook_keys.jpg",
+      "N07_couple_sign.jpg",
+      "N06_three_gen.jpg"
+    ],
+    "source": "reel_stamp_duty_women/script.md"
+  },
+  {
+    "reel": "reel_parking",
+    "title": [
+      "Open parking चे",
+      "पैसे दिले?",
+      "बेकायदेशीर!"
+    ],
+    "stats": [
+      {
+        "value": "चार लाख",
+        "label": "MahaRERA ने माफ"
+      },
+      {
+        "value": "54",
+        "label": "MahaRERA आदेश"
+      }
+    ],
+    "bg": [
+      "P01_hook_money.jpg",
+      "P02_open_parking.jpg",
+      "P09_garage.jpg"
+    ],
+    "source": "reel_parking/script.md"
+  },
+  {
+    "reel": "reel_nm_water",
+    "title": [
+      "मोरबे कोरडं,",
+      "नवी मुंबई",
+      "अडकणार?"
+    ],
+    "stats": [
+      {
+        "value": "एकोणसत्तर टक्के",
+        "label": "मोरबे धरणात पाणी"
+      },
+      {
+        "value": "ऐंशी MLD",
+        "label": "पाणी कपात"
+      }
+    ],
+    "bg": [
+      "W01_low_dam.jpg",
+      "W04_site_tanker.jpg",
+      "W02_nm_towers.jpg"
+    ],
+    "source": "reel_nm_water/script.md"
+  },
+  {
+    "reel": "reel_cidco_lease",
+    "title": [
+      "₹177 कोटींचा plot",
+      "भाडं फक्त ₹100!",
+      "lease म्हणजे?"
+    ],
+    "stats": [
+      {
+        "value": "₹177 कोटी",
+        "label": "plot ची किंमत"
+      },
+      {
+        "value": "60 वर्षांची",
+        "label": "lease कालावधी"
+      }
+    ],
+    "bg": [
+      "L01_plot_aerial.jpg",
+      "L02_lease_money.jpg",
+      "L07_high_court.jpg"
+    ],
+    "source": "reel_cidco_lease/script.md"
+  },
+  {
+    "reel": "reel_cidco_bid_error",
+    "title": [
+      "एक चुकीचा आकडा",
+      "₹35 कोटींचा plot",
+      "₹2,170 कोटींचा!"
+    ],
+    "stats": [
+      {
+        "value": "₹2,170 कोटी",
+        "label": "चुकीची बोली"
+      },
+      {
+        "value": "तीन टक्के",
+        "label": "अनामत रकमेतून कपात"
+      }
+    ],
+    "bg": [
+      "E01_laptop_night.jpg",
+      "E02_plot_dusk_a.jpg",
+      "E04_shocked_man.jpg"
+    ],
+    "source": "reel_cidco_bid_error/script.md"
+  },
+  {
+    "reel": "reel_repair_or_redev",
+    "title": [
+      "30 वर्षं झाली,",
+      "building पाडायलाच",
+      "हवी का?"
+    ],
+    "stats": [
+      {
+        "value": "504",
+        "label": "धोकादायक इमारती"
+      },
+      {
+        "value": "52",
+        "label": "पाडायच्या इमारती"
+      }
+    ],
+    "bg": [
+      "R1_old_block.jpg",
+      "R3_repair_scaffold.jpg",
+      "R2_node_aerial.jpg"
+    ],
+    "source": "reel_repair_or_redev/script.md"
+  },
+  {
+    "reel": "reel_flat_lottery",
+    "title": [
+      "Redevelopment",
+      "नंतर lottery नेच?",
+      "पाचव्या मजल्यावर"
+    ],
+    "stats": [
+      {
+        "value": "दोन हजार नऊ",
+        "label": "सहकार विभाग निर्देश"
+      }
+    ],
+    "bg": [
+      "L1_balcony_floors.jpg",
+      "L2_new_tower_keys.jpg",
+      "L7_balcony_view.jpg"
+    ],
+    "source": "reel_flat_lottery/script.md"
+  },
+  {
+    "reel": "reel_nm_cluster",
+    "title": [
+      "दीडशे फुटांचं घर,",
+      "पाचशे होणार?",
+      "cluster स्थगिती"
+    ],
+    "stats": [
+      {
+        "value": "दीडशे",
+        "label": "स्क्वेअर फुटांचं सध्याचं घर"
+      },
+      {
+        "value": "पाचशे",
+        "label": "स्क्वेअर फूट नवं घर"
+      }
+    ],
+    "bg": [
+      "C10_evening_block.jpg",
+      "C1_simplex_aerial.jpg",
+      "C4_cluster_aerial.jpg"
+    ],
+    "source": "reel_nm_cluster/script.md"
+  },
+  {
+    "reel": "reel_one_member_block",
+    "title": [
+      "एक सभासद",
+      "redevelopment",
+      "अडवू शकतो?"
+    ],
+    "stats": [
+      {
+        "value": "बत्तीस",
+        "label": "सभासद तयार"
+      },
+      {
+        "value": "सहा",
+        "label": "सही न करणारे"
+      }
+    ],
+    "bg": [
+      "M1_facade_windows.jpg",
+      "M2_signing_declaration.jpg",
+      "M6_court_corridor.jpg"
+    ],
+    "source": "reel_one_member_block/script.md"
+  },
+  {
+    "reel": "reel_possession_delay",
+    "title": [
+      "ताबा उशिरा?",
+      "Builder ने दर",
+      "महिन्याला व्याज!"
+    ],
+    "stats": [
+      {
+        "value": "पन्नास लाख",
+        "label": "भरलेली रक्कम"
+      },
+      {
+        "value": "पंचेचाळीस हजार",
+        "label": "महिन्याचं व्याज"
+      }
+    ],
+    "bg": [
+      "P1_unfinished_tower.jpg",
+      "P2_family_waiting.jpg",
+      "P4_calculator_emi.jpg"
+    ],
+    "source": "reel_possession_delay/script.md"
+  },
+  {
+    "reel": "reel_stalled_redev",
+    "title": [
+      "बिल्डरने भाडं",
+      "थांबवलं?",
+      "Society चे 3 हक्क"
+    ],
+    "stats": [
+      {
+        "value": "बावीस कुटुंबं",
+        "label": "भाडं थकलेली"
+      },
+      {
+        "value": "सात कोटी पस्तीस लाख",
+        "label": "थकलेलं भाडं"
+      }
+    ],
+    "bg": [
+      "S1_abandoned_frame.jpg",
+      "S2_elderly_rented_room.jpg",
+      "S4_court_corridor.jpg"
+    ],
+    "source": "reel_stalled_redev/script.md"
+  },
+  {
+    "reel": "reel_cidco_lottery_nonews",
+    "title": [
+      "CIDCO सोडत",
+      "27 नोव्हेंबरला!",
+      "24 तारखेचा निर्णय"
+    ],
+    "stats": [
+      {
+        "value": "27 नोव्हेंबर",
+        "label": "सोडत तारीख"
+      },
+      {
+        "value": "दीड ते दोन लाख",
+        "label": "जाऊ शकतात"
+      }
+    ],
+    "bg": [
+      "C1_mass_housing.jpg",
+      "C2_waiting_window.jpg",
+      "C8_family_towers.jpg"
+    ],
+    "source": "reel_cidco_lottery_nonews/script.md"
+  },
+  {
+    "reel": "reel_ready_reckoner",
+    "title": [
+      "सत्तर लाखाचं घर",
+      "सरकारी हिशोबात",
+      "अठ्ठ्याहत्तर लाख!"
+    ],
+    "stats": [
+      {
+        "value": "सत्तर लाख",
+        "label": "ठरलेली किंमत"
+      },
+      {
+        "value": "अठ्ठ्याहत्तर लाख",
+        "label": "सरकारी किंमत"
+      }
+    ],
+    "bg": [
+      "P1_vashi_building.jpg",
+      "P5_buyer_seller_table.jpg",
+      "P8_keys_handover.jpg"
+    ],
+    "source": "reel_ready_reckoner/script.txt"
+  },
+  {
+    "reel": "reel_index2",
+    "title": [
+      "Index II",
+      "म्हणजे काय?",
+      "Online कसा काढाल?"
+    ],
+    "stats": [],
+    "bg": [
+      "P1_flat_door.jpg",
+      "P2_registrar_desk.jpg",
+      "B01_building_dusk.jpg"
+    ],
+    "source": "reel_index2/script.md"
+  },
+  {
+    "reel": "reel_china_vs_india_redev",
+    "title": [
+      "चीनमध्ये लोक",
+      "स्वतः पैसे भरून",
+      "इमारत पाडतायत?"
+    ],
+    "stats": [
+      {
+        "value": "सत्तर वर्षांच्या",
+        "label": "जमिनीचा land-use right"
+      }
+    ],
+    "bg": [
+      "B3_nail_house.jpg",
+      "B2_china_old_block.jpg",
+      "B1_mumbai_society.jpg"
+    ],
+    "source": "reel_china_vs_india_redev/script.md"
+  },
+  {
+    "reel": "reel_redev_riddle_hi",
+    "title": [
+      "दो societies,",
+      "एक को ₹6.20 करोड़,",
+      "दूसरी 12 साल किराए पर"
+    ],
+    "stats": [
+      {
+        "value": "₹6.20 करोड़",
+        "label": "एक society को"
+      },
+      {
+        "value": "12 साल",
+        "label": "दूसरी किराए पर"
+      }
+    ],
+    "bg": [
+      "B1_old_society_a.jpg",
+      "B2_half_built.jpg",
+      "B3_rented_room.jpg"
+    ],
+    "source": "reel_redev_riddle_hi/script.md"
+  },
+  {
+    "reel": "video_creation/reels/reel_redevelopment_process",
+    "title": [
+      "रीडेव्हलपमेंटची",
+      "पूर्ण process",
+      "एका video मध्ये"
+    ],
+    "stats": [
+      {
+        "value": "51%",
+        "label": "सभेची मंजुरी"
+      },
+      {
+        "value": "14 दिवस",
+        "label": "आधी notice"
+      }
+    ],
+    "bg": [
+      "R1_old_building.jpg",
+      "R4_meeting_hall.jpg",
+      "img2_ready_tower_v2.webp"
+    ],
+    "source": "video_creation/reels/reel_redevelopment_process/ELEVENLABS_PART1.txt + STATUS.md"
+  }
+]
