@@ -457,7 +457,9 @@ def gallery():
 
 
 SFXLIB = {}
-SFX_MR = {'whoosh': 'air whoosh', 'swoosh': 'soft whoosh', 'rewind': 'rewind', 'impact': 'heavy hit', 'boom': 'boom', 'thud': 'thud', 'stamp': 'stamp', 'pop': 'pop', 'coin': 'coin',
+SFX_MR = {'chime_rise': 'rising digital chime', 'paper_rustle': 'crisp paper rustle', 'pop_ui': 'crisp UI pop', 'whoosh_deep': 'deep cinematic whoosh', 'typing': 'fast keyboard typing',
+          'impact_bass': 'punchy bass impact', 'pop_bubbles': 'rapid bubble pops', 'laser_zap': 'sci-fi laser zap', 'chime_magic': 'sparkly magic chime', 'water_drop': 'water drop splash',
+          'whoosh': 'air whoosh', 'swoosh': 'soft whoosh', 'rewind': 'rewind', 'impact': 'heavy hit', 'boom': 'boom', 'thud': 'thud', 'stamp': 'stamp', 'pop': 'pop', 'coin': 'coin',
           'coins': 'coins', 'paper': 'paper', 'ticks': 'counting ticks', 'buzz': 'wrong buzz', 'alert': 'alert', 'ding': 'correct ding', 'chime': 'chime', 'question': 'question', 'reveal': 'reveal',
           'scratch': 'scratch', 'riser': 'riser', 'heart': 'heartbeat', 'clock': 'clock', 'pen': 'pen', 'click': 'click', 'cheer': 'cheer', 'chisel': 'chisel', 'brush': 'brush',
           'tutari': 'tutari horn', 'dhol': 'dhol drum', 'bell': 'bell', 'rumble': 'rumble', 'sparkle': 'sparkle', 'wind': 'wind', 'rain': 'rain', 'thunder': 'thunder'}
@@ -466,7 +468,9 @@ SFX_MR = {'whoosh': 'air whoosh', 'swoosh': 'soft whoosh', 'rewind': 'rewind', '
 def sfx_ns():
     if 'ns' not in SFXLIB:  # only the synth part of tools/audio.py (everything before the mix section)
         src = open(os.path.join(TOOLS, 'audio.py'), encoding='utf-8').read().split('\nimport os; END=')[0]
-        ns = {}; exec(compile(src, 'audio_synth', 'exec'), ns); SFXLIB['ns'] = ns; SFXLIB['names'] = re.findall(r"if name=='(\w+)'", src); SFXLIB['wav'] = {}
+        ns = {'__file__': os.path.join(TOOLS, 'audio.py')}; exec(compile(src, 'audio_synth', 'exec'), ns); SFXLIB['ns'] = ns; SFXLIB['wav'] = {}
+        recorded = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(ROOT, 'sfx', '*.wav')))  # sfx/ library (recorded sounds)
+        SFXLIB['names'] = recorded + [n for n in re.findall(r"if name=='(\w+)'", src) if n not in recorded]; SFXLIB['recorded'] = set(recorded)
     return SFXLIB
 
 
@@ -493,7 +497,7 @@ def sfx_env(name, n=48):
 
 
 def sfx_list():
-    L = sfx_ns(); return [{'name': n, 'mr': SFX_MR.get(n, ''), 'dur': sfx_wav(n)[1], 'env': sfx_env(n)} for n in L['names']]
+    L = sfx_ns(); return [{'name': n, 'mr': SFX_MR.get(n, ''), 'dur': sfx_wav(n)[1], 'env': sfx_env(n), 'rec': n in L['recorded']} for n in L['names']]
 
 
 # ---------- sound effect edits from the timeline: move / remove, kept as a managed block at the end of scenes.js ----------

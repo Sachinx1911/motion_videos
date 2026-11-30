@@ -16,14 +16,18 @@ def tone(f,d,dec,typ='sin'):
     t=np.arange(int(d*SR))/SR; ph=2*np.pi*np.cumsum(np.broadcast_to(f,t.shape) if np.ndim(f) else np.full(t.shape,f))/SR
     x=np.sin(ph) if typ=='sin' else (2*((ph/(2*np.pi))%1)-1)
     return x*np.exp(-t/dec)
+import os, wave
+SFXDIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','sfx')
+def load_wav(f):
+    w=wave.open(f,'rb'); n=w.getnframes(); ch=w.getnchannels(); sr=w.getframerate(); x=np.frombuffer(w.readframes(n),'<i2').astype(np.float64)/32768; w.close()
+    if ch>1: x=x.reshape(-1,ch).mean(1)
+    if sr!=SR: x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x)
+    return x
 def S(name):
+    f=os.path.join(SFXDIR,name+'.wav')
+    if os.path.exists(f): return 0.8*load_wav(f)  # recorded sound from the sfx/ library
     if name=='whoosh': return 0.5*sweep_noise(.55,300,4000,lambda p:np.sin(np.pi*p)**2)
     if name=='swoosh': return 0.35*sweep_noise(.32,800,6000,lambda p:np.sin(np.pi*p)**2)
-    if name=='rewind':
-        d=2.3;n=int(d*SR);t=np.arange(n)/SR
-        x=0.35*sweep_noise(d,6000,400,lambda p:np.sin(np.pi*p)**.5)
-        f=900*np.exp(-t*1.2)+120; x+=0.18*tone(f,d,9,'saw')*np.sin(np.pi*t/d)*(0.6+0.4*np.sin(2*np.pi*14*t))
-        return lp(x,5000)
     if name=='impact':
         t=np.arange(int(.9*SR))/SR; f=110*np.exp(-t*6)+45
         x=0.9*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/0.25)+0.4*lp(noise(.9),2500)*np.exp(-t/0.08)
@@ -74,11 +78,6 @@ def S(name):
         for i,f in enumerate([1047,1319,1568,2093]):
             c=0.28*(tone(f,1.4,.5)+.3*tone(f*2,1.4,.3)); o=int(i*.08*SR); out[o:o+len(c)]+=c
         return out
-    if name=='question':
-        out=np.zeros(int(.8*SR))
-        for i,f in enumerate([660,880]):
-            c=0.35*tone(f,.5,.25); o=int(i*.14*SR); out[o:o+len(c)]+=c
-        return out
     if name=='reveal':
         t=np.arange(int(1.2*SR))/SR; x=0.3*sweep_noise(1.2,800,9000,lambda p:np.exp(-p*4)) + 0.25*(tone(784,1.2,.5)+tone(1175,1.2,.4)+tone(1568,1.2,.3))
         return x
@@ -89,9 +88,6 @@ def S(name):
         d=2.25;n=int(d*SR);t=np.arange(n)/SR;p=t/d
         x=0.35*sweep_noise(d,300,8000,lambda q:q**2)+0.18*tone(110*2**(p*2),d,99,'saw')*p**2
         return lp(x,9000)
-    if name=='heart':
-        t=np.arange(int(.35*SR))/SR; x=0.9*np.sin(2*np.pi*55*t)*np.exp(-t/0.06); d=int(.14*SR); x[d:]+=0.6*np.sin(2*np.pi*50*t[:-d])*np.exp(-t[:-d]/0.06)
-        return x
     if name=='clock':
         out=np.zeros(int(1.6*SR))
         for i in range(4):
@@ -104,36 +100,11 @@ def S(name):
         d=3.0;n=int(d*SR);t=np.arange(n)/SR
         x=0.3*bp(noise(d),400,3500)*(np.minimum(1,t/0.3))*np.exp(-np.maximum(0,t-1.5)/0.8)
         c=S('chime');return x+np.pad(c,(0,max(0,n-len(c))))[:n]*.6
-    if name=='chisel':
-        t=np.arange(int(.25*SR))/SR
-        return 0.5*(np.sin(2*np.pi*2950*t)*np.exp(-t/0.05)+.6*np.sin(2*np.pi*4420*t)*np.exp(-t/0.03))+0.5*hp(noise(.25),2500)*np.exp(-t/0.012)
-    if name=='brush': return 0.45*hp(sweep_noise(.5,1200,5000,lambda p:np.sin(np.pi*p)**1.5),900)
-    if name=='tutari':
-        d=1.6;t=np.arange(int(d*SR))/SR
-        f=np.where(t<0.35,233+78*np.clip(t/0.3,0,1),311)*(1+0.012*np.sin(2*np.pi*5.5*t)*np.clip((t-.4)/.3,0,1))
-        ph=2*np.pi*np.cumsum(f)/SR; x=sum((1/k)*np.sin(k*ph) for k in range(1,9))
-        e=np.minimum(1,t/0.06)*np.clip((d-t)/0.35,0,1)
-        return 0.35*lp(x*e,3200)
-    if name=='dhol':
-        t=np.arange(int(.4*SR))/SR
-        return 0.8*np.sin(2*np.pi*np.cumsum(70+60*np.exp(-t*30))/SR)*np.exp(-t/0.16)+0.35*bp(noise(.4),250,1800)*np.exp(-t/0.04)
-    if name=='bell':
-        t=np.arange(int(2.5*SR))/SR
-        return 0.3*sum(a*np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,a,d in [(587,1,1.4),(1180,.6,1.0),(1765,.4,.7),(2620,.25,.5),(3500,.15,.35)])
-    if name=='rumble':
-        d=2.2;t=np.arange(int(d*SR))/SR
-        return 0.9*lp(noise(d),140)*np.minimum(1,t/0.05)*np.exp(-t/0.9)+0.3*np.sin(2*np.pi*38*t)*np.exp(-t/0.7)
     if name=='sparkle':
         out=np.zeros(int(1.0*SR))
         for i,f in enumerate([3136,3951,4699,3520,5274,4186]):
             tt=np.arange(int(.35*SR))/SR; j=int(i*.07*SR); out[j:j+len(tt)]+=0.18*np.sin(2*np.pi*f*tt)*np.exp(-tt/0.12)
         return out
-    if name=='wind':
-        d=2.2;return 0.5*lp(sweep_noise(d,300,1200,lambda p:np.sin(np.pi*p)**1.5),1500)
-    if name=='rain':
-        d=3.0;n=int(d*SR);x=hp(noise(d),2500)*0.25;env_=np.minimum(1,np.arange(n)/SR/0.5)*np.minimum(1,(d-np.arange(n)/SR)/0.8);return x*env_
-    if name=='thunder':
-        t=np.arange(int(2.2*SR))/SR;x=0.9*lp(noise(2.2),400)*np.exp(-t/0.6)*(0.6+0.4*np.sin(2*np.pi*3*t))+0.5*hp(noise(2.2),1500)*np.exp(-t/0.05);return x
     return np.zeros(100)
 import os; END=float(os.environ.get("END","93.8")); N=int(END*SR)
 fx=np.zeros(N)
