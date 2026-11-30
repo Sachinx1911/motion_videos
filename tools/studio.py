@@ -199,14 +199,16 @@ def image_prompts(d):
 QC_CACHE = {}
 
 
-def qc_checks(d):
+def qc_checks(d, probe=True):
     """automatic quality gate for the final video: every item must be green before publishing"""
     v = final_video(d); out = []; sp = os.path.join(d, 'script.md'); txt = open(sp, encoding='utf-8').read() if os.path.exists(sp) else ''
     cap = caption(d); tags = re.findall(r'#\S+', cap); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg'))
     opn = [n for n in notes_load(d) if n.get('status') != 'fixed']; sc = os.path.join(d, 'site', 'scenes.js')
     out.append({'name': 'Fact-check table', 'ok': bool(re.search(r'fact-?check', txt, re.I)), 'info': 'script.md मध्ये' if txt else 'script.md नाही'})
     out.append({'name': 'ElevenLabs block', 'ok': '## ElevenLabs' in txt, 'info': ''})
-    if v:
+    if v and not probe and QC_CACHE.get(d, (None,))[0] != (os.path.join(d, 'out', v), os.path.getmtime(os.path.join(d, 'out', v))):
+        out.append({'name': 'Final video', 'ok': True, 'info': v})  # board view: skip the slow ffmpeg probe
+    elif v:
         f = os.path.join(d, 'out', v); key = (f, os.path.getmtime(f))
         if QC_CACHE.get(d, (None,))[0] != key:
             dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
@@ -227,7 +229,7 @@ def qc_checks(d):
     return out
 
 
-def pipeline(d):
+def pipeline(d, probe=True):
     reel = os.path.basename(d); pj = pj_load(d); ex = lambda *a: os.path.exists(os.path.join(d, *a)); nm = reel.replace('reel_', '')
     sc = os.path.join(d, 'site', 'scenes.js'); code = open(sc, encoding='utf-8').read() if os.path.exists(sc) else ''
     theme = (json.load(open(os.path.join(d, 'theme.json')))['theme'] if ex('theme.json') else None)
@@ -235,7 +237,7 @@ def pipeline(d):
     dur = WAVE[d][2] if d in WAVE and len(WAVE[d]) > 2 else None
     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); job = JOBS.get(reel)
     built = bool(code) and 'Claude writes the scenes here' not in code
-    qc = qc_checks(d) if built else [{'name': 'Final video', 'ok': False, 'info': 'अजून नाही'}]
+    qc = qc_checks(d, probe) if built else [{'name': 'Final video', 'ok': False, 'info': 'अजून नाही'}]
     fresh = bool(v) and os.path.getmtime(os.path.join(d, 'out', v)) >= os.path.getmtime(sc) - 2
     need = [x for x in (pr or []) if not x['have']]
     st = [
@@ -433,6 +435,27 @@ def render(reel, end, cl, only):
         st.update(state='error', msg=str(e)[-500:])
 
 
+
+PHASE = {'topic': 'idea', 'script': 'idea', 'voice': 'make', 'look': 'make', 'images': 'make', 'scenes': 'build', 'render': 'finish', 'delivery': 'finish', 'qc': 'finish', 'publish': 'ready'}
+
+
+def board():
+    """every Studio reel with its current stage: the Home board and the 'तुमच्याकडून हवं' focus list"""
+    out = []
+    for r in reels():
+        d = rdir(r['name'])
+        try: pp = pipeline(d, probe=False)
+        except Exception as e: out.append(dict(r, stage=None, phase='idea', err=str(e)[:120])); continue
+        st = pp['stages']; now = next((x for x in st if x['state'] == 'now'), None); pj = pj_load(d)
+        opn = len([n for n in notes_load(d) if n.get('status') != 'fixed'])
+        test = r['name'] in ('reel_new_reel', 'reel_studio_test') or r['name'].startswith('reel_theme_')  # Studio's own template / test reels
+        out.append(dict(r, test=test, topic=pp.get('topic'), done=sum(x['state'] == 'done' for x in st), total=len(st), notes=opn, posted=pj.get('posted'),
+                        stage=now and {'id': now['id'], 'name': now['name'], 'who': now['who'], 'info': now['info']},
+                        phase='posted' if (pj.get('posted') or not now) else PHASE.get(now['id'], 'build'),
+                        you=bool(now) and not pj.get('posted') and (now['who'].startswith('तुम्ही') or now['id'] == 'qc')))
+    return out
+
+
 def gallery():
     """every reel that has a final video (newest first)"""
     out = []
@@ -528,6 +551,7 @@ class H(BaseHTTPRequestHandler):
             if p == '/api/reels': return self.send(200, reels())
             if p == '/api/topics': return self.send(200, topics_load())
             if p == '/api/gallery': return self.send(200, gallery())
+            if p == '/api/board': return self.send(200, board())
             if p == '/api/sfx': return self.send(200, sfx_list())
             if seg[0] == 'sfx':
                 w = sfx_wav(seg[1].replace('.wav', ''))
