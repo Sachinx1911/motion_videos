@@ -44,6 +44,7 @@ def title(name):
 def reels():
     out = []
     for d in sorted(glob.glob(os.path.join(ROOT, 'reel_*'))):
+        if os.path.basename(d).startswith('reel_theme_'): continue  # look templates (Gold, Documentary), not reels
         if not os.path.isfile(os.path.join(d, 'site', 'index.html')) or not os.path.isfile(os.path.join(d, 'site', 'scenes.js')): continue
         n = os.path.basename(d); v = final_video(d); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); m = os.path.getmtime(os.path.join(d, 'site', 'scenes.js'))
         out.append({'name': n, 'title': title(n), 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
