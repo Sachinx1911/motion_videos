@@ -10,7 +10,7 @@ const DA=o=>{o=Object.assign({enter:'fade',exit:'fade',din:.22,dout:.1,float:0,s
 // full-screen paper. Changing paper = the "cut" between ideas.
 function PAPER(t0,t1,col){t0-=.12;t1-=.12; // paper turns 0.12 s before the spoken cue, together with the first item of the new idea
   DOCBG.push({t0,col});DOCBG.sort((a,b)=>a.t0-b.t0);const lite={[DOC.ivory]:'#F4F2E9',[DOC.tan]:'#D8C19B',[DOC.blue]:'#DCE2F3',[DOC.navy]:'#101B30'}[col]||col;
-  return DA({t0,t1,x:540,y:960,w:1080,z:1,din:.1,dout:.1,html:`<div style="width:1080px;height:1920px;background:radial-gradient(ellipse 75% 55% at 50% 38%,${lite},${col} 90%)"></div>`})}
+  return DA({t0,t1,x:540,y:960,w:1080,z:1,din:.1,dout:.1,html:`<div style="width:1180px;height:2020px;margin:-50px 0 0 -50px;background:radial-gradient(ellipse 75% 55% at 50% 38%,${lite},${col} 90%)"></div>`})}
 // small spaced label with an underline that draws from the left
 function LABEL(t0,t1,y,txt,o={}){const col=o.col||docInk(t0),fs=o.fs||46;return DA(Object.assign({t0,t1,x:o.x||540,y,w:1000,cls:'chipw noshadow',z:30,
   html:`<div style="display:inline-block;font:600 ${fs}px/1.2 P;letter-spacing:${dev(txt)?'.03em':'.16em'};text-transform:uppercase;color:${col};padding-bottom:10px;position:relative">${txt}<i class="ul" style="position:absolute;left:0;right:0;bottom:0;height:4px;background:${o.ul||col};transform:scaleX(0);transform-origin:0 50%"></i></div>`,

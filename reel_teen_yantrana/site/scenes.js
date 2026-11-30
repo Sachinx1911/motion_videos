@@ -32,7 +32,13 @@ DA({t0:0,t1:S[18],x:840,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<di
 // ============ 0 · HOOK (navy): booking -> money -> key. Who is behind the key? ============
 PAPER(-.2,S[1],DOC.navy);
 DA({t0:0,t1:S[1],x:540,y:480,w:1000,cls:'chipw noshadow',z:30,din:.01,html:`<div style="font:800 88px/1.15 P;color:#fff">किल्लीमागे <span style="color:${DOC.gold}">कोण?</span></div>`});punch(.05,.05);
-[[.58,'doc','बुकिंग',270],[1.70,'coins','पूर्ण पैसे',540],[3.54,'key','किल्ली',790]].forEach(([c,ic,tx,x])=>{ICON(L(c),S[1],x,760,180,ic,{dur:.4});sfx(L(c),'pop',.4);SUB(L(c)+.2,S[1],900,tx,{x,w:300,fs:34,col:'#cfd6e6'})});
+[[.58,'doc','बुकिंग',270],[3.54,'key','किल्ली',790]].forEach(([c,ic,tx,x])=>{ICON(L(c),S[1],x,760,180,ic,{dur:.4});sfx(L(c),'pop',.4);SUB(L(c)+.2,S[1],900,tx,{x,w:300,fs:34,col:'#cfd6e6'})});
+// cash bundles drop one on top of another on "पूर्ण पैसे भरता"
+{const NB=5,TB=L(1.26),G=.16,BH=34;
+DA({t0:TB,t1:S[1],x:540,y:760,w:220,z:26,din:.01,html:`<div style="position:relative;height:200px">${Array.from({length:NB},(_,i)=>`<div class="bn" style="position:absolute;left:${[14,4,20,8,16][i]}px;bottom:${i*BH}px;width:186px;height:${BH-4}px;border:3px solid #F3F0E6;border-radius:5px;background:#5C8A63;opacity:0;box-sizing:border-box"><i style="position:absolute;left:78px;top:-3px;bottom:-3px;width:26px;background:${DOC.gold};border:2px solid #F3F0E6;box-sizing:border-box"></i></div>`).join('')}</div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.bn').forEach((b,i)=>{const p=clamp((lt-i*G)/.28);b.style.opacity=p>0?1:0;b.style.transform=`translateY(${-(1-E.bounce(p))*320}px) rotate(${(1-p)*(i%2?8:-8)}deg)`})}});
+for(let i=0;i<NB;i++)sfx(TB+i*G+.2,'thud',.25);
+SUB(L(1.70)+.4,S[1],900,'पूर्ण पैसे',{x:540,w:300,fs:34,col:'#cfd6e6'});}
 punch(L(3.94),.04);
 
 // ============ 1 · just builder <-> you? (ivory) ============
@@ -55,7 +61,7 @@ CHAINS(L(13.68),S[3],1230,560);sfx(L(13.68),'ticks',.4);
 // ============ 3 · promise: one flat's journey in 4 steps (tan) ============
 PAPER(S[3],S[4],DOC.tan);
 LABEL(L(15.08),S[4],500,'एका फ्लॅटचा प्रवास');
-{const ST=['जमीन','आराखडा · CC','महारेरा','OC'],T0=L(15.6);
+{const ST=['Land','CC','RERA','OC'],T0=L(15.6);
 DA({t0:T0,t1:S[4],x:540,y:820,w:760,z:26,enter:'fade',din:.15,html:`<div style="position:relative;height:200px"><i class="ln" style="position:absolute;left:40px;right:40px;top:40px;height:5px;background:${DOC.ink};transform:scaleX(0);transform-origin:0 50%"></i>${ST.map((s,i)=>`<div class="st" style="position:absolute;left:${i*226.7}px;top:0;width:80px;text-align:center;opacity:0"><div style="width:80px;height:80px;border-radius:50%;background:${DOC.ink};color:${DOC.tan};font:800 40px/80px P">${i+1}</div><div style="position:absolute;left:-60px;right:-60px;top:100px;font:700 32px/1.25 P;color:${DOC.ink}">${s}</div></div>`).join('')}</div>`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.ln').style.transform=`scaleX(${E.inout(clamp((lt-.1)/1.2))})`;oo.el.querySelectorAll('.st').forEach((e,i)=>{const p=clamp((t-L(16.36)-i*.35)/.25);e.style.opacity=p;e.style.transform=`scale(${E.back(p)})`})}});
 [0,1,2,3].forEach(i=>sfx(L(16.36)+i*.35,'pop',.35));}
@@ -64,12 +70,16 @@ SUB(L(17.22),S[4],1120,'ही चेन समजून घेऊया',{fs:44
 // ============ 4 · step 1: the land (ivory) ============
 PAPER(S[4],S[5],DOC.ivory);
 LABEL(L(19.22),S[5],460,'1 · जमीन');
-SKETCH(L(19.22),S[5],540,760,640,640,440,[
-  {d:'M0 40 H640 M0 110 H640',w:4},{d:'M90 110 V440 M160 110 V440',w:4},
-  {d:'M230 170 H420 V330 H230 Z',w:4,f:'#E4DFCF'},{d:'M480 170 H620 V300 H480 Z',w:4,f:'#E4DFCF'},
-  {d:'M230 360 H600 V430 H230 Z',w:4,f:'#E4DFCF'},
-  {d:'M250 190 H400 V310 H250 Z',c:DOC.red,w:7,f:'rgba(200,50,60,.10)',dash:'.04 .025',t:L(19.22)+.9,dur:.6}],{gap:.12});
-sfx(L(19.22)+.9,'ticks',.4);
+// front view: road at the bottom, buildings on both sides, the empty plot between them (red dashed)
+SKETCH(L(19.22),S[5],540,790,640,700,460,[
+  {d:'M0 360 H700 V440 H0 Z',w:4,f:'#D8D3C4'},{d:'M20 400 H680',w:5,dash:'.03 .025'},
+  {d:'M20 360 V100 H190 V360',w:4,f:'#F5F1E4'},{d:'M50 130 H80 V160 H50 Z M130 130 H160 V160 H130 Z M50 200 H80 V230 H50 Z M130 200 H160 V230 H130 Z M50 270 H80 V300 H50 Z M130 270 H160 V300 H130 Z',w:3,f:'#D9DEEA'},
+  {d:'M520 360 V170 H680 V360',w:4,f:'#F5F1E4'},{d:'M550 200 H580 V230 H550 Z M620 200 H650 V230 H620 Z M550 270 H580 V300 H550 Z M620 270 H650 V300 H620 Z',w:3,f:'#D9DEEA'},
+  {d:'M215 360 L495 360 L470 296 L240 296 Z',c:DOC.red,w:7,f:'rgba(200,50,60,.12)',dash:'.035 .022',t:L(19.22)+1.0,dur:.6},
+  {d:'M355 296 V236 M318 236 H392 V204 H318 Z',w:4,f:'#FFFFFF',t:L(19.22)+1.4,dur:.4}],{gap:.12});
+DA({t0:L(19.22)+1.6,t1:S[5],x:544,y:781,w:120,z:27,cls:'chipw noshadow',enter:'fade',din:.2,html:`<div style="font:800 20px/1 P;color:${DOC.ink};letter-spacing:.12em">PLOT</div>`});
+SUB(L(19.22)+.6,S[5],1030,'रस्ता',{x:200,w:200,fs:28,col:'#8C867A'});
+sfx(L(19.22)+1.0,'ticks',.4);
 TAG(L(20.92),S[5],370,1110,'मालकी कोणाची?',{col:DOC.bl,fs:44,rot:-4});sfx(L(20.92),'pop',.4);
 TAG(L(22.32),S[5],640,1260,'कोणतं बांधकाम?',{col:DOC.bl,fs:44,rot:5});sfx(L(22.32),'pop',.4);
 SUB(L(24.10),S[5],1420,'हे आधी ठरतं',{fs:40});
@@ -100,31 +110,35 @@ LABEL(L(37.74),S[8],1320,'बांधकाम सुरू करण्या�
 PAPER(S[8],S[9],DOC.navy);
 LABEL(L(38.98),S[9],460,'3 · विक्रीआधी',{col:'#fff',ul:DOC.gold});
 ICON(L(39.44),L(42.10),540,800,260,'house',{dur:.4});TAG(L(39.84),L(42.10),770,620,'विक्री',{col:DOC.red,fs:44});
-WORD(L(42.10),S[9],800,'महारेरा',{fs:160,col:DOC.gold,enter:'zoom',din:.28});sfx(L(42.10),'impact',.5);punch(L(42.10),.06);
+WORD(L(42.10),S[9],800,'MahaRERA',{fs:150,col:DOC.gold,enter:'zoom',din:.28});sfx(L(42.10),'impact',.5);punch(L(42.10),.06);
 LINEW(L(44.34),S[9],1010,'प्रोजेक्टची RERA नोंदणी आवश्यक',{col:'#fff',fs:44});
 CHIP(L(44.34)+.4,S[9],'RERA कायदा 2016, कलम 3',1180);
 
 // ============ 9 · you can check on the website (ivory) ============
 PAPER(S[9],S[10],DOC.ivory);
 LABEL(L(46.04),S[10],440,'तुम्ही तपासू शकता');
-{const RW=[['नोंदणी क्रमांक',48.54],['बिल्डरची माहिती',49.78],['पूर्ण होण्याची तारीख',51.44]];
-DA({t0:L(46.36),t1:S[10],x:540,y:880,w:520,z:26,enter:'rise',din:.4,sfx:'pop',sfxv:.4,html:`<div style="border:6px solid ${DOC.ink};border-radius:44px;background:#fff;padding:30px 30px 60px;height:640px;box-sizing:border-box">
-   <div style="width:90px;height:8px;border-radius:4px;background:${DOC.ink};margin:0 auto 26px"></div>
-   <div style="font:800 34px/1.2 P;color:${DOC.ink}">महारेरा</div><div style="font:600 24px/1.3 P;color:#8C867A;margin-bottom:26px">प्रोजेक्ट शोध</div>
-   <div style="height:54px;border:3px solid #cfcbbf;border-radius:10px;margin-bottom:30px;text-align:left;font:600 24px/48px P;color:#8C867A;padding-left:16px">🔍 प्रोजेक्टचं नाव</div>
-   ${RW.map(r=>`<div class="rw" style="display:flex;align-items:center;gap:16px;margin-bottom:24px;opacity:0"><svg viewBox="0 0 40 40" width="46" height="46" style="flex:none"><circle cx="20" cy="20" r="17" fill="${DOC.bl}"/><path class="ck" d="M11 21 L17 27 L29 14" pathLength="1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div style="font:700 32px/1.2 P;color:${DOC.ink};text-align:left;white-space:nowrap">${r[0]}</div></div>`).join('')}</div>`,
-  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.rw').forEach((e,i)=>{const u=t-L(RW[i][1]);e.style.opacity=clamp(u/.2);e.style.transform=`translateX(${(1-E.out(clamp(u/.3)))*-40}px)`;e.querySelector('.ck').style.strokeDashoffset=1-E.out(clamp((u-.1)/.3))})}});
-RW.forEach(r=>sfx(L(r[1]),'pop',.4));}
-CHIP(L(47.16),S[10],'maharera.maharashtra.gov.in',1360);
+{const RW=[['Registration No.','P5XXXXXXXXXX',48.54],['Promoter Details','✓',49.78],['Completion Date','✓',51.44]];
+DA({t0:L(46.36),t1:S[10],x:540,y:900,w:700,z:26,enter:'rise',din:.4,sfx:'pop',sfxv:.4,html:`<div style="border:5px solid ${DOC.ink};border-radius:18px;background:#fff;overflow:hidden;text-align:left;box-shadow:10px 12px 0 rgba(0,0,0,.08)">
+   <div style="display:flex;align-items:center;gap:10px;background:#E9E6DC;padding:12px 18px;border-bottom:3px solid ${DOC.ink}"><i style="width:16px;height:16px;border-radius:50%;background:#C8323C"></i><i style="width:16px;height:16px;border-radius:50%;background:#E6CF8F"></i><i style="width:16px;height:16px;border-radius:50%;background:#1F9D61"></i><div style="flex:1;margin-left:10px;background:#fff;border-radius:8px;font:600 22px/36px P;color:#6b6f76;padding-left:14px">🔒 maharera.maharashtra.gov.in</div></div>
+   <div style="display:flex;align-items:center;gap:16px;background:#1B2A5C;padding:18px 24px"><div class="lg" style="width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid ${DOC.gold};font:800 18px/58px P;color:#1B2A5C;text-align:center">RERA</div><div><div style="font:800 40px/1 P;color:#fff">MahaRERA</div><div style="font:500 20px/1.4 P;color:#cfd6e6">Maharashtra Real Estate Regulatory Authority</div></div></div>
+   <div style="padding:24px 26px 14px"><div style="font:700 26px/1 P;color:${DOC.ink};margin-bottom:14px">Search Registered Project</div>
+    <div style="display:flex;gap:12px;margin-bottom:24px"><div class="q" style="flex:1;height:58px;border:3px solid #cfcbbf;border-radius:10px;font:600 26px/52px P;color:${DOC.ink};padding-left:16px;white-space:nowrap;overflow:hidden"></div><div style="width:120px;height:58px;border-radius:10px;background:#1B2A5C;color:#fff;font:700 24px/58px P;text-align:center">Search</div></div>
+    ${RW.map(r=>`<div class="rw" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:2px solid #ece8e2;opacity:0"><svg viewBox="0 0 40 40" width="42" height="42" style="flex:none"><circle cx="20" cy="20" r="17" fill="${DOC.bl}"/><path class="ck" d="M11 21 L17 27 L29 14" pathLength="1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div style="flex:1;font:700 30px/1.2 P;color:${DOC.ink};white-space:nowrap">${r[0]}</div><div style="font:700 24px/1 P;color:#8C867A;white-space:nowrap">${r[1]}</div></div>`).join('')}</div></div>`,
+  draw:(t,lt,oo)=>{const nm='Project Name...',n=Math.round(nm.length*clamp((t-L(47.80))/.5));oo.el.querySelector('.q').textContent=nm.slice(0,n);oo.el.querySelectorAll('.rw').forEach((e,i)=>{const u=t-L(RW[i][2]);e.style.opacity=clamp(u/.2);e.style.transform=`translateX(${(1-E.out(clamp(u/.3)))*-40}px)`;e.querySelector('.ck').style.strokeDashoffset=1-E.out(clamp((u-.1)/.3))})}});
+RW.forEach(r=>sfx(L(r[2]),'pop',.4));sfx(L(47.80),'ticks',.35);}
+CHIP(L(47.16),S[10],'उदाहरण · वेबसाइट: maharera.maharashtra.gov.in',1330);
 
 // ============ 10 · step 4: building done -> OC -> then possession (tan) ============
 PAPER(S[10],S[11],DOC.tan);
 LABEL(L(52.70),S[11],440,'4 · इमारत पूर्ण');
-ICON(L(52.70),L(55.50),540,800,300,'building',{dur:.45});
+ICON(L(52.70),L(55.50),540,900,640,'building',{dur:.5});
 SUB(L(55.50),S[11],560,'Occupancy Certificate',{fs:34});
 BIGNUM(L(57.32),S[11],800,'OC',{col:DOC.red,fs:260});sfx(L(57.32),'thud',.5);punch(L(57.32),.06);
-ICON(L(59.20),S[11],540,1110,190,'key',{dur:.4});sfx(L(59.20),'pop',.4);
-LABEL(L(59.62),S[11],1300,'त्यानंतरच ताबा',{fs:48,col:DOC.red,ul:DOC.red});
+// door draws, the key slides into the lock and turns, door swings open a little
+SKETCH(L(58.80),S[11],420,1170,240,200,260,[{d:'M20 250 V20 H180 V250',w:5,f:'#F5F1E4'},{d:'M138 140 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0',w:4,f:'#2B1E16'}],{z:24,
+  fn:(t)=>({ry:-28*E.inout(clamp((t-L(60.02))/.5))})});
+ICON(L(59.20),S[11],720,1175,170,'key',{dur:.35,fn:(t)=>{const p=E.inout(clamp((t-L(59.62))/.4)),q=E.inout(clamp((t-L(59.62)-.45)/.3));return {dx:-p*190,r:180+q*-90}}});sfx(L(59.62),'swoosh',.4);sfx(L(59.62)+.5,'click',.6);
+LABEL(L(59.62),S[11],1410,'त्यानंतरच ताबा',{fs:48,col:DOC.red,ul:DOC.red});
 
 // ============ 11 · pattern interrupt: done? (navy) ============
 PAPER(S[11],S[12],DOC.navy);
@@ -132,20 +146,24 @@ PAPER(S[11],S[12],DOC.navy);
   if(ic)ICON(L(c),S[12],x,720,170,ic,{dur:.35});else DA({t0:L(c),t1:S[12],x,y:720,w:170,z:26,enter:'pop',din:.3,html:`<div style="width:170px;height:170px;border-radius:50%;border:4px solid #F3F0E6;font:800 64px/162px P;color:#F3F0E6;text-align:center">OC</div>`});
   SKETCH(L(c)+.25,S[12],x,880,70,40,40,[{d:'M6 21 L16 31 L34 9',c:'#1F9D61',w:6,dur:.25}],{din:.01});sfx(L(c),'pop',.4)});
 DA({t0:L(64.32),t1:S[12],x:540,y:1120,w:1000,cls:'chipw noshadow',z:30,enter:'zoom',din:.25,sfx:'thud',sfxv:.45,html:`<div style="font:800 110px/1.1 P;color:#fff">बस, संपलं?</div>`});punch(L(64.32),.05);
-STRIKE(L(65.32),S[12],540,1130,600);sfx(L(65.32),'swoosh',.5);
+DA({t0:L(65.32),t1:S[12],x:540,y:1330,w:900,cls:'chipw noshadow',z:32,enter:'up',din:.3,sfx:'thud',sfxv:.45,html:`<span style="display:inline-block;background:${DOC.red};color:#fff;font:800 50px/1 P;padding:22px 34px 16px;border-radius:12px">नाही, अजून संपलं नाही<b class="dt"></b></span>`,
+  draw:(t,lt)=>{}});
+DA({t0:L(65.88),t1:S[12],x:540,y:1460,w:900,cls:'chipw noshadow',z:30,enter:'fade',din:.25,html:`<div style="font:600 36px/1 P;color:#cfd6e6">पडद्यामागे काम चालूच<span class="d"></span></div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelector('.d').textContent='.'.repeat(1+Math.floor(lt*3)%3)}});
 
 // ============ 12 · the chain works behind your key (ivory) ============
-PAPER(S[12],S[13],DOC.ivory);
+PAPER(S[12],S[13],DOC.tan);
 CHAINS(L(66.86),S[13],700,700);sfx(L(66.86),'ticks',.4);
-ICON(L(67.58),S[13],540,1010,190,'key',{dur:.4});sfx(L(67.58),'pop',.4);
+ICON(L(67.58),S[13],540,1010,190,'key',{dur:.4,fn:(t,lt)=>({r:-14*Math.sin(lt*3.2),dy:-8*Math.sin(lt*2.4),s:1+.05*Math.sin(lt*4)})});sfx(L(67.58),'pop',.4);
+SKETCH(L(67.58)+.3,S[13],540,860,520,520,90,[{d:'M60 80 L150 10 M260 80 V4 M460 80 L370 10',w:5,dash:'.05 .04',dur:.4}],{z:22});
 LABEL(L(68.48),S[13],1240,'सतत काम करते');
 
 // ============ 13 · recap 1: CIDCO / planning authority (tan) ============
-PAPER(S[13],S[14],DOC.tan);
+PAPER(S[13],S[14],DOC.ivory);
 CHAINS(L(69.82),S[14],470,480,{0:L(69.82)+.1},{drawn:true});sfx(L(69.82),'pop',.45);
 WORD(L(70.20),S[14],690,'सिडको',{fs:140});
 SUB(L(71.20),S[14],840,'किंवा नियोजन प्राधिकरण',{fs:42});
-LINEW(L(72.40),S[14],1000,'जमिनीचा विकास + परवानग्या',{fs:48,col:DOC.bl});
+LINEW(L(72.40),S[14],1000,'जमिनीचा विकास + परवानग्या',{fs:48,col:DOC.red});
 DA({t0:L(74.36),t1:S[14],x:540,y:1230,w:740,z:30,cls:'chipw noshadow',enter:'up',din:.3,sfx:'pop',sfxv:.35,html:`<div style="border:4px solid ${DOC.ink};border-radius:14px;padding:22px 26px 18px;font:700 36px/1.35 P;color:${DOC.ink}">नवी मुंबईत काही भागांत<br>परवानगी सिडकोच देतं</div>`});
 
 // ============ 14 · recap 2: municipal corporation (pale blue) ============
@@ -153,12 +171,16 @@ PAPER(S[14],S[15],DOC.blue);
 CHAINS(L(77.28),S[15],470,480,{0:0,1:L(77.28)+.1},{drawn:true,ink:'#2B2E6B'});sfx(L(77.28),'pop',.45);
 WORD(L(77.96),S[15],700,'महानगरपालिका',{fs:116,col:'#2B2E6B'});
 SUB(L(79.56),S[15],860,'आपल्या हद्दीत',{fs:44,col:'#2B2E6B'});
-LINEW(L(79.96),S[15],1010,'बांधकाम + वापराची परवानगी',{fs:48,col:DOC.bl});
+LINEW(L(79.96),S[15],980,'बांधकाम + वापराची परवानगी',{fs:46,col:DOC.bl});
+SKETCH(L(79.56),S[15],540,1250,640,640,300,[{d:'M40 60 C120 10 300 30 380 20 C500 8 610 60 600 150 C592 250 470 290 330 280 C190 272 40 270 30 170 C24 120 20 80 40 60 Z',c:'#2B2E6B',w:5,dash:'.025 .018',dur:.7},
+  {d:'M120 230 V130 H190 V230 M140 150 H170 M140 180 H170',c:'#2B2E6B',w:4,f:'#EEF1FA',t:L(79.96)},{d:'M250 230 V100 H330 V230 M270 120 H310 M270 150 H310 M270 180 H310',c:'#2B2E6B',w:4,f:'#EEF1FA',t:L(79.96)+.15},{d:'M100 232 H360',c:'#2B2E6B',w:4,t:L(79.96)+.25}],{z:24,ink:'#2B2E6B'});
+SUB(L(79.56)+.3,S[15],1075,'हद्द',{x:250,w:200,fs:28,col:'#2B2E6B'});
+[['बांधकाम ✓',79.96,1210],['वापर ✓',80.86,1300]].forEach(([tx,c,y])=>{DA({t0:L(c),t1:S[15],x:690,y,w:260,z:30,cls:'chipw noshadow',enter:'stamp',din:.2,sfx:'stamp',sfxv:.35,html:`<span style="display:inline-block;font:800 34px/1 P;color:#1F7A4D;border:4px solid #1F7A4D;border-radius:10px;padding:12px 16px 8px;background:rgba(255,255,255,.8);transform:rotate(-4deg)">${tx}</span>`})});
 
 // ============ 15 · recap 3: MahaRERA (navy) ============
 PAPER(S[15],S[16],DOC.navy);
 CHAINS(L(82.28),S[16],470,480,{0:0,1:0,2:L(82.28)+.1},{drawn:true});sfx(L(82.28),'pop',.45);
-WORD(L(82.72),S[16],700,'महारेरा',{fs:140,col:DOC.gold});
+WORD(L(82.72),S[16],700,'MahaRERA',{fs:136,col:DOC.gold});
 LINEW(L(83.60),S[16],900,'ग्राहकांचे अधिकार',{fs:52,col:'#fff'});
 LINEW(L(85.24),S[16],1010,'बिल्डरच्या जबाबदाऱ्या',{fs:52,col:'#fff'});
 
