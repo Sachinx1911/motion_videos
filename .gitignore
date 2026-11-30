@@ -33,3 +33,6 @@ research/reference_styles/videos/
 */x/
 */vo_t.wav
 reel_studio_test/
+
+# one folder with every final video + thumbnail (tools/all_videos.py; hard links / restored from git)
+All videos & thumbnails/

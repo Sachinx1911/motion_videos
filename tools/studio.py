@@ -377,6 +377,8 @@ def render(reel, end, cl, only):
         m = re.findall(r'I:\s+(-?[\d.]+) LUFS', r)
         st.update(state='done', step='done', file=name, size=round(os.path.getsize(os.path.join(out, name)) / 1e6, 1), lufs=float(m[-1]) if m else None,
                   took=round(time.time() - st['t0']), rendered=len(todo))
+        try: run([PY, os.path.join(TOOLS, 'all_videos.py'), reel], ROOT)  # copy into "All videos & thumbnails"
+        except Exception: pass
     except Exception as e:
         st.update(state='error', msg=str(e)[-500:])
 
