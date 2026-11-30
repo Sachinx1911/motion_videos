@@ -1,13 +1,13 @@
 <!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script><title>SRS Reel Studio</title><style>
-/* ===== SRS Reel Studio v2 — tokens (dark default, Agentic OS operator palette) ===== */
-:root{--bg:#0E0E11;--panel:#18181C;--inset:#121215;--raise:#1F1E24;--line:#2A282F;--line2:#34313A;--tx:#F0EDF5;--mu:#96919F;--fa:#6F6A78;--ac:#C8AFE9;--acs:#2B2535;--pe:#DCC8F3;--ok:#A2D1BF;--oks:#1B2D28;--warn:#E2CB98;--warns:#2F2A20;--bad:#E4AAB3;--bads:#352225;--ink:#17141C;
- --fg-rgb:255,255,255;--ac-rgb:200,175,233;--ok-rgb:162,209,191;--tx-rgb:240,237,245;--bg-rgb:14,14,17;--sh:0 1px 0 rgba(255,255,255,.03) inset;--pop:0 0 0 1px var(--line2),0 24px 60px rgba(0,0,0,.55);
- --c-clip:#C8AFE9;--c-fx1:#AABFE4;--c-fx2:#E2CB98;--c-fx3:#E5AE9A;--c-vo:#A2D1BF;
+/* ===== SRS Reel Studio v2 — tokens. Agentic OS brand: warm orange accent on cool blue-grey neutrals (OKLCH values from its styles.css) ===== */
+:root{--bg:#0A0D12;--panel:#11151B;--inset:#0D1116;--raise:#181C22;--line:#23272C;--line2:#2F3339;--tx:#F0F2F4;--mu:#A7B0BC;--fa:#7E8792;--ac:#EC854D;--acs:#3A2117;--pe:#FFA659;--ok:#9AD2BE;--oks:#172B24;--warn:#E6C686;--warns:#302817;--bad:#DF9CA5;--bads:#351F22;--ink:#170C09;
+ --fg-rgb:255,255,255;--ac-rgb:236,133,77;--ok-rgb:154,210,190;--tx-rgb:240,242,244;--bg-rgb:10,13,18;--sh:0 1px 0 rgba(255,255,255,.03) inset;--pop:0 0 0 1px var(--line2),0 24px 60px rgba(0,0,0,.55);
+ --c-clip:#EC854D;--c-fx1:#96BBE3;--c-fx2:#E6C686;--c-fx3:#DF9CA5;--c-vo:#9AD2BE;
  --fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,monospace;
  --r-lg:18px;--r-md:12px;--r-sm:9px;--e-out:cubic-bezier(.22,.8,.3,1);--e-pop:cubic-bezier(.3,.8,.3,1);color-scheme:dark}
-html.light{--bg:#F6F5F8;--panel:#FFFFFF;--inset:#F4F2F6;--raise:#FFFFFF;--line:#E3DFE9;--line2:#D6D0DE;--tx:#28232F;--mu:#787080;--fa:#9C95A5;--ac:#8462AB;--acs:#EEE7F5;--pe:#6D4F93;--ok:#408374;--oks:#E4F1EC;--warn:#927845;--warns:#F8F4ED;--bad:#924551;--bads:#F8EDEE;--ink:#F6F5F8;
- --fg-rgb:40,35,47;--ac-rgb:132,98,171;--ok-rgb:64,131,116;--tx-rgb:40,35,47;--bg-rgb:246,245,248;--sh:0 8px 28px rgba(56,43,72,.06);--pop:0 0 0 1px var(--line),0 20px 44px rgba(56,43,72,.16);
- --c-clip:#8462AB;--c-fx1:#456192;--c-fx2:#927845;--c-fx3:#925945;--c-vo:#408374;color-scheme:light}
+html.light{--bg:#F5F7F9;--panel:#FFFFFF;--inset:#F0F3F6;--raise:#FFFFFF;--line:#DDE0E4;--line2:#C9CCD0;--tx:#0F141D;--mu:#5B6675;--fa:#88909C;--ac:#BF5425;--acs:#FFECDE;--pe:#A83903;--ok:#307862;--oks:#E1F6ED;--warn:#99732B;--warns:#FDF2DD;--bad:#A94657;--bads:#FFEAEC;--ink:#FEFDFC;
+ --fg-rgb:15,20,29;--ac-rgb:191,84,37;--ok-rgb:48,120,98;--tx-rgb:15,20,29;--bg-rgb:245,247,249;--sh:0 1px 3px rgba(15,20,29,.06),0 8px 24px -12px rgba(15,20,29,.10);--pop:0 0 0 1px var(--line),0 20px 44px rgba(15,20,29,.16);
+ --c-clip:#BF5425;--c-fx1:#3F6AA1;--c-fx2:#99732B;--c-fx3:#A94657;--c-vo:#307862;color-scheme:light}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;display:grid;grid-template-columns:232px minmax(0,1fr);background:var(--bg);color:var(--tx);font:13px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden;font-feature-settings:"cv11","ss01"}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}::selection{background:var(--acs)}
@@ -522,7 +522,7 @@ async function pollRender(first){if(first)pollId++;const my=pollId,r0=reel;const
 // a render started from outside (Claude) is picked up too
 setInterval(()=>{if(reel&&!rendering)pollRender(true)},3000);
 // ---------- done animation ----------
-function celebrate(msg,then){const c=$('#cele'),cv=$('#cfx'),x=cv.getContext('2d');$('#celep').textContent=msg;c.style.display='flex';const W=cv.width=innerWidth,H=cv.height=innerHeight;const cols=['#C8AFE9','#DCC8F3','#E2CB98','#F0EDF5','#A2D1BF','#AABFE4','#E5AE9A'];
+function celebrate(msg,then){const c=$('#cele'),cv=$('#cfx'),x=cv.getContext('2d');$('#celep').textContent=msg;c.style.display='flex';const W=cv.width=innerWidth,H=cv.height=innerHeight;const cols=['#EC854D','#FFA659','#E6C686','#F0F2F4','#9AD2BE','#96BBE3','#DF9CA5'];
  const P=Array.from({length:170},(_,i)=>{const a=Math.random()*Math.PI*2,v=6+Math.random()*15;return{x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,r:Math.random()*6,w:6+Math.random()*8,c:cols[i%cols.length],s:Math.random()*.4-.2}});const t0=performance.now();let closed=false;
  try{const a=$('#sfxau');a.src='/sfx/cheer.wav';a.volume=.6;a.play().catch(()=>{})}catch(e){}
  const end=()=>{if(closed)return;closed=true;c.style.display='none';c.onclick=null;then&&then()};c.onclick=end;
