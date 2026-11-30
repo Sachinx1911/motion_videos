@@ -100,3 +100,23 @@ Not in video: politics/names of ministers; Pudhari's 12-society / 3,264 / 700 fa
 | अंतिम राज्य मंजुरी बाकी | FPJ + UrbanAcres | ✓ |
 | (v3.1: 6-month study line cut for pacing; stays as screen note) | Pudhari | - |
 | एकट्या सिडको इमारतीला वेगळा नियम (300 sq.ft video) | UDCPR 10.10.2; our reel_300sqft | ✓ |
+
+## YouTube
+### Title
+नवी मुंबई cluster redevelopment ची स्थगिती उठली: 150 sq.ft चं घर 323+ sq.ft #Shorts
+### Description
+तीस वर्षं जुनं सिडको घर, लहान जागा? नवी मुंबईत cluster redevelopment चा मार्ग पुन्हा खुला झाला आहे.
+
+◾ जुन्या सिडको घराच्या बदल्यात किमान 323 sq.ft आणि 25% जास्त जागा मोफत
+◾ बांधकाम चालू असताना transit camp, पण नवं घर 15 वर्षं विकण्यावर अट
+◾ 51% संमती लागते, विरोध करणाऱ्यांच्या जागेसाठी भूसंपादनाचा पर्याय
+◾ अंतिम मंजुरी अजून बाकी
+
+तुमची building किती वर्षं जुनी आहे? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* माहिती दि. 31 ऑक्टो 2026 पर्यंत. स्रोत: नगरविकास विभाग आदेश (15 ऑक्टो), UDCPR 14.8. सरकारी video नाही.
+
+#Shorts #ClusterRedevelopment #NaviMumbai #CIDCO #SRSDwell
+### Tags
+cluster redevelopment, Navi Mumbai cluster redevelopment, CIDCO old buildings, NMMC, UDCPR 14.8, transit camp, CIDCO houses redevelopment, क्लस्टर रिडेव्हलपमेंट, नवी मुंबई, सिडको घर, redevelopment rules, real estate Marathi, Navi Mumbai real estate, SRS Dwell

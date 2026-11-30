@@ -59,3 +59,23 @@ Builder तुम्हाला फुकटात मोठं घर का �
 | Approvals/other ₹3 कोटी | premium, fees, corpus, marketing | ASSUMPTION | ⚠ assumption, labelled |
 | Profit ≈ ₹6 कोटी | 20 − 9.6 − 1.62 − 3 = 5.78 ≈ 6 | arithmetic | ✓ |
 | Not said | CIDCO share of balance FSI (Table 10-F) would cut this in CIDCO buildings -> footer mentions "CIDCO वाटा" | | ✓ |
+
+## YouTube
+### Title
+Builder तुम्हाला फुकटात मोठं घर का देतो? आज तुम्ही builder बना | Redevelopment #Shorts
+### Description
+जुनं 300 sq.ft घर द्या आणि नवं 400 sq.ft घ्या, तेही फुकट! Builder वेडा आहे का?
+
+◾ 30 flats ची 40 वर्षं जुनी building, नव्या नियमाने त्याच plot वर जवळपास 3 पट बांधकाम
+◾ 30 सभासदांना प्रत्येकी 400 sq.ft, उरलेली सुमारे 20,000 sq.ft जागा builder विकतो
+◾ खर्च वजा करूनही builder ला जवळपास ₹6 कोटी नफा (उदाहरण)
+◾ म्हणून सभासद म्हणून हिशोब करून जास्त जागा, corpus आणि भाडं मागा
+
+तुमच्या society ला redevelopment मध्ये किती जागा मिळाली? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* उदाहरण. खरे आकडे plot, FSI, रस्ता, बाजारभाव आणि सरकारी premium यावर ठरतात. कायदेशीर किंवा आर्थिक सल्ला नाही.
+
+#Shorts #Redevelopment #FSI #HousingSociety #SRSDwell
+### Tags
+redevelopment, society redevelopment, builder profit redevelopment, FSI, free flat redevelopment, corpus fund, redevelopment rent, housing society, रिडेव्हलपमेंट, सोसायटी, बिल्डर, FSI म्हणजे काय, Mumbai redevelopment, Navi Mumbai, real estate Marathi, SRS Dwell

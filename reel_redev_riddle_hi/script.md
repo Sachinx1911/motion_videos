@@ -29,3 +29,23 @@ Facts from `reel_stalled_redev/research.md` (Chembur: Maruthi CHS v. Tridhaatu, 
 
 ## Screen labels (English, Mind Hex style)
 2 SOCIETIES · SAME PROBLEM · ₹6.20 CR vs 12 YEARS ON RENT · 2013 · 24 MONTHS · 8 YEARS · RENT STOPPED · ₹7 CR+ DUE · 62 WEEKS LATE · TELL US IN THE COMMENTS · ONE LINE · ₹10 LAKH / WEEK · 62 x 10 LAKH = ₹6.20 CR · HIGH COURT ✓ · THAT LINE? MISSING · ASK BEFORE YOU SIGN · FOLLOW
+
+## YouTube
+### Title
+दो societies, दोनों के builder late: एक को ₹6.20 करोड़, दूसरी 12 साल से किराए पर #Shorts
+### Description
+मुंबई में दो societies। दोनों के builder late। एक को मिले ₹6.20 करोड़, दूसरी आज भी किराए पर। फर्क क्या था?
+
+◾ Chembur: 24 महीने का वादा, 8 साल में सिर्फ खाली ढांचा, फिर किराया भी बंद। ₹7 करोड़ से ज़्यादा किराया बाकी
+◾ Goregaon: builder 62 हफ़्ते late, लेकिन agreement में हर हफ़्ते ₹10 लाख penalty की line थी
+◾ Court ने वो clause माना: society को ₹6.20 करोड़
+◾ सीख: agreement में देरी की penalty और bank guarantee लिखवाइए
+
+आपकी society का redevelopment किस stage पर है? Comment में बताइए।
+ऐसी ही real estate जानकारी के लिए channel subscribe करें।
+
+* Bombay High Court के फैसलों पर आधारित (खबरों के अनुसार)। यह कानूनी सलाह नहीं है।
+
+#Shorts #Redevelopment #MumbaiRealEstate #HousingSociety #SRSDwell
+### Tags
+redevelopment, society redevelopment Mumbai, builder delay, penalty clause, development agreement, redevelopment rent, Bombay High Court, housing society, Chembur, Goregaon, रीडेवलपमेंट, बिल्डर देरी, real estate Hindi, Mumbai real estate, SRS Dwell

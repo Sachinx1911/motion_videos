@@ -23,3 +23,23 @@
 
 ---
 Facts: research.md. Footer: "* व्यवहाराआधी दुय्यम निबंधक / IGR वर खात्री करा".
+
+## YouTube
+### Title
+घर महिलेच्या नावावर घ्या, stamp duty 1% कमी! ₹50 लाखांवर ₹50,000 वाचतात #Shorts
+### Description
+₹50 लाखांचं घर घेताय? फक्त एक नाव बदला आणि थेट ₹50,000 वाचवा!
+
+◾ महाराष्ट्रात stamp duty: मुंबई 6%, पुणे, ठाणे, नागपूर 7%. घर महिलेच्या नावावर असेल तर 1% कमी
+◾ ₹50 लाखांवर ₹50,000, ₹1 कोटीवर ₹1 लाख वाचतात
+◾ 15 वर्षं विकता न येण्याची अट 2023 मध्ये रद्द झाली
+◾ अटी: फक्त घरासाठी (दुकान, office, जमीन नाही), खरेदीदार फक्त महिला (पुरुष सह-मालक जोडला तर सूट जाते), registration fee मध्ये सूट नाही
+
+घर कोणाच्या नावावर घेणार? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* व्यवहाराआधी दुय्यम निबंधक / IGR महाराष्ट्रवर खात्री करा. कायदेशीर किंवा कर सल्ला नाही.
+
+#Shorts #StampDuty #WomenHomeBuyers #Maharashtra #SRSDwell
+### Tags
+stamp duty women Maharashtra, stamp duty concession women, 1 percent stamp duty, stamp duty Mumbai, stamp duty Pune, registration fee, home in wife name, मुद्रांक शुल्क, महिलांसाठी सूट, स्टॅम्प ड्युटी, real estate Marathi, home buying tips, Maharashtra property, SRS Dwell

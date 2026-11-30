@@ -68,3 +68,23 @@ Screen: C-1 / C-2A / C-2B / C-3 meaning cards; 504 bar splitting into 52 red + 4
 | Audit 15-30 yrs every 5, 30+ every 3 | Model bye-law 76(a) (old 77) | ✓ |
 | Danger signs (cracks, rusted bars, falling plaster) | general structural guidance | ✓ (no numbers) |
 | "पाचशे चार", "बावन्न", "एकशे दोन" | 504, 52, 102 | ✓ |
+
+## YouTube
+### Title
+30 वर्षं झाली म्हणजे building पाडायलाच हवी? नाही! 504 पैकी फक्त 52 | NMMC #Shorts
+### Description
+तीस वर्षं झाली म्हणजे building पाडायलाच हवी? हा नवी मुंबईतला सगळ्यात मोठा गैरसमज आहे!
+
+◾ NMMC 2026-27: 504 इमारती धोकादायक, पण रिकाम्या करून पाडायच्या फक्त 52
+◾ बाकीच्या इमारतींना दुरुस्ती पुरेशी
+◾ Structural audit: 15-30 वर्षं जुन्या इमारतीचं दर 5 वर्षांनी, 30+ वर्षांचं दर 3 वर्षांनी
+◾ Redevelopment ची वाट बघत दुरुस्ती थांबवू नका, हीच सगळ्यात धोकादायक चूक
+
+तुमची building किती वर्षांची आहे, शेवटचा audit कधी झाला? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* NMMC धोकादायक इमारती यादी 2026-27, Model bye-law 76(a). माहिती दि. 27 ऑक्टो 2026.
+
+#Shorts #NaviMumbai #Redevelopment #StructuralAudit #SRSDwell
+### Tags
+dangerous buildings Navi Mumbai, NMMC dangerous buildings list, structural audit, building repair, redevelopment or repair, old building, model bye law 76, धोकादायक इमारत, स्ट्रक्चरल ऑडिट, नवी मुंबई, redevelopment, real estate Marathi, housing society, SRS Dwell

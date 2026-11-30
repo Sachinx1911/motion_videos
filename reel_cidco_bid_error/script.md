@@ -24,3 +24,23 @@ Look: dark cinematic (navy/black, glowing auction-screen numbers, red ERROR glit
 
 ---
 Facts: research.md. Footer: "* CIDCO e-auction निकाल, स्कीम 51 (जुलै 2026) · bidder चं नाव दिलेलं नाही · CIDCO चा अधिकृत video नाही". Screen note under ₹35 कोटी: "(खरी पुढची बोली ₹2.89 लाख/चौ.मी.)"; under ₹2,170 कोटी: "(हिशोब: ₹1.81 कोटी × 1,199 चौ.मी.)".
+
+## YouTube
+### Title
+एक चुकीचा आकडा: ₹35 कोटींचा plot झाला ₹2,170 कोटींचा! CIDCO auction #Shorts
+### Description
+एक चुकीचा आकडा, आणि ₹35 कोटींचा plot झाला ₹2,170 कोटींचा! सिडको auction मध्ये bid टाकण्याआधी हे बघा.
+
+◾ तळोजा, Sector 10: base किंमत ₹76,500 प्रति चौ.मी., पण बोली लागली ₹1.81 कोटी प्रति चौ.मी.
+◾ बहुधा एकूण रक्कम प्रति चौ.मी.च्या जागी टाकली गेली. खरी पुढची बोली फक्त ₹2.89 लाख
+◾ Booklet नुसार: समाधानकारक कारण दिलं तर अनामत रक्कम परत मिळू शकते, पण 3% कापले जातात. परतावा हक्क नाही, निर्णयावर अवलंबून
+◾ लक्षात ठेवा: बोली प्रति चौ.मी., submit आधी शून्य दोनदा मोजा, close bid फक्त एकदा बदलता येते, booklet नीट वाचा
+
+तुम्ही कधी online auction किंवा tender मध्ये भाग घेतला आहे का? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* CIDCO e-auction निकाल, स्कीम 51 (जुलै 2026). Bidder चं नाव दिलेलं नाही. CIDCO चा अधिकृत video नाही.
+
+#Shorts #CIDCO #EAuction #NaviMumbai #SRSDwell
+### Tags
+CIDCO auction, CIDCO e-auction, CIDCO plot, CIDCO scheme 51, Taloja plot, bid mistake, EMD refund, CIDCO tender, सिडको लिलाव, सिडको प्लॉट, ई-लिलाव, Navi Mumbai real estate, real estate Marathi, plot buying tips, SRS Dwell

@@ -63,3 +63,23 @@ Footer: "* उदाहरण: ₹80 L flat, 20% down, stamp duty 6% + नों
 | 8% return → ≈ ₹2.40 कोटी | ₹2.42 Cr (₹21.1 L upfront + monthly difference incl. maintenance, until rent overtakes) | calc; 8% = assumption, not guaranteed | ✓ |
 | House +5%/yr → ≈ ₹2.12 कोटी | 80 L × 1.05^20 = ₹2.12 Cr | MMR +4% 2026 (Anarock); 5% long-run assumption | ✓ |
 | Sensitivity (not in voice) | at 10% renter ₹3.40 Cr; at 6% house ₹2.57 Cr > ₹2.42 Cr (8%) | calc | note |
+
+## YouTube
+### Title
+भाड्याने राहावं की घर घ्यावं? 20 वर्षांनी कोण जास्त श्रीमंत | Rent vs Buy #Shorts
+### Description
+एकाच दिवशी दोन मित्रांनी एकच ₹80 लाखांचा flat पाहिला. विजयने घेतला, अमितने भाड्याने घेतला. 20 वर्षांनी कोण पुढे?
+
+◾ विजय: down payment + stamp duty, आणि दर महिन्याला EMI सुमारे ₹55,500
+◾ अमित: भाडं ₹25,000, दर वर्षी 5% वाढ. 20 वर्षांत जवळपास ₹1 कोटी भाडं
+◾ पण अमितने वाचलेले पैसे दर महिन्याला 8% ने गुंतवले, तर त्याच्याकडे सुमारे ₹2.4 कोटी, विजयच्या घराची किंमत सुमारे ₹2.1 कोटी
+◾ अट एकच: गुंतवणूक न चुकता. नाहीतर घरच जिंकतं!
+
+तुम्ही काय निवडलं असतं, भाडं की घर? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* उदाहरण: ₹80 लाख flat, 20% down payment, कर्ज 8.5% / 20 वर्षं, गुंतवणूक 8%, घराची किंमत +5%/वर्ष. परतावा हमी नाही. आर्थिक सल्ला नाही.
+
+#Shorts #RentVsBuy #HomeLoan #RealEstate #SRSDwell
+### Tags
+rent vs buy, rent or buy house, should I buy a house, home loan EMI, flat buying, investment vs home, भाड्याचं घर, घर घ्यावं की नाही, होम लोन, EMI, personal finance Marathi, real estate Marathi, Mumbai real estate, Navi Mumbai, SRS Dwell

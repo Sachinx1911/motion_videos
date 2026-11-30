@@ -25,3 +25,23 @@
 
 ---
 Facts: research.md. Footer: "* NMMC विशेष सभा 23 Oct 2026 · CIDCO कपात मे 2026". Permission halt = PROPOSAL only (Pankaja Munde, drought sub-committee).
+
+## YouTube
+### Title
+मोरबे धरण 10 वर्षांतल्या नीचांकावर: नवी मुंबईत पाणीकपात, घरावर काय परिणाम? #Shorts
+### Description
+दहा वर्षांत पहिल्यांदा, मोरबे धरण सगळ्यात खालच्या पातळीवर! नवी मुंबईत घर आहे, घर घेताय, की redevelopment चालू आहे? तिघांनाही फटका.
+
+◾ NMMC: रोज 480 ऐवजी 400 MLD पाणी, म्हणजे 80 MLD कपात
+◾ बांधकाम, बागा, car wash साठी पिण्याचं पाणी बंद. वापरलं तर ₹25,000, ₹50,000, तिसऱ्यांदा ₹1 लाख दंड
+◾ CIDCO भागात (खारघर, पनवेल, उलवे, तळोजा) मे पासून 10% कपात आणि आठवड्यातून एक दिवस पाणी बंद
+◾ परिणाम: society चा tanker खर्च, नवीन flat चा ताबा उशिरा, redevelopment लांबणं
+
+तुमच्या भागात पाणीकपात सुरू आहे का? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* NMMC विशेष सभा 23 ऑक्टो 2026, CIDCO कपात मे 2026. माहिती दि. 25 ऑक्टो 2026.
+
+#Shorts #NaviMumbai #WaterCut #NMMC #SRSDwell
+### Tags
+Navi Mumbai water cut, Morbe dam, NMMC water supply, CIDCO water cut, Kharghar water, Panvel water, Ulwe water, construction water ban, पाणीकपात, मोरबे धरण, नवी मुंबई, real estate Marathi, Navi Mumbai real estate, redevelopment, SRS Dwell

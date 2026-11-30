@@ -80,3 +80,22 @@ Not in voice: total flat count (sources conflict: 16,876 vs 9,249), judges' name
 | Allotment letter नंतर नको म्हटलं तर booking जप्त + हप्त्यांचे 10% | Booklet l.754-766 | ✓ |
 | सहाव्या मजल्यापासून floor rise | Booklet l.751-752: ₹10/sq.ft./floor from 6th floor, LIG | ✓ |
 | Registration मधलं bank खातं बरोबर हवं | News18: wrong details may delay refund; Booklet: refunds only to this account | ✓ |
+
+## YouTube
+### Title
+CIDCO LIG (Non-EWS) सोडत 27 नोव्हेंबरला! 24 तारखेपर्यंत हा निर्णय घ्या #Shorts
+### Description
+CIDCO ची थांबलेली LIG सोडत अखेर 27 नोव्हेंबरला. पण चुकीचा निर्णय घेतला तर दीड ते दोन लाख जाऊ शकतात!
+
+◾ LIG चं नाव आता Non-EWS
+◾ घर नको असेल तर 24 नोव्हेंबरपर्यंत login मधून online माघार: पूर्ण booking रक्कम 15 दिवसांत परत
+◾ सोडत लागल्यावर surrender केलं तर booking रक्कम जप्त
+
+तुम्ही कोणत्या घरासाठी अर्ज केलाय? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* माहिती: CIDCO सूचना (14 नोव्हें 2026, बातम्यांनुसार), CIDCO माहितीपुस्तिका डिसें 2025. सरकारी video नाही. अधिकृत माहिती cidcohomes.com वर तपासा.
+
+#Shorts #CIDCO #CIDCOLottery #NaviMumbai #SRSDwell
+### Tags
+CIDCO lottery, CIDCO LIG, CIDCO Non-EWS, CIDCO homes, CIDCO lottery 2026, cidcohomes, CIDCO refund, booking amount refund, सिडको सोडत, सिडको घर, नवी मुंबई, PMAY, real estate Marathi, Navi Mumbai real estate, SRS Dwell

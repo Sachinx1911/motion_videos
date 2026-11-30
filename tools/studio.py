@@ -319,17 +319,24 @@ def upload(d, kind, name, data):
 
 
 def caption(d):
+    """'## Short caption' in script.md; older reels keep it in caption.md instead"""
     p = os.path.join(d, 'script.md')
-    if not os.path.exists(p): return ''
-    m = re.search(r'## Short caption\s*\n(.*?)(?:\n## |\n---|\Z)', open(p, encoding='utf-8').read(), re.S)
-    return m.group(1).strip() if m else ''
+    m = re.search(r'## Short caption\s*\n(.*?)(?:\n## |\n---|\Z)', open(p, encoding='utf-8').read(), re.S) if os.path.exists(p) else None
+    if m: return m.group(1).strip()
+    c = os.path.join(d, 'caption.md')
+    if not os.path.exists(c): return ''
+    t = open(c, encoding='utf-8').read().strip()
+    return re.sub(r'^# [^\n]*\n+', '', t).strip()  # drop a '# Caption - ...' heading line
 
 
 def youtube(d):
     """'## YouTube' in script.md with '### Title' / '### Description' / '### Tags' -> dict (empty strings if missing)"""
-    p = os.path.join(d, 'script.md'); out = {'title': '', 'description': '', 'tags': ''}
-    if not os.path.exists(p): return out
-    m = re.search(r'## YouTube\s*\n(.*?)(?:\n## |\Z)', open(p, encoding='utf-8').read(), re.S)
+    out = {'title': '', 'description': '', 'tags': ''}
+    m = None
+    for f in ('script.md', 'youtube.md'):  # youtube.md = reels that have no script.md
+        p = os.path.join(d, f)
+        if os.path.exists(p): m = re.search(r'## YouTube\s*\n(.*?)(?:\n## |\Z)', open(p, encoding='utf-8').read(), re.S)
+        if m: break
     if not m: return out
     for k in out:
         n = re.search(r'### ' + k + r'\s*\n(.*?)(?:\n### |\Z)', m.group(1), re.S | re.I)
@@ -423,7 +430,7 @@ def all_videos():
     """every finished video from the "All videos & thumbnails" folder (all 33, even when a reel's out/ copy is gone), newest first;
     matched back to its Studio reel when there is one, for caption + YouTube text"""
     vd, td = os.path.join(ALLV, 'Videos'), os.path.join(ALLV, 'Thumbnails')
-    reel_by_key = {title(os.path.basename(d)).replace(' ', '_'): d for d in glob.glob(os.path.join(ROOT, 'reel_*'))}
+    reel_by_key = {title(os.path.basename(d)).replace(' ', '_'): d for d in glob.glob(os.path.join(ROOT, 'video_creation', 'reels', 'reel_*')) + glob.glob(os.path.join(ROOT, 'reel_*'))}
     out = []
     for f in sorted(glob.glob(os.path.join(vd, '*.mp4'))):
         b = os.path.basename(f); m = re.match(r'^(\d+)_(.+)_(\d{4}-\d{2}-\d{2})\.mp4$', b)
@@ -431,7 +438,7 @@ def all_videos():
         key = m.group(2); th = os.path.join(td, b[:-4] + '.jpg'); d = reel_by_key.get(key)
         out.append({'file': b, 'n': int(m.group(1)), 'title': key.replace('_', ' '), 'date': time.strftime('%d %b %Y', time.strptime(m.group(3), '%Y-%m-%d')),
                     'thumb': os.path.basename(th) if os.path.exists(th) else None, 'size': round(os.path.getsize(f) / 1e6, 1),
-                    'reel': os.path.basename(d) if d and os.path.isfile(os.path.join(d, 'site', 'scenes.js')) else None,
+                    'reel': os.path.basename(d) if d and os.path.dirname(d) == ROOT and os.path.isfile(os.path.join(d, 'site', 'scenes.js')) else None,
                     'caption': caption(d) if d else '', 'youtube': youtube(d) if d else {'title': '', 'description': '', 'tags': ''}})
     return sorted(out, key=lambda r: -r['n'])
 

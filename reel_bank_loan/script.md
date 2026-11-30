@@ -52,3 +52,23 @@ Rate फक्त 0.25% वाढला → EMI तोच, कर्ज ~1 व�
 | Banks usually keep EMI and extend tenure | BankBazaar / Paisabazaar (Nov 2026): "Most banks keep your EMI the same and add months" | ✓ |
 | 1 extra EMI per year → 16.75 years, saves > ₹10 लाख | simulation: 201 months, total paid ₹93.85 L, saved ₹10.29 L | ✓ |
 | Prepayment allowed without penalty on floating-rate home loans (individuals) | RBI rule (no foreclosure/prepayment charges on floating-rate loans to individuals) - not said in voice; footer "prepayment नियम बँकेत तपासा" | ✓ |
+
+## YouTube
+### Title
+₹50 लाख home loan, परत किती? आज तुम्ही bank बना | EMI हिशोब #Shorts
+### Description
+Bank तुम्हाला ₹50 लाख देते आणि 20 वर्षांत परत घेते जवळपास ₹1.04 कोटी! कसं?
+
+◾ 8.5% दराने EMI ₹43,391. सुरुवातीच्या EMI मध्ये ₹35,000 पेक्षा जास्त फक्त व्याज
+◾ 20 वर्षांत व्याजच ₹54 लाख, कर्जापेक्षाही जास्त
+◾ Rate फक्त 0.25% वाढला तर EMI तोच, पण कर्ज जवळपास 1 वर्ष जास्त चालतं
+◾ दर वर्षी 1 जास्तीचा EMI भरा: कर्ज सुमारे साडेसोळा वर्षांत संपतं, ₹10 लाखांपेक्षा जास्त वाचतात
+
+तुमचा home loan किती वर्षांचा आहे? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* उदाहरण: ₹50 लाख, 20 वर्षं, 8.5%. Prepayment चे नियम तुमच्या बँकेत तपासा. आर्थिक सल्ला नाही.
+
+#Shorts #HomeLoan #EMI #PersonalFinance #SRSDwell
+### Tags
+home loan, home loan EMI, EMI calculator, 50 lakh home loan, home loan interest, prepayment, loan tenure, होम लोन, EMI, व्याज, कर्ज लवकर कसं फेडायचं, personal finance Marathi, real estate Marathi, bank loan tips, SRS Dwell

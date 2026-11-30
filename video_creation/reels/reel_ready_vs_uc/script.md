@@ -30,3 +30,23 @@ Ready Possession घ्यावं की Under Construction? चला, 4 म�
 
 **[S9 - CTA]**
 [warmly] अशाच रिअल इस्टेट माहितीसाठी आत्ताच SRS Dwell ला फॉलो करा!
+
+## YouTube
+### Title
+Ready Possession की Under Construction? एकावर ₹2.5 लाख GST, दुसऱ्यावर शून्य #Shorts
+### Description
+₹50 लाखांचे 2 flat. एकावर ₹2.5 लाख GST, दुसऱ्यावर शून्य. फरक फक्त एका certificate चा!
+
+◾ GST: Under Construction घरावर 5% (affordable घरावर 1%). Occupancy Certificate (OC) नंतर पूर्ण पैसे दिले तर GST नाही
+◾ पैसे: Under Construction मध्ये किंमत साधारण कमी आणि टप्प्यांनुसार पैसे. Ready flat साठी मोठी रक्कम एकदम
+◾ धोका: possession उशिरा होऊ शकतो. पण RERA project मध्ये करारापूर्वी 10% पेक्षा जास्त advance नाही, 70% पैसे वेगळ्या account मध्ये, आणि उशिराचं व्याज
+◾ खात्री: Ready flat मध्ये जे दिसतं तेच मिळतं, लगेच राहायला जाता येतं
+
+तुम्ही कोणता flat निवडाल, Ready की Under Construction? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* ही सर्वसाधारण माहिती आहे, कर किंवा कायदेशीर सल्ला नाही. GST दर व्यवहाराआधी तपासा.
+
+#Shorts #ReadyPossession #UnderConstruction #GST #SRSDwell
+### Tags
+ready possession vs under construction, GST on flat, GST under construction property, occupancy certificate, OC, RERA protection, flat buying tips, home buying, रेडी पझेशन, अंडर कन्स्ट्रक्शन, फ्लॅटवर GST, real estate Marathi, Navi Mumbai, Mumbai real estate, SRS Dwell

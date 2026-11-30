@@ -113,3 +113,22 @@ Not in voice: paid eSearch fees, offline copy fees (sources differ), mortgage cl
 | एका वेळी एकाच वर्षाचा शोध | bhume; housepartner ("one year at a time") | ✓ |
 | Index II = मालकीचा पुरावा नाही | bhume table: does not prove ownership | ✓ |
 | Bank/कोर्टासाठी दुय्यम निबंधकांकडून प्रमाणित प्रत | bhume; 1acre | ✓ |
+
+## YouTube
+### Title
+Index II म्हणजे काय? Flat चा व्यवहार 2 मिनिटांत फुकट तपासा | IGR Maharashtra #Shorts
+### Description
+ज्या flat वर तुम्ही लाखो रुपये लावताय, तो आधीच कोणाला विकला गेलाय का? हे घरबसल्या, फुकट तपासता येतं.
+
+◾ Index II (सूची क्र. 2) म्हणजे नोंदवलेल्या दस्ताचा एका पानाचा सारांश: कोणी, कोणाला, किती रुपयांना, कधी
+◾ IGR महाराष्ट्र free search वर: मिळकत निहाय → वर्ष, जिल्हा, गाव, मिळकत क्रमांक
+◾ Index II हा मालकीचा पुरावा नाही. Bank किंवा कोर्टासाठी प्रमाणित प्रत घ्या
+
+तुम्ही कधी Index II तपासला आहे का? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* स्रोत: IGR महाराष्ट्र free search (14 नोव्हें 2026 तपासले), नोंदणी कायदा 1908 कलम 55. कायदेशीर सल्ला नाही.
+
+#Shorts #IndexII #PropertyDocuments #Maharashtra #SRSDwell
+### Tags
+Index II, index 2 Maharashtra, IGR Maharashtra, IGR free search, property documents, flat registration check, sale deed, property verification, सूची क्रमांक 2, इंडेक्स 2, मालमत्ता कागदपत्रे, flat buying tips, real estate Marathi, Navi Mumbai, SRS Dwell

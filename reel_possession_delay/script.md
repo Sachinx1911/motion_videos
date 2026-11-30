@@ -65,3 +65,23 @@ Footer: "* RERA कलम 18 · महाराष्ट्र RERA नियम
 | HC: तारीख उलटली की हक्क बिनशर्त | Neelkamal Realtors, relied on by MahaRERA | ✓ |
 | आदेशानंतर 60 दिवसांत पैसे, नाहीतर recovery warrant | MahaRERA SOP 22 Nov 2025 (Outlook Money, bricksnwall) | ✓ |
 | "पन्नास", "पंचेचाळीस", "दहा पॉइंट नऊ पाच", "साठ", "अठरा" | 50, 45, 10.95, 60, 18 | ✓ |
+
+## YouTube
+### Title
+ताबा उशिरा? Builder दर महिन्याला व्याज देणं लागतो | RERA कलम 18 #Shorts
+### Description
+Builder ने ताबा उशिरा दिला? मग तो तुम्हाला दर महिन्याला व्याज देणं लागतो. हा उपकार नाही, कायदा आहे.
+
+◾ RERA कलम 18: करारातल्या तारखेला ताबा नाही, तर उशिराच्या प्रत्येक महिन्याचं व्याज
+◾ व्याज दर = SBI MCLR + 2% (सध्या सुमारे 10.95%)
+◾ ₹50 लाख भरले असतील तर सुमारे ₹45,000 दर महिना
+◾ MahaRERA आदेशानंतर 60 दिवसांत पैसे, नाहीतर वसुली
+
+तुमचा ताबा किती महिने उशिरा? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* RERA कलम 18, महाराष्ट्र RERA नियम 18, SBI MCLR 15 ऑक्टो 2026. COVID काळ (15.3.2020-14.9.2020) वगळून. कायदेशीर सल्ला नाही. माहिती दि. 3 नोव्हें 2026.
+
+#Shorts #MahaRERA #PossessionDelay #RERA #SRSDwell
+### Tags
+possession delay, RERA section 18, MahaRERA complaint, delayed possession interest, builder delay compensation, SBI MCLR, flat possession, ताबा उशिरा, बिल्डर व्याज, महारेरा, RERA, real estate Marathi, Navi Mumbai, home buyer rights, SRS Dwell

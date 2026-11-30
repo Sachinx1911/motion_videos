@@ -31,3 +31,23 @@
 
 ## Screen labels
 🇨🇳 चीन vs 🇮🇳 आपण · जमीन = सरकारची · land-use right 70 वर्षं · भरपाई ≥ बाजारभाव (2011) · NAIL HOUSE · 2019-24: 2.8 लाख सोसायट्या · 12 कोटी+ लोक · RETROFIT, पाडकाम नाही · Hangzhou: 548 कुटुंबं · 80%+ स्वतःचे पैसे · जमीन = सोसायटीची · कोरम 2/3 · 51% लेखी संमती · registrar + video · FSI → मोठं घर + भाडं + corpus · वेग vs आवाज · outro source line
+
+## YouTube
+### Title
+चीनमध्ये लोक स्वतः पैसे भरून इमारत पाडतायत? China vs India redevelopment #Shorts
+### Description
+मुंबईत builder मोफत मोठं घर देतो. आणि चीनमध्ये? लोक स्वतःच्या खिशातून पैसे भरून जुनी इमारत पाडतायत!
+
+◾ चीनमध्ये शहरातली जमीन सरकारची, घर फक्त 70 वर्षांच्या land-use right वर. म्हणून redevelopment सरकार ठरवतं
+◾ 2019-24 मध्ये जवळपास 2.8 लाख जुन्या सोसायट्यांचं नूतनीकरण, बहुतेक retrofit (lift, pipeline)
+◾ Hangzhou मध्ये 548 कुटुंबांनी 80% हून जास्त खर्च स्वतः भरून नवी इमारत बांधली
+◾ आपल्याकडे जमीन सोसायटीची, निर्णय सभासदांचा: 51% लेखी संमती, registrar चा प्रतिनिधी, video recording
+
+तुमच्या सोसायटीचं redevelopment अडलंय का? कमेंटमध्ये सांगा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* ही सर्वसाधारण माहिती आहे, कायदेशीर सल्ला नाही.
+
+#Shorts #Redevelopment #ChinaVsIndia #HousingSociety #SRSDwell
+### Tags
+China vs India, China redevelopment, nail house, Hangzhou, India redevelopment, Mumbai redevelopment, housing society, land use rights, FSI, रिडेव्हलपमेंट, चीन, सोसायटी, real estate Marathi, Mumbai real estate, SRS Dwell

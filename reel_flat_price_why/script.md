@@ -66,3 +66,22 @@ Flat चे दर एवढे का वाढले? 🔍
 | विमानतळ, metro मुळे मागणी | Anarock MMR infrastructure report; airport commercial ops from 25 Dec 2025 (CIDCO booklet) | ✓ |
 | 2026 मध्ये मुंबई परिसरात वाढ ~4% | Anarock MMR Q2 2026: avg ₹17,780/sq ft, +4% YoY; Knight Frank H1 2026 Mumbai +4% | ✓ |
 | "मुख्य कारण जमीन" | Anarock: land rise 50-120% vs construction 34%; Santhosh Kumar: "Land prices ... risen sharply" | ✓ (our conclusion, consistent with source) |
+
+## YouTube
+### Title
+Flat चे दर एवढे का वाढले? खरं कारण आकड्यांसह | Flat Price Why #Shorts
+### Description
+Flat चे दर एवढे का वाढले? लोक तीन प्रश्न विचारतात. तीनही उत्तरं आकड्यांसह.
+
+◾ Cement, steel? 2021-2025 मध्ये बांधकाम खर्च +34%, पण घरांचे दर +59%. म्हणजे हे एकमेव कारण नाही
+◾ मुख्य कारण जमीन: मोठ्या शहरांत जमिनीचे दर +50% ते +120%, विमानतळ आणि metro मुळे मागणीही वाढली
+◾ पुढे? 2026 मध्ये MMR मधली वाढ सुमारे 4% वर आली
+
+तुमच्या भागात flat चा दर किती आहे? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* स्रोत: Anarock Research (top 7 cities, 2021-2025), Anarock MMR Q2 2026. ही सर्वसाधारण माहिती आहे, गुंतवणूक सल्ला नाही.
+
+#Shorts #FlatPrice #RealEstate #MumbaiRealEstate #SRSDwell
+### Tags
+flat price, property prices India, why are flat prices rising, Mumbai flat rate, MMR real estate, land price, construction cost, Anarock report, फ्लॅटचे दर, घराच्या किमती, जमिनीचे दर, real estate Marathi, Navi Mumbai, home buying, SRS Dwell

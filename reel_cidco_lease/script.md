@@ -22,3 +22,23 @@
 
 ---
 Facts: research.md. Footer: "* CIDCO चा अधिकृत video नाही · माहिती दि. 25 Oct 2026 पर्यंत". Renewal premium rate NOT stated (unknown).
+
+## YouTube
+### Title
+₹177 कोटींचा plot, भाडं फक्त ₹100! CIDCO ची 60 वर्षांची lease म्हणजे काय? #Shorts
+### Description
+नेरुळमध्ये CIDCO चा plot गेला ₹177 कोटींना, आणि वार्षिक भाडं फक्त ₹100! कारण CIDCO जमीन विकत नाही, 60 वर्षांच्या lease वर देतं. हेच तुमच्या flat लाही लागू आहे.
+
+◾ Flat तुमच्या नावावर, पण building खालची जमीन society च्या नावे CIDCO कडून lease वर
+◾ Resale: दर वेळी CIDCO ची NOC आणि transfer charges
+◾ Redevelopment: जुनी building पाडायला CIDCO ची लेखी परवानगी
+◾ 60 वर्षं संपली तर lease नूतनीकरण, त्यासाठी premium लागू शकतो. वाशी, CBD मधल्या जुन्या इमारतींची 60 वर्षं जवळ येत आहेत
+
+तुमची society CIDCO च्या lease वर आहे का? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* CIDCO चा अधिकृत video नाही. माहिती दि. 25 ऑक्टो 2026 पर्यंत. कायदेशीर सल्ला नाही.
+
+#Shorts #CIDCO #NaviMumbai #Leasehold #SRSDwell
+### Tags
+CIDCO lease, CIDCO leasehold, 60 year lease, CIDCO transfer charges, CIDCO NOC, leasehold vs freehold, Nerul plot, Navi Mumbai property, सिडको लीज, लीज होल्ड, ट्रान्सफर चार्ज, नवी मुंबई, real estate Marathi, Navi Mumbai real estate, SRS Dwell

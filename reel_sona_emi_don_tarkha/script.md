@@ -88,3 +88,22 @@ Voice: same male voice as the last reels (Bunty / Roger). Normal pace, no whispe
 | 11 | (not in voice) today's gold price | Mumbai 24K ≈ ₹1,27,860 / 10 g on 28 Nov 2026 (Groww, Goodreturns); other trackers ₹1.24-1.30 lakh | rate-tracker sites, they disagree | NOT used in the script on purpose |
 
 Notes: a repo change reaches a floating home loan at the bank's next reset (up to 3 months), not the same day — screen caption "पुढच्या reset ला". We do not say buy / sell / wait.
+
+## YouTube
+### Title
+4 आणि 9 डिसेंबर: सोनं आणि EMI ठरवणाऱ्या दोन तारखा | RBI vs Fed #Shorts
+### Description
+तुमचं सोनं आणि तुमचा EMI, दोन्ही पुढच्या काही दिवसांत फक्त दोन तारखांवर ठरणार आहेत.
+
+◾ 4 डिसेंबर, सकाळी 10 - RBI चा व्याजदराचा निर्णय. ऑक्टोबरची महागाई 6% च्या वर, म्हणून दरवाढीचा अंदाज
+◾ दर 0.25% वाढला तर ₹50 लाख / 20 वर्षांच्या कर्जावर EMI सुमारे ₹800 ने वाढतो, 20 वर्षांत जवळपास ₹2 लाख जास्त (उदाहरण)
+◾ 9 डिसेंबर - अमेरिकेची Fed. दर वाढले की सोन्यावर दबाव, थांबले की सोन्याला आधार (दिशा साधारण, नेहमी असंच नाही)
+
+तुम्ही कशावर लक्ष ठेवणार, सोनं की EMI? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* उदाहरण 8.50% → 8.75%. ही सर्वसाधारण माहिती आहे, गुंतवणूक किंवा आर्थिक सल्ला नाही.
+
+#Shorts #HomeLoan #GoldPrice #RBI #SRSDwell
+### Tags
+RBI policy, RBI repo rate, Fed rate decision, gold price, gold rate today, home loan EMI, EMI increase, repo rate hike, सोन्याचा भाव, होम लोन, EMI, व्याजदर, inflation India, personal finance Marathi, real estate Marathi, SRS Dwell

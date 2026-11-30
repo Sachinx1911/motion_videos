@@ -67,3 +67,22 @@ Footer: "* सहकार विभाग 79अ निर्देश 2009 / 20
 | PAAA मध्ये allotment method लिहून घ्या | general advice; agreement + bye-laws govern (Rudh 2026) | ✓ (advice, not a legal claim) |
 | सगळे सभासद हजर | 2009 commentary (Valecha: all interested members present) | ✓ (as a check, not a rule) |
 | "दोन हजार नऊ" = 2009 | spelled | ✓ |
+
+## YouTube
+### Title
+Redevelopment नंतर flat lottery ने? पाचवा मजला गेला तर? करारात ही ओळ लिहा #Shorts
+### Description
+"मी पाचव्या मजल्यावर राहते, redevelopment नंतर lottery मध्ये पहिला मजला आला तर?" आमच्या एका follower चा प्रश्न.
+
+◾ जुने निर्देश: शक्यतो आत्ताच्या मजल्याप्रमाणे flat, lottery फक्त गरज पडल्यास, निबंधकाच्या प्रतिनिधीसमोर, video सह
+◾ नवीन GR (30 सप्टें 2026): पारदर्शक सोडत (बातम्यांनुसार)
+◾ करारात (PAAA) तुमचा flat कसा ठरणार, मजला आणि दिशा, ते लेखी घ्या
+
+तुम्ही सध्या कितव्या मजल्यावर राहता? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* सहकार विभाग 79अ निर्देश 2009 / 2019, GR 30 सप्टें 2026 (बातम्यांनुसार). कायदेशीर सल्ला नाही. माहिती दि. 31 ऑक्टो 2026.
+
+#Shorts #Redevelopment #FlatLottery #HousingSociety #SRSDwell
+### Tags
+redevelopment flat allotment, flat lottery redevelopment, floor allotment, PAAA agreement, 79A directions, housing society, redevelopment rules Maharashtra, रिडेव्हलपमेंट, flat lottery, मजला, सोसायटी, real estate Marathi, Mumbai real estate, Navi Mumbai, SRS Dwell

@@ -19,3 +19,22 @@
 
 ---
 Facts: research.md (SC 2010 Nahalchand; MahaRERA circular 36/2021, order 54/2024). Footer: "* MahaRERA परिपत्रक 36/2021, आदेश 54/2024".
+
+## YouTube
+### Title
+Open parking साठी पैसे घेणं बेकायदेशीर! MahaRERA parking नियम #Shorts
+### Description
+Flat घेताना parking साठी 3-4 लाख दिले? जर ती open parking असेल, तर builder ने एक रुपयाही घेणं बेकायदेशीर आहे!
+
+◾ मोकळी, आकाश दिसणारी open parking हा common area. Builder ती विकू शकत नाही
+◾ Covered parking (stilt, basement, podium, mechanised) साठी पैसे घेता येतात, पण ती विक्री नाही, flat सोबतचा वापराचा हक्क
+◾ MahaRERA आदेश 54: allotment letter आणि agreement मध्ये parking चा प्रकार, नंबर, लांबी-रुंदी (covered असेल तर उंचीही) आणि approved plan वर खूण हवी
+
+तुम्ही parking साठी किती पैसे दिले? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* MahaRERA परिपत्रक 36/2021, आदेश 54/2024. कायदेशीर सल्ला नाही.
+
+#Shorts #MahaRERA #Parking #FlatBuying #SRSDwell
+### Tags
+MahaRERA parking rules, open parking, covered parking, stilt parking, parking charges flat, MahaRERA order 54, parking allotment, flat buying tips, पार्किंग नियम, महारेरा, ओपन पार्किंग, फ्लॅट खरेदी, real estate Marathi, Navi Mumbai, SRS Dwell

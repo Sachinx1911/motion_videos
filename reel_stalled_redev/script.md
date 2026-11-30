@@ -81,3 +81,23 @@ Not in video: builder/company names, judges' names, Sangat Sadan and Wadala case
 | गोरेगाव, दर आठवड्याला 10 लाख दंड | FPJ Marathi 25 Oct 2026 | ✓ |
 | 62 आठवडे, ₹6.20 कोटी, कोर्टाने कायम | FPJ Marathi + JPN News: award upheld, petition dismissed; 62 × 10 = 620 lakh | ✓ |
 | नव्या नियमात bank guarantee + वेळेवर मासिक भाडं | GR 30 Sep 2026 via Saam TV, eSakal | ✓ |
+
+## YouTube
+### Title
+Builder ने भाडं थांबवलं, building अर्धवट? society ने काय केलं | Redevelopment #Shorts
+### Description
+22 कुटुंबं, 8 वर्षं, आणि ₹7.35 कोटींचं भाडं थकलं! Builder ने building 10 व्या मजल्यावर अर्धवट सोडली. मग society ने काय केलं?
+
+◾ चेंबूर: High Court ने थकलेलं भाडं द्यायला आणि नवा builder नेमायला मार्ग मोकळा केला
+◾ गोरेगाव: करारातला दंड clause, उशिराच्या प्रत्येक आठवड्याला ₹10 लाख, society ला ₹6.20 कोटी
+◾ भाडं थांबल्यावर फक्त MahaRERA कडे धावू नका, बहुतेक वेळा ही तक्रार तिथे चालत नाही
+◾ करारात bank guarantee आणि दंड clause लिहून घ्या
+
+तुमचा redevelopment किती वर्षं लांबलाय? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* माहिती: Bombay HC आदेश, ऑक्टोबर 2026 (बातम्यांनुसार), GR 30 सप्टें 2026. कायदेशीर सल्ला नाही, वकीलाचा सल्ला घ्या.
+
+#Shorts #Redevelopment #MumbaiRealEstate #HousingSociety #SRSDwell
+### Tags
+stalled redevelopment, builder stopped rent, redevelopment rent not paid, new builder appointment, Bombay High Court redevelopment, penalty clause, bank guarantee, Chembur, Goregaon, रिडेव्हलपमेंट, थकलेलं भाडं, बिल्डर, housing society, real estate Marathi, SRS Dwell

@@ -65,3 +65,22 @@ Footer: "* Bombay HC आदेश 18 जून 2026, 27 ऑगस्ट 2026, �
 | ऑक्टोबरमध्ये HC: सही न केलेल्यालाही संरक्षण, PAAA register होईपर्यंत दंड नाही, भाडं-भरपाई चालू | Om Sadan CHS, LiveLaw 27 Oct 2026 | ✓ (single report; wording kept general) |
 | कोपरखैरणे society: ठराव + करार एकाच civil दाव्यात | Saujanya CHS, HC 27 Aug 2026 (FPJ, Bar Bulletin, LegalDeli) | ✓ |
 | "बत्तीस" 32, "अडतीस" 38, "सहा" 6, "एक्कावन्न" 51, "सत्तर" 70 | spelled | ✓ |
+
+## YouTube
+### Title
+एक सभासद redevelopment अडवू शकतो का? High Court चं उत्तर #Shorts
+### Description
+Society तले 32 जण तयार, पण 6 जण सही करत नाहीत. Redevelopment थांबणार का?
+
+◾ High Court 2026: बहुमताचा प्रकल्प काही जण अडवू शकत नाहीत
+◾ पण सही न केलेल्यालाही भाडं आणि घराची हमी, PAAA register होईपर्यंत संरक्षण
+◾ विरोध करायचा असेल तर योग्य मार्गाने, एकाच civil दाव्यात. फक्त अडवण्यासाठी सही नाकारली तर कोर्टात टिकत नाही
+
+तुमच्या society त किती जण विरोधात आहेत? कमेंटमध्ये लिहा.
+अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+
+* Bombay HC आदेश 18 जून 2026, 27 ऑगस्ट 2026, ऑक्टो 2026, GR 30 सप्टें 2026, UDCPR 10.10.2. कायदेशीर सल्ला नाही. माहिती दि. 2 नोव्हें 2026.
+
+#Shorts #Redevelopment #HousingSociety #BombayHighCourt #SRSDwell
+### Tags
+redevelopment dissenting members, minority members redevelopment, Bombay High Court redevelopment, society redevelopment consent, PAAA, housing society, redevelopment rules Maharashtra, रिडेव्हलपमेंट, सभासद विरोध, सोसायटी, real estate Marathi, Mumbai real estate, SRS Dwell
