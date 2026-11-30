@@ -481,8 +481,61 @@ def sfx_wav(name):
     return L['wav'][name]
 
 
+def sfx_env(name, n=48):
+    """peak envelope (0..1) of one synthesized sound, for drawing it as a small waveform on the timeline"""
+    import numpy as np
+    L = sfx_ns(); L.setdefault('env', {})
+    if name not in L['env']:
+        x = np.abs(np.asarray(L['ns']['S'](name), dtype=np.float64)); k = max(1, len(x) // n)
+        e = np.array([x[i * k:(i + 1) * k].max() if len(x[i * k:(i + 1) * k]) else 0 for i in range(n)]); m = float(e.max()) or 1
+        L['env'][name] = [round(float(v) / m, 3) for v in e]
+    return L['env'][name]
+
+
 def sfx_list():
-    L = sfx_ns(); return [{'name': n, 'mr': SFX_MR.get(n, ''), 'dur': sfx_wav(n)[1]} for n in L['names']]
+    L = sfx_ns(); return [{'name': n, 'mr': SFX_MR.get(n, ''), 'dur': sfx_wav(n)[1], 'env': sfx_env(n)} for n in L['names']]
+
+
+# ---------- sound effect edits from the timeline: move / remove, kept as a managed block at the end of scenes.js ----------
+SX_A, SX_B = '/*STUDIO-SFX-BEGIN', '/*STUDIO-SFX-END*/'
+REMIX = {}
+
+
+def sfx_edits_write(d, ed):
+    json.dump(ed, open(os.path.join(d, 'site', 'sfx_edits.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    p = os.path.join(d, 'site', 'scenes.js'); src = open(p, encoding='utf-8').read()
+    if SX_A in src: src = (src[:src.index(SX_A)].rstrip() + '\n' + src[src.index(SX_B) + len(SX_B):].lstrip('\n')).rstrip() + '\n'
+    if ed:
+        src += ("\n" + SX_A + " (Reel Studio makes this block from site/sfx_edits.json: effects moved or removed on the timeline - do not edit by hand; Claude folds these into the code above)*/\n"
+                ";(function(){const E=" + json.dumps(ed, ensure_ascii=False) + ";const B=buildScenes;buildScenes=function(){B.apply(this,arguments);"
+                "for(const k of E){const i=SFX.findIndex(s=>!s._sx&&s.type===k.type&&Math.abs(s.t-k.t0)<.002);if(i<0)continue;"
+                "if(k.del){SFX.splice(i,1);continue}SFX[i]._sx=1;SFX[i]._t0=k.t0;SFX[i].t=k.t}}})();\n" + SX_B + "\n")
+    open(p, 'w', encoding='utf-8').write(src)
+
+
+def sfx_edit(reel, b):
+    d = rdir(reel); p = os.path.join(d, 'site', 'sfx_edits.json'); ed = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+    t0 = round(float(b['t0']), 3); ed = [e for e in ed if not (e['type'] == b['type'] and abs(e['t0'] - t0) < .002)]
+    if not b.get('reset'):
+        e = {'type': b['type'], 't0': t0}
+        if b.get('del'): e['del'] = True
+        else: e['t'] = round(max(0.0, float(b['t'])), 3)
+        if e.get('del') or abs(e['t'] - t0) >= .005: ed.append(e)
+    sfx_edits_write(d, ed)
+    if os.path.exists(os.path.join(d, 'vo_t.f32')) and REMIX.get(reel, {}).get('state') != 'running':
+        threading.Thread(target=remix, args=(reel, float(b.get('end') or 60)), daemon=True).start()
+    return {'edits': ed, 'remix': os.path.exists(os.path.join(d, 'vo_t.f32'))}
+
+
+def remix(reel, end):
+    """rebuild only the audio (effects + voice) so the change can be heard in Review; the video clips stay as they are"""
+    d = rdir(reel); st = REMIX[reel] = {'state': 'running', 't0': time.time()}
+    try:
+        run([PY, os.path.join(TOOLS, 'render.py'), 'sfx', '0', '0', 'out/sfx.json'], d)
+        run([PY, os.path.join(TOOLS, 'audio.py')], d, {'END': str(end), 'FXG': '0.24', 'DUCK': '0.4'})
+        st.update(state='done', took=round(time.time() - st['t0'], 1))
+    except Exception as e:
+        st.update(state='error', msg=str(e)[-300:])
 
 
 def new_reel(name, theme):
@@ -565,6 +618,7 @@ class H(BaseHTTPRequestHandler):
                 if k == 'pipeline': return self.send(200, pipeline(d))
                 if k == 'notes': return self.send(200, notes_view(d))
                 if k == 'ba': return self.file(os.path.join(ba_dir(d), os.path.basename(seg[3])))
+                if k == 'remix': return self.send(200, REMIX.get(seg[1], {'state': 'idle'}))
                 if k == 'tweaks':
                     tp = os.path.join(d, 'site', 'tweaks.json'); return self.send(200, json.load(open(tp, encoding='utf-8')) if os.path.exists(tp) else [])
                 if k == 'render': return self.send(200, STATUS.get(seg[1], {'state': 'idle'}))
@@ -608,6 +662,7 @@ class H(BaseHTTPRequestHandler):
                 n = notes_load(d); b['id'] = max([x['id'] for x in n], default=0) + 1; b['status'] = 'open'; b['reply'] = ''; b['made'] = time.strftime('%Y-%m-%d %H:%M')
                 n.append(b); notes_save(d, n); ba_shot(d, b['id'], b['t'], 'before'); return self.send(200, b)
             if seg[2] == 'tweak': return self.send(200, tweak(d, b))
+            if seg[2] == 'sfx_edit': return self.send(200, sfx_edit(seg[1], b))
             if seg[2] == 'pipeline':
                 j = pj_load(d); j.update({k: b[k] for k in ('script_ok', 'topic', 'watched', 'posted') if k in b}); pj_save(d, j); return self.send(200, pipeline(d))
             if seg[2] in ('approve', 'reopen'):
