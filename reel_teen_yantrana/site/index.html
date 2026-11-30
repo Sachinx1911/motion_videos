@@ -6,12 +6,11 @@
 @font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
 @font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:PF;font-style:italic;src:url(a/PlayfairDisplay-Italic.ttf)}
 html,body{margin:0;background:#000}
-#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;
- background:radial-gradient(ellipse 80% 55% at 50% 30%,#3d5a94 0%,#22396a 45%,#15264a 100%)}
-#grid{position:absolute;inset:-200px;opacity:.07;background-image:linear-gradient(rgba(232,207,159,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(232,207,159,.6) 1px,transparent 1px);background-size:90px 90px;
- -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 30%,transparent 80%)}
-#spot{position:absolute;left:50%;top:-300px;width:1400px;height:1900px;margin-left:-700px;background:radial-gradient(ellipse 45% 60% at 50% 0%,rgba(232,207,159,.35),rgba(232,207,159,0) 70%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(90,200,220,.18),rgba(90,200,220,0) 70%);pointer-events:none}
+/* DOCUMENTARY look: flat paper colours, thin ink lines, one idea per beat. No photos, no glow, no bokeh. */
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:#ECEADF}
+#grid,#spot{display:none}
 #bgs{position:absolute;inset:0;overflow:hidden}
 .bg{position:absolute;inset:-2px;background-size:cover;background-position:center;transform-origin:50% 50%}
 #tint{position:absolute;inset:0;pointer-events:none}
@@ -20,7 +19,7 @@ canvas{position:absolute;left:0;top:0}
 #stage{position:absolute;inset:0}
 .item{position:absolute;transform-origin:50% 50%;will-change:transform}
 .item img{display:block}
-.item>img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.item>img{filter:none}
 .noshadow img{filter:none}
 .shinewrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
 .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);mix-blend-mode:screen;opacity:0}
@@ -40,8 +39,8 @@ canvas{position:absolute;left:0;top:0}
 .chipw{text-align:center}
 .stampbox{display:inline-block;border:10px solid currentColor;border-radius:22px;padding:18px 40px 10px;font:900 96px/1.1 P;letter-spacing:2px;text-transform:uppercase;box-shadow:inset 0 0 0 4px rgba(0,0,0,.08)}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none}
-#grain{mix-blend-mode:overlay;opacity:.06}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.2) 100%);pointer-events:none}
+#grain{mix-blend-mode:multiply;opacity:.10}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.10) 100%);pointer-events:none}
 </style></head><body>
 <div id="root">
  <div id="grid"></div><div id="spot"></div>
@@ -53,7 +52,7 @@ canvas{position:absolute;left:0;top:0}
  <div id="flash"></div>
  <canvas id="grain" width="1080" height="1920"></canvas>
 </div>
-<script src="engine.js"></script><script src="fx.js"></script><script src="lib.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script src="engine.js"></script><script src="fx.js"></script><script src="lib.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="doc.js"></script><script src="scenes.js"></script>
 <script>
 let fxb,fx,gr;const TINTS=[];
 function TINT(t0,t1,css,fade=.4){TINTS.push({t0,t1,css,fade})}

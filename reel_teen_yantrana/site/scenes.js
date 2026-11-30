@@ -1,6 +1,188 @@
-const CURSOR='';
-// new reel from theme: index2. Claude writes the scenes here.
+const CURSOR=`<svg viewBox="0 0 120 140" width="100%"><path d="M45 10c8 0 12 6 12 13v40l6-2c6-1 11 3 11 3l5-1c6-1 10 3 11 4l5-1c7 0 12 5 12 12v22c0 18-12 32-32 32H62c-12 0-20-6-26-14L12 85c-4-6-2-13 4-15 5-2 10 0 13 4l6 8V23c0-7 4-13 10-13z" fill="#fff" stroke="#222" stroke-width="5"/></svg>`;
+// SRS Dwell - किल्लीमागच्या तीन यंत्रणा (सिडको, महानगरपालिका, महारेरा). DOCUMENTARY look: new paper colour = new idea, line drawings
+// that draw themselves, one hero word/number per beat. Every item lands on its spoken word (L = cue - 0.12). Voice 103.2 s.
+ICONS.plan=[['M30 30 H170 V170 H30 Z','#F5F1E4'],['M30 100 H96 M96 30 V66 M96 100 V170 M96 100 H170 M132 100 V170',null],['M96 66 A34 34 0 0 1 130 100',null]];
+ICONS.crane=[['M70 176 V36 M40 36 H180',null],['M150 36 V90',null],['M136 90 H164 V114 H136 Z','#E6CF8F'],['M30 176 H190',null],['M104 176 V132 H178 V176 Z','#D9DEEA']];
+// generic line sketch: every shape draws itself (s.t = absolute start, else one after another), fill fades in, s.dash turns dashed when done
+function SKETCH(t0,t1,x,y,w,vw,vh,shapes,o={}){const ink=o.ink||docInk(t0);
+  return DA(Object.assign({t0,t1,x,y,w,z:25,html:`<svg viewBox="0 0 ${vw} ${vh}" width="${w}" height="${w*vh/vw}" style="overflow:visible;display:block">${shapes.map(s=>(s.f?`<path class="fl" d="${s.d}" fill="${s.f}" opacity="0"/>`:'')+`<path class="st" d="${s.d}" pathLength="1" fill="none" stroke="${s.c||ink}" stroke-width="${s.w||4}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}</svg>`,
+   draw:(t,lt,oo)=>{const st=oo.el.querySelectorAll('.st'),fl=oo.el.querySelectorAll('.fl');let k=0;
+     shapes.forEach((s,i)=>{const a=s.t!==undefined?s.t-t0:i*(o.gap??.15),p=E.inout(clamp((lt-a)/(s.dur||.5))),e=st[i];
+       if(s.dash&&p>=1){e.style.strokeDasharray=s.dash;e.style.strokeDashoffset=0}else{e.style.strokeDasharray=1;e.style.strokeDashoffset=1-p}
+       if(s.f){fl[k++].setAttribute('opacity',clamp((lt-a-.3)/.3))}})}},o))}
+// three chain links = the three agencies. lit = {index: time it lights up}
+function CHAINS(t0,t1,y,w,lit={},o={}){const ink=o.ink||docInk(t0),R=(x,yy,ww,h)=>{const r=h/2;return `M${x+r} ${yy} H${x+ww-r} A${r} ${r} 0 0 1 ${x+ww-r} ${yy+h} H${x+r} A${r} ${r} 0 0 1 ${x+r} ${yy} Z`};
+  return DA(Object.assign({t0,t1,x:540,y,w,z:26,html:`<svg viewBox="0 0 540 160" width="${w}" height="${w*160/540}" style="overflow:visible;display:block">${[0,1,2].map(i=>`<path class="lf" d="${R(14+i*156,24,200,112)}" fill="${DOC.gold}" opacity="0"/><path class="lk" d="${R(14+i*156,24,200,112)}" pathLength="1" fill="none" stroke="${ink}" stroke-width="15" stroke-dasharray="1" stroke-dashoffset="1"/><path d="${R(58+i*156,58,112,44)}" fill="none" stroke="${ink}" stroke-width="5" opacity=".35"/>`).join('')}</svg>`,
+   draw:(t,lt,oo)=>{oo.el.querySelectorAll('.lk').forEach((p,i)=>{p.style.strokeDashoffset=o.drawn?0:1-E.inout(clamp((lt-i*.2)/.45));const on=lit[i]!==undefined?clamp((t-lit[i])/.3):0;p.style.stroke=on>.5?'#B8862F':ink;oo.el.querySelectorAll('.lf')[i].setAttribute('opacity',on*.9)})}},o))}
+// red strike line that draws across something
+const STRIKE=(t0,t1,x,y,w)=>SKETCH(t0,t1,x,y,w,200,40,[{d:'M4 30 L196 10',c:DOC.red,w:9,dur:.3}],{z:40,din:.01});
+
 function buildScenes(){
-const END=10;window.END=END;
-A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style="font:900 80px/1.2 P,sans-serif;color:#C8323C">नवीन reel<br><span style="font-size:44px;opacity:.7">reel_teen_yantrana · theme: Index II v3b</span></div>`,enter:'zoom',din:.4,float:0,z:50});
+const END=103.6;window.END=END;BOKEH_ON=()=>0;
+const L=t=>t-.12;
+const S=[0,4.58,8.30,15.08,18.22,24.95,28.40,34.98,38.98,45.70,52.70,61.06,66.70,69.82,77.28,82.28,86.52,95.64,99.30,END];
+HOOKS.push(t=>{let i=0;while(i<S.length-2&&t>=S[i+1])i++;const p=clamp((t-S[i])/(S[i+1]-S[i]));document.getElementById('stage').style.transform=`scale(${1+.03*p})`});
+for(let i=1;i<S.length-1;i++)sfx(S[i]-.12,'whoosh',.35);
+const CHIP=(t0,t1,txt,y=1440)=>DA({t0,t1,x:540,y,w:900,z:30,cls:'chipw noshadow',enter:'fade',din:.3,html:`<div style="font:600 26px/1.4 P;color:${docInk(t0)===DOC.ink?'#7d776b':'#9aa3b8'}">${txt}</div>`});
+const WORD=(t0,t1,y,txt,o={})=>DA(Object.assign({t0,t1,x:540,y,w:1000,cls:'chipw noshadow',z:32,enter:'up',din:.3,html:`<div style="font:800 ${o.fs||120}px/1.15 P;color:${o.col||docInk(t0)}">${txt}</div>`},o));
+const LINEW=(t0,t1,y,txt,o={})=>DA(Object.assign({t0,t1,x:540,y,w:900,cls:'chipw noshadow',z:30,enter:'up',din:.3,sfx:'pop',sfxv:.35,html:`<div style="font:700 ${o.fs||46}px/1.3 P;color:${o.col||docInk(t0)}">${txt}</div>`},o));
+DOCLOGO(S[18]);
+DA({t0:0,t1:S[18],x:840,y:300,w:300,z:600,cls:'chipw noshadow',din:.01,html:`<div class="c" style="text-align:right;font:600 21px/1 P">कायदेशीर सल्ला नाही</div>`,draw:(t,lt,oo)=>{oo.el.querySelector('.c').style.color=docInk(t)===DOC.ink?'#8C867A':'#8f98ad'}});
+
+// ============ 0 · HOOK (navy): booking -> money -> key. Who is behind the key? ============
+PAPER(-.2,S[1],DOC.navy);
+DA({t0:0,t1:S[1],x:540,y:480,w:1000,cls:'chipw noshadow',z:30,din:.01,html:`<div style="font:800 88px/1.15 P;color:#fff">किल्लीमागे <span style="color:${DOC.gold}">कोण?</span></div>`});punch(.05,.05);
+[[.58,'doc','बुकिंग',270],[1.70,'coins','पूर्ण पैसे',540],[3.54,'key','किल्ली',790]].forEach(([c,ic,tx,x])=>{ICON(L(c),S[1],x,760,180,ic,{dur:.4});sfx(L(c),'pop',.4);SUB(L(c)+.2,S[1],900,tx,{x,w:300,fs:34,col:'#cfd6e6'})});
+punch(L(3.94),.04);
+
+// ============ 1 · just builder <-> you? (ivory) ============
+PAPER(S[1],S[2],DOC.ivory);
+TAG(L(5.40),S[2],540,520,'फक्त?',{col:DOC.red,fs:56});sfx(L(5.40),'ticks',.35);
+ICON(L(5.62),S[2],290,820,230,'building',{dur:.4});SUB(L(5.62)+.2,S[2],1000,'बिल्डर',{x:290,w:300,fs:42});
+DA({t0:L(6.40),t1:S[2],x:790,y:820,w:210,z:26,enter:'pop',din:.3,sfx:'pop',sfxv:.4,html:`<div style="width:210px;height:210px;border-radius:50%;border:5px solid ${DOC.ink};background:#F5F1E4;display:flex;align-items:center;justify-content:center;font:800 46px/1 P;color:${DOC.ink}">तुम्ही</div>`});
+SKETCH(L(7.02),S[2],540,820,240,240,40,[{d:'M6 20 H234',dur:.35}],{din:.01});SUB(L(7.02)+.1,S[2],760,'व्यवहार',{fs:32,w:300});
+STRIKE(L(7.60),S[2],540,520,300);sfx(L(7.60),'swoosh',.5);
+
+// ============ 2 · but actually: three agencies, like a chain (navy) ============
+PAPER(S[2],S[3],DOC.navy);
+ICON(L(8.78),L(11.04),540,760,300,'building',{dur:.45});
+SUB(L(9.88),L(11.04),990,'तुमच्यापर्यंत येण्याआधी',{fs:44,col:'#cfd6e6'});
+LABEL(L(11.04),S[3],480,'पडद्यामागे',{col:'#fff',ul:DOC.red});sfx(L(11.04),'pop',.35);
+BIGNUM(L(11.94),S[3],770,'3',{sans:true,fs:300,col:DOC.gold,enter:'zoom',din:.28});sfx(L(11.94),'impact',.5);punch(L(11.94),.06);
+SUB(L(12.38),S[3],1000,'सरकारी यंत्रणा',{fs:54,col:'#fff'});
+CHAINS(L(13.68),S[3],1230,560);sfx(L(13.68),'ticks',.4);
+
+// ============ 3 · promise: one flat's journey in 4 steps (tan) ============
+PAPER(S[3],S[4],DOC.tan);
+LABEL(L(15.08),S[4],500,'एका फ्लॅटचा प्रवास');
+{const ST=['जमीन','आराखडा · CC','महारेरा','OC'],T0=L(15.6);
+DA({t0:T0,t1:S[4],x:540,y:820,w:760,z:26,enter:'fade',din:.15,html:`<div style="position:relative;height:200px"><i class="ln" style="position:absolute;left:40px;right:40px;top:40px;height:5px;background:${DOC.ink};transform:scaleX(0);transform-origin:0 50%"></i>${ST.map((s,i)=>`<div class="st" style="position:absolute;left:${i*226.7}px;top:0;width:80px;text-align:center;opacity:0"><div style="width:80px;height:80px;border-radius:50%;background:${DOC.ink};color:${DOC.tan};font:800 40px/80px P">${i+1}</div><div style="position:absolute;left:-60px;right:-60px;top:100px;font:700 32px/1.25 P;color:${DOC.ink}">${s}</div></div>`).join('')}</div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelector('.ln').style.transform=`scaleX(${E.inout(clamp((lt-.1)/1.2))})`;oo.el.querySelectorAll('.st').forEach((e,i)=>{const p=clamp((t-L(16.36)-i*.35)/.25);e.style.opacity=p;e.style.transform=`scale(${E.back(p)})`})}});
+[0,1,2,3].forEach(i=>sfx(L(16.36)+i*.35,'pop',.35));}
+SUB(L(17.22),S[4],1120,'ही चेन समजून घेऊया',{fs:44});
+
+// ============ 4 · step 1: the land (ivory) ============
+PAPER(S[4],S[5],DOC.ivory);
+LABEL(L(19.22),S[5],460,'1 · जमीन');
+SKETCH(L(19.22),S[5],540,760,640,640,440,[
+  {d:'M0 40 H640 M0 110 H640',w:4},{d:'M90 110 V440 M160 110 V440',w:4},
+  {d:'M230 170 H420 V330 H230 Z',w:4,f:'#E4DFCF'},{d:'M480 170 H620 V300 H480 Z',w:4,f:'#E4DFCF'},
+  {d:'M230 360 H600 V430 H230 Z',w:4,f:'#E4DFCF'},
+  {d:'M250 190 H400 V310 H250 Z',c:DOC.red,w:7,f:'rgba(200,50,60,.10)',dash:'.04 .025',t:L(19.22)+.9,dur:.6}],{gap:.12});
+sfx(L(19.22)+.9,'ticks',.4);
+TAG(L(20.92),S[5],370,1110,'मालकी कोणाची?',{col:DOC.bl,fs:44,rot:-4});sfx(L(20.92),'pop',.4);
+TAG(L(22.32),S[5],640,1260,'कोणतं बांधकाम?',{col:DOC.bl,fs:44,rot:5});sfx(L(22.32),'pop',.4);
+SUB(L(24.10),S[5],1420,'हे आधी ठरतं',{fs:40});
+
+// ============ 5 · CIDCO's big role in Navi Mumbai (tan) ============
+PAPER(S[5],S[6],DOC.tan);
+SUB(L(25.14),S[6],560,'नवी मुंबईत · अनेक भागांत',{fs:42});
+WORD(L(26.66),S[6],800,'सिडको',{fs:170,col:DOC.bl,enter:'zoom',din:.28});sfx(L(26.66),'impact',.45);punch(L(26.66),.05);
+SUB(L(27.26),S[6],1010,'मोठी भूमिका',{fs:46});
+CHAINS(L(25.14),S[6],1240,420,{0:L(27.62)},{drawn:true});sfx(L(27.62),'pop',.4);
+
+// ============ 6 · step 2: plan by the architect, approved (pale blue) ============
+PAPER(S[6],S[7],DOC.blue);
+LABEL(L(28.40),S[7],460,'2 · आराखडा',{col:'#2B2E6B'});
+ICON(L(29.04),S[7],540,830,420,'plan',{ink:'#2B2E6B',dur:.5});sfx(L(29.04),'ticks',.35);
+SUB(L(29.60),S[7],1120,'आर्किटेक्ट बनवतो',{col:'#2B2E6B',fs:40});
+SUB(L(31.96),S[7],1210,'प्राधिकरणाकडे मंजुरीला',{col:'#2B2E6B',fs:40});
+DA({t0:L(33.44),t1:S[7],x:650,y:930,w:340,z:40,cls:'chipw noshadow',enter:'stamp',din:.22,sfx:'stamp',sfxv:.5,html:`<span style="display:inline-block;font:800 64px/1 P;color:${DOC.red};border:6px solid ${DOC.red};border-radius:14px;padding:18px 26px 12px;background:rgba(255,255,255,.85);transform:rotate(-7deg)">मंजूर ✓</span>`});
+
+// ============ 7 · CC = permission to start building (ivory) ============
+PAPER(S[7],S[8],DOC.ivory);
+BIGNUM(L(34.98),S[8],620,'CC',{col:DOC.bl,fs:230});sfx(L(34.98),'thud',.45);punch(L(34.98),.05);
+SUB(L(35.56),S[8],790,'Commencement Certificate',{fs:32});
+ICON(L(36.98),S[8],540,1060,300,'crane',{dur:.45});sfx(L(36.98),'pop',.4);
+LABEL(L(37.74),S[8],1320,'बांधकाम सुरू करण्याची परवानगी',{fs:38});
+
+// ============ 8 · step 3: before selling -> MahaRERA (navy) ============
+PAPER(S[8],S[9],DOC.navy);
+LABEL(L(38.98),S[9],460,'3 · विक्रीआधी',{col:'#fff',ul:DOC.gold});
+ICON(L(39.44),L(42.10),540,800,260,'house',{dur:.4});TAG(L(39.84),L(42.10),770,620,'विक्री',{col:DOC.red,fs:44});
+WORD(L(42.10),S[9],800,'महारेरा',{fs:160,col:DOC.gold,enter:'zoom',din:.28});sfx(L(42.10),'impact',.5);punch(L(42.10),.06);
+LINEW(L(44.34),S[9],1010,'प्रोजेक्टची RERA नोंदणी आवश्यक',{col:'#fff',fs:44});
+CHIP(L(44.34)+.4,S[9],'RERA कायदा 2016, कलम 3',1180);
+
+// ============ 9 · you can check on the website (ivory) ============
+PAPER(S[9],S[10],DOC.ivory);
+LABEL(L(46.04),S[10],440,'तुम्ही तपासू शकता');
+{const RW=[['नोंदणी क्रमांक',48.54],['बिल्डरची माहिती',49.78],['पूर्ण होण्याची तारीख',51.44]];
+DA({t0:L(46.36),t1:S[10],x:540,y:880,w:520,z:26,enter:'rise',din:.4,sfx:'pop',sfxv:.4,html:`<div style="border:6px solid ${DOC.ink};border-radius:44px;background:#fff;padding:30px 30px 60px;height:640px;box-sizing:border-box">
+   <div style="width:90px;height:8px;border-radius:4px;background:${DOC.ink};margin:0 auto 26px"></div>
+   <div style="font:800 34px/1.2 P;color:${DOC.ink}">महारेरा</div><div style="font:600 24px/1.3 P;color:#8C867A;margin-bottom:26px">प्रोजेक्ट शोध</div>
+   <div style="height:54px;border:3px solid #cfcbbf;border-radius:10px;margin-bottom:30px;text-align:left;font:600 24px/48px P;color:#8C867A;padding-left:16px">🔍 प्रोजेक्टचं नाव</div>
+   ${RW.map(r=>`<div class="rw" style="display:flex;align-items:center;gap:16px;margin-bottom:24px;opacity:0"><svg viewBox="0 0 40 40" width="46" height="46" style="flex:none"><circle cx="20" cy="20" r="17" fill="${DOC.bl}"/><path class="ck" d="M11 21 L17 27 L29 14" pathLength="1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div style="font:700 32px/1.2 P;color:${DOC.ink};text-align:left;white-space:nowrap">${r[0]}</div></div>`).join('')}</div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.rw').forEach((e,i)=>{const u=t-L(RW[i][1]);e.style.opacity=clamp(u/.2);e.style.transform=`translateX(${(1-E.out(clamp(u/.3)))*-40}px)`;e.querySelector('.ck').style.strokeDashoffset=1-E.out(clamp((u-.1)/.3))})}});
+RW.forEach(r=>sfx(L(r[1]),'pop',.4));}
+CHIP(L(47.16),S[10],'maharera.maharashtra.gov.in',1360);
+
+// ============ 10 · step 4: building done -> OC -> then possession (tan) ============
+PAPER(S[10],S[11],DOC.tan);
+LABEL(L(52.70),S[11],440,'4 · इमारत पूर्ण');
+ICON(L(52.70),L(55.50),540,800,300,'building',{dur:.45});
+SUB(L(55.50),S[11],560,'Occupancy Certificate',{fs:34});
+BIGNUM(L(57.32),S[11],800,'OC',{col:DOC.red,fs:260});sfx(L(57.32),'thud',.5);punch(L(57.32),.06);
+ICON(L(59.20),S[11],540,1110,190,'key',{dur:.4});sfx(L(59.20),'pop',.4);
+LABEL(L(59.62),S[11],1300,'त्यानंतरच ताबा',{fs:48,col:DOC.red,ul:DOC.red});
+
+// ============ 11 · pattern interrupt: done? (navy) ============
+PAPER(S[11],S[12],DOC.navy);
+[[61.56,'building',270],[62.60,null,540],[63.48,'key',790]].forEach(([c,ic,x])=>{
+  if(ic)ICON(L(c),S[12],x,720,170,ic,{dur:.35});else DA({t0:L(c),t1:S[12],x,y:720,w:170,z:26,enter:'pop',din:.3,html:`<div style="width:170px;height:170px;border-radius:50%;border:4px solid #F3F0E6;font:800 64px/162px P;color:#F3F0E6;text-align:center">OC</div>`});
+  SKETCH(L(c)+.25,S[12],x,880,70,40,40,[{d:'M6 21 L16 31 L34 9',c:'#1F9D61',w:6,dur:.25}],{din:.01});sfx(L(c),'pop',.4)});
+DA({t0:L(64.32),t1:S[12],x:540,y:1120,w:1000,cls:'chipw noshadow',z:30,enter:'zoom',din:.25,sfx:'thud',sfxv:.45,html:`<div style="font:800 110px/1.1 P;color:#fff">बस, संपलं?</div>`});punch(L(64.32),.05);
+STRIKE(L(65.32),S[12],540,1130,600);sfx(L(65.32),'swoosh',.5);
+
+// ============ 12 · the chain works behind your key (ivory) ============
+PAPER(S[12],S[13],DOC.ivory);
+CHAINS(L(66.86),S[13],700,700);sfx(L(66.86),'ticks',.4);
+ICON(L(67.58),S[13],540,1010,190,'key',{dur:.4});sfx(L(67.58),'pop',.4);
+LABEL(L(68.48),S[13],1240,'सतत काम करते');
+
+// ============ 13 · recap 1: CIDCO / planning authority (tan) ============
+PAPER(S[13],S[14],DOC.tan);
+CHAINS(L(69.82),S[14],470,480,{0:L(69.82)+.1},{drawn:true});sfx(L(69.82),'pop',.45);
+WORD(L(70.20),S[14],690,'सिडको',{fs:140});
+SUB(L(71.20),S[14],840,'किंवा नियोजन प्राधिकरण',{fs:42});
+LINEW(L(72.40),S[14],1000,'जमिनीचा विकास + परवानग्या',{fs:48,col:DOC.bl});
+DA({t0:L(74.36),t1:S[14],x:540,y:1230,w:740,z:30,cls:'chipw noshadow',enter:'up',din:.3,sfx:'pop',sfxv:.35,html:`<div style="border:4px solid ${DOC.ink};border-radius:14px;padding:22px 26px 18px;font:700 36px/1.35 P;color:${DOC.ink}">नवी मुंबईत काही भागांत<br>परवानगी सिडकोच देतं</div>`});
+
+// ============ 14 · recap 2: municipal corporation (pale blue) ============
+PAPER(S[14],S[15],DOC.blue);
+CHAINS(L(77.28),S[15],470,480,{0:0,1:L(77.28)+.1},{drawn:true,ink:'#2B2E6B'});sfx(L(77.28),'pop',.45);
+WORD(L(77.96),S[15],700,'महानगरपालिका',{fs:116,col:'#2B2E6B'});
+SUB(L(79.56),S[15],860,'आपल्या हद्दीत',{fs:44,col:'#2B2E6B'});
+LINEW(L(79.96),S[15],1010,'बांधकाम + वापराची परवानगी',{fs:48,col:DOC.bl});
+
+// ============ 15 · recap 3: MahaRERA (navy) ============
+PAPER(S[15],S[16],DOC.navy);
+CHAINS(L(82.28),S[16],470,480,{0:0,1:0,2:L(82.28)+.1},{drawn:true});sfx(L(82.28),'pop',.45);
+WORD(L(82.72),S[16],700,'महारेरा',{fs:140,col:DOC.gold});
+LINEW(L(83.60),S[16],900,'ग्राहकांचे अधिकार',{fs:52,col:'#fff'});
+LINEW(L(85.24),S[16],1010,'बिल्डरच्या जबाबदाऱ्या',{fs:52,col:'#fff'});
+
+// ============ 16 · not just price + location: 4 papers (ivory) ============
+PAPER(S[16],S[17],DOC.ivory);
+const DIM=(t)=>({o:t>L(90.0)?lerp(1,.35,clamp((t-L(90.0))/.3)):1});
+TAG(L(88.78),S[17],360,560,'₹ किंमत',{col:'#8C867A',fs:46,rot:-4,fn:(t,lt)=>Object.assign({r:-4+16*Math.sin(lt*7)*Math.exp(-lt*2.2)},DIM(t))});sfx(L(88.78),'pop',.4);
+TAG(L(89.54),S[17],700,560,'लोकेशन',{col:'#8C867A',fs:46,rot:5,fn:(t,lt)=>Object.assign({r:5+16*Math.sin(lt*7)*Math.exp(-lt*2.2)},DIM(t))});sfx(L(89.54),'pop',.4);
+{const CK=[['RERA नोंदणी',90.52],['मंजूर आराखडा',91.62],['CC',92.90],['OC',93.80]];
+DA({t0:L(90.52)-.15,t1:S[17],x:540,y:1000,w:620,z:26,enter:'rise',din:.35,html:`<div style="background:#fff;border:5px solid ${DOC.ink};padding:30px 40px 20px;box-shadow:10px 12px 0 rgba(0,0,0,.08)">${CK.map(c=>`<div class="ck" style="display:flex;align-items:center;gap:22px;margin-bottom:18px;opacity:0"><svg viewBox="0 0 40 40" width="56" height="56" style="flex:none"><rect x="3" y="3" width="34" height="34" rx="6" fill="none" stroke="${DOC.ink}" stroke-width="3.5"/><path class="m" d="M10 21 L17 28 L31 11" pathLength="1" fill="none" stroke="${DOC.red}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div style="font:800 46px/1.2 P;color:${DOC.ink};white-space:nowrap">${c[0]}</div></div>`).join('')}</div>`,
+  draw:(t,lt,oo)=>{oo.el.querySelectorAll('.ck').forEach((e,i)=>{const u=t-L(CK[i][1]);e.style.opacity=clamp(u/.15);e.querySelector('.m').style.strokeDashoffset=1-E.out(clamp((u-.05)/.3))})}});
+CK.forEach(c=>sfx(L(c[1]),'pop',.4));}
+LABEL(L(94.54),S[17],1360,'4 कागद · आधी तपासा',{fs:44,col:DOC.red,ul:DOC.red});sfx(L(94.54),'thud',.45);punch(L(94.54),.05);
+
+// ============ 17 · question + comment (tan) ============
+PAPER(S[17],S[18],DOC.tan);
+LABEL(L(95.64),S[18],560,'तुम्ही काय तपासलं होतं?',{fs:50});
+SUB(L(96.80),S[18],720,'RERA · आराखडा · CC · OC',{fs:40});
+COMMENT_BOX(L(97.12),S[18]-.05,L(97.38),L(98.70),'RERA आणि OC',{y:1260,typeDur:.4});
+
+// ============ 18 · outro (navy) ============
+PAPER(S[18],END+1,DOC.navy);
+DA({t0:L(99.30),t1:END+1,x:540,y:520,w:960,cls:'chipw noshadow',z:30,enter:'up',din:.35,html:`<div style="font:700 56px/1.3 P;color:#fff">अशाच <span style="color:${DOC.gold}">रिअल इस्टेट</span><br>माहितीसाठी</div>`});
+DA({t0:L(99.30)+.3,t1:END+1,x:540,y:860,w:480,z:30,enter:'up',din:.4,html:`<img src="a/logo_white.png" style="width:100%;display:block">`});
+FOLLOW_FLIP(L(102.0),END+1,L(102.34),{y:1160,col:DOC.gold});
+DA({t0:100.2,t1:END+1,x:540,y:1400,w:900,cls:'chipw noshadow',z:30,enter:'fade',din:.4,html:`<div style="font:500 21px/1.55 P;color:#9aa3b8">* CIDCO चा अधिकृत video नाही · RERA कायदा 2016 कलम 3, 11(4)(b) · MRTP कायदा 1966<br>माहिती दि. 30 नोव्हें 2026 पर्यंत · कायदेशीर सल्ला नाही</div>`});
 }
