@@ -9,7 +9,7 @@ let DOCBG=[];const docInk=t=>{let c=DOC.ivory;for(const b of DOCBG)if(t>=b.t0)c=
 const DA=o=>{o=Object.assign({enter:'fade',exit:'fade',din:.22,dout:.1,float:0,sfx:null,cls:'noshadow',z:20},o);if(o.z!==1&&o.t1-o.t0>.5)o.t1-=.12;return A(o)};
 // full-screen paper. Changing paper = the "cut" between ideas.
 function PAPER(t0,t1,col){t0-=.12;t1-=.12; // paper turns 0.12 s before the spoken cue, together with the first item of the new idea
-  DOCBG.push({t0,col});DOCBG.sort((a,b)=>a.t0-b.t0);const lite={[DOC.ivory]:'#F4F2E9',[DOC.tan]:'#D8C19B',[DOC.blue]:'#DCE2F3',[DOC.navy]:'#101B30'}[col]||col;
+  DOCBG.push({t0,col});DOCBG.sort((a,b)=>a.t0-b.t0);const lite={[DOC.ivory]:'#F4F2E9',[DOC.tan]:'#D8C19B',[DOC.blue]:'#DCE2F3',[DOC.navy]:'#101B30','#F6F5F1':'#FFFFFF'}[col]||col;
   return DA({t0,t1,x:540,y:960,w:1080,z:1,din:.1,dout:.1,html:`<div style="width:1180px;height:2020px;margin:-50px 0 0 -50px;background:radial-gradient(ellipse 75% 55% at 50% 38%,${lite},${col} 90%)"></div>`})}
 // small spaced label with an underline that draws from the left
 function LABEL(t0,t1,y,txt,o={}){const col=o.col||docInk(t0),fs=o.fs||46;return DA(Object.assign({t0,t1,x:o.x||540,y,w:1000,cls:'chipw noshadow',z:30,
@@ -74,3 +74,9 @@ ICONS.goldbar=[['M62 66 H138 L178 142 H22 Z','#E6CF8F'],['M22 142 H178 V154 H22 
 function DROW(t0,t1,y,l,r,good,o={}){const ink=docInk(t0),tr=(o.tr??t0+.9)-t0,col=good?'#1F9D61':DOC.red;return DA(Object.assign({t0,t1,x:540,y,w:900,z:28,enter:'up',din:.3,
   html:`<div style="display:flex;align-items:center;gap:22px;border-bottom:3px solid ${ink};padding:0 6px 18px"><div style="flex:none;font:700 48px/1.2 P;color:${ink};text-align:left;white-space:nowrap">${l}</div><div class="ar" style="flex:none;width:96px;height:6px;background:${ink};transform:scaleX(0);transform-origin:0 50%;position:relative"><i style="position:absolute;right:-2px;top:-11px;border:14px solid transparent;border-left:20px solid ${ink};border-right:0"></i></div><div class="rr" style="flex:1;font:800 46px/1.2 P;color:${col};text-align:right;opacity:0;white-space:nowrap">${r} ${good?'▲':'▼'}</div></div>`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.ar').style.transform=`scaleX(${E.out(clamp((lt-tr+.35)/.35))})`;const e=oo.el.querySelector('.rr');e.style.opacity=clamp((lt-tr)/.2);e.style.transform=`scale(${1+.2*Math.exp(-Math.max(0,lt-tr)*7)})`}},o))}
+
+// ---- added for reel_teen_yantrana ----
+ICONS.muni=[['M100 6 V44',null],['M30 84 L100 50 L170 84 Z','#EEF1FA'],['M70 62 A30 22 0 0 1 130 62',null],['M36 84 H164 V172 H36 Z','#FFFFFF'],['M56 96 V160 M82 96 V160 M118 96 V160 M144 96 V160',null],['M88 172 V130 H112 V172',null],['M24 176 H176',null]];
+ICONS.person=[['M100 62 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0','#D9DEEA'],['M40 180 C40 116 160 116 160 180 Z','#D9DEEA']];
+ICONS.builder=[['M100 70 m-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0','#D9DEEA'],['M64 58 A36 34 0 0 1 136 58 Z M56 60 H144','#E6CF8F'],['M40 180 C40 118 160 118 160 180 Z','#D9DEEA']];
+ICONS.scale=[['M100 30 V168 M60 172 H140',null],['M30 60 H170',null],['M30 60 L10 112 H50 Z','#E6CF8F'],['M170 60 L150 112 H190 Z','#E6CF8F']];

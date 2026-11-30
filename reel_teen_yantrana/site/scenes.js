@@ -17,6 +17,7 @@ function CHAINS(t0,t1,y,w,lit={},o={}){const ink=o.ink||docInk(t0),R=(x,yy,ww,h)
 // red strike line that draws across something
 const STRIKE=(t0,t1,x,y,w)=>SKETCH(t0,t1,x,y,w,200,40,[{d:'M4 30 L196 10',c:DOC.red,w:9,dur:.3}],{z:40,din:.01});
 
+const WHITE='#F6F5F1';
 function buildScenes(){
 const END=103.6;window.END=END;BOKEH_ON=()=>0;
 const L=t=>t-.12;
@@ -59,16 +60,16 @@ SUB(L(12.38),S[3],1000,'सरकारी यंत्रणा',{fs:54,col:'#f
 CHAINS(L(13.68),S[3],1230,560);sfx(L(13.68),'ticks',.4);
 
 // ============ 3 · promise: one flat's journey in 4 steps (tan) ============
-PAPER(S[3],S[4],DOC.tan);
+PAPER(S[3],S[4],WHITE);
 LABEL(L(15.08),S[4],500,'एका फ्लॅटचा प्रवास');
 {const ST=['Land','CC','RERA','OC'],T0=L(15.6);
-DA({t0:T0,t1:S[4],x:540,y:820,w:760,z:26,enter:'fade',din:.15,html:`<div style="position:relative;height:200px"><i class="ln" style="position:absolute;left:40px;right:40px;top:40px;height:5px;background:${DOC.ink};transform:scaleX(0);transform-origin:0 50%"></i>${ST.map((s,i)=>`<div class="st" style="position:absolute;left:${i*226.7}px;top:0;width:80px;text-align:center;opacity:0"><div style="width:80px;height:80px;border-radius:50%;background:${DOC.ink};color:${DOC.tan};font:800 40px/80px P">${i+1}</div><div style="position:absolute;left:-60px;right:-60px;top:100px;font:700 32px/1.25 P;color:${DOC.ink}">${s}</div></div>`).join('')}</div>`,
+DA({t0:T0,t1:S[4],x:540,y:820,w:760,z:26,enter:'fade',din:.15,html:`<div style="position:relative;height:200px"><i class="ln" style="position:absolute;left:40px;right:40px;top:40px;height:5px;background:${DOC.ink};transform:scaleX(0);transform-origin:0 50%"></i>${ST.map((s,i)=>`<div class="st" style="position:absolute;left:${i*226.7}px;top:0;width:80px;text-align:center;opacity:0"><div style="width:80px;height:80px;border-radius:50%;background:${DOC.ink};color:#fff;font:800 40px/80px P">${i+1}</div><div style="position:absolute;left:-60px;right:-60px;top:100px;font:700 32px/1.25 P;color:${DOC.ink}">${s}</div></div>`).join('')}</div>`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.ln').style.transform=`scaleX(${E.inout(clamp((lt-.1)/1.2))})`;oo.el.querySelectorAll('.st').forEach((e,i)=>{const p=clamp((t-L(16.36)-i*.35)/.25);e.style.opacity=p;e.style.transform=`scale(${E.back(p)})`})}});
 [0,1,2,3].forEach(i=>sfx(L(16.36)+i*.35,'pop',.35));}
 SUB(L(17.22),S[4],1120,'ही चेन समजून घेऊया',{fs:44});
 
 // ============ 4 · step 1: the land (ivory) ============
-PAPER(S[4],S[5],DOC.ivory);
+PAPER(S[4],S[5],DOC.blue);
 LABEL(L(19.22),S[5],460,'1 · जमीन');
 // front view: road at the bottom, buildings on both sides, the empty plot between them (red dashed)
 SKETCH(L(19.22),S[5],540,790,640,700,460,[
@@ -85,7 +86,7 @@ TAG(L(22.32),S[5],640,1260,'कोणतं बांधकाम?',{col:DOC.bl,
 SUB(L(24.10),S[5],1420,'हे आधी ठरतं',{fs:40});
 
 // ============ 5 · CIDCO's big role in Navi Mumbai (tan) ============
-PAPER(S[5],S[6],DOC.tan);
+PAPER(S[5],S[6],WHITE);
 SUB(L(25.14),S[6],520,'नवी मुंबईत · अनेक भागांत',{fs:42});
 DA({t0:L(26.66),t1:S[6],x:540,y:720,w:170,z:30,enter:'pop',din:.3,html:`<img src="a/logo_cidco.png" style="width:100%;display:block">`});
 WORD(L(26.66)+.15,S[6],990,'सिडको',{fs:150,col:DOC.bl,enter:'zoom',din:.28});sfx(L(26.66),'impact',.45);punch(L(26.66),.05);
@@ -131,7 +132,7 @@ RW.forEach(r=>sfx(L(r[2]),'pop',.4));sfx(L(47.80),'ticks',.35);}
 CHIP(L(47.16),S[10],'उदाहरण · वेबसाइट: maharera.maharashtra.gov.in',1330);
 
 // ============ 10 · step 4: building done -> OC -> then possession (tan) ============
-PAPER(S[10],S[11],DOC.tan);
+PAPER(S[10],S[11],DOC.blue);
 LABEL(L(52.70),S[11],440,'4 · इमारत पूर्ण');
 ICON(L(52.70),L(55.50),540,900,640,'building',{dur:.5});
 SUB(L(55.50),S[11],560,'Occupancy Certificate',{fs:34});
@@ -154,7 +155,7 @@ DA({t0:L(65.88),t1:S[12],x:540,y:1460,w:900,cls:'chipw noshadow',z:30,enter:'fad
   draw:(t,lt,oo)=>{oo.el.querySelector('.d').textContent='.'.repeat(1+Math.floor(lt*3)%3)}});
 
 // ============ 12 · the chain works behind your key (ivory) ============
-PAPER(S[12],S[13],DOC.tan);
+PAPER(S[12],S[13],DOC.blue);
 CHAINS(L(66.86),S[13],700,700);sfx(L(66.86),'ticks',.4);
 ICON(L(67.58),S[13],540,1010,190,'key',{dur:.4,fn:(t,lt)=>({r:-14*Math.sin(lt*3.2),dy:-8*Math.sin(lt*2.4),s:1+.05*Math.sin(lt*4)})});sfx(L(67.58),'pop',.4);
 SKETCH(L(67.58)+.3,S[13],540,860,520,520,90,[{d:'M60 80 L150 10 M260 80 V4 M460 80 L370 10',w:5,dash:'.05 .04',dur:.4}],{z:22});
@@ -171,14 +172,18 @@ DA({t0:L(74.36),t1:S[14],x:540,y:1230,w:740,z:30,cls:'chipw noshadow',enter:'up'
 
 // ============ 14 · recap 2: municipal corporation (pale blue) ============
 PAPER(S[14],S[15],DOC.blue);
-CHAINS(L(77.28),S[15],470,480,{0:0,1:L(77.28)+.1},{drawn:true,ink:'#2B2E6B'});sfx(L(77.28),'pop',.45);
-WORD(L(77.96),S[15],700,'महानगरपालिका',{fs:116,col:'#2B2E6B'});
-SUB(L(79.56),S[15],860,'आपल्या हद्दीत',{fs:44,col:'#2B2E6B'});
-LINEW(L(79.96),S[15],980,'बांधकाम + वापराची परवानगी',{fs:46,col:DOC.bl});
-SKETCH(L(79.56),S[15],540,1250,640,640,300,[{d:'M40 60 C120 10 300 30 380 20 C500 8 610 60 600 150 C592 250 470 290 330 280 C190 272 40 270 30 170 C24 120 20 80 40 60 Z',c:'#2B2E6B',w:5,dash:'.025 .018',dur:.7},
+CHAINS(L(77.28),S[15],400,380,{0:0,1:L(77.28)+.1},{drawn:true,ink:'#2B2E6B'});sfx(L(77.28),'pop',.45);
+ICON(L(77.28)+.1,S[15],540,650,300,'muni',{ink:'#2B2E6B',dur:.45});
+DA({t0:L(77.96),t1:S[15],x:591,y:535,w:100,z:27,enter:'fade',din:.25,html:`<svg viewBox="0 0 90 60" width="100" height="67" style="overflow:visible;display:block"><path class="fg" fill="#FF9933"/><path class="fw" fill="#FFFFFF"/><path class="fn" fill="#138808"/><circle class="ch" r="5" fill="none" stroke="#000080" stroke-width="2"/></svg>`,
+  draw:(t,lt,oo)=>{const q=c=>oo.el.querySelector(c),N=12,yy=(x,b)=>b+Math.sin(lt*6-x*.09)*(x/90)*6,band=(a,b)=>{let d=`M0 ${yy(0,a)}`;for(let i=1;i<=N;i++){const x=i*90/N;d+=` L${x} ${yy(x,a)}`}for(let i=N;i>=0;i--){const x=i*90/N;d+=` L${x} ${yy(x,b)}`}return d+' Z'};
+    q('.fg').setAttribute('d',band(0,20));q('.fw').setAttribute('d',band(20,40));q('.fn').setAttribute('d',band(40,60));const c=q('.ch');c.setAttribute('cx',45);c.setAttribute('cy',yy(45,30))}});
+WORD(L(77.96),S[15],880,'महानगरपालिका',{fs:100,col:'#2B2E6B'});
+SUB(L(79.56),S[15],1000,'आपल्या हद्दीत',{fs:40,col:'#2B2E6B'});
+LINEW(L(79.96),S[15],1085,'बांधकाम + वापराची परवानगी',{fs:42,col:DOC.bl});
+SKETCH(L(79.56),S[15],540,1300,640,640,300,[{d:'M40 60 C120 10 300 30 380 20 C500 8 610 60 600 150 C592 250 470 290 330 280 C190 272 40 270 30 170 C24 120 20 80 40 60 Z',c:'#2B2E6B',w:5,dash:'.025 .018',dur:.7},
   {d:'M120 230 V130 H190 V230 M140 150 H170 M140 180 H170',c:'#2B2E6B',w:4,f:'#EEF1FA',t:L(79.96)},{d:'M250 230 V100 H330 V230 M270 120 H310 M270 150 H310 M270 180 H310',c:'#2B2E6B',w:4,f:'#EEF1FA',t:L(79.96)+.15},{d:'M100 232 H360',c:'#2B2E6B',w:4,t:L(79.96)+.25}],{z:24,ink:'#2B2E6B'});
-SUB(L(79.56)+.3,S[15],1075,'हद्द',{x:250,w:200,fs:28,col:'#2B2E6B'});
-[['बांधकाम ✓',79.96,1210],['वापर ✓',80.86,1300]].forEach(([tx,c,y])=>{DA({t0:L(c),t1:S[15],x:690,y,w:260,z:30,cls:'chipw noshadow',enter:'stamp',din:.2,sfx:'stamp',sfxv:.35,html:`<span style="display:inline-block;font:800 34px/1 P;color:#1F7A4D;border:4px solid #1F7A4D;border-radius:10px;padding:12px 16px 8px;background:rgba(255,255,255,.8);transform:rotate(-4deg)">${tx}</span>`})});
+SUB(L(79.56)+.3,S[15],1140,'हद्द',{x:250,w:200,fs:28,col:'#2B2E6B'});
+[['बांधकाम ✓',79.96,1260],['वापर ✓',80.86,1350]].forEach(([tx,c,y])=>{DA({t0:L(c),t1:S[15],x:690,y,w:260,z:30,cls:'chipw noshadow',enter:'stamp',din:.2,sfx:'stamp',sfxv:.35,html:`<span style="display:inline-block;font:800 34px/1 P;color:#1F7A4D;border:4px solid #1F7A4D;border-radius:10px;padding:12px 16px 8px;background:rgba(255,255,255,.8);transform:rotate(-4deg)">${tx}</span>`})});
 
 // ============ 15 · recap 3: MahaRERA (navy) ============
 PAPER(S[15],S[16],DOC.navy);
@@ -187,9 +192,14 @@ DA({t0:L(82.72),t1:S[16],x:205,y:690,w:120,z:30,enter:'pop',din:.3,html:`<img sr
 WORD(L(82.72),S[16],700,'MahaRERA',{x:600,fs:112,col:DOC.gold});
 LINEW(L(83.60),S[16],900,'ग्राहकांचे अधिकार',{fs:52,col:'#fff'});
 LINEW(L(85.24),S[16],1010,'बिल्डरच्या जबाबदाऱ्या',{fs:52,col:'#fff'});
+ICON(L(83.60)+.2,S[16],540,1260,230,'scale',{dur:.5,fn:(t,lt)=>({r:3*Math.sin(lt*2)})});
+ICON(L(83.60)+.35,S[16],300,1270,170,'person',{dur:.4});SUB(L(83.60)+.6,S[16],1400,'ग्राहक',{x:300,w:240,fs:34,col:'#cfd6e6'});
+ICON(L(85.24),S[16],770,1270,170,'builder',{dur:.4});SUB(L(85.24)+.25,S[16],1400,'बिल्डर',{x:770,w:200,fs:34,col:'#cfd6e6'});sfx(L(83.60)+.35,'pop',.35);sfx(L(85.24),'pop',.35);
 
 // ============ 16 · not just price + location: 4 papers (ivory) ============
 PAPER(S[16],S[17],DOC.ivory);
+LABEL(L(86.52),S[17],400,'पुढच्या वेळी फ्लॅट घेताना',{fs:44});
+ICON(L(87.58),L(90.52)-.2,540,820,280,'building',{dur:.45});sfx(L(87.58),'pop',.4);
 const DIM=(t)=>({o:t>L(90.0)?lerp(1,.35,clamp((t-L(90.0))/.3)):1});
 TAG(L(88.78),S[17],360,560,'₹ किंमत',{col:'#8C867A',fs:46,rot:-4,fn:(t,lt)=>Object.assign({r:-4+16*Math.sin(lt*7)*Math.exp(-lt*2.2)},DIM(t))});sfx(L(88.78),'pop',.4);
 TAG(L(89.54),S[17],700,560,'लोकेशन',{col:'#8C867A',fs:46,rot:5,fn:(t,lt)=>Object.assign({r:5+16*Math.sin(lt*7)*Math.exp(-lt*2.2)},DIM(t))});sfx(L(89.54),'pop',.4);
@@ -200,7 +210,7 @@ CK.forEach(c=>sfx(L(c[1]),'pop',.4));}
 LABEL(L(94.54),S[17],1360,'4 कागद · आधी तपासा',{fs:44,col:DOC.red,ul:DOC.red});sfx(L(94.54),'thud',.45);punch(L(94.54),.05);
 
 // ============ 17 · question + comment (tan) ============
-PAPER(S[17],S[18],DOC.tan);
+PAPER(S[17],S[18],WHITE);
 LABEL(L(95.64),S[18],560,'तुम्ही काय तपासलं होतं?',{fs:50});
 SUB(L(96.80),S[18],720,'RERA · आराखडा · CC · OC',{fs:40});
 COMMENT_BOX(L(97.12),S[18]-.05,L(97.38),L(98.70),'RERA आणि OC',{y:1260,typeDur:.4});
