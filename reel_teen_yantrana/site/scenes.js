@@ -86,10 +86,11 @@ SUB(L(24.10),S[5],1420,'हे आधी ठरतं',{fs:40});
 
 // ============ 5 · CIDCO's big role in Navi Mumbai (tan) ============
 PAPER(S[5],S[6],DOC.tan);
-SUB(L(25.14),S[6],560,'नवी मुंबईत · अनेक भागांत',{fs:42});
-WORD(L(26.66),S[6],800,'सिडको',{fs:170,col:DOC.bl,enter:'zoom',din:.28});sfx(L(26.66),'impact',.45);punch(L(26.66),.05);
-SUB(L(27.26),S[6],1010,'मोठी भूमिका',{fs:46});
-CHAINS(L(25.14),S[6],1240,420,{0:L(27.62)},{drawn:true});sfx(L(27.62),'pop',.4);
+SUB(L(25.14),S[6],520,'नवी मुंबईत · अनेक भागांत',{fs:42});
+DA({t0:L(26.66),t1:S[6],x:540,y:720,w:170,z:30,enter:'pop',din:.3,html:`<img src="a/logo_cidco.png" style="width:100%;display:block">`});
+WORD(L(26.66)+.15,S[6],990,'सिडको',{fs:150,col:DOC.bl,enter:'zoom',din:.28});sfx(L(26.66),'impact',.45);punch(L(26.66),.05);
+SUB(L(27.26),S[6],1150,'मोठी भूमिका',{fs:46});
+CHAINS(L(25.14),S[6],1320,420,{0:L(27.62)},{drawn:true});sfx(L(27.62),'pop',.4);
 
 // ============ 6 · step 2: plan by the architect, approved (pale blue) ============
 PAPER(S[6],S[7],DOC.blue);
@@ -110,7 +111,8 @@ LABEL(L(37.74),S[8],1320,'बांधकाम सुरू करण्या�
 PAPER(S[8],S[9],DOC.navy);
 LABEL(L(38.98),S[9],460,'3 · विक्रीआधी',{col:'#fff',ul:DOC.gold});
 ICON(L(39.44),L(42.10),540,800,260,'house',{dur:.4});TAG(L(39.84),L(42.10),770,620,'विक्री',{col:DOC.red,fs:44});
-WORD(L(42.10),S[9],800,'MahaRERA',{fs:150,col:DOC.gold,enter:'zoom',din:.28});sfx(L(42.10),'impact',.5);punch(L(42.10),.06);
+DA({t0:L(42.10),t1:S[9],x:540,y:640,w:150,z:30,enter:'pop',din:.3,html:`<img src="a/logo_maharera.png" style="width:100%;display:block">`});
+WORD(L(42.10)+.12,S[9],840,'MahaRERA',{fs:150,col:DOC.gold,enter:'zoom',din:.28});sfx(L(42.10),'impact',.5);punch(L(42.10),.06);
 LINEW(L(44.34),S[9],1010,'प्रोजेक्टची RERA नोंदणी आवश्यक',{col:'#fff',fs:44});
 CHIP(L(44.34)+.4,S[9],'RERA कायदा 2016, कलम 3',1180);
 
@@ -120,7 +122,7 @@ LABEL(L(46.04),S[10],440,'तुम्ही तपासू शकता');
 {const RW=[['Registration No.','P5XXXXXXXXXX',48.54],['Promoter Details','✓',49.78],['Completion Date','✓',51.44]];
 DA({t0:L(46.36),t1:S[10],x:540,y:900,w:700,z:26,enter:'rise',din:.4,sfx:'pop',sfxv:.4,html:`<div style="border:5px solid ${DOC.ink};border-radius:18px;background:#fff;overflow:hidden;text-align:left;box-shadow:10px 12px 0 rgba(0,0,0,.08)">
    <div style="display:flex;align-items:center;gap:10px;background:#E9E6DC;padding:12px 18px;border-bottom:3px solid ${DOC.ink}"><i style="width:16px;height:16px;border-radius:50%;background:#C8323C"></i><i style="width:16px;height:16px;border-radius:50%;background:#E6CF8F"></i><i style="width:16px;height:16px;border-radius:50%;background:#1F9D61"></i><div style="flex:1;margin-left:10px;background:#fff;border-radius:8px;font:600 22px/36px P;color:#6b6f76;padding-left:14px">🔒 maharera.maharashtra.gov.in</div></div>
-   <div style="display:flex;align-items:center;gap:16px;background:#1B2A5C;padding:18px 24px"><div class="lg" style="width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid ${DOC.gold};font:800 18px/58px P;color:#1B2A5C;text-align:center">RERA</div><div><div style="font:800 40px/1 P;color:#fff">MahaRERA</div><div style="font:500 20px/1.4 P;color:#cfd6e6">Maharashtra Real Estate Regulatory Authority</div></div></div>
+   <div style="display:flex;align-items:center;gap:16px;background:#1B2A5C;padding:18px 24px"><img src="a/logo_maharera.png" style="width:68px;height:66px;display:block;flex:none"><div><div style="font:800 40px/1 P;color:#fff">MahaRERA</div><div style="font:500 20px/1.4 P;color:#cfd6e6">Maharashtra Real Estate Regulatory Authority</div></div></div>
    <div style="padding:24px 26px 14px"><div style="font:700 26px/1 P;color:${DOC.ink};margin-bottom:14px">Search Registered Project</div>
     <div style="display:flex;gap:12px;margin-bottom:24px"><div class="q" style="flex:1;height:58px;border:3px solid #cfcbbf;border-radius:10px;font:600 26px/52px P;color:${DOC.ink};padding-left:16px;white-space:nowrap;overflow:hidden"></div><div style="width:120px;height:58px;border-radius:10px;background:#1B2A5C;color:#fff;font:700 24px/58px P;text-align:center">Search</div></div>
     ${RW.map(r=>`<div class="rw" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:2px solid #ece8e2;opacity:0"><svg viewBox="0 0 40 40" width="42" height="42" style="flex:none"><circle cx="20" cy="20" r="17" fill="${DOC.bl}"/><path class="ck" d="M11 21 L17 27 L29 14" pathLength="1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div style="flex:1;font:700 30px/1.2 P;color:${DOC.ink};white-space:nowrap">${r[0]}</div><div style="font:700 24px/1 P;color:#8C867A;white-space:nowrap">${r[1]}</div></div>`).join('')}</div></div>`,
@@ -161,7 +163,8 @@ LABEL(L(68.48),S[13],1240,'सतत काम करते');
 // ============ 13 · recap 1: CIDCO / planning authority (tan) ============
 PAPER(S[13],S[14],DOC.ivory);
 CHAINS(L(69.82),S[14],470,480,{0:L(69.82)+.1},{drawn:true});sfx(L(69.82),'pop',.45);
-WORD(L(70.20),S[14],690,'सिडको',{fs:140});
+DA({t0:L(70.20),t1:S[14],x:250,y:680,w:96,z:30,enter:'pop',din:.3,html:`<img src="a/logo_cidco.png" style="width:100%;display:block">`});
+WORD(L(70.20),S[14],690,'सिडको',{x:600,fs:130});
 SUB(L(71.20),S[14],840,'किंवा नियोजन प्राधिकरण',{fs:42});
 LINEW(L(72.40),S[14],1000,'जमिनीचा विकास + परवानग्या',{fs:48,col:DOC.red});
 DA({t0:L(74.36),t1:S[14],x:540,y:1230,w:740,z:30,cls:'chipw noshadow',enter:'up',din:.3,sfx:'pop',sfxv:.35,html:`<div style="border:4px solid ${DOC.ink};border-radius:14px;padding:22px 26px 18px;font:700 36px/1.35 P;color:${DOC.ink}">नवी मुंबईत काही भागांत<br>परवानगी सिडकोच देतं</div>`});
@@ -180,7 +183,8 @@ SUB(L(79.56)+.3,S[15],1075,'हद्द',{x:250,w:200,fs:28,col:'#2B2E6B'});
 // ============ 15 · recap 3: MahaRERA (navy) ============
 PAPER(S[15],S[16],DOC.navy);
 CHAINS(L(82.28),S[16],470,480,{0:0,1:0,2:L(82.28)+.1},{drawn:true});sfx(L(82.28),'pop',.45);
-WORD(L(82.72),S[16],700,'MahaRERA',{fs:136,col:DOC.gold});
+DA({t0:L(82.72),t1:S[16],x:205,y:690,w:120,z:30,enter:'pop',din:.3,html:`<img src="a/logo_maharera.png" style="width:100%;display:block">`});
+WORD(L(82.72),S[16],700,'MahaRERA',{x:600,fs:112,col:DOC.gold});
 LINEW(L(83.60),S[16],900,'ग्राहकांचे अधिकार',{fs:52,col:'#fff'});
 LINEW(L(85.24),S[16],1010,'बिल्डरच्या जबाबदाऱ्या',{fs:52,col:'#fff'});
 
