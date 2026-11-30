@@ -13,6 +13,14 @@ VID, THU = os.path.join(DST, 'Videos'), os.path.join(DST, 'Thumbnails')
 SKIP = {'reel_studio_test', 'reel_new_reel'}
 
 
+ACR = {'cidco': 'CIDCO', 'nm': 'NM', 'udcpr': 'UDCPR', 'tdr': 'TDR', 'hi': 'HI', 'emi': 'EMI', 'uc': 'UC', 'rera': 'RERA', 'oc': 'OC', 'cc': 'CC', 'vs': 'vs', 'or': 'or', '300sqft': '300_Sqft', 'index2': 'Index_II'}
+
+
+def nice(topic):
+    """file name with proper case: teen_yantrana -> Teen_Yantrana, cidco_bid_error -> CIDCO_Bid_Error"""
+    return '_'.join(ACR.get(w, w[:1].upper() + w[1:]) for w in topic.split('_'))
+
+
 def pick(names):
     """best final among versions: *FINAL*, else highest _vN, else the plain one"""
     def key(n):
@@ -57,11 +65,11 @@ def sync_reel(reel, use_git=True):
     if not v: return None
     lv = os.path.join(out, v) if v in loc_v else None
     date = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(lv))) if lv else git_date(f'{reel}/out/{v}')
-    topic = name.replace('reel_', '')
+    topic = nice(name.replace('reel_', ''))
     for fd in (VID, THU):
         os.makedirs(fd, exist_ok=True)
         for f in os.listdir(fd):  # older entry of this reel (other date)
-            if re.fullmatch(re.escape(topic) + r'_\d{4}-\d\d-\d\d\.(mp4|jpg)', f) or re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
+            if re.fullmatch(re.escape(topic) + r'_\d{4}-\d\d-\d\d\.(mp4|jpg)', f, re.I) or re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
     for f in os.listdir(DST):  # files from the old flat layout
         if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'(\.mp4|_thumbnail\.jpg)', f): os.remove(os.path.join(DST, f))
     place(lv, f'{reel}/out/{v}', os.path.join(VID, f'{topic}_{date}.mp4'))
