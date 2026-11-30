@@ -2,7 +2,7 @@
 
 usage: python3 tools/all_videos.py            # every reel (missing local videos are taken from git HEAD)
        python3 tools/all_videos.py reel_x     # one reel (Studio runs this after each render)
-Two sub-folders, same name for both files: Videos/<date>_<topic>.mp4 and Thumbnails/<date>_<topic>.jpg (date = video date).
+Two sub-folders, same name for both files: Videos/<topic>_<date>.mp4 and Thumbnails/<topic>_<date>.jpg (date = video date).
 Local files are hard-linked (no extra disk space); a re-render replaces the old entry of that reel.
 """
 import os, re, sys, glob, time, subprocess
@@ -61,12 +61,12 @@ def sync_reel(reel, use_git=True):
     for fd in (VID, THU):
         os.makedirs(fd, exist_ok=True)
         for f in os.listdir(fd):  # older entry of this reel (other date)
-            if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
+            if re.fullmatch(re.escape(topic) + r'_\d{4}-\d\d-\d\d\.(mp4|jpg)', f) or re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
     for f in os.listdir(DST):  # files from the old flat layout
         if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'(\.mp4|_thumbnail\.jpg)', f): os.remove(os.path.join(DST, f))
-    place(lv, f'{reel}/out/{v}', os.path.join(VID, f'{date}_{topic}.mp4'))
-    if t: place(os.path.join(out, t) if t in loc_t else None, f'{reel}/out/{t}', os.path.join(THU, f'{date}_{topic}.jpg'))
-    return f'{date}_{topic}' + ('' if lv else '  (git मधून)') + ('' if t else '  · thumbnail नाही')
+    place(lv, f'{reel}/out/{v}', os.path.join(VID, f'{topic}_{date}.mp4'))
+    if t: place(os.path.join(out, t) if t in loc_t else None, f'{reel}/out/{t}', os.path.join(THU, f'{topic}_{date}.jpg'))
+    return f'{topic}_{date}' + ('' if lv else '  (git मधून)') + ('' if t else '  · thumbnail नाही')
 
 
 if __name__ == '__main__':
