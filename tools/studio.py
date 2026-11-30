@@ -18,11 +18,11 @@ PY = sys.executable
 STATUS, WAVE = {}, {}
 
 THEMES = [  # only the looks the user actually uses (rejected: light app UI, navy cards without photos)
-    {'id': 'index2', 'name': 'Index II v3b', 'sub': 'मुख्य look · navy + gold, photos, cut-outs', 'use': 'बहुतेक सर्व reels', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
-    {'id': 'duel', 'name': 'दोन lanes', 'sub': 'तुलना · A vs B, photos शिवाय', 'use': 'दोन पर्यायांची तुलना', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_duel.html'},
-    {'id': 'documentary', 'name': 'Documentary', 'sub': 'कागदी रंग, पातळ रेषांची चित्रं, एक मोठा आकडा · photos नाहीत', 'use': 'बातमी / आकडेवारी / data समजावणं', 'sw': 'linear-gradient(90deg,#0B1424 33%,#ECEADF 33% 66%,#CDB48C 66%)', 'dir': 'reel_theme_documentary/site', 'index': 'index.html'},
-    {'id': 'gold', 'name': 'Gold', 'sub': 'एकच कागदी background, चमकदार सोनेरी वस्तू, काळे pills, हिरवे/लाल badges · photos नाहीत', 'use': 'पैसा / दर / गुंतवणूक / "घ्यायचं की थांबायचं"', 'sw': 'linear-gradient(160deg,#F4F1E6,#E9C75E)', 'dir': 'reel_theme_gold/site', 'index': 'index.html'},
-    {'id': 'ivory', 'name': 'Ivory', 'sub': 'हलका look · ivory + gold cards', 'use': 'कायदा / प्रकरण समजावणं', 'sw': 'linear-gradient(160deg,#f6f1e7,#d9cfbd)', 'dir': 'reel_stalled_redev/site', 'index': 'index.html'},
+    {'id': 'index2', 'name': 'Index II v3b', 'sub': 'Main look · navy + gold, photos, cut-outs', 'use': 'Most reels', 'sw': 'linear-gradient(160deg,#22417f,#0a1530)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index.html'},
+    {'id': 'duel', 'name': 'Two lanes', 'sub': 'Comparison · A vs B, no photos', 'use': 'Comparing two options', 'sw': 'linear-gradient(90deg,#2a1611 50%,#0c241f 50%)', 'dir': 'reel_rent_vs_buy/site', 'index': 'index_duel.html'},
+    {'id': 'documentary', 'name': 'Documentary', 'sub': 'Paper colours, thin line drawings, one big number · no photos', 'use': 'News, statistics, explaining data', 'sw': 'linear-gradient(90deg,#0B1424 33%,#ECEADF 33% 66%,#CDB48C 66%)', 'dir': 'reel_theme_documentary/site', 'index': 'index.html'},
+    {'id': 'gold', 'name': 'Gold', 'sub': 'One paper background, glossy gold objects, black pills, green/red badges · no photos', 'use': 'Money, rates, investing, "buy now or wait"', 'sw': 'linear-gradient(160deg,#F4F1E6,#E9C75E)', 'dir': 'reel_theme_gold/site', 'index': 'index.html'},
+    {'id': 'ivory', 'name': 'Ivory', 'sub': 'Light look · ivory + gold cards', 'use': 'Explaining a law / case', 'sw': 'linear-gradient(160deg,#f6f1e7,#d9cfbd)', 'dir': 'reel_stalled_redev/site', 'index': 'index.html'},
 ]
 
 
@@ -32,12 +32,21 @@ def rdir(reel):
     return p
 
 
+def title(name):
+    """display name with proper case, same rule as the All videos folder: reel_cidco_bid_error -> CIDCO Bid Error"""
+    try:
+        sys.path.insert(0, TOOLS); from all_videos import nice
+        return nice(name.replace('reel_', '')).replace('_', ' ')
+    except Exception:
+        return ' '.join(w[:1].upper() + w[1:] for w in name.replace('reel_', '').split('_'))
+
+
 def reels():
     out = []
     for d in sorted(glob.glob(os.path.join(ROOT, 'reel_*'))):
         if not os.path.isfile(os.path.join(d, 'site', 'index.html')) or not os.path.isfile(os.path.join(d, 'site', 'scenes.js')): continue
         n = os.path.basename(d); v = final_video(d); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); m = os.path.getmtime(os.path.join(d, 'site', 'scenes.js'))
-        out.append({'name': n, 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
+        out.append({'name': n, 'title': title(n), 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
                     'voice': os.path.exists(os.path.join(d, 'vo.mp3')), 'video': bool(v), 'thumb': bool(th), 'thumbFile': os.path.basename(max(th, key=os.path.getmtime)) if th else None})
     return sorted(out, key=lambda r: -r['mtime'])
 
@@ -76,7 +85,7 @@ def clips(d, end):
                 brk = re.search(r'[।.?!]$', x['w']) or nxt - x.get('e', x['s']) > 0.3
                 if brk and nxt - start >= 2.0 and i + 1 < len(w):
                     c.append([round(start, 2), round(nxt - 0.1, 2), ' '.join(words[:4])]); start = round(nxt - 0.1, 2); words = []
-            c.append([round(start, 2), end, ' '.join(words[:4]) or 'शेवट'])
+            c.append([round(start, 2), end, ' '.join(words[:4]) or 'End'])
         else:
             k = 0.0
             while k < end: c.append([k, min(end, k + 6), f'{k:.0f}-{min(end, k + 6):.0f} s']); k += 6
@@ -204,7 +213,7 @@ def qc_checks(d, probe=True):
     v = final_video(d); out = []; sp = os.path.join(d, 'script.md'); txt = open(sp, encoding='utf-8').read() if os.path.exists(sp) else ''
     cap = caption(d); tags = re.findall(r'#\S+', cap); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg'))
     opn = [n for n in notes_load(d) if n.get('status') != 'fixed']; sc = os.path.join(d, 'site', 'scenes.js')
-    out.append({'name': 'Fact-check table', 'ok': bool(re.search(r'fact-?check', txt, re.I)), 'info': 'script.md मध्ये' if txt else 'script.md नाही'})
+    out.append({'name': 'Fact-check table', 'ok': bool(re.search(r'fact-?check', txt, re.I)), 'info': 'in script.md' if txt else 'no script.md'})
     out.append({'name': 'ElevenLabs block', 'ok': '## ElevenLabs' in txt, 'info': ''})
     if v and not probe and QC_CACHE.get(d, (None,))[0] != (os.path.join(d, 'out', v), os.path.getmtime(os.path.join(d, 'out', v))):
         out.append({'name': 'Final video', 'ok': True, 'info': v})  # board view: skip the slow ffmpeg probe
@@ -217,15 +226,15 @@ def qc_checks(d, probe=True):
             QC_CACHE[d] = (key, dur, float(m[-1]) if m else None, wh)
         _, dur, lufs, wh = QC_CACHE[d]
         out.append({'name': 'Video 1080x1920', 'ok': wh == '1080,1920', 'info': wh.replace(',', 'x')})
-        out.append({'name': 'लांबी 30-90 s', 'ok': 30 <= dur <= 90, 'info': f'{dur:.1f} s'})
-        out.append({'name': 'आवाज -17 ते -13 LUFS', 'ok': lufs is not None and -17 <= lufs <= -13, 'info': f'{lufs} LUFS'})
-        out.append({'name': 'Video code नंतरचा (ताजा)', 'ok': os.path.getmtime(f) >= os.path.getmtime(sc) - 2, 'info': ''})
+        out.append({'name': 'Length 30-90 s', 'ok': 30 <= dur <= 90, 'info': f'{dur:.1f} s'})
+        out.append({'name': 'Loudness -17 to -13 LUFS', 'ok': lufs is not None and -17 <= lufs <= -13, 'info': f'{lufs} LUFS'})
+        out.append({'name': 'Video newer than code (fresh)', 'ok': os.path.getmtime(f) >= os.path.getmtime(sc) - 2, 'info': ''})
     else:
-        out.append({'name': 'Final video', 'ok': False, 'info': 'अजून render नाही'})
+        out.append({'name': 'Final video', 'ok': False, 'info': 'not rendered yet'})
     out.append({'name': 'Open notes 0', 'ok': not opn, 'info': f'{len(opn)} open'})
-    out.append({'name': 'Thumbnail', 'ok': bool(th), 'info': os.path.basename(th[0]) if th else 'नाही'})
-    yt = youtube(d); out.append({'name': 'YouTube title + description + tags', 'ok': all(yt.values()), 'info': f"title {len(yt['title'])} अक्षरे" if yt['title'] else 'script.md मध्ये ## YouTube नाही'})
-    out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'caption नाही'})
+    out.append({'name': 'Thumbnail', 'ok': bool(th), 'info': os.path.basename(th[0]) if th else 'none'})
+    yt = youtube(d); out.append({'name': 'YouTube title + description + tags', 'ok': all(yt.values()), 'info': f"title {len(yt['title'])} chars" if yt['title'] else 'no ## YouTube in script.md'})
+    out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'no caption'})
     return out
 
 
@@ -237,31 +246,31 @@ def pipeline(d, probe=True):
     dur = WAVE[d][2] if d in WAVE and len(WAVE[d]) > 2 else None
     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); job = JOBS.get(reel)
     built = bool(code) and 'Claude writes the scenes here' not in code
-    qc = qc_checks(d, probe) if built else [{'name': 'Final video', 'ok': False, 'info': 'अजून नाही'}]
+    qc = qc_checks(d, probe) if built else [{'name': 'Final video', 'ok': False, 'info': 'not yet'}]
     fresh = bool(v) and os.path.getmtime(os.path.join(d, 'out', v)) >= os.path.getmtime(sc) - 2
     need = [x for x in (pr or []) if not x['have']]
     st = [
-        {'id': 'topic', 'name': 'विषय', 'who': 'तुम्ही', 'done': bool(pj.get('topic')) or ex('script.md'), 'info': pj.get('topic') or ('script वरून ठरलेला' if ex('script.md') else 'अजून विषय निवडलेला नाही'),
+        {'id': 'topic', 'name': 'Topic', 'who': 'You', 'done': bool(pj.get('topic')) or ex('script.md'), 'info': pj.get('topic') or ('set by the script' if ex('script.md') else 'no topic picked yet'),
          'ask': 'mala viral topics de (5-6), pratyek sathi hook ani ka chalel te sang; topics research/topics.json madhe tak mhanje Studio madhe distil'},
-        {'id': 'script', 'name': 'Script', 'who': 'Claude → तुमची मंजुरी', 'done': ex('script.md') and bool(pj.get('script_ok') or ex('vo.mp3')), 'has': ex('script.md'),
-         'info': ('script.md तयार · ' + ('मंजूर ✓' if (pj.get('script_ok') or ex('vo.mp3')) else 'तुमची मंजुरी बाकी')) if ex('script.md') else 'script अजून नाही',
+        {'id': 'script', 'name': 'Script', 'who': 'Claude → your approval', 'done': ex('script.md') and bool(pj.get('script_ok') or ex('vo.mp3')), 'has': ex('script.md'),
+         'info': ('script.md ready · ' + ('approved ✓' if (pj.get('script_ok') or ex('vo.mp3')) else 'waiting for your approval')) if ex('script.md') else 'no script yet',
          'ask': f"{nm}: ya topic var script de — Promise → Value 1 → Loop 1 → Value 2 → Loop 2 → Value 3 → CTA, fact table sobat, alt hooks ani caption sobat" + (f" (topic: {pj.get('topic')})" if pj.get('topic') else '')},
-        {'id': 'voice', 'name': 'आवाज', 'who': 'तुम्ही (ElevenLabs)', 'done': ex('vo.mp3') and ex('vo_t.wav') and ex('cue_words.json'), 'has': ex('vo.mp3'), 'job': job,
-         'info': ('vo.mp3 ✓ · ' + ('pauses कापले ✓ · ' if ex('vo_t.wav') else 'trim बाकी · ') + ('शब्दांची वेळ ✓' if ex('cue_words.json') else 'शब्दांची वेळ बाकी')) if ex('vo.mp3') else 'ElevenLabs मधून mp3 काढून इथे टाका',
+        {'id': 'voice', 'name': 'Voice', 'who': 'You (ElevenLabs)', 'done': ex('vo.mp3') and ex('vo_t.wav') and ex('cue_words.json'), 'has': ex('vo.mp3'), 'job': job,
+         'info': ('vo.mp3 ✓ · ' + ('pauses cut ✓ · ' if ex('vo_t.wav') else 'trim pending · ') + ('word timings ✓' if ex('cue_words.json') else 'word timings pending')) if ex('vo.mp3') else 'Export the mp3 from ElevenLabs and drop it here',
          'ask': f"{nm}: voice file takli ahe (vo.mp3) — cue words tapas ani pudhe ja"},
-        {'id': 'look', 'name': 'Look', 'who': 'तुम्ही', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'ठरलेला' if built else 'look निवडलेला नाही'), 'ask': ''},
-        {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → तुम्ही images', 'done': (pr is not None and not need) or (pr is None and (theme in ('documentary', 'gold') or built)), 'prompts': pr,
-         'info': (f"{len(pr) - len(need)} / {len(pr)} images आल्या" if pr is not None else ('या look ला images लागत नाहीत' if theme in ('documentary', 'gold') else 'image prompts अजून नाहीत')),
+        {'id': 'look', 'name': 'Look', 'who': 'You', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'set' if built else 'no look picked'), 'ask': ''},
+        {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → you add images', 'done': (pr is not None and not need) or (pr is None and (theme in ('documentary', 'gold') or built)), 'prompts': pr,
+         'info': (f"{len(pr) - len(need)} / {len(pr)} images in" if pr is not None else ('this look needs no images' if theme in ('documentary', 'gold') else 'no image prompts yet')),
          'ask': f"{nm}: image prompts de — pratyek prompt vegla, copy button sobat, image_prompts.md madhe tak" if pr is None else f"{nm}: images taklya ahet (raw/) — watermark/cut-out karun site/a madhe ghe"},
-        {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes तयार · ' + (f'{len(notes)} notes open' if notes else 'notes नाहीत')) if built else 'scenes अजून लिहिलेले नाहीत',
+        {'id': 'scenes', 'name': 'Animation', 'who': 'Claude', 'done': built and not notes, 'info': ('scenes ready · ' + (f'{len(notes)} notes open' if notes else 'no notes')) if built else 'scenes not written yet',
          'ask': f"{nm}: video banav (scenes lihi) — voice cue nusar, safe zone madhe" if not built else f"{nm}: Studio notes fix kar"},
-        {'id': 'render', 'name': 'Render', 'who': 'तुम्ही (Render बटण)', 'done': fresh, 'info': (v + (' · ताजा' if fresh else ' · code नंतर बदलला, पुन्हा render करा')) if v else 'अजून render नाही', 'ask': ''},
+        {'id': 'render', 'name': 'Render', 'who': 'You (Render button)', 'done': fresh, 'info': (v + (' · fresh' if fresh else ' · code changed since, render again')) if v else 'not rendered yet', 'ask': ''},
         {'id': 'delivery', 'name': 'Thumbnail + caption', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)) and all(youtube(d).values()), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗') + ' · YouTube ' + ('✓' if all(youtube(d).values()) else '✗')),
          'ask': f"{nm}: thumbnail ani caption de"},
-        {'id': 'qc', 'name': 'QC तपासणी', 'who': 'आपोआप + तुम्ही एकदा बघा', 'checks': qc, 'done': all(c['ok'] for c in qc) and bool(pj.get('watched')),
-         'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} तपासण्या पास" + (' · तुम्ही बघितला ✓' if pj.get('watched') else ' · तुम्ही आवाजासह एकदा बघणं बाकी'),
+        {'id': 'qc', 'name': 'QC check', 'who': 'Automatic + you watch once', 'checks': qc, 'done': all(c['ok'] for c in qc) and bool(pj.get('watched')),
+         'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} checks pass" + (' · you watched it ✓' if pj.get('watched') else ' · watch it once with sound'),
          'ask': f"{nm}: QC madhe lal aslele mudde fix kar: " + ', '.join(c['name'] for c in qc if not c['ok'])},
-        {'id': 'publish', 'name': 'Publish', 'who': 'तुम्ही सांगाल तेव्हाच', 'done': bool(pj.get('posted')), 'info': ('post झाला ✓ ' + str(pj.get('posted'))) if pj.get('posted') else 'git push आणि Instagram — फक्त तुमच्या होकारानंतर',
+        {'id': 'publish', 'name': 'Publish', 'who': 'You (only when you say)', 'done': bool(pj.get('posted')), 'info': ('posted ✓ ' + str(pj.get('posted'))) if pj.get('posted') else 'git push and Instagram, only after your yes',
          'ask': f"{nm}: git push kar"},
     ]
     seen = False
@@ -273,16 +282,16 @@ def pipeline(d, probe=True):
 
 def voice_job(d):
     """after a voice upload: trim pauses (never speed up), then word timings with Whisper"""
-    reel = os.path.basename(d); JOBS[reel] = {'state': 'run', 'step': 'pauses कापतोय', 't0': time.time()}
+    reel = os.path.basename(d); JOBS[reel] = {'state': 'run', 'step': 'cutting pauses', 't0': time.time()}
     try:
         for f in ('vo_t.f32', 'vo_t.wav', 'cue_words.json'):
             fp = os.path.join(d, f)
             if os.path.exists(fp): os.replace(fp, fp + '.prev')
-        out = run([PY, os.path.join(TOOLS, 'trim.py')], d); JOBS[reel]['step'] = 'शब्दांची वेळ काढतोय (Whisper)'
+        out = run([PY, os.path.join(TOOLS, 'trim.py')], d); JOBS[reel]['step'] = 'finding word timings (Whisper)'
         try:
-            run([PY, os.path.join(TOOLS, 'cues.py')], d); JOBS[reel] = {'state': 'done', 'step': 'आवाज तयार', 'msg': out.strip()[-80:]}
+            run([PY, os.path.join(TOOLS, 'cues.py')], d); JOBS[reel] = {'state': 'done', 'step': 'voice ready', 'msg': out.strip()[-80:]}
         except Exception as e:
-            JOBS[reel] = {'state': 'done', 'step': 'pauses कापले; शब्दांची वेळ Claude काढेल', 'msg': str(e)[-200:]}
+            JOBS[reel] = {'state': 'done', 'step': 'pauses cut; Claude will do the word timings', 'msg': str(e)[-200:]}
         WAVE.pop(d, None)
     except Exception as e:
         JOBS[reel] = {'state': 'error', 'step': 'error', 'msg': str(e)[-300:]}
@@ -291,7 +300,7 @@ def voice_job(d):
 def upload(d, kind, name, data):
     stamp = time.strftime('%m%d_%H%M%S')
     if kind == 'voice':
-        if not name.lower().endswith(('.mp3', '.wav', '.m4a')): raise ValueError('mp3 / wav / m4a file टाका')
+        if not name.lower().endswith(('.mp3', '.wav', '.m4a')): raise ValueError('drop an mp3 / wav / m4a file')
         dst = os.path.join(d, 'vo.mp3')
         if os.path.exists(dst): os.replace(dst, os.path.join(d, f'vo_prev_{stamp}.mp3'))
         if name.lower().endswith('.mp3'): open(dst, 'wb').write(data)
@@ -301,7 +310,7 @@ def upload(d, kind, name, data):
         threading.Thread(target=voice_job, args=(d,), daemon=True).start(); return {'ok': 1, 'file': 'vo.mp3'}
     if kind == 'image':
         i = re.sub(r'[^A-Za-z0-9_]', '', name.rsplit('.', 1)[0]); ext = name.rsplit('.', 1)[-1].lower()
-        if ext not in ('jpg', 'jpeg', 'png', 'webp') or not i: raise ValueError('jpg / png / webp image टाका')
+        if ext not in ('jpg', 'jpeg', 'png', 'webp') or not i: raise ValueError('drop a jpg / png / webp image')
         os.makedirs(os.path.join(d, 'raw'), exist_ok=True)
         for old in glob.glob(os.path.join(d, 'raw', i + '.*')): os.replace(old, os.path.join(d, 'raw', f'{i}_prev_{stamp}' + os.path.splitext(old)[1]))
         open(os.path.join(d, 'raw', f'{i}.{ext}'), 'wb').write(data); return {'ok': 1, 'file': f'raw/{i}.{ext}'}
@@ -333,7 +342,7 @@ def run(cmd, cwd, env=None):
     return r.stdout + r.stderr
 
 
-# ---------- "Claude ला पाठवा": the Studio hands the open notes straight to Claude Code (headless `claude -p`) ----------
+# ---------- "Send to Claude": the Studio hands the open notes straight to Claude Code (headless `claude -p`) ----------
 CLAUDE = {}
 CLAUDE_TOOLS = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3 tools/review.py:*)', 'Bash(python3 tools/render.py:*)']
 
@@ -343,14 +352,14 @@ def claude_bin():
 
 
 def claude_run(reel, msg):
-    d = rdir(reel); st = CLAUDE[reel] = {'state': 'running', 't0': time.time(), 'step': 'Claude सुरू होतोय…', 'reply': '', 'tools': 0}
+    d = rdir(reel); st = CLAUDE[reel] = {'state': 'running', 't0': time.time(), 'step': 'Claude is starting…', 'reply': '', 'tools': 0}
     exe = claude_bin()
     if not exe:
-        st.update(state='error', reply='claude CLI सापडला नाही. Terminal मध्ये Claude Code install करा.'); return
-    prompt = (msg + "\n\n---\nहे Reel Studio मधून थेट पाठवलं आहे (सर ने 'Claude ला पाठवा' दाबलं). प्रत्येक open note fix कर: आधी "
-              f"python3 tools/review.py notes {reel} ने frames बघ, मग {reel}/site/ मधला code बदल, आणि प्रत्येक note साठी "
-              f"python3 tools/review.py fix {reel} <id> \"छोटं मराठी उत्तर\" चालव. Render करू नकोस, git commit/push करू नकोस. "
-              "शेवटी सर साठी 2-3 ओळींचा मराठी सारांश दे (◾ bullets, bold नाही).")
+        st.update(state='error', reply='claude CLI not found. Install Claude Code in Terminal.'); return
+    prompt = (msg + "\n\n---\nSent straight from Reel Studio (the user pressed 'Send to Claude'). Fix every open note: first look at the frames with "
+              f"python3 tools/review.py notes {reel}, then change the code in {reel}/site/, and for every note run "
+              f"python3 tools/review.py fix {reel} <id> \"short English reply\". Do not render, do not git commit or push. "
+              "End with a 2-3 line English summary for the user (plain bullets, no bold).")
     env = {k: v for k, v in os.environ.items() if not k.startswith('CLAUDE') and k != 'ANTHROPIC_BASE_URL'}
     env['PATH'] = env.get('PATH', '/usr/bin:/bin') + ':' + os.path.expanduser('~/.local/bin') + ':/opt/homebrew/bin'
     os.makedirs(os.path.join(d, '.review'), exist_ok=True); log = open(os.path.join(d, '.review', 'claude_log.jsonl'), 'a', encoding='utf-8')
@@ -372,7 +381,7 @@ def claude_run(reel, msg):
         pr.wait()
         if st['state'] == 'running': st.update(state='error' if pr.returncode else 'done', reply=st['reply'] or st['step'])
         if st['state'] == 'error' and any(k in st['reply'] for k in ('Not logged in', '/login', 'authenticate', 'OAuth')):
-            st.update(state='error', reply='Claude CLI चं login संपलं आहे. Terminal मध्ये एकदा claude चालवून /login करा, मग पुन्हा पाठवा.')
+            st.update(state='error', reply='The Claude CLI login has expired. Run claude once in Terminal, type /login, then send again.')
     except Exception as e:
         st.update(state='error', reply=str(e)[-300:])
     finally:
@@ -440,7 +449,7 @@ PHASE = {'topic': 'idea', 'script': 'idea', 'voice': 'make', 'look': 'make', 'im
 
 
 def board():
-    """every Studio reel with its current stage: the Home board and the 'तुमच्याकडून हवं' focus list"""
+    """every Studio reel with its current stage: the Home page and its 'Needs you' list"""
     out = []
     for r in reels():
         d = rdir(r['name'])
@@ -452,7 +461,7 @@ def board():
         out.append(dict(r, test=test, topic=pp.get('topic'), done=sum(x['state'] == 'done' for x in st), total=len(st), notes=opn, posted=pj.get('posted'),
                         stage=now and {'id': now['id'], 'name': now['name'], 'who': now['who'], 'info': now['info']},
                         phase='posted' if (pj.get('posted') or not now) else PHASE.get(now['id'], 'build'),
-                        you=bool(now) and not pj.get('posted') and (now['who'].startswith('तुम्ही') or now['id'] == 'qc')))
+                        you=bool(now) and not pj.get('posted') and (now['who'].startswith('You') or now['id'] == 'qc')))
     return out
 
 
@@ -463,17 +472,17 @@ def gallery():
         v = final_video(d)
         if not v or os.path.basename(d) == 'reel_studio_test': continue
         th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); f = os.path.join(d, 'out', v)
-        out.append({'name': os.path.basename(d), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
+        out.append({'name': os.path.basename(d), 'title': title(os.path.basename(d)), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
                     'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d), 'youtube': youtube(d),
                     'studio': os.path.isfile(os.path.join(d, 'site', 'index.html')) and os.path.isfile(os.path.join(d, 'site', 'scenes.js'))})
     return sorted(out, key=lambda r: -r['mtime'])
 
 
 SFXLIB = {}
-SFX_MR = {'whoosh': 'हवेचा झोत', 'swoosh': 'हलका झोत', 'rewind': 'मागे फिरवणे', 'impact': 'जोरदार आपटणे', 'boom': 'धमाका', 'thud': 'धप्प', 'stamp': 'शिक्का', 'pop': 'पॉप', 'coin': 'नाणं',
-          'coins': 'नाणी', 'paper': 'कागद', 'ticks': 'आकडे मोजणे', 'buzz': 'चूक', 'alert': 'इशारा', 'ding': 'बरोबर', 'chime': 'घंटी', 'question': 'प्रश्न', 'reveal': 'उलगडा',
-          'scratch': 'खरवडणे', 'riser': 'चढता आवाज', 'heart': 'ठोका', 'clock': 'घड्याळ', 'pen': 'पेन', 'click': 'क्लिक', 'cheer': 'जल्लोष', 'chisel': 'छिन्नी', 'brush': 'ब्रश',
-          'tutari': 'तुतारी', 'dhol': 'ढोल', 'bell': 'घंटा', 'rumble': 'गडगड', 'sparkle': 'चमक', 'wind': 'वारा', 'rain': 'पाऊस', 'thunder': 'वीज'}
+SFX_MR = {'whoosh': 'air whoosh', 'swoosh': 'soft whoosh', 'rewind': 'rewind', 'impact': 'heavy hit', 'boom': 'boom', 'thud': 'thud', 'stamp': 'stamp', 'pop': 'pop', 'coin': 'coin',
+          'coins': 'coins', 'paper': 'paper', 'ticks': 'counting ticks', 'buzz': 'wrong buzz', 'alert': 'alert', 'ding': 'correct ding', 'chime': 'chime', 'question': 'question', 'reveal': 'reveal',
+          'scratch': 'scratch', 'riser': 'riser', 'heart': 'heartbeat', 'clock': 'clock', 'pen': 'pen', 'click': 'click', 'cheer': 'cheer', 'chisel': 'chisel', 'brush': 'brush',
+          'tutari': 'tutari horn', 'dhol': 'dhol drum', 'bell': 'bell', 'rumble': 'rumble', 'sparkle': 'sparkle', 'wind': 'wind', 'rain': 'rain', 'thunder': 'thunder'}
 
 
 def sfx_ns():
@@ -501,8 +510,8 @@ def sfx_list():
 def new_reel(name, theme):
     name = 'reel_' + re.sub(r'[^a-z0-9_]', '', name.lower().replace(' ', '_').replace('reel_', ''))
     d = os.path.join(ROOT, name); th = next(t for t in THEMES if t['id'] == theme); src = os.path.join(ROOT, th['dir'])
-    if os.path.exists(d): raise ValueError('या नावाचा reel आधीच आहे')
-    if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme च्या files सापडल्या नाहीत')
+    if os.path.exists(d): raise ValueError('a reel with this name already exists')
+    if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme files not found')
     os.makedirs(os.path.join(d, 'site', 'a')); os.makedirs(os.path.join(d, 'out')); os.makedirs(os.path.join(d, 'raw'))
     shutil.copy(os.path.join(src, th['index']), os.path.join(d, 'site', 'index.html'))
     for f in ('engine.js', 'fx.js', 'lib.js', 'cta.js', 'cues.js', 'doc.js', 'gold.js'):
@@ -511,7 +520,7 @@ def new_reel(name, theme):
     for f in glob.glob(os.path.join(src, 'a', '*.ttf')) + glob.glob(os.path.join(src, 'a', 'logo_*.png')): shutil.copy(f, os.path.join(d, 'site', 'a'))
     open(os.path.join(d, 'site', 'scenes.js'), 'w', encoding='utf-8').write(
         "const CURSOR='';\n// new reel from theme: %s. Claude writes the scenes here.\nfunction buildScenes(){\nconst END=10;window.END=END;\n"
-        "A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style=\"font:900 80px/1.2 P,sans-serif;color:#C8323C\">नवीन reel<br><span style=\"font-size:44px;opacity:.7\">%s · theme: %s</span></div>`,enter:'zoom',din:.4,float:0,z:50});\n}\n" % (th['id'], name, th['name']))
+        "A({t0:0,t1:END+1,x:540,y:900,w:900,cls:'chipw',html:`<div style=\"font:900 80px/1.2 P,sans-serif;color:#C8323C\">New reel<br><span style=\"font-size:44px;opacity:.7\">%s · theme: %s</span></div>`,enter:'zoom',din:.4,float:0,z:50});\n}\n" % (th['id'], name, th['name']))
     open(os.path.join(d, 'theme.json'), 'w').write(json.dumps({'theme': theme}))
     return name
 
@@ -594,7 +603,7 @@ class H(BaseHTTPRequestHandler):
             u = urlparse(self.path); seg = [s for s in unquote(u.path).split('/') if s]
             if len(seg) > 2 and seg[2] == 'upload':  # raw file body
                 q = parse_qs(u.query); n = int(self.headers.get('Content-Length', 0))
-                if n > 80 * 1024 * 1024: return self.send(413, {'error': 'file खूप मोठी आहे'})
+                if n > 80 * 1024 * 1024: return self.send(413, {'error': 'file is too large'})
                 return self.send(200, upload(rdir(seg[1]), q['kind'][0], q['name'][0], self.rfile.read(n)))
             b = self.body()
             if seg[1] == 'new_reel':
@@ -623,24 +632,24 @@ class H(BaseHTTPRequestHandler):
                     if x['id'] == int(b['id']):
                         if seg[2] == 'approve': x['ok'] = True
                         else:
-                            x['status'] = 'open'; x['ok'] = False; x['text'] += '\n↩ परत: ' + (b.get('reason') or 'अजून बरोबर नाही'); x['reply'] = ''
+                            x['status'] = 'open'; x['ok'] = False; x['text'] += '\n↩ Reopened: ' + (b.get('reason') or 'still not right'); x['reply'] = ''
                             af = os.path.join(ba_dir(d), f"{x['id']}_after.jpg")
                             if os.path.exists(af): os.remove(af)
                 notes_save(d, n); return self.send(200, {'ok': 1})
             if seg[2] == 'reveal':  # show the file in Finder
                 f = os.path.normpath(os.path.join(d, 'out', os.path.basename(b.get('file', ''))))
-                if not os.path.isfile(f): return self.send(404, {'error': 'file सापडली नाही'})
+                if not os.path.isfile(f): return self.send(404, {'error': 'file not found'})
                 subprocess.run(['open', '-R', f] if sys.platform == 'darwin' else ['explorer', '/select,', f]); return self.send(200, {'path': f})
             if seg[2] == 'claude':
-                if CLAUDE.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'Claude आधीच काम करतोय'})
-                if not (b.get('msg') or '').strip(): return self.send(400, {'error': 'message रिकामा आहे'})
+                if CLAUDE.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'Claude is already working'})
+                if not (b.get('msg') or '').strip(): return self.send(400, {'error': 'message is empty'})
                 threading.Thread(target=claude_run, args=(seg[1], b['msg']), daemon=True).start(); return self.send(200, {'ok': 1})
             if seg[2] == 'claude_stop':
                 pr = CLAUDE.get(seg[1], {}).get('proc')
                 if pr: pr.terminate()
                 return self.send(200, {'ok': 1})
             if seg[2] == 'render':
-                if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'render चालू आहे'})
+                if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'a render is already running'})
                 threading.Thread(target=render, args=(seg[1], float(b['end']), b['clips'], b.get('only')), daemon=True).start(); return self.send(200, {'ok': 1})
             self.send(404, 'not found', 'text/plain')
         except Exception as e:
