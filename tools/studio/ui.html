@@ -263,6 +263,7 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
  <div id="tabs">
   <div class="navcap">Studio</div>
   <div class="nl" data-t="home" tabindex="0" title="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><i class="lb">Home</i><b id="youBadge"></b></div>
+  <div class="nl" data-t="gallery" tabindex="0" title="Gallery"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><i class="lb">Gallery</i></div>
   <div class="nl" data-t="sounds" tabindex="0" title="Sounds"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><i class="lb">Sounds</i></div>
   <div class="navcap">This reel</div>
   <div class="pk"><button class="pkb" id="pkb" aria-haspopup="listbox" title="Switch reel"><span id="pkn"><i class="th"></i></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></div>
@@ -362,6 +363,10 @@ async function drawSounds(){const p=$('#panel');if(!sfxLib){p.innerHTML='<div st
 $('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
  if(d=q('data-posted')){e.stopPropagation();if(!confirm(rname(d.dataset.posted)+' : mark this reel as posted?'))return;await api(`/api/${d.dataset.posted}/pipeline`,{method:'POST',body:JSON.stringify({posted:new Date().toISOString().slice(0,10)})});toast('Marked as posted');refreshBoard();return}
  if(d=q('data-open')){openReel(d.dataset.open,'pipeline');return}
+ if(d=q('data-gi')){galDetail(+d.dataset.gi);return}
+ if(q('data-gback')){setTab('gallery');return}
+ if(d=q('data-gopen')){await openReel(d.dataset.gopen,'delivery');return}
+ if(d=q('data-rva')){const r=await api('/api/reveal_all',{method:'POST',body:JSON.stringify({file:d.dataset.rva})});toast(r.error||'Shown in Finder');return}
  if(d=q('data-rv')){const r=await api(`/api/${d.dataset.r}/reveal`,{method:'POST',body:JSON.stringify({file:d.dataset.rv})});toast(r.error||'Shown in Finder');return}
  if(q('data-copy')){navigator.clipboard.writeText(lastCap);toast('Caption copied');return}
  {const tb=q('data-dvt');if(tb){const w=tb.closest('.cap'),k=tb.dataset.dvt;w.querySelectorAll('[data-dvt]').forEach(e=>e.classList.toggle('on',e===tb));w.querySelectorAll('.dvp').forEach(e=>e.style.display=e.dataset.p===k?'':'none');return}}
@@ -438,7 +443,7 @@ function drawPick(){const q=$('#pkq').value.trim().toLowerCase();const B=n=>boar
 // ================= v2: navigation, home board, palette, jobs, confirm =================
 const RT=['pipeline','preview','script','delivery'];
 const NAVOF={};
-const TNAME={home:'Home',sounds:'Sounds',pipeline:'Overview',preview:'Review',script:'Script',delivery:'Delivery'};
+const TNAME={home:'Home',gallery:'Gallery',sounds:'Sounds',pipeline:'Overview',preview:'Review',script:'Script',delivery:'Delivery'};
 let board=[],boardAt=0;
 // display names with proper case (server sends title: reel_cidco_bid_error -> CIDCO Bid Error)
 const TITLE={},ACRO={cidco:'CIDCO',nm:'NM',udcpr:'UDCPR',tdr:'TDR',hi:'HI',emi:'EMI',uc:'UC',rera:'RERA',oc:'OC',cc:'CC',vs:'vs',or:'or',index2:'Index II'};
@@ -455,12 +460,21 @@ function setTab(x){
  if(x==='home')drawHome();
  if(x==='script')drawScript();
  if(x==='delivery')p.innerHTML=pageHead('Delivery',`<span>${esc(rname(reel))}</span> ready to post?`,'Caption for Instagram; title, description and tags for YouTube Shorts. Copy and post.')+(info.video?dvHTML(reel,info.video,info.thumb,info.caption,false,info.youtube):emptyHTML('send','No final video yet','Watch it in Review first, then press Render.','<button class="btn blk" data-go="preview">Open Review</button>'));
- if(x==='sounds')drawSounds();if(x==='pipeline')drawPipeline()}
+ if(x==='gallery')drawGallery();if(x==='sounds')drawSounds();if(x==='pipeline')drawPipeline()}
 const IC={send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',note:'<circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/>',film:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8.5v7l5.5-3.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>'};
 const emptyHTML=(ic,t,s,act)=>`<div class="panel empty"><span class="ei"><svg class="ic" viewBox="0 0 24 24">${IC[ic]||IC.spark}</svg></span><b>${t}</b><span>${s}</span>${act||''}</div>`;
 const pageHead=(eb,h,sub,act)=>`<div class="ph"><div><div class="eyebrow"><i></i>${eb}</div><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</div>${act?`<div class="act">${act}</div>`:''}</div>`;
 function updCrumb(){const c=$('#crumb');if(RT.includes(tab)&&reel)c.innerHTML=`<a data-crumb="home">Studio</a><span class="sep">/</span><a data-crumb="pipeline" class="rn">${esc(rname(reel))}</a><span class="sep rn">/</span><b>${TNAME[tab]}</b>`;else c.innerHTML=`<a data-crumb="home">Studio</a><span class="sep">/</span><b>${TNAME[tab]||''}</b>`}
 $('#crumb').onclick=e=>{const a=e.target.closest('[data-crumb]');if(a)setTab(a.dataset.crumb)};
+// ---------- gallery: every finished video from the "All videos & thumbnails" folder ----------
+const enc=encodeURIComponent,PLAY='<svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',FOLDER='<svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/></svg>';
+async function drawGallery(){const p=$('#panel');if(!gal.length)p.innerHTML='<div class="empty"><span class="spin"></span>Loading videos…</div>';gal=await api('/api/all_videos');if(tab!=='gallery')return;
+ p.innerHTML=pageHead('Gallery',`<span>${gal.length}</span> videos`,'Every finished reel from the All videos &amp; thumbnails folder, newest first. Click one to watch it and copy its caption.')+(gal.length?`<div class="gal">`+gal.map((g,i)=>`<div class="gc" data-gi="${i}" tabindex="0" title="${esc(g.title)}">${g.thumb?`<img loading="lazy" src="/all/Thumbnails/${enc(g.thumb)}" alt="">`:`<video muted playsinline preload="metadata" src="/all/Videos/${enc(g.file)}#t=1.5"></video>`}<span class="pl">${PLAY}</span><span class="gn">${esc(g.title)}<small>${g.date}</small></span></div>`).join('')+'</div>':emptyHTML('film','No videos yet','Rendered reels are copied into the All videos &amp; thumbnails folder and show up here.'))}
+function galDetail(i){const g=gal[i];if(!g)return;lastCap=g.caption||'';lastYT=g.youtube||{};const p=$('#panel');
+ p.innerHTML=`<div class="ghd"><button class="btn" data-gback="1"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Gallery</button>${esc(g.title)}<small>${g.date} · ${g.size} MB</small>${g.reel?`<button class="btn" data-gopen="${g.reel}">Open in Studio</button>`:''}</div>`+
+ `<div class="dv"><video controls autoplay src="/all/Videos/${enc(g.file)}"></video>${g.thumb?`<img src="/all/Thumbnails/${enc(g.thumb)}" alt="">`:''}<div class="cap"><div class="seg" style="display:inline-flex"><span class="on" data-dvt="reels" tabindex="0">Reels</span><span data-dvt="shorts" tabindex="0">Shorts</span></div>`+
+ `<div class="dvp" data-p="reels"><div class="eyebrow"><i></i>Instagram caption</div>${g.caption?esc(g.caption)+'<br><br><button class="btn" data-copy="1">Copy caption</button>':'<span style="color:var(--mu)">No caption saved for this video.</span>'}</div><div class="dvp" data-p="shorts" style="display:none"><div class="eyebrow"><i></i>YouTube Shorts</div>${ytHTML(g.youtube)}</div>`+
+ `<div class="files"><a data-rva="${esc(g.file)}" title="Show in Finder">${FOLDER}${esc(g.file)}</a>${g.thumb?`<a data-rva="${esc(g.thumb)}" title="Show in Finder">${FOLDER}${esc(g.thumb)}</a>`:''}<small>All videos &amp; thumbnails · click a name to show it in Finder</small></div></div></div>`;p.scrollTop=0}
 // ---------- script ----------
 function mdHTML(s){return esc(s).split('\n').map(l=>/^###\s/.test(l)?`<span class="mdh h3">${l.replace(/^###\s*/,'')}</span>`:/^#{1,2}\s/.test(l)?`<span class="mdh">${l.replace(/^#+\s*/,'')}</span>`:l).join('\n')}
 function drawScript(){$('#panel').innerHTML=pageHead('Script',`<span>${esc(rname(reel))}</span>`,'')+(info.script?`<div class="panel doc"><pre class="md">${mdHTML(info.script)}</pre></div>`:emptyHTML('note','No script.md yet','Ask Claude for the script in chat; it shows up here.'))}
@@ -478,7 +492,7 @@ function drawHome(quiet){if(tab!=='home')return;const p=$('#panel');if(!board.le
  `<div class="kpis"><div class="panel kpi"><p>Active reels</p><strong>${act.length}</strong><small>edited in the last ${ACTIVE_DAYS} days</small></div><div class="panel kpi hi"><p>Your turn</p><strong>${you.length}</strong><small>Claude is waiting on you</small></div><div class="panel kpi"><p>Rendered</p><strong>${ready.length}</strong><small>QC or posting left</small></div><div class="panel kpi"><p>Posted</p><strong>${posted.length}</strong><small>marked as posted</small></div></div>`+
  (focus.length?`<div class="sec"><h2>Needs you</h2><small>newest ${focus.length}</small></div><div class="focus">`+focus.map(b=>`<div class="panel fc" data-open="${b.name}" tabindex="0">${b.thumbFile?`<img class="th" loading="lazy" src="/r/${b.name}/out/${b.thumbFile}" alt="">`:'<i class="th"></i>'}<div class="tx"><b>${esc(rname(b.name))}</b><span class="st">${esc(b.stage.name)}</span><p>${esc(b.stage.info)}</p><span class="go">Open <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`).join('')+'</div>':'')+
  `<div class="sec"><h2>In progress</h2><small>${act.length} reels · your turn first</small></div>`+(act.length?`<div class="panel alist">${act.map(arow).join('')}</div>`:emptyHTML('film','Nothing in progress','Every reel is posted or idle for '+ACTIVE_DAYS+'+ days. A new reel shows up here as soon as Claude starts it.'))+
- `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>⌘K</kbd> or the reel switcher.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
+ `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>⌘K</kbd> or the reel switcher. Every finished video is in <a data-go="gallery">Gallery</a>.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
  if(quiet)p.scrollTop=sc;const hc=$('#hCmd');if(hc)hc.onclick=()=>cmdOpen(true)}
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-boardAt>20000)refreshBoard()},5000);
 // ---------- inspector tabs + collapse ----------
@@ -498,7 +512,7 @@ $('#jpop').onclick=e=>{const r=e.target.closest('[data-job]');if(!r)return;$('#j
 setInterval(updJobs,1000);
 // ---------- command palette (⌘K) ----------
 let cmdItems=[],cmdK=0;
-function cmdBuild(q){q=q.trim().toLowerCase();const I=[];const P=[['home','Home','Studio'],['sounds','Sounds','Studio']];if(reel)P.push(['pipeline','Overview',rname(reel)],['preview','Review',rname(reel)],['script','Script',rname(reel)],['delivery','Delivery',rname(reel)]);
+function cmdBuild(q){q=q.trim().toLowerCase();const I=[];const P=[['home','Home','Studio'],['gallery','Gallery','Studio'],['sounds','Sounds','Studio']];if(reel)P.push(['pipeline','Overview',rname(reel)],['preview','Review',rname(reel)],['script','Script',rname(reel)],['delivery','Delivery',rname(reel)]);
  P.forEach(([t,n,s])=>I.push({g:'Pages',n,s,run:()=>setTab(t)}));
  if(reel){I.push({g:'Actions',n:'Render',s:rname(reel),run:()=>{setTab('preview');setTimeout(()=>$('#renderBtn').click(),300)}},{g:'Actions',n:'Show / hide safe area',s:'Review',run:()=>{setTab('preview');$('#safeBtn').click()}})}
  I.push({g:'Actions',n:document.documentElement.classList.contains('light')?'Dark mode':'Light mode',s:'theme',run:()=>{const t=$('#themeT');t.checked=!t.checked;t.onchange({target:t})}});

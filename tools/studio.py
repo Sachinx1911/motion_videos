@@ -416,6 +416,26 @@ def board():
     return out
 
 
+ALLV = os.path.join(ROOT, 'All videos & thumbnails')
+
+
+def all_videos():
+    """every finished video from the "All videos & thumbnails" folder (all 33, even when a reel's out/ copy is gone), newest first;
+    matched back to its Studio reel when there is one, for caption + YouTube text"""
+    vd, td = os.path.join(ALLV, 'Videos'), os.path.join(ALLV, 'Thumbnails')
+    reel_by_key = {title(os.path.basename(d)).replace(' ', '_'): d for d in glob.glob(os.path.join(ROOT, 'reel_*'))}
+    out = []
+    for f in sorted(glob.glob(os.path.join(vd, '*.mp4'))):
+        b = os.path.basename(f); m = re.match(r'^(\d+)_(.+)_(\d{4}-\d{2}-\d{2})\.mp4$', b)
+        if not m: continue
+        key = m.group(2); th = os.path.join(td, b[:-4] + '.jpg'); d = reel_by_key.get(key)
+        out.append({'file': b, 'n': int(m.group(1)), 'title': key.replace('_', ' '), 'date': time.strftime('%d %b %Y', time.strptime(m.group(3), '%Y-%m-%d')),
+                    'thumb': os.path.basename(th) if os.path.exists(th) else None, 'size': round(os.path.getsize(f) / 1e6, 1),
+                    'reel': os.path.basename(d) if d and os.path.isfile(os.path.join(d, 'site', 'scenes.js')) else None,
+                    'caption': caption(d) if d else '', 'youtube': youtube(d) if d else {'title': '', 'description': '', 'tags': ''}})
+    return sorted(out, key=lambda r: -r['n'])
+
+
 def gallery():
     """every reel that has a final video (newest first)"""
     out = []
@@ -518,6 +538,9 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, w[0], 'audio/wav') if w else self.send(404, 'no', 'text/plain')
             if seg and seg[0] == 'theme': return self.file(os.path.join(TOOLS, 'studio', 'themes', os.path.basename(seg[1])))
             if p == '/api/themes': return self.send(200, [dict(t, ok=os.path.exists(os.path.join(ROOT, t['dir'], t['index']))) for t in THEMES])
+            if seg[0] == 'all' and len(seg) == 3 and seg[1] in ('Videos', 'Thumbnails'):
+                return self.file(os.path.join(ALLV, seg[1], os.path.basename(seg[2])))
+            if p == '/api/all_videos': return self.send(200, all_videos())
             if seg[0] == 'r':
                 d = rdir(seg[1])
                 if seg[2] == 'audio':
@@ -556,6 +579,10 @@ class H(BaseHTTPRequestHandler):
                 if n > 80 * 1024 * 1024: return self.send(413, {'error': 'file is too large'})
                 return self.send(200, upload(rdir(seg[1]), q['kind'][0], q['name'][0], self.rfile.read(n)))
             b = self.body()
+            if seg[1] == 'reveal_all':  # show a file of the All videos folder in Finder
+                f = os.path.join(ALLV, 'Videos' if b.get('file', '').endswith('.mp4') else 'Thumbnails', os.path.basename(b.get('file', '')))
+                if not os.path.isfile(f): return self.send(404, {'error': 'file not found'})
+                subprocess.run(['open', '-R', f] if sys.platform == 'darwin' else ['explorer', '/select,', f]); return self.send(200, {'path': f})
             if seg[1] == 'new_reel':
                 nm = new_reel(b['name'], b['theme'])
                 if b.get('topic'):
