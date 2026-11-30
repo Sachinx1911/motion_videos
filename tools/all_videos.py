@@ -2,7 +2,8 @@
 
 usage: python3 tools/all_videos.py            # every reel (missing local videos are taken from git HEAD)
        python3 tools/all_videos.py reel_x     # one reel (Studio runs this after each render)
-Two sub-folders, same name for both files: Videos/<topic>_<date>.mp4 and Thumbnails/<topic>_<date>.jpg (date = video date).
+Two sub-folders, same name for both files: Videos/NN_<Topic>_<date>.mp4 and Thumbnails/NN_<Topic>_<date>.jpg.
+NN = order from the oldest reel (01) to the newest, so Finder's name sort shows old -> new.
 Local files are hard-linked (no extra disk space); a re-render replaces the old entry of that reel.
 """
 import os, re, sys, glob, time, subprocess
@@ -13,7 +14,7 @@ VID, THU = os.path.join(DST, 'Videos'), os.path.join(DST, 'Thumbnails')
 SKIP = {'reel_studio_test', 'reel_new_reel'}
 
 
-ACR = {'cidco': 'CIDCO', 'nm': 'NM', 'udcpr': 'UDCPR', 'tdr': 'TDR', 'hi': 'HI', 'emi': 'EMI', 'uc': 'UC', 'rera': 'RERA', 'oc': 'OC', 'cc': 'CC', 'vs': 'vs', 'or': 'or', '300sqft': '300_Sqft', 'index2': 'Index_II'}
+ACR = {'cidco': 'CIDCO', 'nm': 'NM', 'udcpr': 'UDCPR', 'tdr': 'TDR', 'hi': 'HI', 'emi': 'EMI', 'uc': 'UC', 'rera': 'RERA', 'oc': 'OC', 'cc': 'CC', 'vs': 'vs', 'or': 'or', '300sqft': 'Flat_200_to_300_Sqft', 'index2': 'Index_II'}
 
 
 def nice(topic):
@@ -38,6 +39,10 @@ def git_date(path):
     return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], cwd=ROOT, capture_output=True, text=True).stdout.strip() or time.strftime('%Y-%m-%d')
 
 
+def git_time(path):
+    return int(subprocess.run(['git', 'log', '-1', '--format=%ct', '--', path], cwd=ROOT, capture_output=True, text=True).stdout.strip() or time.time())
+
+
 def place(src_local, git_path, dst):
     if os.path.exists(dst): os.remove(dst)
     if src_local:
@@ -46,6 +51,7 @@ def place(src_local, git_path, dst):
             import shutil; shutil.copy2(src_local, dst)
     else:
         with open(dst, 'wb') as f: f.write(subprocess.run(['git', 'show', f'HEAD:{git_path}'], cwd=ROOT, capture_output=True).stdout)
+        t = git_time(git_path); os.utime(dst, (t, t))  # keeps the real reel date for the old -> new order
 
 
 def sync_reel(reel, use_git=True):
@@ -69,7 +75,7 @@ def sync_reel(reel, use_git=True):
     for fd in (VID, THU):
         os.makedirs(fd, exist_ok=True)
         for f in os.listdir(fd):  # older entry of this reel (other date)
-            if re.fullmatch(re.escape(topic) + r'_\d{4}-\d\d-\d\d\.(mp4|jpg)', f, re.I) or re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
+            if re.fullmatch(r'(\d{2,3}_)?' + re.escape(topic) + r'_\d{4}-\d\d-\d\d\.(mp4|jpg)', f, re.I) or re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'\.(mp4|jpg)', f): os.remove(os.path.join(fd, f))
     for f in os.listdir(DST):  # files from the old flat layout
         if re.fullmatch(r'\d{4}-\d\d-\d\d_' + re.escape(topic) + r'(\.mp4|_thumbnail\.jpg)', f): os.remove(os.path.join(DST, f))
     place(lv, f'{reel}/out/{v}', os.path.join(VID, f'{topic}_{date}.mp4'))
@@ -77,8 +83,22 @@ def sync_reel(reel, use_git=True):
     return f'{topic}_{date}' + ('' if lv else '  (git मधून)') + ('' if t else '  · thumbnail नाही')
 
 
+def renumber():
+    """01_ = oldest video ... NN_ = newest (video file time); the thumbnail gets the same number"""
+    if not os.path.isdir(VID): return
+    base = lambda f: re.sub(r'^\d{2,3}_', '', f)
+    vids = sorted((f for f in os.listdir(VID) if f.endswith('.mp4')), key=lambda f: (os.path.getmtime(os.path.join(VID, f)), base(f)))
+    w = max(2, len(str(len(vids))))
+    for i, f in enumerate(vids, 1):
+        b = os.path.splitext(base(f))[0]; new = f'{i:0{w}d}_{b}'
+        if f != new + '.mp4': os.rename(os.path.join(VID, f), os.path.join(VID, new + '.mp4'))
+        for g in os.listdir(THU) if os.path.isdir(THU) else []:
+            if g.endswith('.jpg') and os.path.splitext(base(g))[0] == b and g != new + '.jpg': os.rename(os.path.join(THU, g), os.path.join(THU, new + '.jpg'))
+
+
 if __name__ == '__main__':
     reels = sys.argv[1:] or sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'reel_*')) + glob.glob(os.path.join(ROOT, 'video_creation', 'reels', 'reel_*')) if os.path.isdir(p))
     for r in reels:
         s = sync_reel(r)
         if s: print(s)
+    renumber()
