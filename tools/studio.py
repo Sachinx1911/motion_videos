@@ -250,7 +250,7 @@ def pipeline(d, probe=True):
     fresh = bool(v) and os.path.getmtime(os.path.join(d, 'out', v)) >= os.path.getmtime(sc) - 2
     need = [x for x in (pr or []) if not x['have']]
     st = [
-        {'id': 'topic', 'name': 'Topic', 'who': 'You', 'done': bool(pj.get('topic')) or ex('script.md'), 'info': pj.get('topic') or ('set by the script' if ex('script.md') else 'no topic picked yet'),
+        {'id': 'topic', 'name': 'Topic', 'who': 'Chat with Claude', 'done': bool(pj.get('topic')) or ex('script.md'), 'info': pj.get('topic') or ('set by the script' if ex('script.md') else 'no topic picked yet'),
          'ask': 'mala viral topics de (5-6), pratyek sathi hook ani ka chalel te sang; topics research/topics.json madhe tak mhanje Studio madhe distil'},
         {'id': 'script', 'name': 'Script', 'who': 'Claude → your approval', 'done': ex('script.md') and bool(pj.get('script_ok') or ex('vo.mp3')), 'has': ex('script.md'),
          'info': ('script.md ready · ' + ('approved ✓' if (pj.get('script_ok') or ex('vo.mp3')) else 'waiting for your approval')) if ex('script.md') else 'no script yet',
@@ -258,7 +258,7 @@ def pipeline(d, probe=True):
         {'id': 'voice', 'name': 'Voice', 'who': 'You (ElevenLabs)', 'done': ex('vo.mp3') and ex('vo_t.wav') and ex('cue_words.json'), 'has': ex('vo.mp3'), 'job': job,
          'info': ('vo.mp3 ✓ · ' + ('pauses cut ✓ · ' if ex('vo_t.wav') else 'trim pending · ') + ('word timings ✓' if ex('cue_words.json') else 'word timings pending')) if ex('vo.mp3') else 'Export the mp3 from ElevenLabs and drop it here',
          'ask': f"{nm}: voice file takli ahe (vo.mp3) — cue words tapas ani pudhe ja"},
-        {'id': 'look', 'name': 'Look', 'who': 'You', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'set' if built else 'no look picked'), 'ask': ''},
+        {'id': 'look', 'name': 'Look', 'who': 'Chat with Claude', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'set' if built else 'no look picked'), 'ask': ''},
         {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → you add images', 'done': (pr is not None and not need) or (pr is None and (theme in ('documentary', 'gold') or built)), 'prompts': pr,
          'info': (f"{len(pr) - len(need)} / {len(pr)} images in" if pr is not None else ('this look needs no images' if theme in ('documentary', 'gold') else 'no image prompts yet')),
          'ask': f"{nm}: image prompts de — pratyek prompt vegla, copy button sobat, image_prompts.md madhe tak" if pr is None else f"{nm}: images taklya ahet (raw/) — watermark/cut-out karun site/a madhe ghe"},
@@ -267,8 +267,8 @@ def pipeline(d, probe=True):
         {'id': 'render', 'name': 'Render', 'who': 'You (Render button)', 'done': fresh, 'info': (v + (' · fresh' if fresh else ' · code changed since, render again')) if v else 'not rendered yet', 'ask': ''},
         {'id': 'delivery', 'name': 'Thumbnail + caption', 'who': 'Claude', 'done': bool(v) and bool(th) and bool(caption(d)) and all(youtube(d).values()), 'info': ('thumbnail ' + ('✓' if th else '✗') + ' · caption ' + ('✓' if caption(d) else '✗') + ' · YouTube ' + ('✓' if all(youtube(d).values()) else '✗')),
          'ask': f"{nm}: thumbnail ani caption de"},
-        {'id': 'qc', 'name': 'QC check', 'who': 'Automatic + you watch once', 'checks': qc, 'done': all(c['ok'] for c in qc) and bool(pj.get('watched')),
-         'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} checks pass" + (' · you watched it ✓' if pj.get('watched') else ' · watch it once with sound'),
+        {'id': 'qc', 'name': 'QC check', 'who': 'Automatic', 'checks': qc, 'done': all(c['ok'] for c in qc),
+         'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} checks pass" ,
          'ask': f"{nm}: QC madhe lal aslele mudde fix kar: " + ', '.join(c['name'] for c in qc if not c['ok'])},
         {'id': 'publish', 'name': 'Publish', 'who': 'You (only when you say)', 'done': bool(pj.get('posted')), 'info': ('posted ✓ ' + str(pj.get('posted'))) if pj.get('posted') else 'git push and Instagram, only after your yes',
          'ask': f"{nm}: git push kar"},
@@ -342,56 +342,6 @@ def run(cmd, cwd, env=None):
     return r.stdout + r.stderr
 
 
-# ---------- "Send to Claude": the Studio hands the open notes straight to Claude Code (headless `claude -p`) ----------
-CLAUDE = {}
-CLAUDE_TOOLS = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3 tools/review.py:*)', 'Bash(python3 tools/render.py:*)']
-
-
-def claude_bin():
-    return shutil.which('claude') or next((f for f in (os.path.expanduser('~/.local/bin/claude'), '/opt/homebrew/bin/claude', '/usr/local/bin/claude') if os.path.exists(f)), None)
-
-
-def claude_run(reel, msg):
-    d = rdir(reel); st = CLAUDE[reel] = {'state': 'running', 't0': time.time(), 'step': 'Claude is starting…', 'reply': '', 'tools': 0}
-    exe = claude_bin()
-    if not exe:
-        st.update(state='error', reply='claude CLI not found. Install Claude Code in Terminal.'); return
-    prompt = (msg + "\n\n---\nSent straight from Reel Studio (the user pressed 'Send to Claude'). Fix every open note: first look at the frames with "
-              f"python3 tools/review.py notes {reel}, then change the code in {reel}/site/, and for every note run "
-              f"python3 tools/review.py fix {reel} <id> \"short English reply\". Do not render, do not git commit or push. "
-              "End with a 2-3 line English summary for the user (plain bullets, no bold).")
-    env = {k: v for k, v in os.environ.items() if not k.startswith('CLAUDE') and k != 'ANTHROPIC_BASE_URL'}
-    env['PATH'] = env.get('PATH', '/usr/bin:/bin') + ':' + os.path.expanduser('~/.local/bin') + ':/opt/homebrew/bin'
-    os.makedirs(os.path.join(d, '.review'), exist_ok=True); log = open(os.path.join(d, '.review', 'claude_log.jsonl'), 'a', encoding='utf-8')
-    try:
-        pr = st['proc'] = subprocess.Popen([exe, '-p', prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', *CLAUDE_TOOLS],
-                                           cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for line in pr.stdout:
-            log.write(line)
-            try: ev = json.loads(line)
-            except ValueError: st['step'] = line.strip()[:160] or st['step']; continue
-            if ev.get('type') == 'assistant':
-                for c in ev.get('message', {}).get('content', []):
-                    if c.get('type') == 'text' and c.get('text', '').strip(): st['step'] = c['text'].strip().splitlines()[0][:160]
-                    if c.get('type') == 'tool_use':
-                        st['tools'] += 1; i = c.get('input', {})
-                        st['step'] = c.get('name', '') + ' · ' + os.path.basename(str(i.get('file_path') or i.get('command') or i.get('pattern') or ''))[:120]
-            if ev.get('type') == 'result':
-                st['reply'] = ev.get('result') or ''; st['state'] = 'error' if ev.get('is_error') else 'done'
-        pr.wait()
-        if st['state'] == 'running': st.update(state='error' if pr.returncode else 'done', reply=st['reply'] or st['step'])
-        if st['state'] == 'error' and any(k in st['reply'] for k in ('Not logged in', '/login', 'authenticate', 'OAuth')):
-            st.update(state='error', reply='The Claude CLI login has expired. Run claude once in Terminal, type /login, then send again.')
-    except Exception as e:
-        st.update(state='error', reply=str(e)[-300:])
-    finally:
-        log.close(); st.pop('proc', None); st['took'] = round(time.time() - st['t0'])
-
-
-def claude_view(reel):
-    st = CLAUDE.get(reel, {'state': 'idle'}); return {k: v for k, v in st.items() if k != 'proc'}
-
-
 def render(reel, end, cl, only):
     d = rdir(reel); st = STATUS[reel] = {'state': 'running', 'step': 'audio', 't0': time.time(), 'msg': '', 'clips': [{'state': 'wait', 'frac': 0} for _ in cl]}
     try:
@@ -461,7 +411,7 @@ def board():
         out.append(dict(r, test=test, topic=pp.get('topic'), done=sum(x['state'] == 'done' for x in st), total=len(st), notes=opn, posted=pj.get('posted'),
                         stage=now and {'id': now['id'], 'name': now['name'], 'who': now['who'], 'info': now['info']},
                         phase='posted' if (pj.get('posted') or not now) else PHASE.get(now['id'], 'build'),
-                        you=bool(now) and not pj.get('posted') and (now['who'].startswith('You') or now['id'] == 'qc')))
+                        you=bool(now) and not pj.get('posted') and now['who'].startswith('You')))
     return out
 
 
@@ -587,7 +537,6 @@ class H(BaseHTTPRequestHandler):
                 if k == 'tweaks':
                     tp = os.path.join(d, 'site', 'tweaks.json'); return self.send(200, json.load(open(tp, encoding='utf-8')) if os.path.exists(tp) else [])
                 if k == 'render': return self.send(200, STATUS.get(seg[1], {'state': 'idle'}))
-                if k == 'claude': return self.send(200, claude_view(seg[1]))
                 if k == 'info':
                     th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); sp = os.path.join(d, 'script.md'); sc = os.path.join(d, 'site', 'scenes.js')
                     assets = sorted(os.path.basename(f) for f in glob.glob(os.path.join(d, 'site', 'a', '*')) if f.lower().endswith(('.jpg', '.png')))
@@ -640,14 +589,6 @@ class H(BaseHTTPRequestHandler):
                 f = os.path.normpath(os.path.join(d, 'out', os.path.basename(b.get('file', ''))))
                 if not os.path.isfile(f): return self.send(404, {'error': 'file not found'})
                 subprocess.run(['open', '-R', f] if sys.platform == 'darwin' else ['explorer', '/select,', f]); return self.send(200, {'path': f})
-            if seg[2] == 'claude':
-                if CLAUDE.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'Claude is already working'})
-                if not (b.get('msg') or '').strip(): return self.send(400, {'error': 'message is empty'})
-                threading.Thread(target=claude_run, args=(seg[1], b['msg']), daemon=True).start(); return self.send(200, {'ok': 1})
-            if seg[2] == 'claude_stop':
-                pr = CLAUDE.get(seg[1], {}).get('proc')
-                if pr: pr.terminate()
-                return self.send(200, {'ok': 1})
             if seg[2] == 'render':
                 if STATUS.get(seg[1], {}).get('state') == 'running': return self.send(409, {'error': 'a render is already running'})
                 threading.Thread(target=render, args=(seg[1], float(b['end']), b['clips'], b.get('only')), daemon=True).start(); return self.send(200, {'ok': 1})

@@ -105,7 +105,7 @@ kbd{font:500 10px/1 var(--fm);color:var(--mu);padding:3px 5px;border-radius:5px;
 .bc .row{display:flex;gap:5px;flex-wrap:wrap}
 
 /* ===== review ===== */
-#vReview{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) 224px;gap:12px;padding:12px}
+#vReview{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 224px;gap:12px;padding:12px}
 #vReview.on{display:grid}#vReview.noinsp{grid-template-columns:minmax(0,1fr) 0}#vReview.noinsp .insp{display:none}
 .stagewrap{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);
  background-image:radial-gradient(rgba(var(--fg-rgb),.05) 1px,transparent 1px);background-size:18px 18px}
@@ -249,11 +249,11 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
 .sky input:focus-visible+.sky-t{outline:2px solid var(--ac);outline-offset:3px}
 
 /* ===== responsive ===== */
-@media (max-width:1280px){#vReview{grid-template-columns:minmax(0,1fr) 290px}.legend{display:none}.board{grid-template-columns:repeat(5,minmax(200px,1fr))}}
+@media (max-width:1280px){.legend{display:none}.board{grid-template-columns:repeat(5,minmax(200px,1fr))}}
 @media (max-width:1180px){body{grid-template-columns:64px minmax(0,1fr)}.nav{padding:18px 9px 12px;align-items:stretch}.brand{padding:0 0 16px;justify-content:center}.brand b,.navcap,.nnote,.nfoot div,.nl .lb,.pkb .tx,.pkb>.ic{display:none}
  .navcap{display:block;font-size:0;padding:0;margin:10px 6px;height:1px;background:var(--line)}.nl{justify-content:center;padding:11px 0;position:relative}.nl b{position:absolute;right:4px;top:4px;padding:2px 4px;font-size:8.5px}.pkb{padding:6px;justify-content:center}.nfoot{border:0;padding:0;justify-content:center}
  .kbtn{min-width:0}.kbtn span{display:none}.focus{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:980px){#vReview{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 200px auto}.insp{grid-row:3;grid-column:1;max-height:46vh}.ctl .hint,.legend{display:none}.page{padding:20px 18px 40px}.hdr{padding:0 12px 0 16px}.crumb .rn{display:none}}
+@media (max-width:980px){#vReview{grid-template-rows:minmax(0,1fr) 200px}.ctl .hint,.legend{display:none}.page{padding:20px 18px 40px}.hdr{padding:0 12px 0 16px}.crumb .rn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 #pkn{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 </style></head>
@@ -263,19 +263,15 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
  <div id="tabs">
   <div class="navcap">Studio</div>
   <div class="nl" data-t="home" tabindex="0" title="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><i class="lb">Home</i><b id="youBadge"></b></div>
-  <div class="nl" data-t="themes" tabindex="0" title="Topics + Look"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><i class="lb">Topics + new reel</i></div>
-  <div class="nl" data-t="gallery" tabindex="0" title="Gallery"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><i class="lb">Gallery</i></div>
   <div class="nl" data-t="sounds" tabindex="0" title="Sounds"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><i class="lb">Sounds</i></div>
   <div class="navcap">This reel</div>
   <div class="pk"><button class="pkb" id="pkb" aria-haspopup="listbox" title="Switch reel"><span id="pkn"><i class="th"></i></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></div>
   <div class="nl" data-t="pipeline" tabindex="0" title="Overview"><svg class="ic" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/></svg><i class="lb">Overview</i></div>
   <div class="nl" data-t="preview" tabindex="0" title="Review"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8.5v7l5.5-3.5z"/></svg><i class="lb">Review</i><b id="nbadge"></b></div>
-  <div class="nl" data-t="script" tabindex="0" title="Files"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><i class="lb">Files</i></div>
+  <div class="nl" data-t="script" tabindex="0" title="Script"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><i class="lb">Script</i></div>
   <div class="nl" data-t="delivery" tabindex="0" title="Delivery"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><i class="lb">Delivery</i></div>
  </div>
  <div class="nsp"></div>
- <div class="nnote"><span class="ldot"></span>Local studio<p>:4546 · this Mac only</p></div>
- <div class="nfoot"><span class="av">SD</span><div>SRS Dwell<small>REELS · MARATHI</small></div></div>
 </nav>
 <div class="pkl" id="pkl"><input id="pkq" placeholder="Search reels…" aria-label="Search reels"><div id="pki" role="listbox"></div></div>
 
@@ -292,24 +288,11 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
   <div id="vReview">
    <div class="stagewrap">
     <div class="stb"><span class="live" id="live">LIVE</span><span class="sp"></span>
-     <button class="btn sm" id="safeBtn" title="Where Instagram draws its own UI"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4"/></svg>Safe area</button>
-     <button class="btn sm" id="noteBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg>Note <kbd>N</kbd></button>
-     <button class="btn sm ico" id="inspBtn" title="Show / hide the notes panel"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button></div>
+     <button class="btn sm" id="safeBtn" title="Where Instagram draws its own UI"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4"/></svg>Safe area</button></div>
     <div class="center"><div id="ph"><iframe id="fr" title="Reel preview"></iframe><div id="safe"><i style="left:0;right:0;top:0"></i><i style="left:0;right:0;bottom:0"></i><i style="right:0"></i></div><div id="ov"></div></div></div>
     <div id="rov"><button id="rovx" aria-label="Close" title="Close">✕</button><div class="r1"><span><b>Rendering</b> · <span id="ovstep"></span></span><span class="big" id="ovpct">0%</span></div><div class="bar2"><i id="ovbar"></i></div><div class="r2"><span id="ovclips"></span><span><b id="ovel">0:00</b> elapsed · about <b id="oveta">–</b> left</span></div></div>
    </div>
-   <aside class="insp">
-    <div class="ih"><div class="seg" id="itabs"><span class="on" data-i="notes" tabindex="0">Notes <b id="ncount" style="font-weight:600"></b></span><span data-i="info" tabindex="0">Info</span></div></div>
-    <div class="ibody" id="iNotes"><div id="nlist"></div></div>
-    <div class="ibody" id="iInfo" style="display:none"><div id="rinfo"></div>
-     <div class="rend" id="rend"><div class="rowx"><span><b>Render</b> <span id="rstep">· ready</span></span><span class="pct" id="rpct"></span></div><div class="pb"><i id="rbar" style="width:0"></i></div><div class="st" id="rmsg">Press Render. Double-click a clip to re-render only that clip.</div></div></div>
-    <div class="ifoot" id="iFoot">
-     <div class="conf" id="cconf"></div>
-     <div class="cst" id="cst"></div>
-     <div class="cbar"><button class="btn blk" id="sendBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Send to Claude</button><button class="btn ico" id="copyBtn" title="Copy the message (to paste)" aria-label="Copy the message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-     <div class="inp"><textarea id="chat" placeholder="Write a note (Enter) · N to mark something on the frame"></textarea><div class="row2"><span><kbd>N</kbd> frame note &nbsp; <kbd>Enter</kbd> save</span><button class="dot" id="chatSend" aria-label="Note save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0l-5 5m5-5l5 5"/></svg></button></div></div>
-    </div>
-   </aside>
+    <div hidden><div class="rend" id="rend"><div class="rowx"><span><b>Render</b> <span id="rstep">· ready</span></span><span class="pct" id="rpct"></span></div><div class="pb"><i id="rbar" style="width:0"></i></div><div class="st" id="rmsg">Press Render. Double-click a clip to re-render only that clip.</div></div></div>
    <div class="tl"><div class="ctl"><button class="btn" id="pp" aria-label="Play"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path id="ppi" d="M8 5.5v13l11-6.5z"/></svg></button><span class="t" id="tm">0.00 / 0 s</span><span class="hint"><kbd>Space</kbd> play &nbsp;<kbd>←</kbd><kbd>→</kbd> frame &nbsp;<kbd>Shift</kbd> ×10</span><div class="sp"></div>
      <div class="legend"><span><i style="background:var(--c-fx1);border-radius:2px;transform:rotate(45deg)"></i>whoosh</span><span><i style="background:var(--c-fx2)"></i>pop</span><span><i style="background:var(--c-fx3)"></i>impact</span></div><span>Zoom</span><input id="zoom" type="range" min="1" max="5" step=".25" value="1" style="width:90px;accent-color:var(--ac)" aria-label="Zoom"></div>
     <div class="tracks"><div class="lab"><div style="height:20px"></div><div style="height:58px"><span class="sw2" style="background:var(--c-clip)"></span>Clips</div><div style="height:36px"><span class="sw2" style="background:var(--c-fx2)"></span>Effects</div><div style="height:62px"><span class="sw2" style="background:var(--c-vo)"></span>Voice</div></div>
@@ -317,7 +300,6 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
   </div>
  </div>
 </div>
-<div id="nbox"><div id="nel"></div><div id="nq"></div><div id="nc"></div><textarea id="ntext" placeholder="Anything else to add? · Enter = save · Esc = cancel"></textarea><div class="nf"><label><input type="checkbox" id="nrule"> Always apply (rule)</label><button class="btn sm" id="nsave">Save</button></div></div>
 <div id="cmdk"><div class="cbox" role="dialog" aria-label="Search"><input id="cmdq" placeholder="Search reels, pages or actions…" autocomplete="off"><div id="cmdl"></div><div class="cfoot"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div></div>
 <div id="cele"><canvas id="cfx"></canvas><div class="card"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Video ready!</h2><p id="celep"></p></div></div><div class="toast" id="toast"></div><audio id="sfxau"></audio><audio id="au" preload="auto"></audio>
 <script>
@@ -328,7 +310,7 @@ const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearT
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // ---------- layout ----------
 function fit(){const c=$('.stagewrap');if(c.clientWidth<80||c.clientHeight<80)return;S=Math.min((c.clientHeight-28)/1920,(c.clientWidth-28)/1080);ph.style.width=1080*S+'px';ph.style.height=1920*S+'px';fr.style.transform='scale('+S+')';
- const sa=$('#safe').children;sa[0].style.height=250*S+'px';sa[1].style.height=320*S+'px';sa[2].style.cssText+=`;top:${880*S}px;height:${820*S}px;width:${220*S}px`;drawMarks()}
+ const sa=$('#safe').children;sa[0].style.height=250*S+'px';sa[1].style.height=320*S+'px';sa[2].style.cssText+=`;top:${880*S}px;height:${820*S}px;width:${220*S}px`}
 addEventListener('resize',fit);
 // ---------- reels ----------
 let reelsAll=[];
@@ -340,25 +322,24 @@ $('#pki').onclick=e=>{const d=e.target.closest('.ri');if(d){pickOpen(false);open
 let openK=0;
 async function openReel(n,go){const my=++openK;pickOpen(false);play(false);reel=n;localStorage.studioReel=n;dirty.clear();sel=-1;t=0;codeChanged=false;clips=[];notes=[];cur=null;drawPick();$('#rc').innerHTML=$('#rf').innerHTML=$('#rv').innerHTML='';
  const m=(await api(`/api/${n}/mtime`)).m;if(my!==openK)return;mt=m;
- fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();if(my!==openK)return;loadNotes();pollRender(true);claudeReel=null;setTab(go||(RT.includes(tab)?tab:'pipeline'))}
+ fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();if(my!==openK)return;pollRender(true);setTab(go||(RT.includes(tab)?tab:'pipeline'))}
 au.addEventListener('error',()=>hasAudio=false);
 async function loadInfo(){info=await api(`/api/${reel}/info`);const rs=await api('/api/reels');const r=rs.find(x=>x.name===reel)||{};
- drawThemes();drawInfo()}
+ }
 function ready(){const w=fr.contentWindow;if(!fr.src.includes('/r/'+reel+'/'))return;if(!w||!w.READY)return setTimeout(ready,150);END=w.END||60;try{sfxs=w.eval('SFX')}catch(e){sfxs=[]}fit();seek(Math.min(t,END));loadTimeline()}
 fr.addEventListener('load',ready);
-async function loadTimeline(){const r=reel,d=await api(`/api/${r}/timeline?end=${END}`);if(r!==reel)return;clips=d.clips;drawTimeline(d.wave);drawInfo()}
+async function loadTimeline(){const r=reel,d=await api(`/api/${r}/timeline?end=${END}`);if(r!==reel)return;clips=d.clips;drawTimeline(d.wave)}
 // live reload when Claude changes the code
 setInterval(async()=>{if(!reel||rendering)return;const m=(await api(`/api/${reel}/mtime`)).m;if(m>mt){mt=m;codeChanged=true;const keep=t,was=playing;play(false);fr.src=`/r/${reel}/site/index.html?v=${m}`;t=keep;toast('Code changed · preview refreshed');$('#live').textContent='LIVE · UPDATED';setTimeout(()=>$('#live').textContent='LIVE',1800);loadInfo();updRenderLbl()}},1200);
-setInterval(()=>{if(reel&&!noteMode&&!cur)loadNotes()},4000);
 // ---------- playback ----------
 const pc=v=>(v/END*100)+'%';
-function seek(v){t=Math.max(0,Math.min(END,v));try{fr.contentWindow.seek(t)}catch(e){}$('#head').style.left=pc(t);$('#tm').textContent=t.toFixed(2)+' / '+END.toFixed(1)+' s · f'+Math.round(t*30);drawMarks();
+function seek(v){t=Math.max(0,Math.min(END,v));try{fr.contentWindow.seek(t)}catch(e){}$('#head').style.left=pc(t);$('#tm').textContent=t.toFixed(2)+' / '+END.toFixed(1)+' s · f'+Math.round(t*30);
  const i=clips.findIndex(c=>t>=c[0]&&t<c[1]);if(i!==sel){sel=i;document.querySelectorAll('.clip').forEach((e,k)=>e.classList.toggle('sel',k===i))}}
 function play(on){playing=on;$('#ppi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5.5v13l11-6.5z');if(on){if(t>=END-.05)t=0;t0=performance.now();p0=t;if(hasAudio){au.currentTime=t;au.play().catch(()=>hasAudio=false)}loop()}else au.pause()}
 function loop(){if(!playing)return;const v=(hasAudio&&!au.paused)?au.currentTime:p0+(performance.now()-t0)/1000;if(v>=END){seek(END);play(false);return}seek(v);requestAnimationFrame(loop)}
 $('#pp').onclick=()=>play(!playing);
 addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(tab!=='preview'&&e.code!=='Escape')return;if(e.code==='Space'){e.preventDefault();play(!playing)}
- if(e.key==='ArrowRight'){play(false);seek(t+(e.shiftKey?10:1)/30)}if(e.key==='ArrowLeft'){play(false);seek(t-(e.shiftKey?10:1)/30)}if(e.key==='n'||e.key==='N')setNoteMode(true);if(e.key==='Escape')setNoteMode(false)});
+ if(e.key==='ArrowRight'){play(false);seek(t+(e.shiftKey?10:1)/30)}if(e.key==='ArrowLeft'){play(false);seek(t-(e.shiftKey?10:1)/30)}});
 // ---------- timeline ----------
 function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s=0;s<=END;s+=step){const e=document.createElement('span');e.style.left=pc(s);e.textContent=s+'s';$('#ru').appendChild(e)}
  const rc=$('#rc');rc.innerHTML='';clips.forEach((c,i)=>{const e=document.createElement('div');e.className='clip'+(dirty.has(i)?' dirty':'');e.tabIndex=0;e.style.left=pc(c[0]);e.style.width='calc('+pc(c[1]-c[0])+' - 2px)';e.title=c[2]+' · double-click: re-render only this clip';
@@ -367,77 +348,15 @@ function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s
  const rv=$('#rv');rv.innerHTML='';(wv||[]).forEach((v,i)=>{const e=document.createElement('div');e.className='wv';e.style.left=(i/wv.length*100)+'%';const h=Math.max(1,v*56);e.style.height=h+'px';e.style.top='calc(50% - '+h/2+'px)';rv.appendChild(e)});seek(t);updRenderLbl()}
 $('#inner').onclick=e=>{const r=$('#inner').getBoundingClientRect();play(false);seek((e.clientX-r.left)/r.width*END)};
 $('#zoom').oninput=e=>{$('#inner').style.width=(e.target.value*100)+'%'};
-// ---------- notes ----------
-async function loadNotes(){const r0=reel,nn=await api(`/api/${r0}/notes`);if(r0!==reel)return;notes=nn;drawInfo();const o=notes.filter(n=>n.status!=='fixed').length;$('#ncount').textContent=o||'';$('#nbadge').textContent=o||'';
- $('#nlist').innerHTML=notes.length?notes.map(n=>`<div class="note${n.status==='fixed'?' f':''}" data-id="${n.id}"><div class="hd"><small>#${n.id}${n.clip?' · '+esc(n.clip):''} · ${(+n.t).toFixed(1)} s</small><span>${n.rule?'<span class="chipst r">RULE</span>':''}<span class="chipst${n.ok?' k':''}">${n.ok?'✓ OK':n.status==='fixed'?'FIXED':'OPEN'}</span><a data-del="${n.id}">delete</a></span></div>${n.el?`<div class="el">◎ ${esc(n.el.desc)}</div>`:''}${esc(n.text)}${n.reply?`<div class="r">${esc(n.reply)}</div>`:''}${n.ba&&n.ba.before&&n.status==='fixed'?`<br><a class="ba" data-ba="${n.id}">See before / after</a>`:''}</div>`).join(''):'<div class="empty" style="padding:30px 10px"><span class="ei"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg></span><b>No notes yet</b><span>Pause the video, press <kbd>N</kbd> and click the thing that is wrong. Claude gets the exact element.</span></div>';drawMarks();if(tab==='compare'&&cmpId)drawCompare(cmpId,true)}
-$('#nlist').onclick=e=>{const d=e.target.dataset.del;if(d){fetch(`/api/${reel}/notes?id=${d}`,{method:'DELETE'}).then(loadNotes);return}if(e.target.dataset.ba){drawCompare(+e.target.dataset.ba);return}const n=e.target.closest('.note');if(n){const x=notes.find(k=>k.id==n.dataset.id);setTab('preview');play(false);seek(+x.t)}};
-let cmpId=null;
-function drawCompare(id,keep){const n=notes.find(x=>x.id===id);if(!n)return;cmpId=id;if(!keep)setTab('compare');const k=Date.now();
- $('#panel').innerHTML=`<div class="ghd">Note #${n.id} <small>${(+n.t).toFixed(2)} s${n.clip?' · '+esc(n.clip):''}</small></div><div class="cmp"><figure><img src="/api/${reel}/ba/${n.id}_before.jpg?v=${k}">Before</figure><figure>${n.ba.after?`<img src="/api/${reel}/ba/${n.id}_after.jpg?v=${k}">`:'<div class="wait">Making the after frame…<br>(a few seconds)</div>'}After</figure><div class="act">${n.el?'◎ '+esc(n.el.desc)+'\n':''}<b>${esc(n.text)}</b>${n.reply?'\n\nClaude: '+esc(n.reply):''}\n${n.ok?'<span style="color:var(--ok)">✓ You approved this</span>':`<button class="btn okb" data-ok="${n.id}">✓ Looks right</button><button class="btn nob" data-redo="${n.id}">✗ Send back</button>`}</div></div>`}
-// ---------- pick the element under the pointer ----------
-const txo=o=>(o.html||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().slice(0,24);
-function pickEl(x,y){try{const w=fr.contentWindow,d=w.document,IT=w.eval('ITEMS'),st=d.getElementById('stage'),sr=st.getBoundingClientRect(),k=sr.width/1080;
-  for(const n of d.elementsFromPoint(sr.left+x*k,sr.top+y*k)){const it=n.closest&&n.closest('.item');if(!it)continue;const o=IT.find(q=>q.el===it);if(!o)continue;
-   if((n===it||n===o.inner||n.parentNode===it&&!o.img&&n===it.firstElementChild)&&!/\bgl\b/.test(it.className))continue;if(+getComputedStyle(it).opacity<.08)continue;
-   let box=it;if(!o.img&&!/\bgl\b/.test(it.className)){box=n;while(box.parentNode&&box.parentNode!==o.inner&&box.parentNode!==it)box=box.parentNode}
-   const r=box.getBoundingClientRect(),bw=r.width/k,bh=r.height/k;if(bw*bh>1080*1920*.6||bw<6||bh<6)continue;
-   const txt=txo(o),desc=o.img?'image '+o.img:'"'+(txt||'graphic')+'"';const code=(info.code||'').split('\n');const key=o.img||txt.slice(0,10);const cue='L('+(+(+o.t0+.12).toFixed(2))+')';let line=key?(code.findIndex(l=>l.includes(key)&&l.includes(cue))+1||code.findIndex(l=>l.includes(key))+1):code.findIndex(l=>l.includes(cue))+1;
-   return {x:(r.left-sr.left)/k-8,y:(r.top-sr.top)/k-8,w:bw+16,h:bh+16,el:{desc,line:line||null,sig:{t0:+(+o.t0).toFixed(3),x:o._ox??o.x,y:o._oy??o.y,img:o.img||null,txt:o.img?null:txt},now:{x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w)}}}}}catch(e){}return null}
-function drawMarks(){ov.querySelectorAll('.mark').forEach(e=>e.remove());const show=notes.filter(n=>n.w&&Math.abs(n.t-t)<.06);if(cur)show.push(cur);if(hov&&!cur)show.push(Object.assign({hv:1},hov));
- for(const n of show){const e=document.createElement('div');e.className='mark'+(n.status==='fixed'?' fixed':'')+(n.el?' sq':'')+(n.hv?' hv':'');e.style.cssText=`left:${n.x*S}px;top:${n.y*S}px;width:${n.w*S}px;height:${n.h*S}px`;if(n.id)e.innerHTML='<b>'+n.id+'</b>';ov.appendChild(e)}}
-let hov=null,downAt=null,picks=new Set();
-function setNoteMode(on){noteMode=on;hov=null;ov.classList.toggle('draw',on);if(on){setTab('preview');play(false);toast('Click the wrong thing · or drag a circle')}else if(!cur){$('#nbox').style.display='none'}drawMarks()}
-$('#noteBtn').onclick=()=>setNoteMode(!noteMode);
-const pt=e=>{const r=ov.getBoundingClientRect();return{x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S}};
-ov.onmousedown=e=>{if(!noteMode)return;start=pt(e);downAt=start;cur={t,x:start.x,y:start.y,w:1,h:1}};
-ov.onmousemove=e=>{if(!noteMode&&!start)return;const q=pt(e);if(!start){if(!cur){hov=pickEl(q.x,q.y);drawMarks()}return}cur={t,x:Math.min(q.x,start.x),y:Math.min(q.y,start.y),w:Math.abs(q.x-start.x),h:Math.abs(q.y-start.y)};drawMarks()};
-ov.onmouseleave=()=>{if(hov){hov=null;drawMarks()}};
-ov.onmouseup=()=>{if(!start)return;start=null;noteMode=false;hov=null;ov.classList.remove('draw');
- if(cur.w<20||cur.h<20){const p=pickEl(downAt.x,downAt.y);cur=p?Object.assign({t},p):{t,x:Math.max(0,downAt.x-90),y:Math.max(0,downAt.y-90),w:180,h:180}}openBox()};
-const QI=[['Smaller',{s:.9}],['Bigger',{s:1.1}],['↑',{dy:-20}],['↓',{dy:20}],['←',{dx:-20}],['→',{dx:20}],['Hide',{hide:true}],['Reset',{reset:true}]];
-const QC=['Remove','Change colour','Change font','Add animation','Less animation','Earlier','Later','Fix position','Hard to read'];
-function openBox(){drawMarks();picks.clear();const b=$('#nbox'),el=cur.el;$('#nel').style.display=el?'block':'none';$('#nq').style.display=el?'flex':'none';$('#nc').style.display='flex';
- if(el){$('#nel').innerHTML=`◎ ${esc(el.desc)}<small>${el.sig.t0.toFixed(2)} s appears · x${el.now.x} y${el.now.y}${el.line?' · scenes.js:'+el.line:''}</small>`;$('#nq').dataset.l='Instant fix (Studio does it)';$('#nq').innerHTML=QI.map((q,i)=>`<button class="qa i" data-qi="${i}">${q[0]}</button>`).join('')}
- $('#nc').dataset.l='Ask Claude';$('#nc').innerHTML=QC.map(q=>`<button class="qa" data-qc="${q}">${q}</button>`).join('');$('#nrule').checked=false;
- if(b.parentNode!==document.body)document.body.appendChild(b);b.style.display='block';const R=ov.getBoundingClientRect(),bw=330,bh=b.offsetHeight;let L=R.left+(cur.x+cur.w)*S+12;if(L+bw>innerWidth-8)L=R.left+cur.x*S-bw-12;if(L<8)L=Math.min(innerWidth-bw-8,R.right+12);b.style.left=L+'px';b.style.top=Math.max(8,Math.min(innerHeight-bh-8,R.top+cur.y*S))+'px';$('#ntext').value='';$('#ntext').focus()}
-$('#nbox').onclick=async e=>{const q=e.target.closest('.qa');if(!q)return;
- if(q.dataset.qc){picks.has(q.dataset.qc)?picks.delete(q.dataset.qc):picks.add(q.dataset.qc);q.classList.toggle('on');$('#ntext').focus();return}
- const a=QI[+q.dataset.qi],el=cur.el;const r=await api(`/api/${reel}/tweak`,{method:'POST',body:JSON.stringify(Object.assign({sig:el.sig,desc:el.desc},a[1]))});if(r.error)return toast(r.error);
- toast(a[0]+' · applied');const sg=el.sig,keepT=t;if(sel>=0){dirty.add(sel);document.querySelectorAll('.clip')[sel]?.classList.add('dirty');updRenderLbl()}
- // after the live reload, put the frame around the element again
- setTimeout(()=>{if(!cur||!cur.el||cur.el.sig!==sg)return;try{const w=fr.contentWindow,IT=w.eval('ITEMS'),o=IT.find(o=>Math.abs(o.t0-sg.t0)<.011&&Math.abs((o._ox??o.x)-sg.x)<1&&Math.abs((o._oy??o.y)-sg.y)<1&&(sg.img?o.img===sg.img:txo(o)===sg.txt));if(!o||!o.el.offsetParent&&getComputedStyle(o.el).display==='none')return;
-   const st=w.document.getElementById('stage'),sr=st.getBoundingClientRect(),k=sr.width/1080,r2=(o.img||/\bgl\b/.test(o.el.className)?o.el:(o.inner.firstElementChild||o.el)).getBoundingClientRect();cur.x=(r2.left-sr.left)/k-8;cur.y=(r2.top-sr.top)/k-8;cur.w=r2.width/k+16;cur.h=r2.height/k+16;cur.el.now={x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w)};drawMarks()}catch(e){}},2300)};
-function closeBox(){cur=null;$('#nbox').style.display='none';drawMarks()}
-function boxSave(){const v=[...picks].join(' + ')+(picks.size&&$('#ntext').value.trim()?' — ':'')+$('#ntext').value.trim();if(!v){closeBox();return}const b=cur,rule=$('#nrule').checked;cur=null;$('#nbox').style.display='none';saveNote(v,b,rule)}
-$('#nsave').onclick=boxSave;
-function saveNote(text,box,rule){const c=clips[sel];const body=Object.assign({t:+t.toFixed(3),text,clip:c?c[2]:''},box?{x:Math.round(box.x),y:Math.round(box.y),w:Math.round(box.w),h:Math.round(box.h)}:{},box&&box.el?{el:{desc:box.el.desc,line:box.el.line,sig:box.el.sig}}:{},rule?{rule:true}:{});
- return fetch(`/api/${reel}/notes`,{method:'POST',body:JSON.stringify(body)}).then(()=>{if(sel>=0){dirty.add(sel);document.querySelectorAll('.clip')[sel]?.classList.add('dirty');updRenderLbl()}loadNotes();toast('Note saved')})}
-$('#ntext').onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')closeBox();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();boxSave()}};
-function chatSend(){const v=$('#chat').value.trim();if(!v)return;$('#chat').value='';saveNote(v,null)}
-$('#chat').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}};$('#chatSend').onclick=chatSend;
-async function noteMsg(){const o=notes.filter(n=>n.status!=='fixed');const tw=await api(`/api/${reel}/tweaks`);const m=`Reel Studio notes (${o.length} open) · ${reel}\nRun: python3 tools/review.py notes ${reel}  (frames -> ${reel}/.review/shots/), fix, then: python3 tools/review.py fix ${reel} <id> "reply"\n`+o.map(n=>`#${n.id} @${(+n.t).toFixed(2)}s${n.clip?' ['+n.clip+']':''}${n.el?` {element: ${n.el.desc} · t0 ${n.el.sig.t0} · x${n.el.sig.x} y${n.el.sig.y}${n.el.line?' · scenes.js:'+n.el.line:''}}`:n.w?' (circle)':''}${n.rule?' [always-rule - save it to memory]':''}: ${n.text}`).join('\n')+(tw.length?`\nStudio tweaks (${tw.length}) already applied: ${reel}/site/tweaks.json — make them permanent in the code.`:'');return {m,n:o.length}}
-$('#copyBtn').onclick=async()=>{const {m}=await noteMsg();navigator.clipboard.writeText(m).then(()=>toast('Copied · paste it into the Claude chat'),()=>prompt('Copy this:',m))};
 // ---------- light / dark (same key as Agentic OS: localStorage.theme = 'dark' | 'light', dark by default) ----------
 function applyTheme(dark){document.documentElement.classList.toggle('light',!dark);$('#themeT').checked=dark}
 applyTheme(localStorage.theme!=='light');$('#themeT').onchange=e=>{localStorage.theme=e.target.checked?'dark':'light';applyTheme(e.target.checked)};
 addEventListener('storage',e=>{if(e.key==='theme')applyTheme(e.newValue!=='light')});
-// ---------- send notes straight to Claude (server runs claude -p) ----------
-let claudeRun=false,claudeReel=null;
-$('#sendBtn').onclick_old=async()=>{if(claudeRun)return;const {m,n}=await noteMsg();if(!n)return toast('No open notes · write a note first');const r=await api(`/api/${reel}/claude`,{method:'POST',body:JSON.stringify({msg:m})});if(r.error)return toast(r.error);toast(`${n} notes sent to Claude`);pollClaude()};
-async function pollClaude(){const r0=reel;const s=await api(`/api/${r0}/claude`);if(r0!==reel)return;const c=$('#cst');const was=claudeRun;claudeRun=s.state==='running';$('#sendBtn').disabled=claudeRun;
- if(s.state==='idle'){c.className='cst';c.innerHTML='';return}
- const el=s.took!=null?s.took:Math.max(0,Date.now()/1000-(s.t0||0));
- if(claudeRun){c.className='cst on run';c.innerHTML=`<div class="ch"><span class="spin"></span><b>Claude is working</b><span>${mmss(el)}</span><a id="cstop">Stop</a></div><div class="cs">${esc(s.step||'')}</div>`;$('#cstop').onclick=async()=>{await api(`/api/${reel}/claude_stop`,{method:'POST',body:'{}'});toast('Claude stopped')};setTimeout(()=>{if(reel===r0)pollClaude()},1500);return}
- c.className='cst on '+(s.state==='done'?'ok':'bad');c.innerHTML=`<div class="ch">${s.state==='done'?CHK+'<b>Claude finished</b>':'<b>Claude: problem</b>'}<span>${mmss(el)}</span><a id="cclose">✕</a></div><div class="cs">${esc(s.reply||'')}</div>`;$('#cclose').onclick=()=>{c.className='cst';c.innerHTML=''};
- if(was){loadNotes();toast(s.state==='done'?'Claude fixed the notes · preview reloading':'Claude: something went wrong')}}
-setInterval(()=>{if(reel&&!claudeRun&&claudeReel!==reel){claudeReel=reel;pollClaude()}},1000);
 // ---------- tabs ----------
 let lastCap='',lastYT={},gal=[],sfxLib=null;
 function ytHTML(y){if(!y||!(y.title||y.description||y.tags))return '<span style="color:var(--mu)">script.md has no "## YouTube" (### Title / ### Description / ### Tags)</span>';
  return `${[['title','Title'],['description','Description'],['tags','Tags']].map(([k,n])=>`<div style="margin:10px 0 4px;display:flex;align-items:center;gap:10px"><b>${n}</b><small style="color:var(--mu)">${(y[k]||'').length} chars</small><span style="flex:1"></span><button class="btn" data-ytcopy="${k}">Copy ${n}</button></div><div style="background:var(--bg);border-radius:8px;padding:10px 12px">${esc(y[k]||'—')}</div>`).join('')}`}
 function dvHTML(r,v,th,cap,back,yt){lastCap=cap||'';lastYT=yt||{};const k=Date.now();return `${back?`<div class="ghd"><button class="btn" data-gback="1"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Gallery</button>${esc(rname(r))}${back.studio?`<button class="btn" data-gopen="${r}">Open in Studio</button>`:''}</div>`:''}<div class="dv"><video controls ${back?'autoplay':''} src="/r/${r}/out/${v}?v=${k}"></video>${th?`<img src="/r/${r}/out/${th}?v=${k}">`:''}<div class="cap"><div class="seg" style="display:inline-flex;margin-bottom:12px"><span class="on" data-dvt="reels" tabindex="0">Reels</span><span data-dvt="shorts" tabindex="0">Shorts</span></div><div class="dvp" data-p="reels"><div class="eyebrow"><i></i>Instagram caption</div>${esc(cap||'script.md has no "## Short caption"')}<br><br><button class="btn" data-copy="1">Copy caption</button></div><div class="dvp" data-p="shorts" style="display:none"><div class="eyebrow"><i></i>YouTube Shorts</div>${ytHTML(yt)}</div><div class="rend files"><a data-rv="${v}" data-r="${r}" title="Show in Finder"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/></svg>${v}</a>${th?`<a data-rv="${th}" data-r="${r}" title="Show in Finder"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/></svg>${th}</a>`:''}<small>${r}/out/ · click a name to show it in Finder</small></div></div></div>`}
-async function drawGallery(){const p=$('#panel');p.innerHTML='<div style="color:var(--mu)">Loading videos…</div>';gal=await api('/api/gallery');keepTitles(gal);if(tab!=='gallery')return;
- p.innerHTML=pageHead('Gallery',`<span>${gal.length}</span> finished videos`,'Click a video to see it with its thumbnail, Instagram caption and YouTube text.')+`<div class="gal">`+gal.map((g,i)=>`<div class="gc" data-g="${i}" tabindex="0" title="${esc(rname(g.name))} · ${g.date}">${g.thumb?`<img loading="lazy" src="/r/${g.name}/out/${g.thumb}">`:`<video muted playsinline preload="metadata" src="/r/${g.name}/out/${g.video}#t=1.5"></video>`}<span class="pl"><svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="gn">${esc(rname(g.name))}<small>${g.date}</small></span></div>`).join('')+'</div>'}
 async function drawSounds(){const p=$('#panel');if(!sfxLib){p.innerHTML='<div style="color:var(--mu)">Loading sounds…</div>';sfxLib=await api('/api/sfx')}if(tab!=='sounds')return;const used={};sfxs.forEach(f=>used[f.type]=(used[f.type]||0)+1);
  p.innerHTML=pageHead('Sounds',`<span>${sfxLib.length}</span> sound effects`,'Click to listen. Sounds used in this reel show a green count. Name one in a note, e.g. "put ding at 12.5 s".')+`<div class="sfxg">`+sfxLib.map(x=>`<div class="sx" data-sfx="${x.name}" tabindex="0"><span class="pb2"><svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><div>${x.name}<small>${esc(x.mr)} · ${x.dur} s</small></div>${used[x.name]?`<b>×${used[x.name]}</b>`:''}</div>`).join('')+`</div><div style="color:var(--mu);font:500 11.5px var(--fm);margin-top:14px">Write the name in a note, e.g. "put ding at 12.5 s", and Claude adds that sound there.</div>`}
 $('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
@@ -447,45 +366,27 @@ $('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
  if(q('data-copy')){navigator.clipboard.writeText(lastCap);toast('Caption copied');return}
  {const tb=q('data-dvt');if(tb){const w=tb.closest('.cap'),k=tb.dataset.dvt;w.querySelectorAll('[data-dvt]').forEach(e=>e.classList.toggle('on',e===tb));w.querySelectorAll('.dvp').forEach(e=>e.style.display=e.dataset.p===k?'':'none');return}}
  {const yb=q('data-ytcopy');if(yb){const k=yb.dataset.ytcopy;navigator.clipboard.writeText(lastYT[k]||'');toast('YouTube '+k+' copied');return}}
- if(q('data-gback')){setTab('gallery');return}
  if(d=q('data-ask')){copyAsk(d.dataset.ask);return}
  if(d=q('data-pj')){await api(`/api/${reel}/pipeline`,{method:'POST',body:d.dataset.pj});toast('Saved');drawPipeline();return}
  if(d=q('data-go')){setTab(d.dataset.go);return}
  if(q('data-scriptok')){await api(`/api/${reel}/pipeline`,{method:'POST',body:JSON.stringify({script_ok:true})});toast('Script marked final');drawPipeline();return}
  if(d=q('data-pcopy')){const pr=pipe.stages.find(x=>x.id==='images').prompts[+d.dataset.pcopy];navigator.clipboard.writeText(pr.prompt);toast(pr.id+' prompt copied');return}
  if(q('data-render')){setTab('preview');setTimeout(()=>$('#renderBtn').click(),600);return}
- if(d=q('data-pick')){pickTopic(d.dataset.pick);return}
- if(d=q('data-rej')){topics=await api('/api/topic_status',{method:'POST',body:JSON.stringify({id:d.dataset.rej,status:'rejected'})});drawThemes();return}
- if(d=q('data-openreel')){await openReel(d.dataset.openreel);setTab('pipeline');return}
- if(d=q('data-ok')){await api(`/api/${reel}/approve`,{method:'POST',body:JSON.stringify({id:+d.dataset.ok})});toast('Marked as OK');await loadNotes();return}
- if(d=q('data-redo')){const why=prompt('What is still wrong? (goes to Claude)');if(why===null)return;await api(`/api/${reel}/reopen`,{method:'POST',body:JSON.stringify({id:+d.dataset.redo,reason:why})});toast('Note reopened');cmpId=null;await loadNotes();setTab('preview');return}
- if(q('data-new')){newReel();return}
- if(d=q('data-th')){if(!d.classList.contains('off')){theme=d.dataset.th;drawThemes()}return}
- if(d=q('data-gopen')){await openReel(d.dataset.gopen);setTab('delivery');return}
- if(d=q('data-g')){const g=gal[+d.dataset.g];$('#panel').innerHTML=dvHTML(g.name,g.video,g.thumb,g.caption,g,g.youtube);$('#panel').scrollTop=0;return}
  if(d=q('data-sfx')){const a=$('#sfxau');document.querySelectorAll('.sx.pl').forEach(x=>x.classList.remove('pl'));d.classList.add('pl');a.src='/sfx/'+d.dataset.sfx+'.wav';a.play();a.onended=()=>d.classList.remove('pl')}};
 $('#tabs').onclick=e=>{const n=e.target.closest('[data-t]');if(n)setTab(n.dataset.t)};
 $('#safeBtn').onclick=()=>{const s=$('#safe');s.style.display=s.style.display==='block'?'none':'block'};
-// ---------- themes ----------
-api('/api/themes').then(r=>{themes=r;if(!theme)theme=r[0].id;drawThemes();drawInfo()});
-async function drawThemes(){if(tab!=='themes')return;topics=await api('/api/topics');if(tab!=='themes')return;const cur=themes.find(x=>x.id===info.theme);$('#panel').innerHTML=pageHead('New reel','Pick a topic, choose a <span>look</span>','Picking a topic creates the reel and opens its Overview.')+topicsHTML()+`<div class="ghd">Look <small>1. Pick a look · 2. Press "Make a reel with this look" · 3. Name it, then Claude writes the scenes${cur?' · current reel look: '+esc(cur.name):''}</small></div><div class="thg">`+themes.map(x=>`<div class="th${x.id===theme?' on':''}${x.ok?'':' off'}" data-th="${x.id}" tabindex="0"><div class="tim"><img loading="lazy" src="/theme/${x.id}.jpg" onerror="this.parentNode.style.background='${x.sw}';this.remove()"></div><div class="nm"><b>${x.name}</b>${x.id===theme?CHK:''}</div><small>${x.sub}</small><small class="u">Use for: ${x.use||''}</small>${x.id===theme?`<button class="btn blk" data-new="1" style="width:100%;justify-content:center;margin-top:10px">Make a reel with this look</button>`:''}</div>`).join('')+'</div><div style="color:var(--mu);font:500 11.5px var(--fm);margin-top:16px;max-width:640px">A look is only used when a new reel starts. It does not change the current reel; ask Claude for that.</div>'}
-async function newReel(){const th=themes.find(x=>x.id===theme);const n=prompt(`New reel name (English, e.g. oc_certificate)\nTheme: ${th.name}`);if(!n)return;const r=await api('/api/new_reel',{method:'POST',body:JSON.stringify({name:n,theme})});if(r.error)return alert(r.error);toast('New reel created: '+r.name);loadReels(r.name)}
-function drawInfo(){const o=notes.filter(n=>n.status!=='fixed').length;const row=(k,v,c)=>`<div class="ir"><span>${k}</span><b${c?` style="color:${c}"`:''}>${v}</b></div>`;
- $('#rinfo').innerHTML=row('Length',END.toFixed(1)+' s')+row('Clips',clips.length)+row('Sound effects',sfxs.filter(f=>f.t>=0&&f.t<=END).length)+row('Images',(info.assets||[]).length)+row('Open notes',o,o?'var(--pe)':'var(--ok)')+row('Video',info.video?'ready':'none',info.video?'var(--ok)':'var(--mu)')+row('Thumbnail',info.thumb?'ready':'none',info.thumb?'var(--ok)':'var(--mu)')+row('Theme',esc((themes.find(x=>x.id===info.theme)||{}).name||'—'))}
 // ---------- pipeline (topic -> script -> voice -> look -> images -> animation -> render -> delivery) ----------
 let pipe=null,topics=[];
 const copyAsk=m=>navigator.clipboard.writeText(m).then(()=>toast('Copied · paste it into the Claude chat'),()=>prompt('Copy this:',m));
 async function drawPipeline(quiet){const r0=reel,pp=await api(`/api/${r0}/pipeline`);if(r0!==reel||tab!=='pipeline')return;pipe=pp;const P=$('#panel'),sc=P.scrollTop,now=pp.stages.find(x=>x.state==='now'),nd=pp.stages.filter(x=>x.state==='done').length;
  const body=x=>{let h='';
-  if(x.id==='topic'&&x.state!=='done')h+=`<button class="btn" data-go="themes">Pick a topic</button>`;
   if(x.id==='script'){if(x.has)h+=`<button class="btn" data-go="script">Read script</button>`;if(x.has&&x.state!=='done')h+=`<button class="btn okb" data-scriptok="1">✓ Script final</button>`}
   if(x.id==='voice'){h+=`<label class="drop" data-drop="voice"><input type="file" accept=".mp3,.wav,.m4a" hidden data-file="voice">${x.has?'To replace the voice, drop the':'Drop the ElevenLabs'} mp3 here or click</label>`;if(x.job)h+=`<div class="job ${x.job.state}">${x.job.state==='run'?'<i class="spin"></i>':''}${esc(x.job.step||'')}${x.job.state==='error'?' · '+esc(x.job.msg||''):''}</div>`;if(x.has)h+=`<audio controls src="/r/${reel}/audio?v=${Date.now()}" style="height:34px;width:100%;margin-top:8px"></audio>`}
-  if(x.id==='look'&&x.state!=='done')h+=`<button class="btn" data-go="themes">Pick a look</button>`;
   if(x.id==='images'&&x.prompts)h+=`<div class="prg">`+x.prompts.map((q,i)=>`<div class="pr1${q.have?' ok':''}" data-drop="image" data-id="${q.id}"><div class="pi">${q.img?`<img loading="lazy" src="${q.img}?v=${mt}">`:'<span>drop image<br>here</span>'}</div><div class="pt"><b>${q.id}</b>${q.size?` <small>${esc(q.size)}</small>`:''}${q.have?' <em>✓</em>':''}<p>${esc(q.prompt)}</p><button class="btn" data-pcopy="${i}">Prompt copy</button><label class="btn"><input type="file" accept="image/*" hidden data-file="image" data-id="${q.id}">Choose image</label></div></div>`).join('')+`</div>`;
   if(x.id==='scenes')h+=`<button class="btn" data-go="preview">Open preview</button>`;
   if(x.id==='render'&&x.state!=='wait')h+=`<button class="btn blk" data-render="1">Start render</button>`;
   if(x.id==='delivery'&&x.state!=='wait')h+=`<button class="btn" data-go="delivery">Open Delivery</button>`;
-  if(x.id==='qc'&&x.checks){h+=`<div class="qcl">`+x.checks.map(c=>`<div class="${c.ok?'ok':'no'}"><b>${c.ok?'✓':'✗'}</b>${esc(c.name)}<small>${esc(c.info||'')}</small></div>`).join('')+`</div>`;if(x.state!=='wait')h+=`<button class="btn" data-go="delivery">Watch video</button><button class="btn okb" data-pj='{"watched":true}'>✓ I watched it with sound</button>`}
+  if(x.id==='qc'&&x.checks){h+=`<div class="qcl">`+x.checks.map(c=>`<div class="${c.ok?'ok':'no'}"><b>${c.ok?'✓':'✗'}</b>${esc(c.name)}<small>${esc(c.info||'')}</small></div>`).join('')+`</div>`;if(x.state!=='wait')h+=`<button class="btn" data-go="delivery">Watch video</button>`}
   if(x.id==='publish'&&x.state!=='wait')h+=`<button class="btn okb" data-pj='{"posted":"${new Date().toISOString().slice(0,10)}"}'>✓ Posted</button>`;
   if(x.ask&&x.state!=='done')h+=`<button class="btn nob" data-ask="${esc(x.ask).replace(/"/g,'&quot;')}">Ask Claude (copy)</button>`;return h};
  const tot=pp.stages.length,C=2*Math.PI*36;
@@ -498,18 +399,15 @@ $('#panel').addEventListener('change',e=>{const f=e.target.dataset&&e.target.dat
 $('#panel').addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
 $('#panel').addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
 $('#panel').addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');sendFile(d.dataset.drop,e.dataTransfer.files[0],d.dataset.id)});
-// ---------- topics board (inside "+ New reel") ----------
-function topicsHTML(){const vis=topics.filter(t=>t.status!=='rejected');return `<div class="ghd">Topics <small>${vis.length?vis.length+' topics · picking one creates the reel':'No topics yet'}</small><span style="flex:1"></span><button class="btn nob" data-ask="mala viral topics de (5-6), pratyek sathi hook ani ka chalel te sang; topics research/topics.json madhe tak mhanje Studio madhe distil">Ask Claude for topics (copy)</button></div>`+(vis.length?`<div class="tpg">`+vis.map(t=>`<div class="tp ${t.status||'new'}"><div class="tt">${t.type?`<span>${esc(t.type)}</span>`:''}${t.status==='picked'?'<em>Picked'+(t.reel?' · '+esc(rname(t.reel)):'')+'</em>':''}</div><b>${esc(t.title)}</b>${t.hook?`<p>Hook: ${esc(t.hook)}</p>`:''}${t.why?`<small>${esc(t.why)}</small>`:''}<div class="ta">${t.status==='picked'?(t.reel?`<button class="btn" data-openreel="${t.reel}">Open reel</button>`:''):`<button class="btn blk" data-pick="${t.id}">Pick this topic</button><button class="btn" data-rej="${t.id}">No</button>`}</div></div>`).join('')+`</div>`:`<div style="color:var(--mu);margin:-4px 0 6px">Ask Claude "mala topics de" — the topics show up here as cards.</div>`)+`<div style="height:26px"></div>`}
-async function pickTopic(id){const t=topics.find(x=>x.id===id),th=themes.find(x=>x.id===theme);const n=prompt(`"${t.title}"\nLook: ${th.name} (you can change it below)\n\nReel name (English, e.g. oc_certificate):`,t.slug||'');if(!n)return;const r=await api('/api/new_reel',{method:'POST',body:JSON.stringify({name:n,theme,topic:t.title,topic_id:t.id})});if(r.error)return alert(r.error);toast('Reel created: '+r.name);await loadReels(r.name);setTimeout(()=>setTab('pipeline'),900)}
 // ---------- render ----------
 function updRenderLbl(){$('#renderLbl').textContent=dirty.size?`Render (${dirty.size} clip)`:'Render'}
 $('#renderBtn').onclick=async()=>{if(rendering||!clips.length)return;const only=dirty.size?[...dirty]:null;if(!confirm(only?`Re-render only ${only.length} clip(s) and rejoin the video?`:`Render the full video? (${clips.length} clips, ${END.toFixed(0)} s)`))return;
  play(false);const r=await api(`/api/${reel}/render`,{method:'POST',body:JSON.stringify({end:END,clips:clips.map(c=>[c[0],c[1]]),only})});if(r.error)return alert(r.error);rendering=true;codeChanged=false;sawRun=reel;setTab('preview');pollRender(true)};
 const STEP={audio:'Audio mix',video:'clips render',join:'Joining',encode:'final encode',check:'Checking',done:'Done'};
 const mmss=v=>Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0');
-let pollId=0,sawRun=null,etaS=null,rovOpen=false;
+let pollId=0,sawRun=null,etaS=null,rovOpen=true;
 // centre render bar: closed by default; click the Render box on the right to open it, ✕ to close
-$('#rend').onclick=()=>{if(rendering){rovOpen=!rovOpen;$('#rov').style.display=rovOpen?'block':'none'}};$('#rovx').onclick=e=>{e.stopPropagation();rovOpen=false;$('#rov').style.display='none'};
+$('#rovx').onclick=e=>{e.stopPropagation();rovOpen=false;$('#rov').style.display='none'};
 async function pollRender(first){if(first)pollId++;const my=pollId,r0=reel;const s=await api(`/api/${r0}/render`);if(my!==pollId||r0!==reel)return;const run=s.state==='running';rendering=run;$('#renderBtn').disabled=run;$('#rov').style.display=run&&rovOpen?'block':'none';$('#rend').classList.toggle('run',run);
  if(s.state==='idle'){$('#rstep').textContent='· ready';$('#rpct').textContent='';$('#rbar').style.width='0';$('#rmsg').textContent='Press Render. Double-click a clip to re-render only that clip.';return}
  const cs=s.clips||[];const act=cs.filter(c=>!c.kept);const done=act.reduce((a,c)=>a+(c.frac||0),0);let p=act.length?done/act.length:1;const base={audio:.02,video:.03+.82*p,join:.86,encode:.88,check:.98,done:1}[s.step]||0;
@@ -538,9 +436,9 @@ function drawPick(){const q=$('#pkq').value.trim().toLowerCase();const B=n=>boar
  $('#pki').innerHTML=reelsAll.filter(r=>!q||r.name.toLowerCase().includes(q)).map(r=>{const b=B(r.name);const ch=b?(b.you?'<span class="chip">Your turn</span>':b.phase==='posted'?'<span class="chip ok">posted</span>':`<span class="chip mute">${esc(b.stage?b.stage.name:'')}</span>`):(r.video?'<span class="chip ok">video</span>':'<span class="chip mute">in progress</span>');return `<div class="ri${r.name===reel?' on':''}" data-n="${r.name}" role="option">${thumbOf(r)}<div class="tx">${esc(rname(r.name))}<small>${r.date}</small></div>${ch}</div>`}).join('')||'<div class="jempty">Nothing found</div>';
  const c=reelsAll.find(r=>r.name===reel);if(c){const b=B(reel);$('#pkn').innerHTML=`${thumbOf(c)}<span class="tx"><b>${esc(rname(c.name))}</b><small>${b?(b.stage?esc(b.stage.name):'All steps done'):c.date}</small><span class="prog"><i style="width:${b?Math.round(b.done/b.total*100):0}%"></i></span></span>`}}
 // ================= v2: navigation, home board, palette, jobs, confirm =================
-const RT=['pipeline','preview','script','assets','code','delivery','compare'];
-const NAVOF={compare:'preview',assets:'script',code:'script'};
-const TNAME={home:'Home',themes:'Topics + new reel',gallery:'Gallery',sounds:'Sounds',pipeline:'Overview',preview:'Review',script:'Files',assets:'Files',code:'Files',delivery:'Delivery',compare:'Review'};
+const RT=['pipeline','preview','script','delivery'];
+const NAVOF={};
+const TNAME={home:'Home',sounds:'Sounds',pipeline:'Overview',preview:'Review',script:'Script',delivery:'Delivery'};
 let board=[],boardAt=0;
 // display names with proper case (server sends title: reel_cidco_bid_error -> CIDCO Bid Error)
 const TITLE={},ACRO={cidco:'CIDCO',nm:'NM',udcpr:'UDCPR',tdr:'TDR',hi:'HI',emi:'EMI',uc:'UC',rera:'RERA',oc:'OC',cc:'CC',vs:'vs',or:'or',index2:'Index II'};
@@ -555,42 +453,35 @@ function setTab(x){
  if(!isRev){play(false);if(prev!==x){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');p.scrollTop=0}}else requestAnimationFrame(fit);
  $('#renderBtn').style.display=RT.includes(x)?'':'none';updCrumb();
  if(x==='home')drawHome();
- if(x==='script'||x==='assets'||x==='code')drawFiles(x);
+ if(x==='script')drawScript();
  if(x==='delivery')p.innerHTML=pageHead('Delivery',`<span>${esc(rname(reel))}</span> ready to post?`,'Caption for Instagram; title, description and tags for YouTube Shorts. Copy and post.')+(info.video?dvHTML(reel,info.video,info.thumb,info.caption,false,info.youtube):emptyHTML('send','No final video yet','Watch it in Review first, then press Render.','<button class="btn blk" data-go="preview">Open Review</button>'));
- if(x==='gallery')drawGallery();if(x==='sounds')drawSounds();if(x==='themes')drawThemes();if(x==='pipeline')drawPipeline()}
+ if(x==='sounds')drawSounds();if(x==='pipeline')drawPipeline()}
 const IC={send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',note:'<circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/>',film:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8.5v7l5.5-3.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>'};
 const emptyHTML=(ic,t,s,act)=>`<div class="panel empty"><span class="ei"><svg class="ic" viewBox="0 0 24 24">${IC[ic]||IC.spark}</svg></span><b>${t}</b><span>${s}</span>${act||''}</div>`;
 const pageHead=(eb,h,sub,act)=>`<div class="ph"><div><div class="eyebrow"><i></i>${eb}</div><h1>${h}</h1>${sub?`<p>${sub}</p>`:''}</div>${act?`<div class="act">${act}</div>`:''}</div>`;
 function updCrumb(){const c=$('#crumb');if(RT.includes(tab)&&reel)c.innerHTML=`<a data-crumb="home">Studio</a><span class="sep">/</span><a data-crumb="pipeline" class="rn">${esc(rname(reel))}</a><span class="sep rn">/</span><b>${TNAME[tab]}</b>`;else c.innerHTML=`<a data-crumb="home">Studio</a><span class="sep">/</span><b>${TNAME[tab]||''}</b>`}
 $('#crumb').onclick=e=>{const a=e.target.closest('[data-crumb]');if(a)setTab(a.dataset.crumb)};
-// ---------- files: script / images / code in one place ----------
+// ---------- script ----------
 function mdHTML(s){return esc(s).split('\n').map(l=>/^###\s/.test(l)?`<span class="mdh h3">${l.replace(/^###\s*/,'')}</span>`:/^#{1,2}\s/.test(l)?`<span class="mdh">${l.replace(/^#+\s*/,'')}</span>`:l).join('\n')}
-function drawFiles(x){const p=$('#panel');const sub=`<div class="seg" style="margin-bottom:16px">${[['script','Script'],['assets','Images · '+(info.assets||[]).length],['code','Code']].map(([k,n])=>`<span data-go="${k}" class="${k===x?'on':''}" tabindex="0">${n}</span>`).join('')}</div>`;
- let body='';if(x==='script')body=info.script?`<div class="panel doc"><pre class="md">${mdHTML(info.script)}</pre></div>`:emptyHTML('note','No script.md','Ask Claude for a script: Overview has an "Ask Claude" button.','<button class="btn" data-go="pipeline">Overview</button>');
- if(x==='assets')body=(info.assets||[]).length?'<div class="grid">'+info.assets.map(a=>`<div><img loading="lazy" src="/r/${reel}/site/a/${a}">${a}</div>`).join('')+'</div>':emptyHTML('spark','No images in site/a','Copy the prompts in the Images step of Overview and drop the images.','<button class="btn" data-go="pipeline">Images step</button>');
- if(x==='code')body=`<div class="panel doc" style="max-width:none"><pre class="code">${esc(info.code||'')}</pre></div>`;
- p.innerHTML=pageHead('Files',`<span>${esc(rname(reel))}</span>  files`,'')+sub+body}
+function drawScript(){$('#panel').innerHTML=pageHead('Script',`<span>${esc(rname(reel))}</span>`,'')+(info.script?`<div class="panel doc"><pre class="md">${mdHTML(info.script)}</pre></div>`:emptyHTML('note','No script.md yet','Ask Claude for the script in chat; it shows up here.'))}
 // ---------- home ----------
 // Home = what needs you + the reels you are actually working on (edited in the last 14 days, not posted).
-// Older reels stay out of the way: ⌘K, the reel switcher and Gallery reach them.
+// Older reels stay out of the way: ⌘K and the reel switcher reach them.
 const ACTIVE_DAYS=14;
 const isActive=b=>!b.test&&b.phase!=='posted'&&(Date.now()/1000-b.mtime)<ACTIVE_DAYS*86400;
 async function refreshBoard(){try{board=await api('/api/board');keepTitles(board);boardAt=Date.now()}catch(e){return}const you=board.filter(b=>b.you&&isActive(b)).length;$('#youBadge').textContent=you||'';drawPick();if(tab==='home')drawHome(true)}
-function arow(b){const pc=Math.round(b.done/b.total*100);return `<div class="ar" data-open="${b.name}" tabindex="0">${thumbOf(b)}<div class="an"><b>${esc(rname(b.name))}</b><small>${b.stage?esc(b.stage.name)+' · '+esc(b.stage.info):'All steps done'}</small></div><div class="ap"><span class="prog"><i style="width:${pc}%"></i></span><small>${b.done} / ${b.total}</small></div><div class="ac">${b.you?'<span class="chip">Your turn</span>':'<span class="chip mute">Claude</span>'}${b.notes?`<span class="chip warn">${b.notes} notes</span>`:''}</div><div class="aa">${b.video?`<button class="btn sm ghost" data-posted="${b.name}" title="Mark as posted if it is already live">Mark posted</button>`:''}<svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>`}
+function arow(b){const pc=Math.round(b.done/b.total*100);return `<div class="ar" data-open="${b.name}" tabindex="0">${thumbOf(b)}<div class="an"><b>${esc(rname(b.name))}</b><small>${b.stage?esc(b.stage.name)+' · '+esc(b.stage.info):'All steps done'}</small></div><div class="ap"><span class="prog"><i style="width:${pc}%"></i></span><small>${b.done} / ${b.total}</small></div><div class="ac">${b.you?'<span class="chip">Your turn</span>':'<span class="chip mute">Claude</span>'}</div><div class="aa">${b.video?`<button class="btn sm ghost" data-posted="${b.name}" title="Mark as posted if it is already live">Mark posted</button>`:''}<svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>`}
 function drawHome(quiet){if(tab!=='home')return;const p=$('#panel');if(!board.length&&!boardAt){p.innerHTML='<div class="empty"><span class="spin"></span>Loading reels…</div>';refreshBoard();return}
  const RB=board.filter(b=>!b.test),act=RB.filter(isActive).sort((a,b)=>(b.you-a.you)||(b.mtime-a.mtime)),you=act.filter(b=>b.you),ready=act.filter(b=>b.video&&b.phase==='finish'),posted=RB.filter(b=>b.phase==='posted'),older=RB.filter(b=>!isActive(b)&&b.phase!=='posted');
  const focus=you.slice().sort((a,b)=>b.mtime-a.mtime).slice(0,3);const d=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});const sc=p.scrollTop;
- p.innerHTML=pageHead('Today · '+d,you.length?`<span>${you.length} ${you.length===1?'reel needs':'reels need'}</span> you`:`Nothing is waiting on <span>you</span>`,you.length?'Your next steps first, newest on top. Below: every reel you worked on in the last '+ACTIVE_DAYS+' days.':'Claude has the next step on every active reel. Pick a new topic or check the Gallery.',`<button class="btn" id="hCmd"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search <kbd>⌘K</kbd></button><button class="btn blk" data-go="themes"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New reel</button>`)+
+ p.innerHTML=pageHead('Today · '+d,you.length?`<span>${you.length} ${you.length===1?'reel needs':'reels need'}</span> you`:`Nothing is waiting on <span>you</span>`,you.length?'Your next steps first, newest on top. Below: every reel you worked on in the last '+ACTIVE_DAYS+' days.':'Claude has the next step on every active reel.',`<button class="btn" id="hCmd"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search <kbd>⌘K</kbd></button>`)+
  `<div class="kpis"><div class="panel kpi"><p>Active reels</p><strong>${act.length}</strong><small>edited in the last ${ACTIVE_DAYS} days</small></div><div class="panel kpi hi"><p>Your turn</p><strong>${you.length}</strong><small>Claude is waiting on you</small></div><div class="panel kpi"><p>Rendered</p><strong>${ready.length}</strong><small>QC or posting left</small></div><div class="panel kpi"><p>Posted</p><strong>${posted.length}</strong><small>marked as posted</small></div></div>`+
  (focus.length?`<div class="sec"><h2>Needs you</h2><small>newest ${focus.length}</small></div><div class="focus">`+focus.map(b=>`<div class="panel fc" data-open="${b.name}" tabindex="0">${b.thumbFile?`<img class="th" loading="lazy" src="/r/${b.name}/out/${b.thumbFile}" alt="">`:'<i class="th"></i>'}<div class="tx"><b>${esc(rname(b.name))}</b><span class="st">${esc(b.stage.name)}</span><p>${esc(b.stage.info)}</p><span class="go">Open <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`).join('')+'</div>':'')+
- `<div class="sec"><h2>In progress</h2><small>${act.length} reels · your turn first</small></div>`+(act.length?`<div class="panel alist">${act.map(arow).join('')}</div>`:emptyHTML('film','No active reels','Nothing was edited in the last '+ACTIVE_DAYS+' days. Start a new reel from a topic.','<button class="btn blk" data-go="themes">New reel</button>'))+
- `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>⌘K</kbd> or the reel switcher, finished videos are in <a data-go="gallery">Gallery</a>.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
+ `<div class="sec"><h2>In progress</h2><small>${act.length} reels · your turn first</small></div>`+(act.length?`<div class="panel alist">${act.map(arow).join('')}</div>`:emptyHTML('film','No active reels','Nothing was edited in the last '+ACTIVE_DAYS+' days.'))+
+ `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>⌘K</kbd> or the reel switcher.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
  if(quiet)p.scrollTop=sc;const hc=$('#hCmd');if(hc)hc.onclick=()=>cmdOpen(true)}
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-boardAt>20000)refreshBoard()},5000);
 // ---------- inspector tabs + collapse ----------
-$('#itabs').onclick=e=>{const s=e.target.closest('[data-i]');if(!s)return;const k=s.dataset.i;$('#itabs').querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===s));$('#iNotes').style.display=k==='notes'?'':'none';$('#iInfo').style.display=k==='info'?'':'none';$('#iFoot').style.display=k==='notes'?'':'none'};
-const inspSet=on=>{$('#vReview').classList.toggle('noinsp',!on);$('#inspBtn').classList.toggle('on',on);localStorage.studioInsp=on?'1':'0';requestAnimationFrame(fit)};
-$('#inspBtn').onclick=()=>inspSet($('#vReview').classList.contains('noinsp'));inspSet(localStorage.studioInsp!=='0');
 new ResizeObserver(()=>{if(tab==='preview')fit()}).observe($('.stagewrap'));
 // ---------- reel switcher (popover next to the sidebar card) ----------
 function pickOpen(on){const l=$('#pkl');l.classList.toggle('on',on);if(on){const r=$('#pkb').getBoundingClientRect();l.style.left=Math.min(innerWidth-350,r.right+8)+'px';l.style.top=Math.max(8,Math.min(innerHeight-l.offsetHeight-8,r.top-8))+'px';$('#pkq').value='';drawPick();$('#pkq').focus();$('#pki .on')?.scrollIntoView({block:'center'})}}
@@ -598,23 +489,18 @@ addEventListener('click',e=>{if(!e.target.closest('.pk')&&!e.target.closest('#pk
 // ---------- jobs: render, Claude, voice in one pill ----------
 let lastRender={pct:0,step:''};
 function jobsList(){const J=[];if(rendering)J.push({k:'render',t:'Render · '+rname(reel),s:lastRender.step||'running',pct:lastRender.pct+'%'});
- if(claudeRun)J.push({k:'claude',t:'Claude fixing notes · '+rname(claudeReel||reel),s:($('#cst .cs')||{}).textContent||'',pct:''});
  if(pipe&&pipe.job&&pipe.job.state==='run')J.push({k:'voice',t:'Processing voice · '+rname(reel),s:pipe.job.step||'',pct:''});return J}
 function updJobs(){const J=jobsList(),b=$('#jpill');b.classList.toggle('run',!!J.length);$('#jtxt').textContent=J.length?(J[0].k==='render'?'Render '+J[0].pct:J.length+' in progress'):'Idle';
  if($('#jpop').classList.contains('on'))drawJobs(J)}
 function drawJobs(J){$('#jpop').innerHTML=J.length?J.map(j=>`<div class="jrow" data-job="${j.k}"><span class="spin"></span><div class="tx"><b>${esc(j.t)}</b><small>${esc(j.s)}</small></div><span class="pct">${j.pct}</span></div>`).join(''):'<div class="jempty">Nothing running. Renders, Claude runs and voice processing show up here.</div>'}
 $('#jpill').onclick=e=>{e.stopPropagation();const p=$('#jpop');p.classList.toggle('on');drawJobs(jobsList())};
-$('#jpop').onclick=e=>{const r=e.target.closest('[data-job]');if(!r)return;$('#jpop').classList.remove('on');const k=r.dataset.job;if(k==='render'){setTab('preview');rovOpen=true;$('#rov').style.display='block'}if(k==='claude'){setTab('preview');inspSet(true);$('#itabs [data-i=notes]').click()}if(k==='voice')setTab('pipeline')};
+$('#jpop').onclick=e=>{const r=e.target.closest('[data-job]');if(!r)return;$('#jpop').classList.remove('on');const k=r.dataset.job;if(k==='render'){setTab('preview');rovOpen=true;$('#rov').style.display='block'}if(k==='voice')setTab('pipeline')};
 setInterval(updJobs,1000);
-// ---------- send to Claude: say what happens before spending ----------
-$('#sendBtn').onclick=async()=>{if(claudeRun)return;const {n}=await noteMsg();if(!n)return toast('No open notes · write a note first');const c=$('#cconf');
- c.innerHTML=`<b>${n} open notes to Claude?</b><ul><li>Claude looks at the frames and changes only the code in <code>${esc(reel)}/site/</code> </li><li>It replies to each note and marks it fixed · the preview reloads</li><li>No render, commit or push</li><li>Uses your Claude plan</li></ul><div class="row"><button class="btn blk sm" id="cgo">Yes, send</button><button class="btn sm ghost" id="cno">No</button></div>`;c.classList.add('on');
- $('#cno').onclick=()=>c.classList.remove('on');$('#cgo').onclick=async()=>{c.classList.remove('on');const {m,n:k}=await noteMsg();const r=await api(`/api/${reel}/claude`,{method:'POST',body:JSON.stringify({msg:m})});if(r.error)return toast(r.error);claudeReel=reel;toast(`${k} notes sent to Claude`);pollClaude()}};
 // ---------- command palette (⌘K) ----------
 let cmdItems=[],cmdK=0;
-function cmdBuild(q){q=q.trim().toLowerCase();const I=[];const P=[['home','Home','Studio'],['themes','Topics + new reel','Studio'],['gallery','Gallery','Studio'],['sounds','Sounds','Studio']];if(reel)P.push(['pipeline','Overview',rname(reel)],['preview','Review',rname(reel)],['script','Files · Script',rname(reel)],['assets','Files · Images',rname(reel)],['delivery','Delivery',rname(reel)]);
+function cmdBuild(q){q=q.trim().toLowerCase();const I=[];const P=[['home','Home','Studio'],['sounds','Sounds','Studio']];if(reel)P.push(['pipeline','Overview',rname(reel)],['preview','Review',rname(reel)],['script','Script',rname(reel)],['delivery','Delivery',rname(reel)]);
  P.forEach(([t,n,s])=>I.push({g:'Pages',n,s,run:()=>setTab(t)}));
- if(reel){I.push({g:'Actions',n:'Render',s:rname(reel),run:()=>{setTab('preview');setTimeout(()=>$('#renderBtn').click(),300)}},{g:'Actions',n:'Send notes to Claude',s:'opens a confirm card',run:()=>{setTab('preview');inspSet(true);$('#itabs [data-i=notes]').click();$('#sendBtn').click()}},{g:'Actions',n:'Note on frame (N)',s:'Review',run:()=>{setTab('preview');setTimeout(()=>setNoteMode(true),100)}},{g:'Actions',n:'Show / hide safe area',s:'Review',run:()=>{setTab('preview');$('#safeBtn').click()}})}
+ if(reel){I.push({g:'Actions',n:'Render',s:rname(reel),run:()=>{setTab('preview');setTimeout(()=>$('#renderBtn').click(),300)}},{g:'Actions',n:'Show / hide safe area',s:'Review',run:()=>{setTab('preview');$('#safeBtn').click()}})}
  I.push({g:'Actions',n:document.documentElement.classList.contains('light')?'Dark mode':'Light mode',s:'theme',run:()=>{const t=$('#themeT');t.checked=!t.checked;t.onchange({target:t})}});
  reelsAll.forEach(r=>I.push({g:'Reels',n:rname(r.name),s:r.date+(r.video?' · video':''),img:r,run:()=>openReel(r.name,'pipeline')}));
  return q?I.filter(x=>(x.n+' '+x.s).toLowerCase().includes(q)):I.filter(x=>x.g!=='Reels').concat(I.filter(x=>x.g==='Reels').slice(0,8))}
@@ -627,7 +513,7 @@ $('#cmdq').onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();cmdK=Math.mi
 $('#cmdl').onclick=e=>{const c=e.target.closest('[data-ci]');if(c)cmdRun(+c.dataset.ci)};$('#cmdk').onclick=e=>{if(e.target.id==='cmdk')cmdOpen(false)};
 // global keys: ⌘K anywhere, Escape closes the top overlay, Enter on focused nav items/cards
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdOpen(!$('#cmdk').classList.contains('on'));return}
- if(e.key==='Escape'){if($('#cmdk').classList.contains('on'))return cmdOpen(false);$('#jpop').classList.remove('on');pickOpen(false);$('#cconf').classList.remove('on')}
+ if(e.key==='Escape'){if($('#cmdk').classList.contains('on'))return cmdOpen(false);$('#jpop').classList.remove('on');pickOpen(false)}
  if(e.key==='Enter'&&!/TEXTAREA|INPUT/.test(e.target.tagName)){const t=e.target.closest&&e.target.closest('[data-t],[data-open],[data-go],[data-i],[data-dvt]');if(t&&t!==document.body){e.preventDefault();t.click()}}},true);
 
 // ---------- boot ----------
