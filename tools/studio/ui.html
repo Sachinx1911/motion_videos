@@ -105,7 +105,7 @@ kbd{font:500 10px/1 var(--fm);color:var(--mu);padding:3px 5px;border-radius:5px;
 .bc .row{display:flex;gap:5px;flex-wrap:wrap}
 
 /* ===== review ===== */
-#vReview{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 250px;gap:12px;padding:12px}
+#vReview{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr) 250px;gap:12px;padding:12px}
 #vReview.on{display:grid}#vReview.noinsp{grid-template-columns:minmax(0,1fr) 0}#vReview.noinsp .insp{display:none}
 .stagewrap{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);
  background-image:radial-gradient(rgba(var(--fg-rgb),.05) 1px,transparent 1px);background-size:18px 18px}
@@ -257,11 +257,11 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
 .sky input:focus-visible+.sky-t{outline:2px solid var(--ac);outline-offset:3px}
 
 /* ===== responsive ===== */
-@media (max-width:1280px){.legend{display:none}.board{grid-template-columns:repeat(5,minmax(200px,1fr))}}
+@media (max-width:1280px){#vReview{grid-template-columns:minmax(0,1fr) 280px}.legend{display:none}.board{grid-template-columns:repeat(5,minmax(200px,1fr))}}
 @media (max-width:1180px){body{grid-template-columns:64px minmax(0,1fr)}.nav{padding:18px 9px 12px;align-items:stretch}.brand{padding:0 0 16px;justify-content:center}.brand b,.navcap,.nnote,.nfoot div,.nl .lb,.pkb .tx,.pkb>.ic{display:none}
  .navcap{display:block;font-size:0;padding:0;margin:10px 6px;height:1px;background:var(--line)}.nl{justify-content:center;padding:11px 0;position:relative}.nl b{position:absolute;right:4px;top:4px;padding:2px 4px;font-size:8.5px}.pkb{padding:6px;justify-content:center}.nfoot{border:0;padding:0;justify-content:center}
  .kbtn{min-width:0}.kbtn span{display:none}.focus{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:980px){#vReview{grid-template-rows:minmax(0,1fr) 250px}.ctl .hint,.legend{display:none}.page{padding:20px 18px 40px}.hdr{padding:0 12px 0 16px}.crumb .rn{display:none}}
+@media (max-width:980px){#vReview{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 250px auto}.insp{grid-row:3;grid-column:1;max-height:340px}.ctl .hint,.legend{display:none}.page{padding:20px 18px 40px}.hdr{padding:0 12px 0 16px}.crumb .rn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 #pkn{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 </style></head>
@@ -297,10 +297,20 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
   <div id="vReview">
    <div class="stagewrap">
     <div class="stb"><span class="live" id="live">LIVE</span><span class="sp"></span>
-     <button class="btn sm" id="safeBtn" title="Where Instagram draws its own UI"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4"/></svg>Safe area</button></div>
+     <button class="btn sm" id="safeBtn" title="Where Instagram draws its own UI"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4"/></svg>Safe area</button>
+     <button class="btn sm" id="noteBtn" title="Pause, press N, click the thing that is wrong"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg>Note <kbd>N</kbd></button></div>
     <div class="center"><div id="ph"><iframe id="fr" title="Reel preview"></iframe><div id="safe"><i style="left:0;right:0;top:0"></i><i style="left:0;right:0;bottom:0"></i><i style="right:0"></i></div><div id="ov"></div></div></div>
     <div id="rov"><button id="rovx" aria-label="Close" title="Close">✕</button><div class="r1"><span><b>Rendering</b> · <span id="ovstep"></span></span><span class="big" id="ovpct">0%</span></div><div class="bar2"><i id="ovbar"></i></div><div class="r2"><span id="ovclips"></span><span><b id="ovel">0:00</b> elapsed · about <b id="oveta">–</b> left</span></div></div>
    </div>
+   <aside class="insp">
+    <div class="ih"><b style="font:600 13px var(--fb)">Notes</b> <b id="ncount" style="font:600 12px var(--fb);color:var(--ac)"></b></div>
+    <div class="ibody" id="iNotes"><div id="nlist"></div></div>
+    <div class="ifoot">
+     <div class="cbar"><button class="btn" id="copyBtn" style="flex:1" title="Copy all open notes as one message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy notes</button></div>
+     <div style="font:500 11px/1.45 var(--fb);color:var(--mu)">Done? Tell Claude in chat: <b style="color:var(--tx)">notes done</b>. Claude reads them straight from Studio.</div>
+     <div class="inp"><textarea id="chat" placeholder="General note without a frame mark (Enter)"></textarea><div class="row2"><span><kbd>N</kbd> mark on frame &nbsp; <kbd>Enter</kbd> save</span><button class="dot" id="chatSend" aria-label="Save note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0l-5 5m5-5l5 5"/></svg></button></div></div>
+    </div>
+   </aside>
     <div hidden><div class="rend" id="rend"><div class="rowx"><span><b>Render</b> <span id="rstep">· ready</span></span><span class="pct" id="rpct"></span></div><div class="pb"><i id="rbar" style="width:0"></i></div><div class="st" id="rmsg">Press Render. Double-click a clip to re-render only that clip.</div></div></div>
    <div class="tl"><div class="ctl"><button class="btn" id="pp" aria-label="Play"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path id="ppi" d="M8 5.5v13l11-6.5z"/></svg></button><span class="t" id="tm">0.00 / 0 s</span><span class="hint"><kbd>Space</kbd> play &nbsp;<kbd>←</kbd><kbd>→</kbd> frame &nbsp;<kbd>Shift</kbd> ×10 &nbsp;· effect: drag to move, <kbd>Del</kbd> remove, <kbd>Alt</kbd>+click undo</span><div class="sp"></div>
      <div class="legend"><span><i style="background:var(--c-fx1);border-radius:2px;transform:rotate(45deg)"></i>whoosh</span><span><i style="background:var(--c-fx2)"></i>pop</span><span><i style="background:var(--c-fx3)"></i>impact</span></div><span>Zoom</span><input id="zoom" type="range" min="1" max="5" step=".25" value="1" style="width:90px;accent-color:var(--ac)" aria-label="Zoom"></div>
@@ -309,6 +319,7 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
   </div>
  </div>
 </div>
+<div id="nbox"><div id="nel"></div><div id="nq"></div><div id="nc"></div><textarea id="ntext" placeholder="Anything else to add? · Enter = save · Esc = cancel"></textarea><div class="nf"><label><input type="checkbox" id="nrule"> Always apply (rule)</label><button class="btn sm" id="nsave">Save</button></div></div>
 <div id="cmdk"><div class="cbox" role="dialog" aria-label="Search"><input id="cmdq" placeholder="Search reels, pages or actions…" autocomplete="off"><div id="cmdl"></div><div class="cfoot"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div></div>
 <div id="cele"><canvas id="cfx"></canvas><div class="card"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Video ready!</h2><p id="celep"></p></div></div><div class="toast" id="toast"></div><audio id="sfxau"></audio><audio id="au" preload="auto"></audio>
 <script>
@@ -331,7 +342,7 @@ $('#pki').onclick=e=>{const d=e.target.closest('.ri');if(d){pickOpen(false);open
 let openK=0;
 async function openReel(n,go){const my=++openK;pickOpen(false);play(false);reel=n;localStorage.studioReel=n;dirty.clear();sel=-1;t=0;codeChanged=false;clips=[];notes=[];cur=null;drawPick();$('#rc').innerHTML=$('#rf').innerHTML=$('#rv').innerHTML='';
  const m=(await api(`/api/${n}/mtime`)).m;if(my!==openK)return;mt=m;
- fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();if(my!==openK)return;pollRender(true);setTab(go||(RT.includes(tab)?tab:'pipeline'))}
+ fr.src=`/r/${n}/site/index.html?v=${mt}`;au.src=`/r/${n}/audio?v=${Date.now()}`;hasAudio=true;await loadInfo();if(my!==openK)return;loadNotes();pollRender(true);setTab(go||(RT.includes(tab)?tab:'pipeline'))}
 au.addEventListener('error',()=>hasAudio=false);
 async function loadInfo(){info=await api(`/api/${reel}/info`);const rs=await api('/api/reels');const r=rs.find(x=>x.name===reel)||{};
  }
@@ -342,13 +353,13 @@ async function loadTimeline(){const r=reel,d=await api(`/api/${r}/timeline?end=$
 setInterval(async()=>{if(!reel||rendering)return;const m=(await api(`/api/${reel}/mtime`)).m;if(m>mt){mt=m;codeChanged=true;const keep=t,was=playing;play(false);fr.src=`/r/${reel}/site/index.html?v=${m}`;t=keep;toast('Code changed · preview refreshed');$('#live').textContent='LIVE · UPDATED';setTimeout(()=>$('#live').textContent='LIVE',1800);loadInfo();updRenderLbl()}},1200);
 // ---------- playback ----------
 const pc=v=>(v/END*100)+'%';
-function seek(v){t=Math.max(0,Math.min(END,v));try{fr.contentWindow.seek(t)}catch(e){}$('#head').style.left=pc(t);if(playing){const ar=$('#ar'),x=t/END*$('#inner').offsetWidth;if(x<ar.scrollLeft||x>ar.scrollLeft+ar.clientWidth-40)ar.scrollLeft=x-ar.clientWidth*.25}$('#tm').textContent=t.toFixed(2)+' / '+END.toFixed(1)+' s · f'+Math.round(t*30);
+function seek(v){t=Math.max(0,Math.min(END,v));try{fr.contentWindow.seek(t)}catch(e){}$('#head').style.left=pc(t);if(playing){const ar=$('#ar'),x=t/END*$('#inner').offsetWidth;if(x<ar.scrollLeft||x>ar.scrollLeft+ar.clientWidth-40)ar.scrollLeft=x-ar.clientWidth*.25}$('#tm').textContent=t.toFixed(2)+' / '+END.toFixed(1)+' s · f'+Math.round(t*30);drawMarks();
  const i=clips.findIndex(c=>t>=c[0]&&t<c[1]);if(i!==sel){sel=i;document.querySelectorAll('.clip').forEach((e,k)=>e.classList.toggle('sel',k===i))}}
 function play(on){playing=on;$('#ppi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5.5v13l11-6.5z');if(on){if(t>=END-.05)t=0;t0=performance.now();p0=t;if(hasAudio){au.currentTime=t;au.play().catch(()=>hasAudio=false)}loop()}else au.pause()}
 function loop(){if(!playing)return;const v=(hasAudio&&!au.paused)?au.currentTime:p0+(performance.now()-t0)/1000;if(v>=END){seek(END);play(false);return}seek(v);requestAnimationFrame(loop)}
 $('#pp').onclick=()=>play(!playing);
 addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(tab!=='preview'&&e.code!=='Escape')return;if(e.code==='Space'){e.preventDefault();play(!playing)}
- if(e.key==='ArrowRight'){play(false);seek(t+(e.shiftKey?10:1)/30)}if(e.key==='ArrowLeft'){play(false);seek(t-(e.shiftKey?10:1)/30)}});
+ if(e.key==='ArrowRight'){play(false);seek(t+(e.shiftKey?10:1)/30)}if(e.key==='ArrowLeft'){play(false);seek(t-(e.shiftKey?10:1)/30)}if(e.key==='n'||e.key==='N')setNoteMode(true);if(e.key==='Escape')setNoteMode(false)});
 // ---------- timeline ----------
 function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s=0;s<=END;s+=step){const e=document.createElement('span');e.style.left=pc(s);e.textContent=s+'s';$('#ru').appendChild(e)}
  const rc=$('#rc');rc.innerHTML='';clips.forEach((c,i)=>{const e=document.createElement('div');e.className='clip'+(dirty.has(i)?' dirty':'');e.tabIndex=0;e.style.left=pc(c[0]);e.style.width='calc('+pc(c[1]-c[0])+' - 2px)';e.title=c[2]+' · double-click: re-render only this clip';
@@ -357,6 +368,54 @@ function drawTimeline(wv){$('#ru').innerHTML='';const step=END>90?10:5;for(let s
  const rv=$('#rv');rv.innerHTML='';(wv||[]).forEach((v,i)=>{const e=document.createElement('div');e.className='wv';e.style.left=(i/wv.length*100)+'%';const h=Math.max(1,v*56);e.style.height=h+'px';e.style.top='calc(50% - '+h/2+'px)';rv.appendChild(e)});seek(t);updRenderLbl()}
 $('#inner').onclick=e=>{const r=$('#inner').getBoundingClientRect();play(false);seek((e.clientX-r.left)/r.width*END)};
 $('#zoom').oninput=e=>{$('#inner').style.width=(e.target.value*100)+'%';localStorage.studioZoom=e.target.value};{const z=localStorage.studioZoom||'2.5';$('#zoom').value=z;$('#inner').style.width=(z*100)+'%'}
+// ---------- notes ----------
+async function loadNotes(){const r0=reel,nn=await api(`/api/${r0}/notes`);if(r0!==reel)return;notes=nn;const o=notes.filter(n=>n.status!=='fixed').length;$('#ncount').textContent=o||'';$('#nbadge').textContent=o||'';
+ $('#nlist').innerHTML=notes.length?notes.map(n=>`<div class="note${n.status==='fixed'?' f':''}" data-id="${n.id}"><div class="hd"><small>#${n.id}${n.clip?' · '+esc(n.clip):''} · ${(+n.t).toFixed(1)} s</small><span>${n.rule?'<span class="chipst r">RULE</span>':''}<span class="chipst${n.ok?' k':''}">${n.ok?'✓ OK':n.status==='fixed'?'FIXED':'OPEN'}</span><a data-del="${n.id}">delete</a></span></div>${n.el?`<div class="el">◎ ${esc(n.el.desc)}</div>`:''}${esc(n.text)}${n.reply?`<div class="r">${esc(n.reply)}</div>`:''}</div>`).join(''):'<div class="empty" style="padding:30px 10px"><span class="ei"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 9v6M9 12h6"/></svg></span><b>No notes yet</b><span>Pause the video, press <kbd>N</kbd> and click the thing that is wrong. Claude gets the exact element and time.</span></div>';drawMarks()}
+$('#nlist').onclick=e=>{const d=e.target.dataset.del;if(d){fetch(`/api/${reel}/notes?id=${d}`,{method:'DELETE'}).then(loadNotes);return}const n=e.target.closest('.note');if(n){const x=notes.find(k=>k.id==n.dataset.id);setTab('preview');play(false);seek(+x.t)}};
+// ---------- pick the element under the pointer ----------
+const txo=o=>(o.html||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+function pickEl(x,y){try{const w=fr.contentWindow,d=w.document,IT=w.eval('ITEMS'),st=d.getElementById('stage'),sr=st.getBoundingClientRect(),k=sr.width/1080;
+  for(const n of d.elementsFromPoint(sr.left+x*k,sr.top+y*k)){const it=n.closest&&n.closest('.item');if(!it)continue;const o=IT.find(q=>q.el===it);if(!o)continue;
+   if((n===it||n===o.inner||n.parentNode===it&&!o.img&&n===it.firstElementChild)&&!/\bgl\b/.test(it.className))continue;if(+getComputedStyle(it).opacity<.08)continue;
+   let box=it;if(!o.img&&!/\bgl\b/.test(it.className)){box=n;while(box.parentNode&&box.parentNode!==o.inner&&box.parentNode!==it)box=box.parentNode}
+   const r=box.getBoundingClientRect(),bw=r.width/k,bh=r.height/k;if(bw*bh>1080*1920*.6||bw<6||bh<6)continue;
+   const txt=txo(o),im=o.img||(((o.el.querySelector('img')||{}).getAttribute||(()=>''))('src')||'').split('/').pop(),desc=im?'image '+im+(txt?' · "'+txt+'"':''):'"'+(txt||'graphic')+'"';const code=(info.code||'').split('\n');const key=im||txt.slice(0,10);const cue='L('+(+(+o.t0+.12).toFixed(2))+')';let line=key?(code.findIndex(l=>l.includes(key)&&l.includes(cue))+1||code.findIndex(l=>l.includes(key))+1):code.findIndex(l=>l.includes(cue))+1;
+   return {x:(r.left-sr.left)/k-8,y:(r.top-sr.top)/k-8,w:bw+16,h:bh+16,el:{desc,line:line||null,sig:{t0:+(+o.t0).toFixed(3),x:o._ox??o.x,y:o._oy??o.y,img:o.img||null,txt:o.img?null:txt},now:{x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w)}}}}}catch(e){}return null}
+function drawMarks(){ov.querySelectorAll('.mark').forEach(e=>e.remove());const show=notes.filter(n=>n.w&&Math.abs(n.t-t)<.06);if(cur)show.push(cur);if(hov&&!cur)show.push(Object.assign({hv:1},hov));
+ for(const n of show){const e=document.createElement('div');e.className='mark'+(n.status==='fixed'?' fixed':'')+(n.el?' sq':'')+(n.hv?' hv':'');e.style.cssText=`left:${n.x*S}px;top:${n.y*S}px;width:${n.w*S}px;height:${n.h*S}px`;if(n.id)e.innerHTML='<b>'+n.id+'</b>';ov.appendChild(e)}}
+let hov=null,downAt=null,picks=new Set();
+function setNoteMode(on){noteMode=on;hov=null;ov.classList.toggle('draw',on);if(on){setTab('preview');play(false);toast('Click the wrong thing · or drag a circle')}else if(!cur){$('#nbox').style.display='none'}drawMarks()}
+$('#noteBtn').onclick=()=>setNoteMode(!noteMode);
+const pt=e=>{const r=ov.getBoundingClientRect();return{x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S}};
+ov.onmousedown=e=>{if(!noteMode)return;start=pt(e);downAt=start;cur={t,x:start.x,y:start.y,w:1,h:1}};
+ov.onmousemove=e=>{if(!noteMode&&!start)return;const q=pt(e);if(!start){if(!cur){hov=pickEl(q.x,q.y);drawMarks()}return}cur={t,x:Math.min(q.x,start.x),y:Math.min(q.y,start.y),w:Math.abs(q.x-start.x),h:Math.abs(q.y-start.y)};drawMarks()};
+ov.onmouseleave=()=>{if(hov){hov=null;drawMarks()}};
+ov.onmouseup=()=>{if(!start)return;start=null;noteMode=false;hov=null;ov.classList.remove('draw');
+ if(cur.w<20||cur.h<20){const p=pickEl(downAt.x,downAt.y);cur=p?Object.assign({t},p):{t,x:Math.max(0,downAt.x-90),y:Math.max(0,downAt.y-90),w:180,h:180}}openBox()};
+const QI=[['Smaller',{s:.9}],['Bigger',{s:1.1}],['↑',{dy:-20}],['↓',{dy:20}],['←',{dx:-20}],['→',{dx:20}],['Hide',{hide:true}],['Reset',{reset:true}]];
+const QC=['Remove','Change colour','Change font','Add animation','Less animation','Earlier','Later','Fix position','Hard to read'];
+function openBox(){drawMarks();picks.clear();const b=$('#nbox'),el=cur.el;$('#nel').style.display=el?'block':'none';$('#nq').style.display=el?'flex':'none';$('#nc').style.display='flex';
+ if(el){$('#nel').innerHTML=`◎ ${esc(el.desc)}<small>${el.sig.t0.toFixed(2)} s appears · x${el.now.x} y${el.now.y}${el.line?' · scenes.js:'+el.line:''}</small>`;$('#nq').dataset.l='Instant fix (Studio does it)';$('#nq').innerHTML=QI.map((q,i)=>`<button class="qa i" data-qi="${i}">${q[0]}</button>`).join('')}
+ $('#nc').dataset.l='Ask Claude';$('#nc').innerHTML=QC.map(q=>`<button class="qa" data-qc="${q}">${q}</button>`).join('');$('#nrule').checked=false;
+ if(b.parentNode!==document.body)document.body.appendChild(b);b.style.display='block';const R=ov.getBoundingClientRect(),bw=330,bh=b.offsetHeight;let L=R.left+(cur.x+cur.w)*S+12;if(L+bw>innerWidth-8)L=R.left+cur.x*S-bw-12;if(L<8)L=Math.min(innerWidth-bw-8,R.right+12);b.style.left=L+'px';b.style.top=Math.max(8,Math.min(innerHeight-bh-8,R.top+cur.y*S))+'px';$('#ntext').value='';$('#ntext').focus()}
+$('#nbox').onclick=async e=>{const q=e.target.closest('.qa');if(!q)return;
+ if(q.dataset.qc){picks.has(q.dataset.qc)?picks.delete(q.dataset.qc):picks.add(q.dataset.qc);q.classList.toggle('on');$('#ntext').focus();return}
+ const a=QI[+q.dataset.qi],el=cur.el;const r=await api(`/api/${reel}/tweak`,{method:'POST',body:JSON.stringify(Object.assign({sig:el.sig,desc:el.desc},a[1]))});if(r.error)return toast(r.error);
+ toast(a[0]+' · applied');const sg=el.sig,keepT=t;if(sel>=0){dirty.add(sel);document.querySelectorAll('.clip')[sel]?.classList.add('dirty');updRenderLbl()}
+ // after the live reload, put the frame around the element again
+ setTimeout(()=>{if(!cur||!cur.el||cur.el.sig!==sg)return;try{const w=fr.contentWindow,IT=w.eval('ITEMS'),o=IT.find(o=>Math.abs(o.t0-sg.t0)<.011&&Math.abs((o._ox??o.x)-sg.x)<1&&Math.abs((o._oy??o.y)-sg.y)<1&&(sg.img?o.img===sg.img:txo(o)===sg.txt));if(!o||!o.el.offsetParent&&getComputedStyle(o.el).display==='none')return;
+   const st=w.document.getElementById('stage'),sr=st.getBoundingClientRect(),k=sr.width/1080,r2=(o.img||/\bgl\b/.test(o.el.className)?o.el:(o.inner.firstElementChild||o.el)).getBoundingClientRect();cur.x=(r2.left-sr.left)/k-8;cur.y=(r2.top-sr.top)/k-8;cur.w=r2.width/k+16;cur.h=r2.height/k+16;cur.el.now={x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w)};drawMarks()}catch(e){}},2300)};
+function closeBox(){cur=null;$('#nbox').style.display='none';drawMarks()}
+function boxSave(){const v=[...picks].join(' + ')+(picks.size&&$('#ntext').value.trim()?' — ':'')+$('#ntext').value.trim();if(!v){closeBox();return}const b=cur,rule=$('#nrule').checked;cur=null;$('#nbox').style.display='none';saveNote(v,b,rule)}
+$('#nsave').onclick=boxSave;
+function saveNote(text,box,rule){const c=clips[sel];const body=Object.assign({t:+t.toFixed(3),text,clip:c?c[2]:''},box?{x:Math.round(box.x),y:Math.round(box.y),w:Math.round(box.w),h:Math.round(box.h)}:{},box&&box.el?{el:{desc:box.el.desc,line:box.el.line,sig:box.el.sig}}:{},rule?{rule:true}:{});
+ return fetch(`/api/${reel}/notes`,{method:'POST',body:JSON.stringify(body)}).then(()=>{if(sel>=0){dirty.add(sel);document.querySelectorAll('.clip')[sel]?.classList.add('dirty');updRenderLbl()}loadNotes();toast('Note saved')})}
+$('#ntext').onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')closeBox();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();boxSave()}};
+function chatSend(){const v=$('#chat').value.trim();if(!v)return;$('#chat').value='';saveNote(v,null)}
+$('#chat').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}};$('#chatSend').onclick=chatSend;
+async function noteMsg(){const o=notes.filter(n=>n.status!=='fixed');const tw=await api(`/api/${reel}/tweaks`);const m=`Reel Studio notes (${o.length} open) · ${reel}\nRun: python3 tools/review.py notes ${reel}  (frames -> ${reel}/.review/shots/), fix, then: python3 tools/review.py fix ${reel} <id> "reply"\n`+o.map(n=>`#${n.id} @${(+n.t).toFixed(2)}s${n.clip?' ['+n.clip+']':''}${n.el?` {element: ${n.el.desc} · t0 ${n.el.sig.t0} · x${n.el.sig.x} y${n.el.sig.y}${n.el.line?' · scenes.js:'+n.el.line:''}}`:n.w?' (circle)':''}${n.rule?' [always-rule - save it to memory]':''}: ${n.text}`).join('\n')+(tw.length?`\nStudio tweaks (${tw.length}) already applied: ${reel}/site/tweaks.json — make them permanent in the code.`:'');return {m,n:o.length}}
+$('#copyBtn').onclick=async()=>{const {m}=await noteMsg();navigator.clipboard.writeText(m).then(()=>toast('Copied · paste it into the Claude chat'),()=>prompt('Copy this:',m))};
+setInterval(()=>{if(reel&&!noteMode&&!cur)loadNotes()},4000);
 // ---------- light / dark (same key as Agentic OS: localStorage.theme = 'dark' | 'light', dark by default) ----------
 function applyTheme(dark){document.documentElement.classList.toggle('light',!dark);$('#themeT').checked=dark}
 applyTheme(localStorage.theme!=='light');$('#themeT').onchange=e=>{localStorage.theme=e.target.checked?'dark':'light';applyTheme(e.target.checked)};
