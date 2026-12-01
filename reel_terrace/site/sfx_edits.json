@@ -1,0 +1,17 @@
+[
+ {
+  "type": "whoosh_deep",
+  "t0": 6.74,
+  "del": true
+ },
+ {
+  "type": "impact_bass",
+  "t0": 41.72,
+  "del": true
+ },
+ {
+  "type": "whoosh_deep",
+  "t0": 41.54,
+  "del": true
+ }
+]
