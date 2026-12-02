@@ -9,7 +9,7 @@ const S=[0,Q('पण ते तीन'),Q('ते परत मिळू'),Q('�
 const END=WT[WT.length-1]+2.6;window.END=END;S.push(END);BOKEH_ON=()=>0;
 HOOKS.push(t=>{let i=0;while(i<S.length-2&&t>=S[i+1])i++;const p=clamp((t-S[i])/(S[i+1]-S[i]));document.getElementById('stage').style.transform=`scale(${1+.02*p}) rotate(${Math.sin(t*.21)*.4}deg)`});
 for(const i of [1,2,5,7,9])sfx(S[i]-.12,'whoosh',.25);
-DESK();
+DESK({fullMat:true});
 
 // ---------- text helpers (white on the navy mat, brass / green / coral accents) ----------
 const B=s=>`<span style="color:${DK.brassL}">${s}</span>`, G=s=>`<span style="color:${DK.mintL}">${s}</span>`, C=s=>`<span style="color:${DK.coralL}">${s}</span>`;

@@ -12,14 +12,15 @@ function DESK(o={}){
   document.getElementById('bgs').appendChild(cv);const c=cv.getContext('2d');const R=rnd(o.seed||41);
   const GR=[...Array(90)].map(()=>({y:R()*1920,a:.04+R()*.07,w:1+R()*3,k:R()*6}));
   const DUST=[...Array(36)].map(()=>({x:R()*1080,y:R()*1920,r:1+R()*2.5,s:4+R()*10,ph:R()*9}));
-  const M={x:44,y:150,w:992,h:1640,r:34};
+  // o.fullMat: the navy mat fills the whole frame (no wooden table edge, no stitched border) - user note 2 Dec 2026
+  const M=o.fullMat?{x:-20,y:-20,w:1120,h:1960,r:0}:{x:44,y:150,w:992,h:1640,r:34};
   function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
   function draw(t){
     c.fillStyle=DK.wood;c.fillRect(0,0,1080,1920);
     for(const g of GR){c.strokeStyle=`rgba(120,80,30,${g.a})`;c.lineWidth=g.w;c.beginPath();for(let x=0;x<=1080;x+=40){const y=g.y+Math.sin(x/170+g.k)*8;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
     c.save();c.shadowColor='rgba(30,18,4,.35)';c.shadowBlur=40;c.shadowOffsetY=14;rr(M.x,M.y,M.w,M.h,M.r);c.fillStyle=DK.mat;c.fill();c.restore();
     const mg=c.createLinearGradient(0,M.y,0,M.y+M.h);mg.addColorStop(0,'rgba(255,255,255,.04)');mg.addColorStop(1,'rgba(0,0,0,.12)');rr(M.x,M.y,M.w,M.h,M.r);c.fillStyle=mg;c.fill();
-    c.save();c.setLineDash([14,10]);c.lineWidth=3;c.strokeStyle='rgba(201,166,111,.45)';rr(M.x+16,M.y+16,M.w-32,M.h-32,M.r-12);c.stroke();c.restore();
+    if(!o.fullMat){c.save();c.setLineDash([14,10]);c.lineWidth=3;c.strokeStyle='rgba(201,166,111,.45)';rr(M.x+16,M.y+16,M.w-32,M.h-32,M.r-12);c.stroke();c.restore();}
     // lamp light patch drifting
     const lx=420+260*Math.sin(t*.13),ly=820+300*Math.cos(t*.09);const lg=c.createRadialGradient(lx,ly,0,lx,ly,620);
     lg.addColorStop(0,'rgba(255,226,170,.26)');lg.addColorStop(.6,'rgba(255,226,170,.08)');lg.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=lg;c.fillRect(0,0,1080,1920);
