@@ -34,3 +34,15 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - Entrances were too fast -> soft fade-rise 0.6 s, photo crossfade ~0.55 s.
 - Reels want a low background music bed: reel's audio.json {"bed": 0.07} (tools/audio.py reads it, Studio render too).
 - Bass "dhum" impacts read as a stray background sound -> don't use impact_bass in calm reels.
+
+## 3 Dec 2026 · reel_navi_water_ro (Hindi, reference-matched look)
+- Hindi voice: run tools/cues.py with CUE_LANG=hi, and strip the danda (।) in make_cues.py (it sits inside the Devanagari block, so Q('बताइए') failed until it was removed). Copy this reel's make_cues.py for Hindi reels.
+- A real map: map/make_map.py renders OpenFreeMap "fiord" via MapLibre (labels off) + Nominatim coordinates/boundary, regraded to the reference navy; credit OSM on screen.
+- When a reel paints its own world, hide the theme's #grid/#spot and set a near-black #root, or the navy gradient shows through every cross-fade.
+- "Animation voice la match hot nahi": a caption box must type its own key word when it is spoken (CAP tk = that word), not at the start of the phrase; typing speed by length (~0.055 s per letter). Enter animations ≤ 0.45 s.
+- Breath sounds in the ElevenLabs voice ("स्वास"): find unvoiced 0.2-0.4 s runs (rms < -24 dB, high-band/low-band > 1.5) and duck them to -34 dB with 15 ms ramps in vo_t.f32 (keep vo_t_raw.*). Timing stays the same.
+- Don't repeat one entrance everywhere: rotate gentle variants (slideL / scaleIn / soft / slideR for cards; type / wipe / rise / snap for caption boxes).
+- Letter-spacing breaks Devanagari conjuncts (महाराष्ट्र) -> never letter-space Hindi/Marathi; use it only on Latin caps.
+- A real map rendered square must keep scale ≥ 0.65 on a 1080x1920 frame, or dark bands show top and bottom.
+- Saying "Navi Mumbai" on screen -> show 5-6 real places (Vashi, Nerul, Belapur, Kharghar, Taloja, Ulwe), each with its own coloured map-pin icon, not a single location.
+- Outro logo: always the usual ivory card + logo_gold.png (as in older reels), never a transparent white logo floating on the background - even when the reel copies another look.

@@ -3,7 +3,8 @@ Short 8 s windows every 6 s (keep the middle 6 s of each) and no carry-over betw
 15-18 s stretches on the booking-cancel voice (2 Dec 2026). Any remaining hole > 1.2 s of spoken audio is transcribed again
 on its own (mr, then hi).
 """
-import json, numpy as np, subprocess
+import json, os, numpy as np, subprocess
+LANG = os.environ.get('CUE_LANG', 'mr')  # Hindi reels: CUE_LANG=hi
 sr = 16000
 try:  # Mac (Apple silicon)
     import mlx_whisper
@@ -24,7 +25,8 @@ x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'vo_t.wav', '-a
 T = len(x) / sr
 
 
-def tr(a, b, lang='mr'):
+def tr(a, b, lang=None):
+    lang = lang or LANG
     seg = x[int(max(0, a) * sr):int(min(T, b) * sr)]
     if len(seg) < sr * .3: return []
     return [{'w': w['word'].strip(), 's': round(w['start'] + max(0, a), 2), 'e': round(w['end'] + max(0, a), 2)} for s in _run(seg, lang) for w in s.get('words', []) if w['word'].strip()]
@@ -47,7 +49,7 @@ def loud(a, b):
 edges = [0.0] + [w['e'] for w in words]; starts = [w['s'] for w in words] + [T]
 for a, b in zip(edges, starts):
     if b - a > 1.2 and loud(a, b):
-        got = [w for w in tr(a - .3, b + .3) if a - .05 <= w['s'] < b] or [w for w in tr(a - .3, b + .3, 'hi') if a - .05 <= w['s'] < b]
+        got = [w for w in tr(a - .3, b + .3) if a - .05 <= w['s'] < b] or [w for w in tr(a - .3, b + .3, 'hi' if LANG == 'mr' else 'mr') if a - .05 <= w['s'] < b]
         words += got
 words.sort(key=lambda w: w['s'])
 json.dump(words, open('cue_words.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
