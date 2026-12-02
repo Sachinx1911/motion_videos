@@ -7,7 +7,7 @@ Studio: `python3 tools/studio.py` → http://localhost:4546 (Pipeline tab shows 
 | 1 | Topic | Claude gives 5-6 (events in next days + Google Trends) → user picks | "topic de" → number | cards in Studio (`research/topics.json`), reel folder created | user picks |
 | 2 | Script | Claude: research → fact table → script | "script de" | `script.md`: ElevenLabs block with audio tags, 7 beats, alt hooks, caption | user says ठीक |
 | 3 | Voice | User: ElevenLabs (v3) → drop mp3 in Studio | drops file | `vo.mp3` → pauses trimmed, word timings (auto); Claude checks numbers | numbers spoken right |
-| 4 | Look | User picks: Index II v3b / दोन lanes / Documentary / Gold / Ivory | name of look | `theme.json` | — |
+| 4 | Look | Claude designs a NEW look for this reel by mixing elements (LOOK_REMIX.md), not one fixed theme; user approves | "look de" | `look.md` + line in `research/looks_log.md`, `theme.json` | user OK |
 | 5 | Images | only for photo looks: Claude prompts → user makes in Flow → drops in Studio | "prompts de" | `image_prompts.md`, images in `raw/` → cleaned into `site/a` | all images in |
 | 6 | Animation | Claude writes scenes on voice cues, checks frames | "banav" | `site/scenes.js`, live in Studio Preview | — |
 | 7 | Review | User: N → click element → note; Claude fixes; repeat | pastes notes | notes fixed, before/after in Studio | no open notes |

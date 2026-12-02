@@ -27,7 +27,7 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 - CAPTION slot y ~1480: one card or pill. A new caption REPLACES the old one.
 - Nothing floats at random positions. A cut-out appears only on the word that names it and leaves when the sentence ends.
 
-## 5. Look ("first style", approved reference = Index II v3b and China vs India v1)
+## 5. Look (a NEW look per reel - see LOOK_REMIX.md; the palette and type below are the brand base, the five themes are references only) ("first style", approved reference = Index II v3b and China vs India v1)
 - Palette: navy #3d5a94 → #15264a (never darker, never black), gold #f2dfb6 → #c9a66f, bright coral red #ff5a48 / #e8382a, ink #0d1729, ivory card #faf7f2.
 - Backgrounds: photo-real, DAYLIGHT, with a navy gradient tint top and bottom. Weak vignette, light bokeh.
 - Text: white on dark, ink on white cards. NO gradient-coloured words. A stressed word sits on a gold pill (good / fact) or red pill (problem / warning).
@@ -45,7 +45,8 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 - Section changes get a big transition (gold bars, blinds, ring, light sweep); a new one per reel. Cuts only on sentence boundaries.
 - Counters count up to the number while it is spoken. Table rows wipe in one by one on their words.
 - Blur-behind focus only at the 2-3 key reveals (big number, the answer, final stamp, outro logo): mild, 3-4 px blur + 15-18 % darker. Never everywhere.
-- No invented decorative props (pens, magnifiers, random icons). Use real cut-out images; data graphics (bars, counters, charts, flags, checklists) may be drawn.
+- No random decorative props (pens, magnifiers). Topic objects (houses, buildings, documents, money, clocks, maps) may be drawn in many styles - pick a different style and animation each reel (LOOK_REMIX.md §3).
+- Screen never empty: background always moving + a low-contrast ambient layer + the hero keeps a small motion; no 2 s without a visible change (LOOK_REMIX.md §2).
 
 ## 7. Voice and timing
 - Voice: ElevenLabs "Bunty", energetic, clear. Never whisper. Emotion tags: [excited] [confident] [serious] [curious] [punchy].

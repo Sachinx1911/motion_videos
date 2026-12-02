@@ -1,0 +1,9 @@
+# Looks log - one line per reel, newest at the bottom (see LOOK_REMIX.md)
+Before designing a new reel, read the last 3 lines and use a different world, hero style and transition.
+
+| Date | Reel | World / background | Hero style + animation | Transition | Notes |
+|---|---|---|---|---|---|
+| Nov 2026 | सोनं आणि EMI | Documentary paper | line icons, calendar, bars | paper cuts | old fixed-theme way |
+| Nov 2026 | तीन यंत्रणा | Documentary paper | line icons, 19 papers, chain | paper cuts | old fixed-theme way |
+| Dec 2026 | Terrace | Index II v3b photos | photo cut-outs, pills | gold bars | old fixed-theme way |
+| Dec 2026 | Booking cancel | Documentary paper | line icons (same house icon), clause card | paper cuts | old fixed-theme way |
