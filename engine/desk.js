@@ -26,6 +26,31 @@ function DESK(o={}){
     lg.addColorStop(0,'rgba(255,226,170,.26)');lg.addColorStop(.6,'rgba(255,226,170,.08)');lg.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=lg;c.fillRect(0,0,1080,1920);
     for(const d of DUST){const y=((d.y-t*d.s)%1960+1960)%1960-20,x=d.x+Math.sin(t*.5+d.ph)*20;const k=Math.max(0,1-Math.hypot(x-lx,y-ly)/560);if(k<=0)continue;
       c.fillStyle=`rgba(255,240,210,${.55*k*(.6+.4*Math.sin(t*2+d.ph))})`;c.beginPath();c.arc(x,y,d.r,0,7);c.fill()}
+    if(o.prop==='stamp'){
+    // o.prop 'stamp' (user note, 2 Dec 2026: pen made no sense here): ink pad + rubber stamp seen from above; every 8 s the stamp
+    // lifts, dabs the pad, comes back and stamps a small ✓ on the mat, which fades
+    const P=8,u=((t-1.5)%P+P)%P,pad={x:300,y:1715},home={x:600,y:1712},mark={x:770,y:1706};
+    let pos=home,lift=0,press=0;
+    if(u<.5){const k=E.inout(u/.5);pos={x:lerp(home.x,pad.x,k),y:lerp(home.y,pad.y-10,k)};lift=Math.sin(k*Math.PI/2)}
+    else if(u<.85){pos={x:pad.x,y:pad.y-10};const k=(u-.5)/.35;lift=1-Math.sin(k*Math.PI);press=Math.sin(k*Math.PI)}
+    else if(u<1.45){const k=E.inout((u-.85)/.6);pos={x:lerp(pad.x,mark.x,k),y:lerp(pad.y-10,mark.y,k)};lift=1}
+    else if(u<1.8){pos=mark;const k=(u-1.45)/.35;lift=1-Math.sin(k*Math.PI);press=Math.sin(k*Math.PI)}
+    else if(u<2.4){const k=E.inout((u-1.8)/.6);pos={x:lerp(mark.x,home.x,k),y:lerp(mark.y,home.y,k)};lift=Math.sin(k*Math.PI)*.6}
+    // ink pad (brass case, coral felt)
+    c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;c.shadowOffsetY=8;c.fillStyle=DK.brassD;rr(pad.x-115,pad.y-62,230,124,18);c.fill();c.restore();
+    c.fillStyle=DK.brass;rr(pad.x-105,pad.y-52,210,104,12);c.fill();c.fillStyle='#9e2a1f';rr(pad.x-92,pad.y-40,184,80,8);c.fill();
+    c.fillStyle='rgba(255,255,255,.12)';rr(pad.x-92,pad.y-40,184,22,8);c.fill();
+    // stamped ✓ mark on the mat
+    const mk=u>=1.6?(u<3?1:Math.max(0,1-(u-3)/3)):0;
+    if(mk>0){c.save();c.globalAlpha=.85*mk;c.strokeStyle=DK.coral;c.lineWidth=7;c.strokeRect(mark.x-48,mark.y-32,96,64);c.lineWidth=9;c.lineCap='round';c.lineJoin='round';
+      c.beginPath();c.moveTo(mark.x-22,mark.y+2);c.lineTo(mark.x-6,mark.y+16);c.lineTo(mark.x+24,mark.y-16);c.stroke();c.restore()}
+    // rubber stamp (top view: brass base, wooden knob); bigger + softer shadow when lifted, squashed when pressed
+    const sc=1+lift*.14-press*.04;c.save();c.translate(pos.x,pos.y);c.scale(sc,sc);
+    c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=12+lift*30;c.shadowOffsetX=lift*18;c.shadowOffsetY=8+lift*34;
+    c.fillStyle=DK.brass;rr(-70,-46,140,92,14);c.fill();c.shadowColor='transparent';c.fillStyle=DK.brassL;rr(-70,-46,140,18,10);c.fill();
+    const kg=c.createRadialGradient(-10,-12,4,0,0,40);kg.addColorStop(0,'#b88a55');kg.addColorStop(1,'#6b4423');c.fillStyle=kg;c.beginPath();c.arc(0,0,36,0,7);c.fill();
+    c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(-10,-12,10,0,7);c.fill();c.restore();
+    } else {
     // pen (user note 3, 2 Dec 2026: animate it): every 8 s it lifts, signs a short line on the mat, and goes back; the ink fades
     const P=8,u=((t-1.5)%P+P)%P,sig=x=>1700+Math.sin(x/19)*16*(1-(x-430)/420)+Math.sin(x/7)*4;
     const rest={x:170+Math.sin(t*.7)*12,y:1735,a:-.18},W0=430,W1=760;
@@ -40,6 +65,7 @@ function DESK(o={}){
     c.save();c.translate(tip.x,tip.y);c.rotate(ang);c.scale(1+lift,1+lift);c.translate(-336,0);
     c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=10+lift*200;c.shadowOffsetY=6+lift*160;c.fillStyle=DK.ink;rr(0,-11,300,22,11);c.fill();c.shadowColor='transparent';
     c.fillStyle=DK.brass;c.fillRect(220,-11,16,22);c.fillStyle='#d8d2c4';c.beginPath();c.moveTo(300,-9);c.lineTo(336,0);c.lineTo(300,9);c.fill();c.restore();
+    }
   }
   HOOKS.push(draw);
 }
