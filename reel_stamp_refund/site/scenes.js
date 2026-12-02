@@ -9,7 +9,7 @@ const S=[0,Q('पण ते तीन'),Q('ते परत मिळू'),Q('�
 const END=WT[WT.length-1]+2.6;window.END=END;S.push(END);BOKEH_ON=()=>0;
 HOOKS.push(t=>{let i=0;while(i<S.length-2&&t>=S[i+1])i++;const p=clamp((t-S[i])/(S[i+1]-S[i]));document.getElementById('stage').style.transform=`scale(${1+.02*p}) rotate(${Math.sin(t*.21)*.4}deg)`});
 for(const i of [1,2,5,7,9])sfx(S[i]-.12,'whoosh',.25);
-DESK({fullMat:true,prop:'stamp'});
+DESK({fullMat:true,prop:'none'});
 
 // ---------- text helpers (white on the navy mat, brass / green / coral accents) ----------
 const B=s=>`<span style="color:${DK.brassL}">${s}</span>`, G=s=>`<span style="color:${DK.mintL}">${s}</span>`, C=s=>`<span style="color:${DK.coralL}">${s}</span>`;
@@ -85,6 +85,9 @@ sfx(S[8]-.12,'whoosh',.45);
 {const ta=L(Q('रद्दीकरण करार नोंदवा')),ti=L(Q('आय जी')),tw=L(Q('वेबसाइटवर')),tj=L(Q('मूळ ॲग्रीमेंट'));
  TITLE(L(S[9]),S[10],420,[[L(S[9]),`${C('धोका')} घेऊ नका`],[ta,`${G('लगेच')} करा`]],{fs:72});
  CHECKPAD(L(S[9])+.3,S[10]+.1,540,780,860,[[ta,'रद्दीकरण करार नोंदवा'],[ti,'IGR वर refund अर्ज'],[tj,'मूळ agreement जपा']],{fs:42,rh:104,title:'आता काय करायचं',exit:'up',dout:.3});
+ const tdr=L(Q('रद्द झाली की'));
+ FOLDER(L(S[9])+.2,tw-.05,540,1300,300,'AGREEMENT',{rot:-4,exit:'pop',dout:.25});
+ RSTAMP(tdr-.35,tw-.05,540,1330,300,'रद्द',tdr,{exit:'pop',dout:.25});RSTAMP_FX(tdr);
  LAPTOP(tw,S[10]+.1,330,1310,380,`<div style="font:800 26px/1 P;color:#5a6378;letter-spacing:2px">IGR · REFUND</div><div style="background:${DK.mint};color:#fff;font:800 30px/1 P;padding:14px 22px 10px;border-radius:12px">Token ✓</div>`,{exit:'left',dout:.3});
  FOLDER(tj-.1,S[10]+.1,700,1320,250,'मूळ<br>AGREEMENT',{rot:5,tClip:L(Q('जपून')),exit:'right',dout:.3});sfx(L(Q('जपून')),'pop_ui',.5);}
 

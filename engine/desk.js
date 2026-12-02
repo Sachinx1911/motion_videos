@@ -26,7 +26,8 @@ function DESK(o={}){
     lg.addColorStop(0,'rgba(255,226,170,.26)');lg.addColorStop(.6,'rgba(255,226,170,.08)');lg.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=lg;c.fillRect(0,0,1080,1920);
     for(const d of DUST){const y=((d.y-t*d.s)%1960+1960)%1960-20,x=d.x+Math.sin(t*.5+d.ph)*20;const k=Math.max(0,1-Math.hypot(x-lx,y-ly)/560);if(k<=0)continue;
       c.fillStyle=`rgba(255,240,210,${.55*k*(.6+.4*Math.sin(t*2+d.ph))})`;c.beginPath();c.arc(x,y,d.r,0,7);c.fill()}
-    if(o.prop==='stamp'){
+    if(o.prop==='none'){ /* no desk prop (user note 2 Dec 2026: a fixed prop all reel long did not match the scenes) */ }
+    else if(o.prop==='stamp'){
     // o.prop 'stamp' (user note, 2 Dec 2026: pen made no sense here): ink pad + rubber stamp seen from above; every 8 s the stamp
     // lifts, dabs the pad, comes back and stamps a small ✓ on the mat, which fades
     const P=8,u=((t-1.5)%P+P)%P,pad={x:300,y:1715},home={x:600,y:1712},mark={x:770,y:1706};
