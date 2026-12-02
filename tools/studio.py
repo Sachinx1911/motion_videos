@@ -438,7 +438,7 @@ def render(reel, end, cl, only):
         name = final_video(d) or f"SRS_Dwell_{reel.replace('reel_', '')}.mp4"
         br = f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
         vf = ['-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv']
-        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', '/dev/null'], out)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', os.devnull], out)
         run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-i', 'mix.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '2', *vf,
              '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', name], out)
         st['step'] = 'check'

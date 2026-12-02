@@ -1,9 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script><title>SRS Reel Studio</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>
+const MODK=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘K':'Ctrl K';addEventListener('DOMContentLoaded',()=>document.querySelectorAll('kbd.modk').forEach(k=>k.textContent=MODK));
+// a missing image file (e.g. raw/ images that stayed on the other computer): neat placeholder instead of the browser's broken-image icon
+const MISSING_IMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 160"><rect width="90" height="160" rx="8" fill="#1b1f26"/><g fill="none" stroke="#5b6470" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="58" width="36" height="30" rx="4"/><path d="M27 82l10-10 8 8 6-6 12 12"/><path d="M24 52l42 42" stroke="#8a5a3a"/></g><text x="45" y="112" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9" fill="#7e8792">not on this</text><text x="45" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9" fill="#7e8792">computer</text></svg>');
+addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.miss){i.dataset.miss=1;i.title='File not found on this computer: '+(i.getAttribute('src')||'').split('?')[0];i.src=MISSING_IMG;i.style.objectFit='contain'}},true);
+try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script><title>SRS Reel Studio</title><style>
 /* ===== SRS Reel Studio v2 — tokens. Agentic OS brand: warm orange accent on cool blue-grey neutrals (OKLCH values from its styles.css) ===== */
 :root{--bg:#0A0D12;--panel:#11151B;--inset:#0D1116;--raise:#181C22;--line:#23272C;--line2:#2F3339;--tx:#F0F2F4;--mu:#A7B0BC;--fa:#7E8792;--ac:#EC854D;--acs:#3A2117;--pe:#FFA659;--ok:#9AD2BE;--oks:#172B24;--warn:#E6C686;--warns:#302817;--bad:#DF9CA5;--bads:#351F22;--ink:#170C09;
  --fg-rgb:255,255,255;--ac-rgb:236,133,77;--ok-rgb:154,210,190;--tx-rgb:240,242,244;--bg-rgb:10,13,18;--sh:0 1px 0 rgba(255,255,255,.03) inset;--pop:0 0 0 1px var(--line2),0 24px 60px rgba(0,0,0,.55);
  --c-clip:#EC854D;--c-fx1:#96BBE3;--c-fx2:#E6C686;--c-fx3:#DF9CA5;--c-vo:#9AD2BE;
- --fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,monospace;
+ --fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,"Cascadia Mono",Consolas,monospace;
  --r-lg:18px;--r-md:12px;--r-sm:9px;--e-out:cubic-bezier(.22,.8,.3,1);--e-pop:cubic-bezier(.3,.8,.3,1);color-scheme:dark}
 html.light{--bg:#F5F7F9;--panel:#FFFFFF;--inset:#F0F3F6;--raise:#FFFFFF;--line:#DDE0E4;--line2:#C9CCD0;--tx:#0F141D;--mu:#5B6675;--fa:#88909C;--ac:#BF5425;--acs:#FFECDE;--pe:#A83903;--ok:#307862;--oks:#E1F6ED;--warn:#99732B;--warns:#FDF2DD;--bad:#A94657;--bads:#FFEAEC;--ink:#FEFDFC;
  --fg-rgb:15,20,29;--ac-rgb:191,84,37;--ok-rgb:48,120,98;--tx-rgb:15,20,29;--bg-rgb:245,247,249;--sh:0 1px 3px rgba(15,20,29,.06),0 8px 24px -12px rgba(15,20,29,.10);--pop:0 0 0 1px var(--line),0 20px 44px rgba(15,20,29,.16);
@@ -162,7 +167,8 @@ kbd{font:500 10px/1 var(--fm);color:var(--mu);padding:3px 5px;border-radius:5px;
 /* timeline */
 .tl{grid-column:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh)}
 .ctl{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--mu);font:500 11.5px var(--fb);white-space:nowrap}
-.ctl .t{font:500 12px var(--fm);color:var(--tx)}#pp{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--ac);border-color:var(--ac);color:var(--ink)}
+.ctl .t{font:500 12px var(--fm);color:var(--tx);flex:none}
+.ctl .hint{min-width:0;overflow:hidden;text-overflow:ellipsis}.ctl .legend,.ctl #zoom,.ctl #pp{flex:none}#pp{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:var(--ac);border-color:var(--ac);color:var(--ink)}
 .legend{display:flex;gap:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%}
 .tracks{flex:1;display:flex;min-height:0}.lab{width:88px;flex:none;border-right:1px solid var(--line)}
 .lab div{display:flex;align-items:center;gap:7px;padding-left:12px;color:var(--mu);font:600 9.5px/1 var(--fb);letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid rgba(var(--fg-rgb),.04)}.lab .sw2{width:3px;height:16px;border-radius:2px}
@@ -290,7 +296,7 @@ pre.md{white-space:pre-wrap;font:13px/1.7 var(--fb);margin:0;color:rgba(var(--tx
 <div class="app">
  <header class="hdr">
   <div class="crumb" id="crumb"></div><div class="sp"></div>
-  <button class="kbtn" id="cmdBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search reels, pages, actions</span><kbd>⌘K</kbd></button>
+  <button class="kbtn" id="cmdBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search reels, pages, actions</span><kbd class="modk">⌘K</kbd></button>
   <div class="jobs"><button class="jpill" id="jpill" aria-haspopup="true"><i class="jd"></i><span id="jtxt">Idle</span></button><div class="jpop" id="jpop"></div></div>
   <label class="sky" title="Light / dark mode"><input type="checkbox" id="themeT" role="switch" aria-label="Dark mode" checked><span class="sky-t" aria-hidden="true"><i class="sky-c"></i><i class="sky-s"></i><b class="sky-k"></b></span></label>
   <button class="btn blk" id="renderBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span id="renderLbl">Render</span></button>
@@ -616,7 +622,7 @@ function drawHome(quiet){if(tab!=='home')return;const p=$('#panel');if(!board.le
  `<div class="kpis"><div class="panel kpi"><p>Active reels</p><strong>${act.length}</strong><small>edited in the last ${ACTIVE_DAYS} days</small></div><div class="panel kpi hi"><p>Your turn</p><strong>${you.length}</strong><small>Claude is waiting on you</small></div><div class="panel kpi"><p>Rendered</p><strong>${ready.length}</strong><small>QC or posting left</small></div><div class="panel kpi"><p>Posted</p><strong>${posted.length}</strong><small>marked as posted</small></div></div>`+
  (focus.length?`<div class="sec"><h2>Needs you</h2><small>newest ${focus.length}</small></div><div class="focus">`+focus.map(b=>`<div class="panel fc" data-open="${b.name}" tabindex="0">${b.thumbFile?`<img class="th" loading="lazy" src="/r/${b.name}/out/${b.thumbFile}" alt="">`:'<i class="th"></i>'}<div class="tx"><b>${esc(rname(b.name))}</b><span class="st">${esc(b.stage.name)}</span><p>${esc(b.stage.info)}</p><span class="go">Open <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>`).join('')+'</div>':'')+
  `<div class="sec"><h2>In progress</h2><small>${act.length} reels · your turn first</small></div>`+(act.length?`<div class="panel alist">${act.map(arow).join('')}</div>`:emptyHTML('film','Nothing in progress','Every reel is posted or idle for '+ACTIVE_DAYS+'+ days. A new reel shows up here as soon as Claude starts it.'))+
- `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>⌘K</kbd> or the reel switcher. Every finished video is in <a data-go="gallery">Gallery</a>.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
+ `<p class="hfoot">${older.length} older reels are not listed here: open any of them with <kbd>${MODK}</kbd> or the reel switcher. Every finished video is in <a data-go="gallery">Gallery</a>.${board.some(b=>b.test)?` Test and theme reels (${board.filter(b=>b.test).length}) are never counted.`:''}</p>`;
  if(quiet)p.scrollTop=sc;const hc=$('#hCmd');if(hc)hc.onclick=()=>cmdOpen(true)}
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-boardAt>20000)refreshBoard()},5000);
 // ---------- inspector tabs + collapse ----------
@@ -634,7 +640,7 @@ function drawJobs(J){$('#jpop').innerHTML=J.length?J.map(j=>`<div class="jrow" d
 $('#jpill').onclick=e=>{e.stopPropagation();const p=$('#jpop');p.classList.toggle('on');drawJobs(jobsList())};
 $('#jpop').onclick=e=>{const r=e.target.closest('[data-job]');if(!r)return;$('#jpop').classList.remove('on');const k=r.dataset.job;if(k==='render'){setTab('preview');rovOpen=true;$('#rov').style.display='block'}if(k==='voice')setTab('pipeline')};
 setInterval(updJobs,1000);
-// ---------- command palette (⌘K) ----------
+// ---------- command palette (⌘K / Ctrl K) ----------
 let cmdItems=[],cmdK=0;
 function cmdBuild(q){q=q.trim().toLowerCase();const I=[];const P=[['home','Home','Studio'],['gallery','Gallery','Studio'],['sounds','Sounds','Studio']];if(reel)P.push(['pipeline','Overview',rname(reel)],['preview','Review',rname(reel)],['script','Script',rname(reel)],['delivery','Delivery',rname(reel)]);
  P.forEach(([t,n,s])=>I.push({g:'Pages',n,s,run:()=>setTab(t)}));

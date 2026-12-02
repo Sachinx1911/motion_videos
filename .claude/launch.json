@@ -2,7 +2,17 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "reel-studio",
+      "name": "reel-studio-windows",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/studio.py",
+        "--port",
+        "4546"
+      ],
+      "port": 4546
+    },
+    {
+      "name": "reel-studio-mac",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "tools/studio.py",
