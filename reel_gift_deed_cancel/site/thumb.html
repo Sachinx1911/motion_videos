@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;background:#0e1a35}
+#bgs,#stage{position:absolute;inset:0}#stage{z-index:1}.item{position:absolute;transform-origin:50% 50%}
+.tint{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,26,53,.92) 0%,rgba(14,26,53,.55) 26%,rgba(14,26,53,0) 42%,rgba(14,26,53,0) 66%,rgba(11,20,39,.85) 82%,rgba(11,20,39,.97) 100%)}
+.kick{position:absolute;left:0;right:0;top:330px;text-align:center;font:600 38px/1 P;letter-spacing:6px;color:#ffd27a;z-index:5}
+.line{position:absolute;left:50%;top:392px;width:120px;height:4px;margin-left:-60px;background:#f2a93b;z-index:5}
+h1{position:absolute;left:30px;right:30px;top:430px;text-align:center;color:#fff;font:800 100px/1.2 P;text-shadow:0 10px 30px rgba(0,0,0,.6);z-index:5}
+h1 i{font-style:normal;color:#ffd27a}
+.stamp{position:absolute;left:50%;top:1130px;transform:translate(-50%,-50%) rotate(-8deg);z-index:6;border:12px solid #e8382a;color:#e8382a;border-radius:22px;padding:14px 40px 4px;font:900 118px/1.1 P;background:rgba(250,247,242,.93);box-shadow:0 20px 50px rgba(0,0,0,.5);white-space:nowrap}
+.sub{position:absolute;left:0;right:0;top:1405px;text-align:center;font:600 44px/1.35 P;color:#fff;z-index:5}.sub i{font-style:normal;color:#ffd27a}
+.logo{position:absolute;left:50%;top:1560px;width:200px;margin-left:-100px;opacity:.95;z-index:5}
+</style></head><body>
+<div id="bgs"></div><div id="stage"></div><div class="tint"></div>
+<div class="kick">REAL ESTATE · कायदा</div><div class="line"></div>
+<h1>मुलाला घर gift केलं,<br><i>तो सांभाळत नाही?</i></h1>
+<div class="stamp">GIFT रद्द</div>
+<div class="sub">ज्येष्ठ नागरिक कायदा · <i>कलम 23</i></div>
+<img class="logo" src="a/logo_white.png">
+<script src="engine.js"></script><script src="home.js"></script>
+<script>
+CITY();
+HOUSE(-1,99,540,1035,480,{wrap:-1,extra:{enter:'fade',din:.01}});
+const T=4.2;
+async function go(){await document.fonts.load('800 50px P','अआक्ष');await document.fonts.load('900 50px P','अआ');await document.fonts.ready;
+  for(const o of ITEMS)renderItem(o,T);for(const h of HOOKS)h(T);window.READY=true}
+go();
+</script></body></html>
