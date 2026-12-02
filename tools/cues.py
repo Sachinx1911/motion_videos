@@ -3,9 +3,23 @@ Short 8 s windows every 6 s (keep the middle 6 s of each) and no carry-over betw
 15-18 s stretches on the booking-cancel voice (2 Dec 2026). Any remaining hole > 1.2 s of spoken audio is transcribed again
 on its own (mr, then hi).
 """
-import mlx_whisper, json, numpy as np, subprocess
+import json, numpy as np, subprocess
 sr = 16000
-MODEL = 'mlx-community/whisper-large-v3-turbo'
+try:  # Mac (Apple silicon)
+    import mlx_whisper
+    MODEL = 'mlx-community/whisper-large-v3-turbo'
+    def _run(seg, lang):
+        return mlx_whisper.transcribe(seg, path_or_hf_repo=MODEL, language=lang, word_timestamps=True, condition_on_previous_text=False, temperature=0)['segments']
+except ImportError:  # Windows / Linux: same turbo model via faster-whisper (GPU if present)
+    from faster_whisper import WhisperModel
+    _M = 'mobiuslabsgmbh/faster-whisper-large-v3-turbo'
+    try:  # GPU only if CUDA libraries really load (a test pass on 1 s of silence)
+        _fw = WhisperModel(_M, device='cuda', compute_type='float16'); list(_fw.transcribe(np.zeros(sr, np.float32))[0])
+    except Exception:
+        _fw = WhisperModel(_M, device='cpu', compute_type='int8')
+    def _run(seg, lang):
+        segs, _ = _fw.transcribe(seg, language=lang, word_timestamps=True, condition_on_previous_text=False, temperature=0, vad_filter=False)
+        return [{'words': [{'word': w.word, 'start': w.start, 'end': w.end} for w in (s.words or [])]} for s in segs]
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'vo_t.wav', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 T = len(x) / sr
 
@@ -13,8 +27,7 @@ T = len(x) / sr
 def tr(a, b, lang='mr'):
     seg = x[int(max(0, a) * sr):int(min(T, b) * sr)]
     if len(seg) < sr * .3: return []
-    r = mlx_whisper.transcribe(seg, path_or_hf_repo=MODEL, language=lang, word_timestamps=True, condition_on_previous_text=False, temperature=0)
-    return [{'w': w['word'].strip(), 's': round(w['start'] + max(0, a), 2), 'e': round(w['end'] + max(0, a), 2)} for s in r['segments'] for w in s.get('words', []) if w['word'].strip()]
+    return [{'w': w['word'].strip(), 's': round(w['start'] + max(0, a), 2), 'e': round(w['end'] + max(0, a), 2)} for s in _run(seg, lang) for w in s.get('words', []) if w['word'].strip()]
 
 
 L, step, words, t = 8.0, 6.0, [], 0.0
@@ -37,5 +50,5 @@ for a, b in zip(edges, starts):
         got = [w for w in tr(a - .3, b + .3) if a - .05 <= w['s'] < b] or [w for w in tr(a - .3, b + .3, 'hi') if a - .05 <= w['s'] < b]
         words += got
 words.sort(key=lambda w: w['s'])
-json.dump(words, open('cue_words.json', 'w'), ensure_ascii=False, indent=0)
+json.dump(words, open('cue_words.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(' '.join(f"{w['s']:.1f}:{w['w']}" for w in words))
