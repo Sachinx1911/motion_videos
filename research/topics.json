@@ -1,5 +1,114 @@
 [
  {
+  "id": "t0212g",
+  "slug": "nomination_not_owner",
+  "type": "कुटुंब · MCS Act 30 / SC",
+  "title": "Society मध्ये nominee आहात? म्हणजे flat तुमचा नाही!",
+  "hook": "वडिलांनी society मध्ये तुमचं नाव nominee दिलं. पण flat चे मालक तुम्ही एकटे नाही.",
+  "why": "Nominee = society साठी फक्त विश्वस्त; मालकी will / वारसा कायद्याने ठरते (SC Indrani Wahi 2016 आणि HC निकाल - script आधी तपासणे). लाखो कुटुंबांचा गैरसमज, forward होणारा. Look: फाईलवरचं नाव, त्यामागे कुटुंबाचं झाड उघडतं.",
+  "status": "new"
+ },
+ {
+  "id": "t0212h",
+  "slug": "gift_deed_cancel",
+  "type": "कुटुंब · Senior Citizens Act 23",
+  "title": "मुलाला घर gift केलं, आता तो सांभाळत नाही? Gift रद्द होऊ शकतं",
+  "hook": "आई-वडिलांनी घर मुलाच्या नावावर केलं. तो सांभाळत नाही. कायदा म्हणतो: gift रद्द.",
+  "why": "Maintenance & Welfare of Parents and Senior Citizens Act 2007, कलम 23: सांभाळ न केल्यास gift deed रद्द; SC निकाल Jan 2025 (Urmila Dixit) - script आधी तपासणे. भावनिक + 'मला माहीत नव्हतं'. Look: gift box उघडतं, कागद परत आई-वडिलांकडे उडतो.",
+  "status": "picked",
+  "reel": "reel_gift_deed_cancel"
+ },
+ {
+  "id": "t0212i",
+  "slug": "poa_not_safe",
+  "type": "धोका · SC 2011 Suraj Lamp",
+  "title": "Power of Attorney वर घर घेतलं? ते घर तुमचं नाहीच",
+  "hook": "₹40 लाख दिले, हातात फक्त Power of Attorney. सुप्रीम कोर्ट म्हणतो: ही खरेदी नाही.",
+  "why": "SC Suraj Lamp v State of Haryana (2011): GPA / agreement / will ने मालकी जात नाही, फक्त नोंदणीकृत sale deed. जुन्या chawl / resale मध्ये अजून चालतं. Look: चावी हातात, पण मागचा कागद धुरासारखा विरतो.",
+  "status": "new"
+ },
+ {
+  "id": "t0212j",
+  "slug": "satbara_not_title",
+  "type": "जमीन · 7/12 mutation",
+  "title": "7/12 वर नाव आहे म्हणजे जमीन तुमची? नाही!",
+  "hook": "7/12 उताऱ्यावर तुमचं नाव आहे. पण कोर्टात ते मालकीचं पुरावं नाही.",
+  "why": "Mutation / 7/12 नोंद फक्त महसूल (कर) साठी, मालकी देत नाही - SC निकाल (उदा. 2021 Jitendra Singh) - script आधी तपासणे. Plot / गावाकडची जमीन असलेले लाखो लोक. Look: 7/12 उताऱ्याचा कागद, नावावर spotlight, खाली 'फक्त कर' शिक्का.",
+  "status": "new"
+ },
+ {
+  "id": "t0212k",
+  "slug": "airport_height",
+  "type": "Navi Mumbai · AAI NOC",
+  "title": "विमानतळाजवळ घर घेताय? तुमची building किती उंच जाऊ शकते?",
+  "hook": "Navi Mumbai विमानतळ सुरू झाला. त्याच्या आसपास प्रत्येक building ची उंची आधीच ठरलेली आहे.",
+  "why": "AAI NOCAS colour-coded zoning map: धावपट्टीपासून अंतरानुसार उंची मर्यादा; redevelopment / नवीन tower वर परिणाम - आकडे script आधी तपासणे. CIDCO / Navi Mumbai pillar. Look: नकाशावर विमानतळ, वर्तुळं पसरतात, आत buildings ची उंची कापली जाते.",
+  "status": "new"
+ },
+ {
+  "id": "t0212l",
+  "slug": "hidden_charges_5",
+  "type": "पैसे · कराराआधी",
+  "title": "₹80 लाखाचा flat, पण builder मागतो आणखी ₹8 लाख: 5 लपवलेले charges",
+  "hook": "Flat ची किंमत ₹80 लाख सांगितली. Agreement ला गेल्यावर यादी: floor rise, PLC, legal, society, deposit.",
+  "why": "Floor rise, PLC (preferential location), legal / documentation, society formation + share money, maintenance deposit; RERA नुसार agreement मध्ये सगळं लिहिलेलं हवं. आकडे उदाहरण म्हणून, बाजारातील सरासरी script आधी तपासणे. Look: किंमतीचा tag, खाली पावती लांब लांब छापत जाते.",
+  "status": "new"
+ },
+ {
+  "id": "t0212a",
+  "slug": "road_fsi_3x",
+  "type": "नियम · UDCPR Table 6-G",
+  "title": "शेजाऱ्याला 3 पट बांधकाम, तुम्हाला का नाही?",
+  "hook": "एकाच आकाराचे दोन plot. एकावर 1.10 FSI, दुसऱ्यावर 3.00. फरक फक्त समोरच्या रस्त्याचा.",
+  "why": "UDCPR Table 6-G (महापालिका, non-congested): 9 m खालचा रस्ता = 1.10 max; 30 m+ = 3.00 (basic 1.10 + premium 0.50 + TDR 1.40). 200→300 sq.ft सारखा एक नियम + एक धक्कादायक आकडा. Look: रस्ता रुंद होताना building मजल्या-मजल्याने वाढते.",
+  "status": "rejected"
+ },
+ {
+  "id": "t0212b",
+  "slug": "balcony_fsi",
+  "type": "Myth-buster · UDCPR 6.6 / 6.8",
+  "title": "Balcony 'free' नसते — FSI मध्ये मोजली जाते",
+  "hook": "Builder म्हणतो balcony free दिली. UDCPR म्हणतो: open balcony पण FSI मध्ये मोजली जाते.",
+  "why": "UDCPR 6.6: open balcony, double-height terrace, cupboard FSI मध्ये. 6.8: parking, lift well, open terrace, rooftop pool, refuge area FSI बाहेर. 9.14: balcony 1-2 m रुंद. Carpet area reel चा भाग 2. Look: blueprint वर free / FSI रंगाने भरत जाणारे भाग.",
+  "status": "rejected"
+ },
+ {
+  "id": "t0212c",
+  "slug": "deemed_permission",
+  "type": "नियम · UDCPR 2.6.2 / 2.10",
+  "title": "60 दिवसांत उत्तर नाही = परवानगी मिळाली!",
+  "hook": "Plan सादर केला, महापालिका 60 दिवस गप्प? कायद्याने परवानगी मिळालेली मानली जाते.",
+  "why": "UDCPR 2.6.2 deemed permission (60 दिवस, सर्व नियम पाळले असतील तर); 2.10: OC 21 दिवसांत नाही तर deemed OC. Plot मालक / छोटे builder यांच्यासाठी 'मला माहीत नव्हतं'. Look: कॅलेंडरचे 60 दिवस फाटत जातात, शेवटी stamp.",
+  "status": "rejected"
+ },
+ {
+  "id": "t0212d",
+  "slug": "open_space_10",
+  "type": "हक्क · UDCPR 3.4",
+  "title": "Layout मधली 10% मोकळी जागा builder विकू शकत नाही",
+  "hook": "4,000 sq.m पेक्षा मोठ्या layout मध्ये 10% जागा मोकळी. ती society ची — फक्त ₹1 ला.",
+  "why": "UDCPR 3.4.1: 0.4 ha+ layout मध्ये 10% recreational open space; 3.4.2: society कडे ₹1 ला, विकता / lease करता येत नाही; 3.4.3: कमी करता येत नाही. Look: layout नकाशावर हिरवा भाग, त्यावर builder चा 'SOLD' फलक फाटतो.",
+  "status": "rejected"
+ },
+ {
+  "id": "t0212e",
+  "slug": "leak_5_years",
+  "type": "हक्क · RERA 14(3)",
+  "title": "घरात गळती, तडे? 5 वर्षं builder ला फुकट दुरुस्ती",
+  "hook": "ताबा मिळून 4 वर्षं झाली, भिंतीला तडा. पैसे तुम्ही नाही, builder भरणार.",
+  "why": "RERA कलम 14(3): ताब्यापासून 5 वर्षांत structural / कामाचा दोष, builder 30 दिवसांत फुकट दुरुस्त करणार, नाहीतर भरपाई. Script आधी MahaRERA आदेश तपासायचे. Look: भिंतीवर तडा पसरतो, 5 वर्षांचा timer, पाण्याचे थेंब.",
+  "status": "rejected"
+ },
+ {
+  "id": "t0212f",
+  "slug": "transfer_fee_25k",
+  "type": "Society · MCS Act 79A notification",
+  "title": "Flat विकताना society 1 लाख मागते? कमाल ₹25,000",
+  "hook": "Flat विकताना society ने ₹1 लाख transfer fee मागितली? सरकारी मर्यादा फक्त ₹25,000.",
+  "why": "राज्य सरकारची notification (MCS Act कलम 79A, 2001): transfer premium कमाल ₹25,000; non-occupancy charge maintenance च्या 10% पर्यंत. Script आधी notification ची तारीख आणि सध्याची स्थिती तपासायची. Look: पावती छापली जाते, ₹1,00,000 वर लाल रेघ, ₹25,000 stamp.",
+  "status": "rejected"
+ },
+ {
   "id": "t2911j",
   "slug": "rbi_4dec_sona_emi",
   "type": "बातमी · 4 Dec · Gold look",
