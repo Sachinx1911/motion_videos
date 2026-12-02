@@ -16,3 +16,4 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - A cut-out whose white parts were keyed away (O05 agreement: only glasses + page edges left) -> check every cut-out on navy before using it; never use a broken cut-out.
 - Document / agreement PHOTOS look bad on a dark photo background ("nit disat nahi") -> show the document as a clean white card made in code (title + rows that come on their words, gold highlight on the key row, ✓ on the action word).
 - Sound edits the user made in Studio: removed the whoosh_deep of the wipe transition before both "पण ॲक्च्युअली" twists (6.7 s, 41.5 s) and the impact_bass on the second twist pill -> on twist moments use one soft sound only, not wipe-whoosh + impact together.
+- Picked the Gold theme without being asked (booking cancel, 2 Dec 2026) -> user: "gold theme nako"; ask / offer the look, never default to Gold.
