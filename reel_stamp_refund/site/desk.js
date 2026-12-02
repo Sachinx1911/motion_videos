@@ -26,9 +26,19 @@ function DESK(o={}){
     lg.addColorStop(0,'rgba(255,226,170,.26)');lg.addColorStop(.6,'rgba(255,226,170,.08)');lg.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=lg;c.fillRect(0,0,1080,1920);
     for(const d of DUST){const y=((d.y-t*d.s)%1960+1960)%1960-20,x=d.x+Math.sin(t*.5+d.ph)*20;const k=Math.max(0,1-Math.hypot(x-lx,y-ly)/560);if(k<=0)continue;
       c.fillStyle=`rgba(255,240,210,${.55*k*(.6+.4*Math.sin(t*2+d.ph))})`;c.beginPath();c.arc(x,y,d.r,0,7);c.fill()}
-    // pen at the lower mat edge, rolls a little every few seconds
-    const roll=Math.sin(t*.7)*Math.max(0,Math.sin(t*.23))*40;c.save();c.translate(170+roll,1735);c.rotate(-.18);
-    c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=10;c.shadowOffsetY=6;c.fillStyle=DK.ink;rr(0,-11,300,22,11);c.fill();c.shadowColor='transparent';
+    // pen (user note 3, 2 Dec 2026: animate it): every 8 s it lifts, signs a short line on the mat, and goes back; the ink fades
+    const P=8,u=((t-1.5)%P+P)%P,sig=x=>1700+Math.sin(x/19)*16*(1-(x-430)/420)+Math.sin(x/7)*4;
+    const rest={x:170+Math.sin(t*.7)*12,y:1735,a:-.18},W0=430,W1=760;
+    let tip,ang,lift=0,wp=0;
+    if(u<.6){const k=E.inout(u/.6);tip={x:lerp(rest.x+336,W0,k),y:lerp(rest.y,sig(W0),k)};ang=lerp(rest.a,-.75,k);lift=Math.sin(k*Math.PI)*.08}
+    else if(u<2.2){wp=E.inout((u-.6)/1.6);const x=lerp(W0,W1,wp);tip={x,y:sig(x)};ang=-.75+Math.sin(u*9)*.05}
+    else if(u<2.9){const k=E.inout((u-2.2)/.7);tip={x:lerp(W1,rest.x+336,k),y:lerp(sig(W1),rest.y,k)};ang=lerp(-.75,rest.a,k);lift=Math.sin(k*Math.PI)*.08;wp=1}
+    else{tip={x:rest.x+336,y:rest.y};ang=rest.a;wp=u<5.5?1:0}
+    const inkA=u<2.2?1:u<5.5?1-(u-2.2)/3.3:0;
+    if(inkA>0&&wp>0){c.save();c.strokeStyle=`rgba(242,223,182,${.75*inkA})`;c.lineWidth=4;c.lineCap='round';c.beginPath();
+      for(let x=W0;x<=lerp(W0,W1,wp);x+=4){x===W0?c.moveTo(x,sig(x)):c.lineTo(x,sig(x))}c.stroke();c.restore()}
+    c.save();c.translate(tip.x,tip.y);c.rotate(ang);c.scale(1+lift,1+lift);c.translate(-336,0);
+    c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=10+lift*200;c.shadowOffsetY=6+lift*160;c.fillStyle=DK.ink;rr(0,-11,300,22,11);c.fill();c.shadowColor='transparent';
     c.fillStyle=DK.brass;c.fillRect(220,-11,16,22);c.fillStyle='#d8d2c4';c.beginPath();c.moveTo(300,-9);c.lineTo(336,0);c.lineTo(300,9);c.fill();c.restore();
   }
   HOOKS.push(draw);

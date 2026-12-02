@@ -72,11 +72,12 @@ TITLE(L(S[7]),S[8],430,[[L(S[7]),`मुदत ${C('थोडी चुकली
   fn:(t)=>({r:Math.sin(t*14+i)*6,dx:Math.sin(t*9+i*2)*8})}));
 
 // ============ 8 · VALUE 3: Supreme Court Jan 2025 - no refusal for a technical delay; ₹27,34,500 + interest ============
-RECEIPT_PULL(S[8]-.08);
+// (receipt-pull transition removed: user note 2 - it showed meaningless rows) - plain cut with a whoosh
+sfx(S[8]-.12,'whoosh',.45);
 {const tt=L(Q('तांत्रिक')),t27=L(Q('सत्तावीस')),tv=L(Q('व्याजासह')),tpar=L(Q('परत द्यायला'));
  TITLE(L(S[8]),S[9],420,[[L(S[8]),`${B('सुप्रीम कोर्ट')} · जानेवारी 2025`],[tt,`तांत्रिक ${C('उशीर')} = refund नकार ${C('नाही')}`]],{fs:56});
  COURTSHEET(L(S[8])+.25,S[9],540,760,560,{date:'24 Jan 2025',tag:[tt,'उशीर',L(Q('नाकारू नये'))]});sfx(L(Q('नाकारू नये')),'swoosh',.45);
- RECEIPT(tt,S[9],540,1300,640,[[t27,'Stamp duty परत','₹0'],[tv,'+ व्याज','6% / वर्ष',DK.mint],[tpar,'STATUS','REFUND ✓',DK.mint]],
+ RECEIPT(tt,S[9],540,1300,720,[[t27,'Stamp duty परत','₹0'],[tv,'+ व्याज','6% / वर्ष',DK.mint],[tpar,'STATUS','REFUND ✓',DK.mint]],
    {counter:{line:0,from:0,to:2734500,t0:t27,t1:t27+1,fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')}});
  sfx(t27,'pop',.5);sfx(tv,'pop_ui',.45);sfx(tpar,'impact_bass',.4);punch(tpar,.04);}
 
