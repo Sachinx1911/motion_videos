@@ -1,5 +1,114 @@
 [
  {
+  "id": "t0212t",
+  "slug": "loan_prepay_no_penalty",
+  "type": "पैसे · RBI",
+  "title": "Home loan लवकर फेडला, bank दंड मागते? मागूच शकत नाही!",
+  "hook": "बोनस आला, home loan चे ₹5 लाख आधी भरले. Bank म्हणते 2% दंड. RBI म्हणते: शून्य.",
+  "why": "RBI: floating rate home loan (व्यक्ती) वर foreclosure / part-prepayment charges नाहीत (2012 पासून); RBI directions 2 Jul 2025, 1 Jan 2026 पासून नवीन कर्जांना अधिक स्पष्ट. Fixed rate वेगळं. Script आधी circular तपासणे. Look: EMI चा डोंगर, prepay ने तो कमी होतो, दंडाचा tag फाटतो.",
+  "status": "new"
+ },
+ {
+  "id": "t0212u",
+  "slug": "rent_tds_2",
+  "type": "भाडं · Income Tax 194-IB",
+  "title": "महिना ₹50,000 पेक्षा जास्त भाडं भरता? 2% TDS तुमच्या डोक्यावर",
+  "hook": "भाडं भरणाऱ्यालाच TDS कापायचा असतो, मालकाला नाही. चुकलं तर व्याज आणि दंड.",
+  "why": "कलम 194-IB: व्यक्ती / HUF भाडेकरू, महिना ₹50,000+ भाडं → 2% TDS (1 Oct 2024 पासून, आधी 5%), वर्षात एकदा, PAN शिवाय जास्त दर. Script आधी सध्याचा दर तपासणे. Look: भाड्याच्या नोटांमधून 2% चा तुकडा सरकारकडे उडतो.",
+  "status": "new"
+ },
+ {
+  "id": "t0212v",
+  "slug": "society_noc_rent",
+  "type": "Society · MCS Act / bye-laws",
+  "title": "Flat भाड्याने द्यायला society ची परवानगी लागते? नाही, फक्त कळवा",
+  "hook": "Society secretary म्हणतो: NOC शिवाय भाडेकरू नाही. नियम म्हणतो: फक्त माहिती द्या.",
+  "why": "सहकार विभागाचे परिपत्रक / model bye-laws: भाड्याने देण्यासाठी society ची परवानगी नको, फक्त intimation + भाडेकरूची माहिती + पोलीस verification; non-occupancy charge कमाल service charges च्या 10%. Script आधी परिपत्रक क्रमांक / तारीख तपासणे. Look: बंद दरवाजा, 'NOC?' फलक उलटून 'फक्त कळवा'.",
+  "status": "new"
+ },
+ {
+  "id": "t0212w",
+  "slug": "maintenance_defaulter",
+  "type": "Society · MCS Act 101",
+  "title": "Maintenance न भरणाऱ्यांवर society काय करू शकते?",
+  "hook": "शेजारी 3 वर्षं maintenance भरत नाही. Society पाणी तोडू शकते? नाही. पण दुसरा मार्ग आहे.",
+  "why": "MCS Act कलम 101: Registrar कडून वसुली दाखला (recovery certificate), कोर्टाशिवाय; bye-laws: थकबाकीवर व्याज (कमाल 21%); पाणी / वीज तोडणं बेकायदेशीर. Script आधी तपासणे. Look: थकबाकीचा मीटर वाढतो, Registrar चा शिक्का.",
+  "status": "new"
+ },
+ {
+  "id": "t0212x",
+  "slug": "deemed_conveyance",
+  "type": "हक्क · MOFA 11(3)",
+  "title": "Builder conveyance करत नाही? Society स्वतः जमीन नावावर करू शकते",
+  "hook": "Building 20 वर्षं जुनी, पण जमीन अजून builder च्या नावावर. Redevelopment अडकेल.",
+  "why": "MOFA कलम 11(3) / Maharashtra Ownership Flats: deemed conveyance, जिल्हा उपनिबंधक (DDR) कडे अर्ज; redevelopment साठी जमीन society च्या नावावर लागते. Script आधी कागदपत्रांची यादी आणि वेळ तपासणे. Look: जमिनीच्या 7/12 सारख्या कागदावर नाव builder → society बदलतं.",
+  "status": "new"
+ },
+ {
+  "id": "t0212y",
+  "slug": "stamp_refund_cancel",
+  "type": "पैसे · Maharashtra Stamp Act 47-48",
+  "title": "Deal रद्द झाली? भरलेली stamp duty परत मिळते, पण मुदतीत",
+  "hook": "₹6 लाख stamp duty भरली, deal रद्द. ते पैसे गेले? नाही, अर्ज केला तर परत.",
+  "why": "Maharashtra Stamp Act कलम 47-48: रद्द झालेल्या व्यवहाराची stamp duty परत, ठरलेल्या मुदतीत अर्ज (मुदत आणि कपात script आधी IGR वर तपासणे). Booking cancel reel चा पुढचा भाग. Look: stamp paper वरचा आकडा परत खिशात उडतो, घड्याळ टिकटिक.",
+  "status": "picked",
+  "reel": "reel_stamp_refund"
+ },
+ {
+  "id": "t0212n",
+  "slug": "gift_stamp_200",
+  "type": "कुटुंब · Maharashtra Stamp Act Art. 34",
+  "title": "₹1 कोटीचं घर मुलाला दिलं, stamp duty फक्त ₹200?",
+  "hook": "विकत घेतलं असतं तर लाखो रुपये stamp duty. पण आई-वडिलांनी मुलाला दिलं, तर फक्त ₹200.",
+  "why": "Maharashtra Stamp Act Art. 34 proviso: residential / शेती मालमत्ता पती-पत्नी, मुलं, नातवंडं, मृत मुलाची विधवा यांना gift = ₹200. Gift deed reel चा पुढचा भाग. Script आधी तपासणे: registration fee, metro cess, कोण भरतो (IGR Maharashtra). Look: पावतीवर लाखांचा आकडा कापून ₹200.",
+  "status": "new"
+ },
+ {
+  "id": "t0212o",
+  "slug": "will_nahi_flat",
+  "type": "वारसा · Hindu Succession Act कलम 8",
+  "title": "मृत्युपत्र नसेल तर flat कोणाचा? फक्त मुलाचा नाही!",
+  "hook": "वडील will न करता गेले. Flat आई, मुलगा, मुलगी सगळ्यांचा, समान वाटा.",
+  "why": "Hindu Succession Act 1956, कलम 8 + Schedule Class I: आई, पत्नी, मुलगा, मुलगी समान वाटेकरी. 'मुलाचाच हक्क' हा गैरसमज. Look: घराचे 4 समान तुकडे होतात, प्रत्येकावर नाव.",
+  "status": "new"
+ },
+ {
+  "id": "t0212p",
+  "slug": "daughter_coparcener",
+  "type": "वारसा · SC Vineeta Sharma 2020",
+  "title": "वडील 2005 आधी गेले, तरी मुलीचा वडिलोपार्जित जमिनीत हक्क?",
+  "hook": "भाऊ म्हणतो, वडील 2005 आधी गेले म्हणून तुला हक्क नाही. सुप्रीम कोर्ट म्हणतो: हक्क जन्मापासून.",
+  "why": "SC Vineeta Sharma v Rakesh Sharma (11 Aug 2020): मुलगी जन्मापासून coparcener, वडील 9 Sep 2005 ला जिवंत असायची गरज नाही. Script आधी अपवाद तपासणे (20 Dec 2004 आधी झालेली वाटणी). Look: कुटुंबाचं झाड, मुलीचं नाव उजळतं.",
+  "status": "new"
+ },
+ {
+  "id": "t0212q",
+  "slug": "tenant_12_years",
+  "type": "Myth-buster · मालकी",
+  "title": "भाडेकरू 12 वर्षं राहिला, तर घर त्याचं होतं?",
+  "hook": "WhatsApp वर फिरतं: भाडेकरू 12 वर्षं राहिला की घर त्याचं. खरं काय?",
+  "why": "Limitation Act Art. 65 (adverse possession, 12 वर्षं) फक्त मालकाच्या विरोधात उघड ताबा असेल तर; भाडेकरूचा ताबा परवानगीने असतो, म्हणून नाही. Script आधी SC निकाल जोडणे. Look: कॅलेंडरची 12 वर्षं फडफडतात, शेवटी 'MYTH' शिक्का.",
+  "status": "new"
+ },
+ {
+  "id": "t0212r",
+  "slug": "leave_license_register",
+  "type": "भाडं · Maharashtra Rent Control Act 55",
+  "title": "11 महिन्यांचा rent agreement, नोंदणी नको? महाराष्ट्रात चूक!",
+  "hook": "11 महिन्यांचा करार केला की नोंदणी लागत नाही, असं सगळे म्हणतात. महाराष्ट्रात नियम वेगळा.",
+  "why": "Maharashtra Rent Control Act 1999, कलम 55: leave & licence / भाडे करार लेखी आणि नोंदणीकृत हवा, कालावधी कितीही; नोंदणी नसेल तर वादात भाडेकरूचं म्हणणं ग्राह्य. Script आधी तपासणे: 11 महिने वाद, online e-registration. Look: करारावर 11 महिन्यांचा calendar, लाल 'नोंदणी?' शिक्का.",
+  "status": "new"
+ },
+ {
+  "id": "t0212s",
+  "slug": "wife_name_benami",
+  "type": "पैसे · Benami Act + Income Tax 64",
+  "title": "पत्नीच्या नावावर घर, पैसे नवऱ्याचे: बेनामी आहे का?",
+  "hook": "घर बायकोच्या नावावर, पैसे नवऱ्याच्या पगारातून. हे बेनामी? आणि भाडं कोणाच्या नावावर टॅक्स?",
+  "why": "Benami Act कलम 2(9)(A)(b)(i): पत्नी / मुलांच्या नावावर, कायदेशीर उत्पन्नातून घेतलेलं घर बेनामी नाही. Income Tax कलम 64: त्या घराचं भाडं नवऱ्याच्या उत्पन्नात जोडलं जातं (clubbing). Script आधी तपासणे. Look: घराची चावी पत्नीकडे, पैशाचा धागा नवऱ्याकडे.",
+  "status": "new"
+ },
+ {
   "id": "t0212g",
   "slug": "nomination_not_owner",
   "type": "कुटुंब · MCS Act 30 / SC",
