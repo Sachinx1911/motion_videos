@@ -1,0 +1,27 @@
+[
+ {
+  "type": "chime_rise",
+  "t0": 45.96,
+  "del": true
+ },
+ {
+  "type": "chime_rise",
+  "t0": 31.68,
+  "del": true
+ },
+ {
+  "type": "chime_rise",
+  "t0": 24.56,
+  "del": true
+ },
+ {
+  "type": "chime_rise",
+  "t0": 51.72,
+  "del": true
+ },
+ {
+  "type": "chime_rise",
+  "t0": 67.22,
+  "del": true
+ }
+]

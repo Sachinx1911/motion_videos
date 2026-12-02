@@ -17,3 +17,20 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - Document / agreement PHOTOS look bad on a dark photo background ("nit disat nahi") -> show the document as a clean white card made in code (title + rows that come on their words, gold highlight on the key row, ✓ on the action word).
 - Sound edits the user made in Studio: removed the whoosh_deep of the wipe transition before both "पण ॲक्च्युअली" twists (6.7 s, 41.5 s) and the impact_bass on the second twist pill -> on twist moments use one soft sound only, not wipe-whoosh + impact together.
 - Picked the Gold theme without being asked (booking cancel, 2 Dec 2026) -> user: "gold theme nako"; ask / offer the look, never default to Gold.
+
+## 2 Dec 2026 · reel_virat_flat_checklist ("Night match" look)
+- Navy / blue background everywhere ("te blue background nako") -> pick a world that suits the topic (here: stadium + glowing pitch, warm-night grade); navy is not the default.
+- Photos only feel thin ("only nusta images nako") -> every beat gets drawn elements too: badges, LED scoreboard, ivory code cards, maps, floor plans, receipts, icon tiles.
+- A real person in the hook: put them in front of the topic's world (Virat in front of the stadium, pitch highlighted), not on a plain card.
+- Flow 2K originals land in ~/Downloads (NAME_xxxx_2K.png) - use them, not the smaller pasted copies; the sparkle sits at (1281,2495) on 1536x2752 and (1492,2100) on 1792x2400; a dark floor/chair under it is better inpainted (cv2.inpaint) than patched.
+- Too much animation on photos and random effects ("decent thev ekdam") -> photos only a gentle push (~4%), soft crossfades, no whip/blur/flash, no punch/shake per word, nothing floats/bounces/spins, one soft fade-rise entrance for every element (see the "calm pass" in reel_virat_flat_checklist/site/scenes.js).
+- Highlight exactly the object the voice names (the vertical centre pitch), not a bigger area around it.
+- When a real person is in the reel, use their real photo where the user asks; never swap in a faceless stand-in there. Keep the "उदाहरण म्हणून" tag on every real-photo shot.
+- With soft crossfades, a whoosh on the cut does not match anything on screen -> no whoosh on fades / people / headlines; sound only on a visible pop.
+- Props sit where they belong in the photo (stumps standing on the desk / on the ground beside the person), small, not floating big at the edge.
+- A label under a standing person keeps a clear gap below the feet.
+- A real person cut-out should not be frozen: slow push-in + very slight sway.
+- One idea = one element: don't swap a pill to a second text ("सॅम्पल फ्लॅट" → "सॅम्पल फ्लॅट नाही"); keep the pill and add a ✗ badge on the word.
+- Entrances were too fast -> soft fade-rise 0.6 s, photo crossfade ~0.55 s.
+- Reels want a low background music bed: reel's audio.json {"bed": 0.07} (tools/audio.py reads it, Studio render too).
+- Bass "dhum" impacts read as a stray background sound -> don't use impact_bass in calm reels.

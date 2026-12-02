@@ -148,7 +148,8 @@ def ramp(a,b,v0,v1):
     i,j=int(a*SR),int(b*SR); g[i:j]=np.linspace(v0,v1,j-i)
 g[:]=1
 
-mus*=float(os.environ.get('BED','0'))  # optional low tone bed (user approved 21 Nov 2026), e.g. BED=0.06
+_cfg=json.load(open('audio.json',encoding='utf-8')) if os.path.exists('audio.json') else {}
+mus*=float(os.environ.get('BED',_cfg.get('bed',0)))  # low music bed: env BED or the reel's audio.json {"bed": 0.06} (approved 21 Nov; Virat reel 2 Dec: "baground la ek music pan lav")
 vo=np.fromfile('vo_t.f32',np.float32).astype(np.float64)
 vo=np.resize(np.concatenate([vo,np.zeros(max(0,N-len(vo)))]),N) if len(vo)<N else vo[:N]
 # sidechain duck music under VO

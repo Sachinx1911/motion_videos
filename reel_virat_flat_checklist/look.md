@@ -1,0 +1,12 @@
+# Look - "Night match" (2 Dec 2026, LOOK_REMIX; user note: no blue/navy background, more drawn elements)
+- World: a real cricket stadium at night (floodlights). The pitch is highlighted with a glowing amber outline and a pulse. Then sales office and site photos with the same warm-night grade. No navy tint anywhere: charcoal-green night shade only.
+- Accents: turf green (#1f9a52), floodlight amber (#ffb43a), cricket-ball red (#c8202a), ivory cards (#fbf7ee). Shapes are LED dot-matrix scoreboard tiles, round cricket-ball step badges with a seam, and ivory document cards with a coloured tab.
+- Hero objects:
+  - Hook: the real photo of Virat (left) in front of the stadium, with the pitch glowing behind. Three round close-up insets (भेगा, गवत, दव) pop out of the pitch on their words, connected by drawn lines.
+  - Twist: the sample flat gets a ✗, and three document cards fan out ("पिच = कागद").
+  - Each check: a faceless cricketer (back view) holds out his hand with a speech bubble ("… द्या"), and the code-made card slides into his hand.
+  - Drawn elements per step: MahaRERA card + calendar + complaints badge; land-plot map that draws itself + कर्ज/केस chips; Plan/CC/OC tabbed stack + पाणी/वीज/लोन tiles; floor plan with carpet (green) vs super built-up (red dashed); a receipt that prints the hidden costs.
+- Scoreboard HUD: "PITCH REPORT 0/5" (black LED, amber dots) at the top. It fills one dot per check and becomes the big recap board.
+- Ambient: floodlight glow at the top corners breathing, warm dust in the light, slow push on every photo.
+- Transition: camera whip-pan blur plus a floodlight flash. Not used in the last 3 reels.
+- New vs last 3: the first sports world, the first real-person opening, scoreboard HUD, LED dots, ball badges, and no paper texture or navy.
