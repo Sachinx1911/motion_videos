@@ -7,3 +7,4 @@ Before designing a new reel, read the last 3 lines and use a different world, he
 | Nov 2026 | तीन यंत्रणा | Documentary paper | line icons, 19 papers, chain | paper cuts | old fixed-theme way |
 | Dec 2026 | Terrace | Index II v3b photos | photo cut-outs, pills | gold bars | old fixed-theme way |
 | Dec 2026 | Booking cancel | Documentary paper | line icons (same house icon), clause card | paper cuts | old fixed-theme way |
+| Dec 2026 | Gift deed रद्द | Illustrated evening city, 3-plane parallax, lit windows | flat-illustration house + name plate, ribbon, deed scroll, silhouettes, court cards, route map | door opens + ribbon wipe | first reel with LOOK_REMIX (approved 2 Dec 2026) |
