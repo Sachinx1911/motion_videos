@@ -1,5 +1,60 @@
 [
  {
+  "id": "t0312a",
+  "slug": "buyer_tds_1",
+  "type": "पैसे · Income Tax 194-IA",
+  "title": "₹50 लाखाचं घर घेताय? 1% TDS तुम्हीच कापायचा, builder नाही!",
+  "hook": "₹60 लाखाचं घर घेतलं, पूर्ण पैसे builder ला दिले. आणि नंतर income tax ची notice आली.",
+  "why": "कलम 194-IA: ₹50 लाख किंवा जास्त किमतीचं घर घेताना खरेदीदाराने 1% TDS कापून Form 26QB ने भरायचा; न कापल्यास व्याज + दंड. Script आधी तपासणे: ₹50 लाख मर्यादा कशावर (stamp value / किंमत), PAN नसेल तर दर. Look: पैशाच्या थैलीतून 1% चा तुकडा सरकारकडे.",
+  "status": "picked",
+  "reel": "reel_buyer_tds"
+ },
+ {
+  "id": "t0312b",
+  "slug": "sec54_capital_gain",
+  "type": "पैसे · Income Tax 54",
+  "title": "जुनं घर विकलं? नवीन घर घेतलं तर capital gains tax शून्य",
+  "hook": "घर विकून ₹40 लाख नफा झाला. Tax भरायचा? नाही, एका अटीवर.",
+  "why": "कलम 54: residential घर विकून मिळालेला long-term gain 1 वर्ष आधी / 2 वर्षांत घर घेणे / 3 वर्षांत बांधणे यात गुंतवला तर सूट; 2023 पासून कमाल ₹10 कोटी; पैसे न वापरल्यास capital gains account scheme. Script आधी तपासणे (2024 चे LTCG बदल). Look: दोन घरं, नफ्याचा पूल एका घरावरून दुसऱ्यावर.",
+  "status": "new"
+ },
+ {
+  "id": "t0312c",
+  "slug": "carpet_3pct",
+  "type": "हक्क · MahaRERA agreement",
+  "title": "Flat मोजला, carpet area कमी निघाला? पैसे परत मागा",
+  "hook": "Agreement मध्ये 650 sq.ft, प्रत्यक्ष 620. तो फरक फुकट नाही.",
+  "why": "MahaRERA model agreement for sale: carpet area मध्ये ठराविक मर्यादेपेक्षा (±3%) कमी असल्यास त्या प्रमाणात पैसे परत (व्याजासह); जास्त असल्यास ठराविक मर्यादेपर्यंत अधिक पैसे. Script आधी clause क्रमांक आणि % तपासणे. Carpet area reel चा पुढचा भाग. Look: मोजपट्टी भिंतीवर, फरकाचा पट्टा लाल होतो.",
+  "status": "new"
+ },
+ {
+  "id": "t0312d",
+  "slug": "brochure_promise",
+  "type": "हक्क · RERA 12",
+  "title": "Brochure मधला swimming pool दिलाच नाही? RERA म्हणतो भरपाई",
+  "hook": "Brochure मध्ये pool, gym, garden. ताबा मिळाला, तिथे फक्त parking.",
+  "why": "RERA कलम 12: जाहिरात / brochure मधल्या खोट्या माहितीमुळे नुकसान झाल्यास भरपाई किंवा व्याजासह पैसे परत. Brochure जपून ठेवा. Script आधी MahaRERA आदेश उदाहरण तपासणे. Look: चकचकीत brochure उघडतं, खाली खरा फोटो, फरक लाल वर्तुळात.",
+  "status": "new"
+ },
+ {
+  "id": "t0312e",
+  "slug": "loan_insurance_optional",
+  "type": "पैसे · IRDAI / RBI",
+  "title": "Home loan सोबत insurance घ्यावाच लागतो? नाही!",
+  "hook": "Loan मंजूर, पण bank म्हणते आमचाच insurance घ्या, ₹1.5 लाख. हे बंधनकारक आहे का?",
+  "why": "IRDAI / RBI: bank ठराविक insurance company चं policy घ्यायला सक्ती करू शकत नाही; insurance घेणं ग्राहकाची निवड; premium loan मध्ये जोडल्यास त्यावर व्याज. Script आधी circular तपासणे. Look: loan च्या फाईलला चिकटलेला insurance stamp, 'तुमची निवड' म्हणून सुटतो.",
+  "status": "new"
+ },
+ {
+  "id": "t0312f",
+  "slug": "builder_insolvent",
+  "type": "हक्क · IBC + SC 2019",
+  "title": "Builder दिवाळखोर झाला तर तुमचे पैसे बुडाले? नाही",
+  "hook": "Project बंद, builder दिवाळखोरीत. घरासाठी दिलेले लाखो रुपये कुठे?",
+  "why": "IBC 2018 बदल: घर खरेदीदार = financial creditors; Pioneer Urban v Union of India (SC 2019) ने वैध ठरवलं; committee of creditors मध्ये मत, resolution plan मध्ये वाटा. Script आधी 2026 पर्यंतचे बदल तपासणे. Look: अर्धवट building, खरेदीदारांचे हात एकत्र 'creditors' बोर्डवर.",
+  "status": "new"
+ },
+ {
   "id": "t0212t",
   "slug": "loan_prepay_no_penalty",
   "type": "पैसे · RBI",

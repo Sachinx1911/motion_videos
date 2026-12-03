@@ -19,4 +19,4 @@ Studio: `python3 tools/studio.py` → http://localhost:4546 (Pipeline tab shows 
 Definition of done: all 11 steps green in Studio's Pipeline tab. Nothing moves past a gate that is not green.
 Roles: user decides (topic, script OK, look, notes, publish) · Claude makes (research, script, prompts, scenes, fixes, thumbnail, caption) · Studio checks (voice trim, word timing, QC).
 
-Rules that never change: every number fact-checked before voice · never speed up the voice · logo and text inside the safe zone · no buy/sell advice, not a builder promo · thumbnail with every reel · no push or posting without the user's word.
+Rules that never change: every number fact-checked before voice · voice pace like Bunty (about 2.5 script words per second after the pause trim); a slower voice is sped up with atempo (pitch kept) to that pace, never faster (user 3 Dec 2026) · logo and text inside the safe zone · no buy/sell advice, not a builder promo · thumbnail with every reel · no push or posting without the user's word.
