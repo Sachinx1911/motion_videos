@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:600;src:url(../site/a/Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:800;src:url(../site/a/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2400px;background:#15264a;font-family:P;color:#fff;padding:60px 60px 50px}
+h1{font:800 64px/1.1 P;color:#f2dfb6}h1 small{font:600 30px P;color:#c3cad8;margin-left:20px}
+.sub{font:600 28px/1.4 P;color:#c3cad8;margin:12px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.c{background:#0f1c38;border-radius:22px;overflow:hidden;border:2px solid rgba(201,166,111,.35)}
+.c img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#22345e}
+.t{padding:18px 20px 22px}.n{display:inline-block;background:#c9a66f;color:#0d1729;font:800 24px/1 P;padding:8px 14px 6px;border-radius:999px}
+.tm{font:600 22px P;color:#8f98ad;margin-left:10px}
+.v{font:600 27px/1.4 P;margin:14px 0 10px;color:#fff}
+.a{font:600 22px/1.4 P;color:#c3cad8}
+.foot{margin-top:34px;font:600 22px P;color:#8f98ad}
+</style></head><body>
+<h1>1% TDS reel · Storyboard <small>look: "Paishacha pravas" (isometric city) · Flow (Nano Banana) stills</small></h1>
+<div class="sub">Voice 70.4 s · ₹60 लाखाचं घर → 1% = ₹60,000 सरकारला, ₹59.4 लाख builder ला · animation adds the numbers, labels and motion on top</div>
+<div class="grid" id="g"></div>
+<div class="foot">Stills: Flow / Nano Banana, no text in the images (Marathi text and numbers are added in the animation). SRS Dwell · 3 Dec 2026</div>
+<script>
+const S=[
+ ['0–6 s','साठ लाखांचं घर घेतलं, सगळे पैसे बिल्डरला दिले… इन्कम टॅक्सची नोटीस','Hook: ₹60 लाख ची पिशवी पूर्ण रस्ता करून builder कडे; "NOTICE" लिफाफा घरावर पडतो'],
+ ['6–30 s','… एक टक्का टीडीएस कापायची जबाबदारी तुमची … साठ हजार सरकारला','Toll gate "1% TDS": ₹60,000 IT office कडे, ₹59,40,000 builder कडे; दोन्ही आकडे मोजले जातात'],
+ ['17–30 s','घराची किंमत पन्नास लाख किंवा जास्त असेल…','₹50 लाख ची रेषा; ₹60 लाख चा खांब तिच्या वर जातो (हिरवा ✓)'],
+ ['30–48 s','पार्किंग, क्लब… किमतीतच धरले जातात','₹48 लाख खांब रेषेखाली → Parking + Club ठोकळे चढतात → रेषेवर; ready reckoner खांब; नवरा-बायको पिशव्या एक'],
+ ['48–59 s','प्रत्येक हप्त्यावर एक टक्का… तीस दिवसांत ऑनलाइन फॉर्म','Truck हप्त्यांची आगगाडी; प्रत्येकाचा 1% नळीतून IT office कडे; 30 दिवसांचं चक्र; Form 141; TAN ✗ PAN ✓'],
+ ['59–70 s','उशीर केला तर व्याज… प्रमाणपत्र बिल्डरला','व्याजाचा meter; Form 132 प्रमाणपत्र builder कडे ✓; मग comment box, logo, Follow'],
+];
+document.getElementById('g').innerHTML=S.map(([tm,v,a],i)=>`<div class="c"><img src="${window.IMGS?.[i]||''}"><div class="t"><span class="n">${i+1}</span><span class="tm">${tm}</span><div class="v">${v}</div><div class="a">${a}</div></div></div>`).join('');
+</script></body></html>
