@@ -66,7 +66,7 @@ A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,fl
     <div class="bld ml" style="position:absolute;left:${MAP.pins.mall[0]-90}px;top:${MAP.pins.mall[1]-200}px;width:180px;opacity:0">
       <svg viewBox="0 0 180 150" width="180"><rect x="14" y="40" width="152" height="96" rx="10" fill="#e8eefc" stroke="#0b1630" stroke-width="4"/><rect x="14" y="40" width="152" height="26" rx="10" fill="#ff5fa2"/>${[0,1,2,3].map(i=>`<rect x="${28+i*36}" y="78" width="24" height="22" fill="#7fb2ff"/><rect x="${28+i*36}" y="106" width="24" height="22" fill="#7fb2ff"/>`).join('')}<path d="M70 32 V20 a20 20 0 0 1 40 0 V32" fill="none" stroke="#0b1630" stroke-width="6"/><text x="90" y="60" text-anchor="middle" font-family="P" font-weight="800" font-size="18" fill="#fff">MALL</text></svg></div>
     <div class="trn" style="position:absolute;left:0;top:0;opacity:0"><svg viewBox="-60 -16 120 32" width="120" style="overflow:visible">${[0,1,2].map(i=>`<rect x="${-58+i*40}" y="-13" width="36" height="26" rx="6" fill="#f4efe4" stroke="#0b1630" stroke-width="3"/><rect x="${-52+i*40}" y="-7" width="10" height="8" fill="#3b6fd8"/><rect x="${-38+i*40}" y="-7" width="10" height="8" fill="#3b6fd8"/>`).join('')}<rect x="-58" y="9" width="116" height="4" fill="#c9302c"/></svg></div>${pinHtml}</div>
-    <div class="dim" style="position:absolute;inset:0;background:${N.navy};opacity:0"></div></div>`,
+    <div class="dim" style="position:absolute;inset:0;background:#f7f4ee;opacity:0"></div></div>`,
   draw:(t,lt,oo)=>{const [cx,cy,s]=camAtT(t);const m=oo.el.querySelector('.mp');m.style.transform=`translate(${540-cx*s}px,${960-cy*s}px) scale(${s})`;
     for(const [id,,,,dash,t0,dur] of ROUTES){const p=oo.el.querySelector('#r_'+id);if(!p._L)p._L=p.getTotalLength();const k=clamp((t-t0)/dur);
       p.setAttribute('opacity',k>0?1:0);if(dash&&k>=1){p.style.strokeDasharray='34 22';p.style.strokeDashoffset=-t*60}else{p.style.strokeDasharray=p._L;p.style.strokeDashoffset=p._L*(1-E.out(k))}}
@@ -98,7 +98,7 @@ A({t0:-.2,t1:.55,x:540,y:960,w:1080,cls:'noshadow',z:720,enter:'fade',din:.01,ex
 sfx(0,'whoosh',.5);sfx(.05,'impact_bass',.3);
 
 // ---------------- news frame: logo, lower-third, ticker, OSM credit ----------------
-A({t0:-.2,t1:S[9],x:200,y:300,w:170,cls:'noshadow',z:600,enter:'fade',din:.01,float:0,html:`<div style="background:rgba(11,22,48,.88);border-radius:20px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.25)"><img src="a/logo_white.png" style="width:138px;display:block"></div>`});
+A({t0:-.2,t1:S[9],x:200,y:300,w:170,cls:'noshadow',z:600,enter:'fade',din:.01,float:0,html:`<div style="background:rgba(255,255,255,.95);border:3px solid #d9c7a3;border-radius:20px;padding:12px 14px;box-shadow:0 8px 20px rgba(0,0,0,.18)"><img src="a/logo_light.png" style="width:142px;display:block"></div>`});
 const LT=(t0,t1,txt)=>A({t0,t1:t1-.1,x:540,y:430,w:1000,cls:'chipw noshadow',z:60,enter:'left',din:.4,exit:'fade',dout:.2,float:0,sfx:'pop_ui',sfxv:.35,
   html:`<div style="display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)"><span style="background:${N.red};color:#fff;font:800 36px/1 P;padding:18px 20px 12px">वाहतूक अपडेट</span><span style="background:${N.card};color:${N.ink};font:800 40px/1 P;padding:16px 24px 12px;white-space:nowrap">${txt}</span></div>`});
 LT(.1,S[1],'नवी मुंबई · Night Street Race');LT(S[1],S[2],'पाम बीच रोड · सीवूड्स · नेरुळ');LT(S[3],S[4],'पाम बीच रोड');LT(S[4],S[5],'नेरुळ स्टेशन → सीवूड्स मॉल');
@@ -145,9 +145,9 @@ CHIP(L(Q('प्रवासापूर्वी')),S[9],560,'प्रवा�
 
 // ---------------- outro ----------------
 A({t0:L(S[9]),t1:END+1,x:540,y:820,w:600,cls:'noshadow',z:70,enter:'zoom',din:.4,sfx:'whoosh_deep',sfxv:.3,float:.15,
-  html:`<div style="background:linear-gradient(160deg,#16305e,#0b1630);border:5px solid ${N.amber};border-radius:30px;padding:56px 60px;box-shadow:0 20px 50px rgba(0,0,0,.6)"><img src="a/logo_gold.png" style="width:100%;display:block"></div>`});
+  html:`<div style="background:#fff;border:5px solid #d9c7a3;border-radius:30px;padding:50px 56px;box-shadow:0 20px 50px rgba(0,0,0,.25)"><img src="a/logo_light.png" style="width:100%;display:block"></div>`});
 FOLLOW_FLIP(L(Q('आमच्या पेजला')),END+1,Q('फॉलो'),{y:1180,col:N.red});
-A({t0:Q('फॉलो')-.3,t1:END+1,x:540,y:1380,w:960,cls:'chipw noshadow',z:70,enter:'fade',din:.4,float:0,html:`<div style="display:inline-block;background:rgba(0,0,0,.7);border-radius:16px;padding:12px 20px;font:600 21px/1.5 P;color:#cfd8ea">* स्रोत: नवी मुंबई वाहतूक पोलीस अधिसूचना (बातम्यांनुसार), दि. 3 डिसें 2026 · नकाशा © OpenStreetMap contributors<br>मार्ग OpenStreetMap रस्त्यांवरून काढलेले · प्रवासापूर्वी वाहतूक पोलिसांच्या सूचना तपासा</div>`});
+A({t0:Q('फॉलो')-.3,t1:END+1,x:540,y:1380,w:960,cls:'chipw noshadow',z:70,enter:'fade',din:.4,float:0,html:`<div style="display:inline-block;background:rgba(255,255,255,.94);border:2px solid #d9c7a3;border-radius:16px;padding:12px 20px;font:600 21px/1.5 P;color:#4b5563">* स्रोत: नवी मुंबई वाहतूक पोलीस अधिसूचना (बातम्यांनुसार), दि. 3 डिसें 2026 · नकाशा © OpenStreetMap contributors<br>मार्ग OpenStreetMap रस्त्यांवरून काढलेले · प्रवासापूर्वी वाहतूक पोलिसांच्या सूचना तपासा</div>`});
 
 {const PRI={impact_bass:3,stamp:3,thud:2,click:2,ticks:2};const k=[];
  for(const x of SFX.slice().sort((a,b)=>a.t-b.t)){const l=k[k.length-1];if(l&&x.t-l.t<.15){if((PRI[x.type]||1)>(PRI[l.type]||1))k[k.length-1]=x}else k.push(x)}
