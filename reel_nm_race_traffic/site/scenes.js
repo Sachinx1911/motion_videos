@@ -26,22 +26,33 @@ const ROUTES=[ // [id, points, colour, width, dashed, draw-start time, draw dura
 const routeSvg=ROUTES.map(([id,pts,c,w,dash])=>`<path id="r_${id}" d="${pd(pts)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash?'data-dash="1"':''} style="filter:drop-shadow(0 0 10px ${c})" opacity="0"/>`).join('');
 // pins: [key, label, show-from, hide-at, colour, label side]
 const PINS=[
- ['chanakya','टी एस चाणक्य सिग्नल',L(Q('टी एस चाणक्य')),S[4],'#fff','r'],
- ['vajrani','वजराणी सिग्नल',L(Q('वजराणी सिग्नल')),S[4],'#fff','r'],
- ['nerulW','नेरुळ स्टेशन (प.)',L(Q('नेरुळ रेल्वे')),S[6],'#fff','r'],
- ['mall','सीवूड्स मॉल',L(Q('सीवूड्स मॉल हा')),S[7],'#fff','l'],
- ['fly','राजीव गांधी पूल',L(Q('राजीव गांधी पुलाचा')),S[6],N.green,'r'],
- ['lake18','सेक्टर 18 तलाव',L(Q('नेरुळ सेक्टर अठरा')),S[6],'#fff','l'],
- ['balaji','बालाजी मंदिर',L(Q('बालाजी')),S[6],N.green,'l'],
- ['terna','तेरणा हॉस्पिटल',L(Q('तेरणा')),S[6],N.green,'r'],
- ['dmart','डी मार्ट',L(Q('डी मार्ट')),S[7],N.green,'l'],
- ['savla','सावला चौक',L(Q('सावला चौक')),S[7],N.green,'r'],
- ['akshar','अक्षर सिग्नल · सेक्टर 50',L(Q('अक्षर सिग्नल')),S[7],N.green,'r'],
- ['jewel','ज्वेल ऑफ नवी मुंबई',L(S[8]),END+1,'#fff','l'],
+ ['chanakya','टी एस चाणक्य सिग्नल',L(Q('टी एस चाणक्य')),S[4],'#fff','r','signal'],
+ ['vajrani','वजराणी सिग्नल',L(Q('वजराणी सिग्नल')),S[4],'#fff','r','signal'],
+ ['nerulW','नेरुळ स्टेशन (प.)',L(Q('नेरुळ रेल्वे')),S[6],'#fff','r','train'],
+ ['mall','सीवूड्स मॉल',L(Q('सीवूड्स मॉल हा')),S[7],'#fff','l','mall'],
+ ['fly','राजीव गांधी पूल',L(Q('राजीव गांधी पुलाचा')),S[6],N.green,'r','bridge'],
+ ['lake18','सेक्टर 18 तलाव',L(Q('नेरुळ सेक्टर अठरा')),S[6],'#fff','l','lake'],
+ ['balaji','बालाजी मंदिर',L(Q('बालाजी')),S[6],N.green,'l','temple'],
+ ['terna','तेरणा हॉस्पिटल',L(Q('तेरणा')),S[6],N.green,'r','hospital'],
+ ['dmart','डी मार्ट',L(Q('डी मार्ट')),S[7],N.green,'l','cart'],
+ ['savla','सावला चौक',L(Q('सावला चौक')),S[7],N.green,'r','signal'],
+ ['akshar','अक्षर सिग्नल · सेक्टर 50',L(Q('अक्षर सिग्नल')),S[7],N.green,'r','signal'],
+ ['jewel','ज्वेल ऑफ नवी मुंबई',L(S[8]),END+1,'#fff','l','lake'],
 ];
-const pinHtml=PINS.map(([k,t,,,c,side])=>{const [x,y]=P[k];return `<div class="pin p_${k}" style="position:absolute;left:${x}px;top:${y}px;opacity:0">
+// place icons (user notes 4 Dec 2026: station, mall and every other place gets its own element) - plain drawn symbols, no brand logos
+const ICN={
+ signal:`<svg viewBox="0 0 40 80" width="34"><rect x="6" y="2" width="28" height="70" rx="10" fill="#1d2433" stroke="#fff" stroke-width="3"/><circle cx="20" cy="17" r="8" fill="#ff3b30"/><circle cx="20" cy="37" r="8" fill="#ffb020"/><circle cx="20" cy="57" r="8" fill="#22c55e"/></svg>`,
+ train:`<svg viewBox="0 0 80 80" width="58"><rect x="12" y="6" width="56" height="56" rx="14" fill="#e8eefc" stroke="#0b1630" stroke-width="4"/><rect x="20" y="16" width="40" height="20" rx="4" fill="#3b6fd8"/><circle cx="26" cy="48" r="5" fill="#ffb020"/><circle cx="54" cy="48" r="5" fill="#ffb020"/><path d="M22 64 L14 76 M58 64 L66 76" stroke="#0b1630" stroke-width="5" stroke-linecap="round"/></svg>`,
+ mall:`<svg viewBox="0 0 80 80" width="58"><path d="M14 26 H66 L62 74 H18 Z" fill="#ff5fa2" stroke="#0b1630" stroke-width="4"/><path d="M28 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#0b1630" stroke-width="5"/><rect x="26" y="44" width="28" height="6" rx="3" fill="#fff"/></svg>`,
+ bridge:`<svg viewBox="0 0 90 60" width="62"><path d="M4 40 Q45 4 86 40" fill="none" stroke="#22c55e" stroke-width="7"/><rect x="2" y="38" width="86" height="8" fill="#e8eefc"/>${[18,32,45,58,72].map(x=>`<path d="M${x} ${x<45?40-(x-4)*.75:40-(86-x)*.75} V38" stroke="#22c55e" stroke-width="3"/>`).join('')}<path d="M10 46 V58 M80 46 V58" stroke="#e8eefc" stroke-width="6"/></svg>`,
+ lake:`<svg viewBox="0 0 80 60" width="56"><ellipse cx="40" cy="30" rx="36" ry="24" fill="#2f7fd1" stroke="#fff" stroke-width="3"/><path d="M18 26 q6 -6 12 0 t12 0 t12 0 M22 38 q6 -6 12 0 t12 0" fill="none" stroke="#bfe0ff" stroke-width="4" stroke-linecap="round"/></svg>`,
+ temple:`<svg viewBox="0 0 80 80" width="56"><path d="M40 4 L52 30 H28 Z" fill="#ffb020" stroke="#0b1630" stroke-width="3"/><rect x="22" y="30" width="36" height="34" fill="#ffd27a" stroke="#0b1630" stroke-width="3"/><path d="M34 64 V48 a6 6 0 0 1 12 0 V64" fill="#b8741a"/><rect x="14" y="64" width="52" height="10" fill="#ffb020" stroke="#0b1630" stroke-width="3"/><path d="M40 4 V0" stroke="#ff3b30" stroke-width="4"/></svg>`,
+ hospital:`<svg viewBox="0 0 80 80" width="56"><rect x="8" y="8" width="64" height="64" rx="14" fill="#fff" stroke="#0b1630" stroke-width="4"/><path d="M32 20 H48 V32 H60 V48 H48 V60 H32 V48 H20 V32 H32 Z" fill="#ff3b30"/></svg>`,
+ cart:`<svg viewBox="0 0 80 70" width="56"><path d="M6 10 H18 L28 46 H62 L70 20 H22" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="58" r="6" fill="#22c55e"/><circle cx="58" cy="58" r="6" fill="#22c55e"/></svg>`,
+};
+const pinHtml=PINS.map(([k,t,,,c,side,ic])=>{const [x,y]=P[k];return `<div class="pin p_${k}" style="position:absolute;left:${x}px;top:${y}px;opacity:0">
   <div style="position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:${c};border:7px solid ${N.ink};box-shadow:0 0 0 4px ${c},0 0 26px ${c}"></div>
-  <div class="lb" style="position:absolute;${side==='l'?'right:30px':'left:30px'};top:-30px;white-space:nowrap;background:${N.card};color:${N.ink};font:800 38px/1 P;padding:12px 16px 8px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)">${t}</div></div>`}).join('');
+  <div class="lb" style="position:absolute;${side==='l'?'right:30px':'left:30px'};top:-38px;display:flex;align-items:center;gap:12px;white-space:nowrap;background:${N.card};color:${N.ink};font:800 38px/1 P;padding:8px 16px 6px 10px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.45)"><span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:12px;background:${N.ink}">${ICN[ic]||''}</span><span style="padding-top:6px">${t}</span></div></div>`}).join('');
 // camera keyframes (map px centre, scale: 1 = one map px per screen px)
 const CAM=[[ -1,1080,1960,.5],[S[1]+.2,1000,1900,.52],[S[3],760,1960,.95],[S[4]-.1,1260,1520,1.08],[S[5]-.1,1160,1440,1.25],[S[6]-.1,1160,2560,1.2],[S[7]-.1,760,1960,1.0],[S[8]-.1,950,1980,.9],[S[9],950,1980,.8]];
 const camAtT=t=>{let i=0;while(i<CAM.length-1&&t>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[Math.min(i+1,CAM.length-1)];
@@ -49,7 +60,12 @@ const camAtT=t=>{let i=0;while(i<CAM.length-1&&t>=CAM[i+1][0])i++;const a=CAM[i]
 A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,float:0,
   html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:${N.navy}"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
     <img src="a/map.png" style="position:absolute;left:0;top:0;width:2160px;height:3840px">
-    <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g></svg>${pinHtml}</div>
+    <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g><g class="rail"><path id="railp" d="${pd(MAP.rail)}" fill="none" stroke="none"/></g></svg>
+    <div class="bld st" style="position:absolute;left:${MAP.pins.station[0]-70}px;top:${MAP.pins.station[1]-150}px;width:140px;opacity:0">
+      <svg viewBox="0 0 140 120" width="140"><path d="M10 50 L70 12 L130 50 Z" fill="#c9302c" stroke="#0b1630" stroke-width="4"/><rect x="20" y="50" width="100" height="56" fill="#f4efe4" stroke="#0b1630" stroke-width="4"/><rect x="58" y="70" width="24" height="36" fill="#3b6fd8"/><rect x="30" y="62" width="18" height="16" fill="#3b6fd8"/><rect x="92" y="62" width="18" height="16" fill="#3b6fd8"/><rect x="34" y="30" width="72" height="16" rx="3" fill="#ffd400" stroke="#0b1630" stroke-width="2"/><text x="70" y="43" text-anchor="middle" font-family="P" font-weight="800" font-size="12" fill="#0b1630">नेरुळ</text></svg></div>
+    <div class="bld ml" style="position:absolute;left:${MAP.pins.mall[0]-90}px;top:${MAP.pins.mall[1]-200}px;width:180px;opacity:0">
+      <svg viewBox="0 0 180 150" width="180"><rect x="14" y="40" width="152" height="96" rx="10" fill="#e8eefc" stroke="#0b1630" stroke-width="4"/><rect x="14" y="40" width="152" height="26" rx="10" fill="#ff5fa2"/>${[0,1,2,3].map(i=>`<rect x="${28+i*36}" y="78" width="24" height="22" fill="#7fb2ff"/><rect x="${28+i*36}" y="106" width="24" height="22" fill="#7fb2ff"/>`).join('')}<path d="M70 32 V20 a20 20 0 0 1 40 0 V32" fill="none" stroke="#0b1630" stroke-width="6"/><text x="90" y="60" text-anchor="middle" font-family="P" font-weight="800" font-size="18" fill="#fff">MALL</text></svg></div>
+    <div class="trn" style="position:absolute;left:0;top:0;opacity:0"><svg viewBox="-60 -16 120 32" width="120" style="overflow:visible">${[0,1,2].map(i=>`<rect x="${-58+i*40}" y="-13" width="36" height="26" rx="6" fill="#f4efe4" stroke="#0b1630" stroke-width="3"/><rect x="${-52+i*40}" y="-7" width="10" height="8" fill="#3b6fd8"/><rect x="${-38+i*40}" y="-7" width="10" height="8" fill="#3b6fd8"/>`).join('')}<rect x="-58" y="9" width="116" height="4" fill="#c9302c"/></svg></div>${pinHtml}</div>
     <div class="dim" style="position:absolute;inset:0;background:${N.navy};opacity:0"></div></div>`,
   draw:(t,lt,oo)=>{const [cx,cy,s]=camAtT(t);const m=oo.el.querySelector('.mp');m.style.transform=`translate(${540-cx*s}px,${960-cy*s}px) scale(${s})`;
     for(const [id,,,,dash,t0,dur] of ROUTES){const p=oo.el.querySelector('#r_'+id);if(!p._L)p._L=p.getTotalLength();const k=clamp((t-t0)/dur);
@@ -63,6 +79,11 @@ A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,fl
       const L0=pO._L||pO.getTotalLength(),dir=i%2?1:-1,u=((t-tO)*.12+i*.25)%1,d=dir>0?u*L0:(1-u)*L0;const q=pO.getPointAtLength(d),q2=pO.getPointAtLength(Math.min(L0,Math.max(0,d+dir*6)));
       a.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI})`);a.setAttribute('opacity',1)}
     const xx=g.querySelector('.xx'),tx=L(Q('जाणारी वाहतूक बंद'))+.8;const pc=oo.el.querySelector('#r_pbC');if(t>tx&&t<S[4]){const q=pc.getPointAtLength((pc._L||pc.getTotalLength())*.5);xx.setAttribute('x',q.x-60);xx.setAttribute('y',q.y+40);xx.setAttribute('opacity',Math.min(1,(t-tx)/.2))}else xx.setAttribute('opacity',0);
+    {const on=t>S[4]-.3&&t<S[7];const a=on?Math.min(clamp((t-S[4]+.3)/.4),clamp((S[7]-t)/.3)):0;
+     for(const c of ['.st','.ml']){const b=oo.el.querySelector(c);b.style.opacity=a;b.style.transform=`scale(${(.6+.4*E.back(clamp((t-S[4]+.3)/.5)))/Math.max(.6,s)})`;b.style.transformOrigin='50% 100%'}
+     const tr=oo.el.querySelector('.trn'),rp=oo.el.querySelector('#railp');if(!rp._L)rp._L=rp.getTotalLength();
+     if(a>0){const u=((t-S[4])*.06)%1,d=u*rp._L,q=rp.getPointAtLength(d),q2=rp.getPointAtLength(Math.min(rp._L,d+4));
+       tr.style.opacity=a;tr.style.transform=`translate(${q.x}px,${q.y}px) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI}deg) translate(-60px,-16px) scale(${1/Math.max(.7,s)})`}else tr.style.opacity=0}
     // dim the map under the time card and the outro
     const dm=oo.el.querySelector('.dim');let o=0;if(t>S[2]-.2&&t<S[3])o=.55*Math.min(clamp((t-S[2]+.2)/.4),clamp((S[3]-t)/.3));if(t>S[9]-.2)o=.55*clamp((t-S[9]+.2)/.4);dm.style.opacity=o}});
 sfx(L(Q('जाणारी वाहतूक बंद'))+.8,'impact_bass',.4);sfx(L(Q('दोन्ही बाजूंची')),'pop',.45);sfx(L(Q('रस्ता बंद असेल')),'pop_ui',.45);sfx(L(Q('राजीव गांधी पुलाचा')),'swoosh',.4);
@@ -108,7 +129,7 @@ CHIP(L(Q('रस्ता बंद असेल')),S[5],1250,`नेरुळ �
 CHIP(L(Q('राजीव गांधी पुलाचा')),S[5],1360,`<span style="color:${N.green}">पर्याय: राजीव गांधी पूल ✓</span>`,{fs:36});
 // sector 18 / mall routes
 CHIP(L(Q('बालाजी')),S[6],1360,`<span style="color:${N.green}">बालाजी मंदिर → तेरणा → राजीव गांधी पूल</span>`,{fs:32});
-CHIP(L(Q('डी मार्ट')),S[7],1360,`<span style="color:${N.green}">डी मार्ट → सावला चौक → अक्षर → सेक्टर 50</span>`,{fs:32});
+CHIP(L(Q('डी मार्ट')),S[7],560,`<span style="color:${N.green}">डी मार्ट → सावला चौक → अक्षर → सेक्टर 50</span>`,{fs:32});
 // exempt
 {const t0=L(S[7]);
  A({t0,t1:S[8]-.12,x:540,y:1150,w:900,cls:'chipw noshadow',z:62,enter:'up',din:.4,exit:'fade',dout:.2,float:.1,sfx:'pop',sfxv:.45,
