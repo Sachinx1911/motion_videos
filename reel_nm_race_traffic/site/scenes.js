@@ -14,6 +14,9 @@ const P=MAP.pins;
 // ---------------- the map layer: real map image + SVG routes + pins, moved by a camera ----------------
 const off=(pts,dx)=>pts.map(([x,y])=>[x+dx,y]);
 const pd=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
+// rail line without the zigzag where OSM mixes the two tracks (coaches glitched on that turn, notes #15/#16)
+const RAIL=(()=>{let r=MAP.rail.slice(),ch=true;const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
+  while(ch){ch=false;for(let i=1;i<r.length-1;i++){let d=Math.abs(ang(r[i-1],r[i])-ang(r[i],r[i+1]));if(d>Math.PI)d=2*Math.PI-d;if(d>Math.PI/3){r.splice(i,1);ch=true;break}}}return r})();
 const ROUTES=[ // [id, points, colour, width, dashed, draw-start time, draw duration]
  ['pbC',off(MAP.routes.pb_closed,-15),N.red,16,true,L(Q('जाणारी वाहतूक बंद')),.8],
  ['pbO',off(MAP.routes.pb_open,15),N.green,16,false,L(Q('दोन्ही बाजूंची')),.8],
@@ -67,7 +70,7 @@ const camAtT=t=>{let i=0;while(i<CAM.length-1&&t>=CAM[i+1][0])i++;const a=CAM[i]
 A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,float:0,
   html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:#d9d3c8"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
     <img src="a/map.png" style="position:absolute;left:0;top:0;width:2160px;height:3840px"><div class="rdim" style="position:absolute;left:0;top:0;width:2160px;height:3840px;background:#1a2233;opacity:0"></div>
-    <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g><g class="rail"><path id="railp" d="${pd(MAP.rail)}" fill="none" stroke="none"/></g></svg>
+    <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g><g class="rail"><path id="railp" d="${pd(RAIL)}" fill="none" stroke="none"/></g></svg>
     <div class="bld st" style="position:absolute;left:${MAP.pins.station[0]+60}px;top:${MAP.pins.station[1]-190}px;width:260px;opacity:0">
       <svg viewBox="0 0 260 200" width="260" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))">
        <rect x="8" y="150" width="244" height="14" rx="4" fill="#bfb6a6"/>
@@ -87,7 +90,7 @@ A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,fl
        <path d="M110 196 V160 H190 V196" fill="#1d2b3f"/><path d="M96 160 H204 L196 148 H104 Z" fill="#e0457b"/>
        <rect x="96" y="18" width="108" height="36" rx="10" fill="#e0457b"/><text x="150" y="44" text-anchor="middle" font-family="P" font-weight="900" font-size="24" fill="#fff">MALL</text>
        <circle cx="20" cy="190" r="14" fill="#5cb85c"/><circle cx="282" cy="190" r="14" fill="#5cb85c"/></svg></div>
-    ${[0,1,2,3].map(i=>`<div class="cch cch${i}" style="position:absolute;left:0;top:0;width:96px;height:34px;opacity:0"><svg viewBox="0 0 96 34" width="96"><rect x="1" y="2" width="94" height="30" rx="${i===0?14:6}" fill="#eeeeee" stroke="#2b2b2b" stroke-width="2.5"/><rect x="1" y="20" width="94" height="6" fill="#7a1f5c"/>${[0,1,2,3,4].map(j=>`<rect x="${10+j*16}" y="8" width="10" height="9" rx="2" fill="#2f4f7a"/>`).join('')}</svg></div>`).join('')}<div class="ar_s" style="position:absolute;left:${P.area_seawoods[0]-300}px;top:${P.area_seawoods[1]-300}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,32,.35),rgba(255,176,32,.12) 60%,rgba(255,176,32,0) 70%);border:8px solid rgba(255,176,32,.7);opacity:0"></div><div class="ar_n" style="position:absolute;left:${P.area_nerul[0]-300}px;top:${P.area_nerul[1]-300}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.3),rgba(34,197,94,.1) 60%,rgba(34,197,94,0) 70%);border:8px solid rgba(34,197,94,.7);opacity:0"></div><div class="flag" style="position:absolute;left:${MAP.pins.chanakya[0]-130}px;top:${MAP.pins.chanakya[1]-130}px;width:110px;height:80px;opacity:0;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/26px 26px;border:5px solid #fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.5)"></div>${pinHtml}</div>
+    ${[0,1,2,3].map(i=>`<div class="cch cch${i}" style="position:absolute;left:0;top:0;width:96px;height:34px;opacity:0"><svg viewBox="0 0 96 34" width="96" style="transform:scale(.62);transform-origin:50% 50%"><rect x="1" y="2" width="94" height="30" rx="${i===0?14:6}" fill="#eeeeee" stroke="#2b2b2b" stroke-width="2.5"/><rect x="1" y="20" width="94" height="6" fill="#7a1f5c"/>${[0,1,2,3,4].map(j=>`<rect x="${10+j*16}" y="8" width="10" height="9" rx="2" fill="#2f4f7a"/>`).join('')}</svg></div>`).join('')}<div class="ar_s" style="position:absolute;left:${P.area_seawoods[0]-300}px;top:${P.area_seawoods[1]-300}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,32,.35),rgba(255,176,32,.12) 60%,rgba(255,176,32,0) 70%);border:8px solid rgba(255,176,32,.7);opacity:0"></div><div class="ar_n" style="position:absolute;left:${P.area_nerul[0]-300}px;top:${P.area_nerul[1]-300}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.3),rgba(34,197,94,.1) 60%,rgba(34,197,94,0) 70%);border:8px solid rgba(34,197,94,.7);opacity:0"></div><div class="flag" style="position:absolute;left:${MAP.pins.chanakya[0]-130}px;top:${MAP.pins.chanakya[1]-130}px;width:110px;height:80px;opacity:0;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/26px 26px;border:5px solid #fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.5)"></div>${pinHtml}</div>
     <div class="dim" style="position:absolute;inset:0;background:#f7f4ee;opacity:0"></div></div>`,
   draw:(t,lt,oo)=>{const [cx,cy,s]=camAtT(t);const m=oo.el.querySelector('.mp');m.style.transform=`translate(${540-cx*s}px,${960-cy*s}px) scale(${s})`;
     for(const [id,,,,dash,t0,dur] of ROUTES){const p=oo.el.querySelector('#r_'+id);if(!p._L)p._L=p.getTotalLength();const k=clamp((t-t0)/dur);
@@ -105,9 +108,9 @@ A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,fl
      for(const c of ['.st','.ml']){const b=oo.el.querySelector(c);b.style.opacity=a;b.style.transform=`scale(${(.6+.4*E.back(clamp((t-S[4]+.3)/.5)))/Math.max(.6,s)})`;b.style.transformOrigin='50% 100%'}
      const rp=oo.el.querySelector('#railp');if(!rp._L)rp._L=rp.getTotalLength();
      for(let i=0;i<4;i++){const c=oo.el.querySelector('.cch'+i);if(a<=0){c.style.opacity=0;continue}
-       const d=((t-S[4])*150+rp._L*.15)%(rp._L+500)-i*100;if(d<0||d>rp._L){c.style.opacity=0;continue}
-       const q=rp.getPointAtLength(d),q2=rp.getPointAtLength(Math.min(rp._L,d+5));c.style.opacity=a;
-       c.style.transform=`translate(${q.x-48}px,${q.y-17}px) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI}deg)`}}
+       const d=((t-S[4])*150+rp._L*.15)%(rp._L+500)-i*62;if(d<0||d>rp._L){c.style.opacity=0;continue}
+       const q=rp.getPointAtLength(d),q1=rp.getPointAtLength(Math.max(0,d-18)),q2=rp.getPointAtLength(Math.min(rp._L,d+18));c.style.opacity=a*clamp(d/40)*clamp((rp._L-d)/40);
+       c.style.transform=`translate(${q.x-48}px,${q.y-17}px) rotate(${Math.atan2(q2.y-q1.y,q2.x-q1.x)*180/Math.PI}deg)`}}
     {const f=oo.el.querySelector('.flag'),tf=L(Q('स्ट्रीट सर्किटवर'))+1.2;f.style.opacity=t>tf&&t<S[9]?clamp((t-tf)/.3):0;f.style.transform=`skewY(${Math.sin(t*6)*6}deg)`}
     // opening: Palm Beach Road glows, Seawoods / Nerul pulse on their words, all fade before the time card; the full-road glow hides after it
     {const pf=oo.el.querySelector('#r_pbF');if(t>S[2]-.1)pf.setAttribute('opacity',Math.max(0,1-(t-S[2]+.1)/.4));
@@ -129,29 +132,23 @@ const HOOKN=156;
 A({t0:-.2,t1:S[1]+.6,x:540,y:960,w:1080,cls:'noshadow',z:8,enter:'fade',din:.01,exit:'fade',dout:.6,float:0,
   html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden">${[...Array(HOOKN)].map((_,i)=>`<img class="hf hf${i}" src="a/hook/f_${String(i+1).padStart(3,'0')}.jpg" style="position:absolute;inset:0;width:1080px;height:1920px;display:none">`).join('')}</div>`,
   draw:(t,lt,oo)=>{const f=Math.max(0,Math.min(HOOKN-1,Math.floor(Math.max(0,t)*30)));if(oo._f!==f){if(oo._f!==undefined)oo.el.querySelector('.hf'+oo._f).style.display='none';oo.el.querySelector('.hf'+f).style.display='block';oo._f=f}}});
-A({t0:-.2,t1:.55,x:540,y:960,w:1080,cls:'noshadow',z:720,enter:'fade',din:.01,exit:'fade',dout:.01,float:0,
-  html:`<div class="cf" style="width:1080px;height:1920px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/120px 120px"></div>`,
-  fn:(t)=>({dx:lerp(0,1200,E.in3(clamp((t+.05)/.5)))})});
-sfx(0,'whoosh',.5);sfx(.05,'impact_bass',.3);
+sfx(.05,'impact_bass',.3);
 
 // ---------------- news frame: logo, lower-third, ticker, OSM credit ----------------
 A({t0:-.2,t1:S[9],x:200,y:300,w:170,cls:'noshadow',z:600,enter:'fade',din:.01,float:0,html:`<div style="background:rgba(255,255,255,.95);border:3px solid #d9c7a3;border-radius:20px;padding:12px 14px;box-shadow:0 8px 20px rgba(0,0,0,.18)"><img src="a/logo_light.png" style="width:142px;display:block"></div>`});
-const LT=(t0,t1,txt)=>A({t0,t1:t1-.1,x:540,y:1462,w:1000,cls:'chipw noshadow',z:60,enter:'left',din:.4,exit:'fade',dout:.2,float:0,sfx:'pop_ui',sfxv:.35,
+const LT=(t0,t1,txt)=>A({t0,t1:t1-.1,x:540,y:1520,w:1000,cls:'chipw noshadow',z:60,enter:'left',din:.4,exit:'fade',dout:.2,float:0,sfx:'pop_ui',sfxv:.35,
   html:`<div style="display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)"><span style="background:${N.red};color:#fff;font:800 36px/1 P;padding:18px 20px 12px">वाहतूक अपडेट</span><span style="background:${N.card};color:${N.ink};font:800 40px/1 P;padding:16px 24px 12px;white-space:nowrap">${txt}</span></div>`});
-LT(.1,S[1],'नवी मुंबई · Night Street Race');LT(S[1],S[2],'पाम बीच रोड · सीवूड्स · नेरुळ');LT(S[3],S[4],'पाम बीच रोड');LT(S[4],S[5],'नेरुळ स्टेशन → सीवूड्स मॉल');
-LT(S[5],S[6],'सेक्टर 18 → सीवूड्स मॉल');LT(S[6],S[7],'सीवूड्स मॉल → नेरुळ / वाशी');LT(S[7],S[8],'आपत्कालीन वाहनं');LT(S[8],S[9],'Formula 4 · Night Street Race');
-const TK='3 डिसें संध्या 6 → 7 डिसें सकाळी 7   ·   लाल = बंद   ·   हिरवा = पर्यायी मार्ग   ·   आपत्कालीन वाहनांना सूट   ·   ';
-A({t0:S[1],t1:S[9],x:540,y:1572,w:1080,cls:'noshadow',z:58,enter:'up',din:.4,exit:'fade',dout:.2,float:0,
-  html:`<div style="height:50px;background:${N.amber};overflow:hidden;white-space:nowrap;box-shadow:0 -6px 20px rgba(0,0,0,.35)"><span class="tk" style="display:inline-block;font:800 28px/50px P;color:${N.ink};padding-left:20px">${TK.repeat(4)}</span></div>`,
-  draw:(t,lt,oo)=>{oo.el.querySelector('.tk').style.transform=`translateX(${-(lt*110)%1400}px)`}});
-A({t0:.2,t1:END+1,x:540,y:1522,w:1000,cls:'chipw noshadow',z:58,enter:'fade',din:.3,float:0,html:`<div style="display:inline-block;background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px 3px;font:600 20px/1 P;color:#4b5563">Map data © OpenStreetMap contributors · नकाशा: OpenStreetMap</div>`});
+LT(.1,3.1,'नवी मुंबई · Night Street Race');   // user notes #13/#14: lower-third only in the first 3 s, no ticker
+A({t0:.2,t1:END+1,x:540,y:1600,w:1000,cls:'chipw noshadow',z:58,enter:'fade',din:.3,float:0,html:`<div style="display:inline-block;background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px 3px;font:600 20px/1 P;color:#4b5563">Map data © OpenStreetMap contributors · नकाशा: OpenStreetMap</div>`});
 
 // ---------------- scene cards ----------------
 const CHIP=(t0,t1,y,html,o={})=>A(Object.assign({t0,t1:t1-.12,x:540,y,w:1000,cls:'chipw noshadow',z:62,enter:'pop',din:.35,exit:'fade',dout:.2,float:.12,sfx:'pop_ui',sfxv:.4,
   html:`<span style="display:inline-block;background:${o.bg||N.card};color:${o.col||N.ink};border:${o.bd||'none'};font:800 ${o.fs||40}px/1.25 P;padding:16px 26px 12px;border-radius:16px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45);text-align:center">${html}</span>`},o));
-// time card
+// time card (user note #18: a soft shadow over the map behind it so the card stands out)
+A({t0:L(S[2]),t1:S[3]-.12,x:540,y:960,w:1080,cls:'noshadow',z:61,enter:'fade',din:.4,exit:'fade',dout:.25,float:0,
+  html:`<div style="width:1080px;height:1920px;background:radial-gradient(ellipse 70% 45% at 50% 50%,rgba(11,22,48,.55),rgba(11,22,48,.28) 70%,rgba(11,22,48,.18))"></div>`});
 A({t0:L(S[2]),t1:S[3]-.12,x:540,y:960,w:800,cls:'noshadow',z:62,enter:'zoom',din:.4,exit:'fade',dout:.25,float:.1,sfx:'whoosh_deep',sfxv:.3,
-  html:`<div style="background:${N.card};border-radius:28px;padding:34px 30px;text-align:center;color:${N.ink};box-shadow:0 24px 60px rgba(0,0,0,.55)">
+  html:`<div style="background:${N.card};border-radius:28px;padding:34px 30px;text-align:center;color:${N.ink};box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.25)">
    <div style="font:700 32px/1 P;color:#5a6378;letter-spacing:2px">कालावधी</div>
    <div class="a" style="font:900 62px/1.25 P;margin-top:18px;opacity:0">3 डिसें · संध्या 6:00</div>
    <div class="ar" style="font:900 56px/1 P;color:${N.amber};margin:6px 0;opacity:0">↓</div>
