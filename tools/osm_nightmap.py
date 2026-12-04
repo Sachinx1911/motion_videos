@@ -1,5 +1,7 @@
 """OpenStreetMap -> styled night map (SVG + PNG) for news reels, plus a projection the scenes can use.
-usage: python tools/osm_nightmap.py <osm.json> <out_dir> [routes.json]
+usage: python tools/osm_nightmap.py <osm.json> <out_dir> [routes.json] [--light] [--labels labels.json]
+- --light: clean daytime style like a street map (white roads, blue sea, green mangroves); default = night style
+- labels.json: [[text, lat, lon, size, rotate_deg], ...] area names drawn into the map
 - osm.json: Overpass `out geom` result (highways, rail, water, parks)
 - writes <out_dir>/map.svg, map.png (2160x3840, 9:16) and proj.json {lat0, lon0, mpp, W, H}
 - with routes.json ({points:{name:[lat,lon]}, routes:{name:[[lat,lon],...]}}) also writes check.png with every route drawn
@@ -28,7 +30,27 @@ def path(geom):
     return 'M' + ' L'.join('%s %s' % xy(p['lat'], p['lon']) for p in geom)
 
 
-def build(osm, out, routes=None):
+LIGHT = dict(bg='#f2efe9', sea='#9fd3f0', lake='#a9d8f2', lake_edge='#7fbde4', wet='#cfe8c8', park='#c6e5bd', rail='#8d949e',
+             casing='#d9d3c7', label='#6b6f78',
+             road={'motorway': (30, '#f7c25e'), 'trunk': (28, '#f7c25e'), 'primary': (24, '#fde39a'), 'secondary': (18, '#ffffff'),
+                   'tertiary': (13, '#ffffff'), 'unclassified': (7, '#ffffff'), 'residential': (6, '#ffffff')})
+
+
+def sea_polygon(els):
+    # chain the OSM coastline ways (land on the left of their direction) and close the sea side off-canvas (west / south)
+    co = {e['id']: [(p['lat'], p['lon']) for p in e['geometry']] for e in els if e['type'] == 'way' and e['tags'].get('natural') == 'coastline' and 'geometry' in e}
+    if not co: return None
+    start = max(co.values(), key=len); chain = list(start); left = {k: v for k, v in co.items() if v is not start}
+    while True:
+        nxt = next((k for k, v in left.items() if abs(v[0][0] - chain[-1][0]) < 1e-6 and abs(v[0][1] - chain[-1][1]) < 1e-6), None)
+        if nxt is None: break
+        chain += left.pop(nxt)[1:]
+    end = chain[-1]; first = chain[0]
+    ring = chain + [(end[0] - .03, end[1]), (end[0] - .03, first[1] - .05), (first[0] + .03, first[1] - .05), (first[0] + .03, first[1])]
+    return 'M' + ' L'.join('%s %s' % xy(a, o) for a, o in ring) + ' Z'
+
+
+def build(osm, out, routes=None, light=False, labels=None):
     els = json.load(open(osm, encoding='utf-8'))['elements']
     water, wet, parks, rail, roads = [], [], [], [], []
     for e in els:
@@ -42,6 +64,28 @@ def build(osm, out, routes=None):
         elif t.get('highway') in ROAD: roads.append((ROAD[t['highway']], d, t.get('highway')))
     order = ['residential', 'unclassified', 'tertiary_link', 'tertiary', 'secondary_link', 'secondary', 'primary_link', 'primary', 'trunk_link', 'trunk', 'motorway_link', 'motorway']
     roads.sort(key=lambda r: order.index(r[2]) if r[2] in order else 0)
+    if light:
+        T = LIGHT; fpath = pathlib.Path(__file__).resolve().parent.parent / 'reel_stamp_refund' / 'site' / 'a' / 'Poppins-SemiBold.ttf'
+        s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>@font-face{{font-family:P;src:url({fpath.as_uri()})}}</style>',
+             f'<rect width="{W}" height="{H}" fill="{T["bg"]}"/>']
+        sp = sea_polygon(els)
+        if sp: s.append(f'<path d="{sp}" fill="{T["sea"]}"/>')
+        s += [f'<path d="{d}" fill="{T["wet"]}"/>' for d in wet]
+        s += [f'<path d="{d}" fill="{T["park"]}"/>' for d in parks]
+        for d, line in water:
+            if not line: s.append(f'<path d="{d}" fill="{T["lake"]}" stroke="{T["lake_edge"]}" stroke-width="3"/>')
+        ln = [(T['road'].get(h.replace('_link', ''), (6, '#fff')), d, h) for (_, d, h) in roads]
+        for (w, c), d, h in ln:
+            s.append(f'<path d="{d}" fill="none" stroke="{T["casing"]}" stroke-width="{w * (.6 if h.endswith("_link") else 1) + 5}" stroke-linecap="round" stroke-linejoin="round"/>')
+        for (w, c), d, h in ln:
+            s.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w * (.6 if h.endswith("_link") else 1)}" stroke-linecap="round" stroke-linejoin="round"/>')
+        for d in rail:
+            s.append(f'<path d="{d}" fill="none" stroke="{T["rail"]}" stroke-width="6"/><path d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="18 18"/>')
+        for txt, a, o, size, rot in (labels or []):
+            x, y = xy(a, o)
+            s.append(f'<text x="{x}" y="{y}" transform="rotate({rot} {x} {y})" text-anchor="middle" font-family="P" font-size="{size}" fill="{T["label"]}" stroke="#ffffff" stroke-width="10" paint-order="stroke" letter-spacing="4">{txt}</text>')
+        s.append('</svg>')
+        return finish(s, out, routes)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
          '<defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#14284f"/><stop offset="1" stop-color="#070f22"/></radialGradient></defs>',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>']
@@ -56,6 +100,10 @@ def build(osm, out, routes=None):
     for d in rail:
         s.append(f'<path d="{d}" fill="none" stroke="#9aa7c4" stroke-width="7" stroke-dasharray="26 18" stroke-opacity=".75"/>')
     s.append('</svg>')
+    return finish(s, out, routes)
+
+
+def finish(s, out, routes):
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'map.svg'), 'w', encoding='utf-8').write('\n'.join(s))
     json.dump({'lat0': LAT0, 'lon0': LON0, 'mpp': MPP, 'W': W, 'H': H, 'k': K}, open(os.path.join(out, 'proj.json'), 'w'))
@@ -80,4 +128,7 @@ def build(osm, out, routes=None):
 
 
 if __name__ == '__main__':
-    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    a = sys.argv[1:]; light = '--light' in a; lab = None
+    if '--labels' in a: lab = json.load(open(a[a.index('--labels') + 1], encoding='utf-8')); a = a[:a.index('--labels')] + a[a.index('--labels') + 2:]
+    a = [x for x in a if x != '--light']
+    build(a[0], a[1], a[2] if len(a) > 2 else None, light, lab)

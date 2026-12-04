@@ -1,6 +1,6 @@
 const CURSOR=`<svg viewBox="0 0 120 140" width="100%"><path d="M45 10c8 0 12 6 12 13v40l6-2c6-1 11 3 11 3l5-1c6-1 10 3 11 4l5-1c7 0 12 5 12 12v22c0 18-12 32-32 32H62c-12 0-20-6-26-14L12 85c-4-6-2-13 4-15 5-2 10 0 13 4l6 8V23c0-7 4-13 10-13z" fill="#fff" stroke="#222" stroke-width="5"/></svg>`;
 // SRS Dwell - नवी मुंबई वाहतूक अपडेट: Night Street Race / Formula 4, Palm Beach Road (3 Dec 6 PM → 7 Dec 7 AM)
-// "Raatricha race map" (look.md): the REAL map of Seawoods / Nerul / Palm Beach Road from OpenStreetMap (tools/osm_nightmap.py,
+// Light clean map (user 4 Dec 2026: "map ekdam clean, white theme", like a street map). The REAL map of Seawoods / Nerul / Palm Beach Road from OpenStreetMap (tools/osm_nightmap.py,
 // map.png 2160x3840 + mapdata.js routes on real roads), a camera that glides to each junction, closed roads drawn red,
 // alternatives green, the race loop orange; a news frame (lower-third, ticker) on top. Every item lands on its spoken word (Q()).
 const N={red:'#ff3b30',green:'#22c55e',amber:'#ffb020',ink:'#0b1630',navy:'#070f22',card:'rgba(255,255,255,.96)'};
@@ -58,7 +58,7 @@ const CAM=[[ -1,1080,1960,.5],[S[1]+.2,1000,1900,.52],[S[3],760,1960,.95],[S[4]-
 const camAtT=t=>{let i=0;while(i<CAM.length-1&&t>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[Math.min(i+1,CAM.length-1)];
   if(a===b)return a.slice(1);const p=E.inout(clamp((t-b[0]+.9)/.9));return [lerp(a[1],b[1],p),lerp(a[2],b[2],p),lerp(a[3],b[3],p)]};
 A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,float:0,
-  html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:${N.navy}"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
+  html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:#f2efe9"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
     <img src="a/map.png" style="position:absolute;left:0;top:0;width:2160px;height:3840px">
     <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g><g class="rail"><path id="railp" d="${pd(MAP.rail)}" fill="none" stroke="none"/></g></svg>
     <div class="bld st" style="position:absolute;left:${MAP.pins.station[0]-70}px;top:${MAP.pins.station[1]-150}px;width:140px;opacity:0">
@@ -98,7 +98,7 @@ A({t0:-.2,t1:.55,x:540,y:960,w:1080,cls:'noshadow',z:720,enter:'fade',din:.01,ex
 sfx(0,'whoosh',.5);sfx(.05,'impact_bass',.3);
 
 // ---------------- news frame: logo, lower-third, ticker, OSM credit ----------------
-A({t0:-.2,t1:S[9],x:200,y:300,w:170,cls:'noshadow',z:600,enter:'fade',din:.01,float:0,html:`<img src="a/logo_white.png" style="width:170px;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))">`});
+A({t0:-.2,t1:S[9],x:200,y:300,w:170,cls:'noshadow',z:600,enter:'fade',din:.01,float:0,html:`<div style="background:rgba(11,22,48,.88);border-radius:20px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.25)"><img src="a/logo_white.png" style="width:138px;display:block"></div>`});
 const LT=(t0,t1,txt)=>A({t0,t1:t1-.1,x:540,y:430,w:1000,cls:'chipw noshadow',z:60,enter:'left',din:.4,exit:'fade',dout:.2,float:0,sfx:'pop_ui',sfxv:.35,
   html:`<div style="display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)"><span style="background:${N.red};color:#fff;font:800 36px/1 P;padding:18px 20px 12px">वाहतूक अपडेट</span><span style="background:${N.card};color:${N.ink};font:800 40px/1 P;padding:16px 24px 12px;white-space:nowrap">${txt}</span></div>`});
 LT(.1,S[1],'नवी मुंबई · Night Street Race');LT(S[1],S[2],'पाम बीच रोड · सीवूड्स · नेरुळ');LT(S[3],S[4],'पाम बीच रोड');LT(S[4],S[5],'नेरुळ स्टेशन → सीवूड्स मॉल');
@@ -107,7 +107,7 @@ const TK='3 डिसें संध्या 6 → 7 डिसें सका
 A({t0:S[1],t1:S[9],x:540,y:1462,w:1080,cls:'noshadow',z:58,enter:'up',din:.4,exit:'fade',dout:.2,float:0,
   html:`<div style="height:50px;background:${N.amber};overflow:hidden;white-space:nowrap;box-shadow:0 -6px 20px rgba(0,0,0,.35)"><span class="tk" style="display:inline-block;font:800 28px/50px P;color:${N.ink};padding-left:20px">${TK.repeat(4)}</span></div>`,
   draw:(t,lt,oo)=>{oo.el.querySelector('.tk').style.transform=`translateX(${-(lt*110)%1400}px)`}});
-A({t0:S[1],t1:END+1,x:540,y:1515,w:1000,cls:'chipw noshadow',z:58,enter:'fade',din:.3,float:0,html:`<div style="font:600 20px/1 P;color:rgba(220,230,255,.75)">Map data © OpenStreetMap contributors · नकाशा: OpenStreetMap</div>`});
+A({t0:S[1],t1:END+1,x:540,y:1515,w:1000,cls:'chipw noshadow',z:58,enter:'fade',din:.3,float:0,html:`<div style="display:inline-block;background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px 3px;font:600 20px/1 P;color:#4b5563">Map data © OpenStreetMap contributors · नकाशा: OpenStreetMap</div>`});
 
 // ---------------- scene cards ----------------
 const CHIP=(t0,t1,y,html,o={})=>A(Object.assign({t0,t1:t1-.12,x:540,y,w:1000,cls:'chipw noshadow',z:62,enter:'pop',din:.35,exit:'fade',dout:.2,float:.12,sfx:'pop_ui',sfxv:.4,
@@ -129,7 +129,7 @@ CHIP(L(Q('रस्ता बंद असेल')),S[5],1250,`नेरुळ �
 CHIP(L(Q('राजीव गांधी पुलाचा')),S[5],1360,`<span style="color:${N.green}">पर्याय: राजीव गांधी पूल ✓</span>`,{fs:36});
 // sector 18 / mall routes
 CHIP(L(Q('बालाजी')),S[6],1360,`<span style="color:${N.green}">बालाजी मंदिर → तेरणा → राजीव गांधी पूल</span>`,{fs:32});
-CHIP(L(Q('डी मार्ट')),S[7],560,`<span style="color:${N.green}">डी मार्ट → सावला चौक → अक्षर → सेक्टर 50</span>`,{fs:32});
+// (D-Mart → Savla → Akshar chip removed: the pins already name each stop)
 // exempt
 {const t0=L(S[7]);
  A({t0,t1:S[8]-.12,x:540,y:1150,w:900,cls:'chipw noshadow',z:62,enter:'up',din:.4,exit:'fade',dout:.2,float:.1,sfx:'pop',sfxv:.45,
