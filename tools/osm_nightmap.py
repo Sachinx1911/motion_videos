@@ -30,8 +30,8 @@ def path(geom):
     return 'M' + ' L'.join('%s %s' % xy(p['lat'], p['lon']) for p in geom)
 
 
-LIGHT = dict(bg='#f2efe9', sea='#9fd3f0', lake='#a9d8f2', lake_edge='#7fbde4', wet='#cfe8c8', park='#c6e5bd', rail='#8d949e',
-             casing='#d9d3c7', label='#6b6f78',
+LIGHT = dict(bg='#d9d3c8', sea='#7fb8db', lake='#86bfe2', lake_edge='#5f9fcb', wet='#adcfa5', park='#a3cc98', rail='#7d848e',
+             casing='#b9b1a3', label='#4f535b',          # user 4 Dec 2026: everything but the roads a bit darker so roads stand out
              road={'motorway': (30, '#f7c25e'), 'trunk': (28, '#f7c25e'), 'primary': (24, '#fde39a'), 'secondary': (18, '#ffffff'),
                    'tertiary': (13, '#ffffff'), 'unclassified': (7, '#ffffff'), 'residential': (6, '#ffffff')})
 

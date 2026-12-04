@@ -65,7 +65,7 @@ const CAM=[];for(const k of CK){const l=CAM[CAM.length-1];if(l&&k[0]<l[0]+.95)k[
 const camAtT=t=>{let i=0;while(i<CAM.length-1&&t>=CAM[i+1][0])i++;const a=CAM[i],b=CAM[Math.min(i+1,CAM.length-1)];
   if(a===b)return a.slice(1);const p=E.inout(clamp((t-b[0]+.9)/.9));return [lerp(a[1],b[1],p),lerp(a[2],b[2],p),lerp(a[3],b[3],p)]};
 A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,float:0,
-  html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:#f2efe9"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
+  html:`<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:#d9d3c8"><div class="mp" style="position:absolute;left:0;top:0;width:2160px;height:3840px;transform-origin:0 0">
     <img src="a/map.png" style="position:absolute;left:0;top:0;width:2160px;height:3840px"><div class="rdim" style="position:absolute;left:0;top:0;width:2160px;height:3840px;background:#1a2233;opacity:0"></div>
     <svg viewBox="0 0 2160 3840" width="2160" height="3840" style="position:absolute;left:0;top:0;overflow:visible">${routeSvg}<g class="cars"></g><g class="rail"><path id="railp" d="${pd(MAP.rail)}" fill="none" stroke="none"/></g></svg>
     <div class="bld st" style="position:absolute;left:${MAP.pins.station[0]+60}px;top:${MAP.pins.station[1]-190}px;width:260px;opacity:0">
