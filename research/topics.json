@@ -1,5 +1,15 @@
 [
  {
+  "id": "t0412a",
+  "slug": "nm_race_traffic",
+  "type": "बातमी · 4 Dec · Navi Mumbai",
+  "title": "नवी मुंबईत Night Street Race: पाम बीच रोडवर वाहतुकीत बदल (7 डिसेंबरपर्यंत)",
+  "hook": "नवी मुंबईत पहिल्यांदाच रात्री रस्त्यावर कार रेस! पाम बीच रोडने जाणार असाल तर आधी हे ऐका.",
+  "why": "User दिलेली बातमी (4 Dec). वाहतूक पोलीस अधिसूचना: 3 Dec 6 PM → 7 Dec 7 AM. वेळेवर टाकायची: 4-5 Dec.",
+  "status": "picked",
+  "reel": "reel_nm_race_traffic"
+ },
+ {
   "id": "t0312a",
   "slug": "buyer_tds_1",
   "type": "पैसे · Income Tax 194-IA",
