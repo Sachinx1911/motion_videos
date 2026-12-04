@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:600;src:url(../site/a/Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:800;src:url(../site/a/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2600px;background:#060d1d;font-family:P;color:#fff;padding:56px}
+h1{font:800 60px/1.1 P;color:#ffb020}h1 small{font:600 28px P;color:#9fb0d0;margin-left:18px}
+.sub{font:600 26px/1.4 P;color:#9fb0d0;margin:10px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.c{background:#0b1630;border-radius:20px;overflow:hidden;border:2px solid rgba(255,176,32,.3)}
+.f{position:relative;aspect-ratio:9/16;background:radial-gradient(ellipse at 50% 40%,#183262,#0b1630 70%);overflow:hidden}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f svg{position:absolute;inset:0;width:100%;height:100%}
+.lt{position:absolute;left:6%;right:6%;top:9%;display:flex;align-items:center;gap:0;border-radius:10px;overflow:hidden;font:800 22px/1 P}
+.lt b{background:#ff3b30;padding:10px 12px 7px}.lt span{flex:1;background:rgba(255,255,255,.95);color:#0b1630;padding:10px 12px 7px;white-space:nowrap}
+.tk{position:absolute;left:0;right:0;bottom:15%;background:rgba(255,176,32,.92);color:#0b1630;font:800 15px/1 P;padding:8px 10px 5px;white-space:nowrap;overflow:hidden}
+.chip{position:absolute;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#0b1630;font:800 20px/1.25 P;padding:10px 14px 7px;border-radius:12px;white-space:nowrap;text-align:center}
+.t{padding:16px 18px 20px}.n{display:inline-block;background:#ffb020;color:#0b1630;font:800 22px/1 P;padding:7px 12px 5px;border-radius:999px}
+.tm{font:600 20px P;color:#7f8fb0;margin-left:8px}.v{font:600 24px/1.4 P;margin:12px 0 8px}.a{font:600 19px/1.4 P;color:#9fb0d0}
+.foot{margin-top:30px;font:600 20px P;color:#7f8fb0}
+</style></head><body>
+<h1>नवी मुंबई Race Traffic · Storyboard <small>look: "Raatricha race map" (night news map) · voice 64.4 s</small></h1>
+<div class="sub">News bulletin · लाल = बंद रस्ता · हिरवा = पर्यायी मार्ग · नारंगी = race track · नकाशा प्रमाणात नाही (schematic)</div>
+<div class="grid" id="g"></div>
+<div class="foot">Panel 1: Flow (Nano Banana) still · panels 2-10: sketches of the code-drawn map (final video = same layout, animated). SRS Dwell · 4 Dec 2026</div>
+<script>
+const R='#ff3b30',G='#22c55e',A='#ffb020',W='rgba(220,232,255,.55)';
+const road=(d,c=W,w=10,dash='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''} style="filter:drop-shadow(0 0 6px ${c})"/>`;
+const pin=(x,y,t,c='#fff',dy=-22)=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}" stroke="#0b1630" stroke-width="4"/><text x="${x}" y="${y+dy}" text-anchor="middle" font-family="P" font-weight="800" font-size="17" fill="#fff">${t}</text>`;
+const arrow=(x,y,r,c)=>`<path d="M-12 -9 L10 0 L-12 9 Z" fill="${c}" transform="translate(${x} ${y}) rotate(${r})"/>`;
+const grid=`<g stroke="rgba(120,150,220,.12)">${[...Array(12)].map((_,i)=>`<path d="M0 ${i*80} H450 M${i*40} 0 V800"/>`).join('')}</g>`;
+const LT=(t)=>`<div class="lt"><b>वाहतूक अपडेट</b><span>${t}</span></div>`;
+const TK=`<div class="tk">3 डिसें संध्या 6 → 7 डिसें सकाळी 7 · आपत्कालीन वाहनांना सूट · 3 डिसें संध्या 6 → 7 डिसें सकाळी 7</div>`;
+const S=(inner)=>`<svg viewBox="0 0 450 800">${grid}${inner}</svg>`;
+const P=[
+ ['0–4 s','नवी मुंबई वाहतूक अपडेट… नाईट स्ट्रीट रेस, फॉर्म्युला फोर','Chequered-flag wipe → Flow photo (रात्रीची race) · "वाहतूक अपडेट" पट्टी', `<img src="flow/scene-01.png">`+LT('नवी मुंबई · Night Street Race')],
+ ['4–9 s','पाम बीच रोड, सीवूड्स, नेरुळ परिसरात बदल','फोटो → नकाशा; 3 भाग उजळतात', S(road('M60 760 C120 560 200 420 380 120',A+'88',6)+road('M90 770 C150 570 230 430 410 130')+road('M70 300 H400',W,6)+`<circle cx="300" cy="300" r="70" fill="rgba(34,197,94,.12)" stroke="${G}" stroke-width="3"/><circle cx="160" cy="470" r="70" fill="rgba(255,176,32,.12)" stroke="${A}" stroke-width="3"/>`+pin(300,300,'सीवूड्स')+pin(160,470,'नेरुळ')+pin(330,180,'पाम बीच रोड'))+LT('पाम बीच रोड · सीवूड्स · नेरुळ')+TK],
+ ['9–14 s','3 डिसें संध्या 6 पासून 7 डिसें सकाळी 7 पर्यंत','वेळेचं card, घड्याळाचं चक्र एकदा फिरतं', S(`<circle cx="225" cy="330" r="90" fill="none" stroke="${A}" stroke-width="12" stroke-dasharray="420 200" transform="rotate(-90 225 330)"/>`)+`<div class="chip" style="top:56%">3 डिसें · संध्या 6:00<br>↓<br>7 डिसें · सकाळी 7:00</div>`+LT('कालावधी')+TK],
+ ['14–24 s','पाम बीच रोड: चाणक्य → वजराणी, वाशी→बेलापूर बंद; बेलापूर-वाशी मार्गिकेवर दोन्ही बाजू','दोन मार्गिका: एक लाल ✗, दुसरीवर दोन्ही दिशांना हिरवे बाण', S(road('M80 700 L380 150',R,12,'18 14')+road('M120 720 L420 170',G,12)+arrow(250,460,-61,'#fff')+arrow(300,370,119,'#fff')+`<text x="215" y="400" font-size="60" fill="${R}" font-family="P" font-weight="800">✗</text>`+pin(100,660,'चाणक्य',`#fff`,40)+pin(360,190,'वजराणी'))+`<div class="chip" style="top:76%">वाशी → बेलापूर बंद</div>`+LT('पाम बीच रोड')+TK],
+ ['24–31 s','नेरुळ स्टेशन → सीवूड्स मॉल बंद → राजीव गांधी पूल','स्टेशन→मॉल लाल; पुलावरून हिरवा मार्ग', S(road('M100 600 L340 300',R,10,'16 12')+road('M100 600 C60 420 180 250 340 300',G,10)+pin(100,600,'नेरुळ स्टेशन',`#fff`,40)+pin(340,300,'सीवूड्स मॉल')+pin(110,370,'राजीव गांधी पूल',G))+LT('नेरुळ → सीवूड्स मॉल')+TK],
+ ['31–38 s','सेक्टर 18 तलाव → बालाजी मंदिर, तेरणा हॉस्पिटल, राजीव गांधी पूल','हिरवा मार्ग pin-pin पुढे जातो', S(road('M330 650 L230 540 L140 430 L120 300',G,10)+pin(330,650,'सेक्टर 18 तलाव',`#fff`,40)+pin(230,540,'बालाजी मंदिर',G)+pin(140,430,'तेरणा हॉस्पिटल',G)+pin(120,300,'राजीव गांधी पूल',G))+LT('सेक्टर 18 → सीवूड्स मॉल')+TK],
+ ['38–46 s','सीवूड्स मॉल → नेरुळ/वाशी: डी मार्ट, सावला चौक, अक्षर सिग्नल, सेक्टर 50','चार pins, एकेक शब्दावर', S(road('M90 650 L190 540 L280 450 L330 340 L360 220',G,10)+pin(90,650,'सीवूड्स मॉल',`#fff`,40)+pin(190,540,'डी मार्ट',G)+pin(280,450,'सावला चौक',G)+pin(330,340,'अक्षर सिग्नल',G)+pin(360,220,'सेक्टर 50',G))+LT('सीवूड्स मॉल → नेरुळ / वाशी')+TK],
+ ['46–52 s','पोलीस, अग्निशमन, रुग्णवाहिका… सूट','तीन वाहनं लाल रस्त्यावरून जातात, "सूट ✓"', S(road('M60 520 L400 300',R,12,'18 14'))+`<div class="chip" style="top:40%">🚓 🚒 🚑</div><div class="chip" style="top:62%;background:${G};color:#fff">आपत्कालीन वाहनांना सूट ✓</div>`+LT('सूट')+TK],
+ ['52–61 s','स्पर्धा 4-6 डिसें… सुमारे 3.7 km स्ट्रीट सर्किट… सूचना तपासा','race loop नारंगी, chequered flag', S(`<path d="M120 300 C200 220 340 240 350 340 C360 440 300 520 220 520 C140 520 80 440 120 300 Z" fill="none" stroke="${A}" stroke-width="12" style="filter:drop-shadow(0 0 8px ${A})"/><g transform="translate(110 270)">${[0,1,2,3].map(i=>[0,1,2].map(j=>`<rect x="${i*12}" y="${j*12}" width="12" height="12" fill="${(i+j)%2?'#fff':'#000'}"/>`).join('')).join('')}</g>`)+`<div class="chip" style="top:72%">4-6 डिसें · ~3.7 km</div>`+LT('Night Street Race')+TK],
+ ['61–66 s','अशाच अपडेटसाठी, आमच्या पेजला फॉलो करा','Logo card + Follow → Following; स्रोत footer', S('')+`<div class="chip" style="top:34%;background:#142a52;color:#ffb020;font-size:34px;padding:30px 30px 22px;border:3px solid #ffb020">SRS DWELL</div><div class="chip" style="top:56%;background:${A}">Follow → Following ✓</div><div class="chip" style="top:70%;font-size:13px;background:rgba(0,0,0,.6);color:#cfd8ea">स्रोत: वाहतूक पोलीस अधिसूचना (बातम्यांनुसार) · नकाशा प्रमाणात नाही</div>`],
+];
+document.getElementById('g').innerHTML=P.map(([tm,v,a,f],i)=>`<div class="c"><div class="f">${f}</div><div class="t"><span class="n">${i+1}</span><span class="tm">${tm}</span><div class="v">${v}</div><div class="a">${a}</div></div></div>`).join('');
+</script></body></html>
