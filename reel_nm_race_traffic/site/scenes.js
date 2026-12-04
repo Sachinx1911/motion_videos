@@ -18,8 +18,9 @@ const pd=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
 const RAIL=(()=>{let r=MAP.rail.slice(),ch=true;const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
   while(ch){ch=false;for(let i=1;i<r.length-1;i++){let d=Math.abs(ang(r[i-1],r[i])-ang(r[i],r[i+1]));if(d>Math.PI)d=2*Math.PI-d;if(d>Math.PI/3){r.splice(i,1);ch=true;break}}}return r})();
 const ROUTES=[ // [id, points, colour, width, dashed, draw-start time, draw duration]
- ['pbC',off(MAP.routes.pb_closed,-15),N.red,16,true,L(Q('जाणारी वाहतूक बंद')),.8],
- ['pbO',off(MAP.routes.pb_open,15),N.green,16,false,L(Q('दोन्ही बाजूंची')),.8],
+ // left-hand traffic: Vashi→Belapur (southbound) = east carriageway (closed), Belapur→Vashi = west one (user note, 4 Dec)
+ ['pbC',off(MAP.routes.pb_closed,15),N.red,16,true,L(Q('जाणारी वाहतूक बंद')),.8],
+ ['pbO',off(MAP.routes.pb_open,-15),N.green,16,false,L(Q('दोन्ही बाजूंची')),.8],
  ['nmC',MAP.routes.nerul_mall_closed,N.red,14,true,L(Q('रस्ता बंद असेल')),.8],
  ['nmA',MAP.routes.nerul_mall_alt,N.green,14,false,L(Q('राजीव गांधी पुलाचा')),1.4],
  ['lkA',MAP.routes.lake_alt,N.green,14,false,L(Q('बालाजी')),1.6],
@@ -103,7 +104,7 @@ A({t0:-.2,t1:END+1,x:540,y:960,w:1080,cls:'noshadow',z:5,enter:'fade',din:.01,fl
     for(let i=0;i<4;i++){const a=g.querySelector('.ar'+i);if(!show){a.setAttribute('opacity',0);continue}
       const L0=pO._L||pO.getTotalLength(),dir=i%2?1:-1,u=((t-tO)*.12+i*.25)%1,d=dir>0?u*L0:(1-u)*L0;const q=pO.getPointAtLength(d),q2=pO.getPointAtLength(Math.min(L0,Math.max(0,d+dir*6)));
       a.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI})`);a.setAttribute('opacity',1)}
-    const xx=g.querySelector('.xx'),tx=L(Q('जाणारी वाहतूक बंद'))+.8;const pc=oo.el.querySelector('#r_pbC');if(t>tx&&t<S[4]){const q=pc.getPointAtLength((pc._L||pc.getTotalLength())*.5);xx.setAttribute('x',q.x-60);xx.setAttribute('y',q.y+40);xx.setAttribute('opacity',Math.min(1,(t-tx)/.2))}else xx.setAttribute('opacity',0);
+    const xx=g.querySelector('.xx'),tx=L(Q('जाणारी वाहतूक बंद'))+.8;const pc=oo.el.querySelector('#r_pbC');if(t>tx&&t<S[4]){const q=pc.getPointAtLength((pc._L||pc.getTotalLength())*.28);xx.setAttribute('x',q.x-30);xx.setAttribute('y',q.y+30);xx.setAttribute('opacity',Math.min(1,(t-tx)/.2))}else xx.setAttribute('opacity',0);
     {const on=t>S[4]-.3&&t<S[7];const a=on?Math.min(clamp((t-S[4]+.3)/.4),clamp((S[7]-t)/.3)):0;
      for(const c of ['.st','.ml']){const b=oo.el.querySelector(c);b.style.opacity=a;b.style.transform=`scale(${(.6+.4*E.back(clamp((t-S[4]+.3)/.5)))/Math.max(.6,s)})`;b.style.transformOrigin='50% 100%'}
      const rp=oo.el.querySelector('#railp');if(!rp._L)rp._L=rp.getTotalLength();
