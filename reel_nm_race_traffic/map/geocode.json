@@ -1,0 +1,136 @@
+{
+ "Seawoods Grand Central Mall, Navi Mumbai": [
+  [
+   "Seawoods Grand Central Mall, Seawoods, Seawoods Station Road, Seawoods Mall Complex, Seawo",
+   "19.0216748",
+   "73.0186236",
+   "mall"
+  ]
+ ],
+ "Nerul railway station, Navi Mumbai": [
+  [
+   "Nerul Railway Station, Adi Shankaracharya Marg, Nerul East, Navi Mumbai, Thane Subdistrict",
+   "19.0341403",
+   "73.0196832",
+   "bus_stop"
+  ]
+ ],
+ "Palm Beach Road, Navi Mumbai": [
+  [
+   "Palm Beach Service Road, Juinagar, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 400",
+   "19.0545933",
+   "73.0053099",
+   "residential"
+  ],
+  [
+   "Palm Beach Service Road, Sanpada, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4007",
+   "19.0575267",
+   "73.0022825",
+   "residential"
+  ],
+  [
+   "Palm Beach Service Road, Sanpada, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4000",
+   "19.0587110",
+   "73.0018266",
+   "residential"
+  ]
+ ],
+ "Jewel of Navi Mumbai, Nerul": [
+  [
+   "Jewel of Navi Mumbai, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4000",
+   "19.0260113",
+   "73.0101671",
+   "pedestrian"
+  ],
+  [
+   "Jewel of Navi Mumbai, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4000",
+   "19.0265357",
+   "73.0084438",
+   "footway"
+  ],
+  [
+   "Jewel of Navi Mumbai, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4007",
+   "19.0260001",
+   "73.0098696",
+   "artwork"
+  ]
+ ],
+ "Terna Hospital, Nerul": [
+  [
+   "Dr Ninad Tamboli- Urologist at Terna Hospital, Terna Speciality Hospital and research cent",
+   "19.0315293",
+   "73.0163389",
+   "hospital"
+  ]
+ ],
+ "Balaji Mandir, Nerul": [],
+ "Agri Koli Bhavan, Nerul": [
+  [
+   "Agri Koli Sanskruti Bhavan, Jewel of Navi Mumbai, Nerul West, Navi Mumbai, Thane Subdistri",
+   "19.0315377",
+   "73.0102585",
+   "yes"
+  ]
+ ],
+ "Akshar signal, Seawoods": [],
+ "Sarsole, Nerul": [
+  [
+   "Sarsole Village, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 400706, I",
+   "19.0424720",
+   "73.0131985",
+   "neighbourhood"
+  ],
+  [
+   "Sector 6 Nerul Road, Sarsole Village, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, M",
+   "19.0423177",
+   "73.0096912",
+   "tertiary"
+  ],
+  [
+   "Road No 14, Nerul, Sarsole Village, Nerul West, Navi Mumbai, Thane Subdistrict, Thane, Mah",
+   "19.0401925",
+   "73.0113468",
+   "residential"
+  ]
+ ],
+ "Vajrani, Navi Mumbai": [],
+ "Chanakya, Nerul, Navi Mumbai": [
+  [
+   "T.S. Chanakya Maritime University, Palm Beach Marg, Nerul West, Navi Mumbai, Thane Subdist",
+   "19.0196518",
+   "73.0065815",
+   "university"
+  ]
+ ],
+ "Rajiv Gandhi flyover, Nerul": [
+  [
+   "Rajiv Gandhi Flyover, Nerul East, Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, 4000",
+   "19.0436603",
+   "73.0206677",
+   "secondary"
+  ],
+  [
+   "Rajiv Gandhi Flyover, Sarsole Village, Juinagar, Navi Mumbai, Thane Subdistrict, Thane, Ma",
+   "19.0437199",
+   "73.0160683",
+   "secondary"
+  ]
+ ],
+ "DMart Seawoods": [
+  [
+   "DMart, Jairam Tukaram Tandel Marg, Sector-42A, Seawoods West, Navi Mumbai, Thane Subdistri",
+   "19.0186538",
+   "73.0151256",
+   "supermarket"
+  ]
+ ],
+ "Savala chowk Nerul": [],
+ "Sanjay Joshi chowk, Nerul": [
+  [
+   "Sanjay Joshi Chowk, Seawoods Station Road, Seawoods East, Navi Mumbai, Thane Subdistrict, ",
+   "19.0233855",
+   "73.0151626",
+   "bus_stop"
+  ]
+ ]
+}
