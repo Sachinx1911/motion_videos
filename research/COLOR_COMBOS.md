@@ -1,0 +1,17 @@
+# Colour combinations for the next reels (user approved 5 Dec 2026)
+Rule: every new reel takes the next unused combination below for its look (LOOK_REMIX step 4) and marks it used here.
+Never purple / lavender (in the reel or the thumbnail). Red only for warnings ("सावध", "नको"). Logo always on a white chip on dark backgrounds.
+Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), or the reel's combination if it is high-contrast.
+
+| # | Name | Background | Main accent | Second accent | Text | Fits | Used by |
+|---|---|---|---|---|---|---|---|
+| 1 | Emerald Mustard | #0E3B2E dark green | #F4C95D mustard | #E4572E red-orange (warning) | #FFF8E7 cream | money, investment, savings | |
+| 2 | Terracotta Sand | #F3E3CC sand | #C8553D terracotta | #2F4858 slate | #1E1E1E | homes, interiors, old buildings | |
+| 3 | Teal Coral | #08343A night teal | #FF7F6B coral | #9BE3D7 mint | #FFFFFF | Navi Mumbai news, infra | |
+| 4 | Charcoal Lime | #17191C charcoal | #C6F432 lime | #FF4D4D red | #FFFFFF | breaking news, rate changes | |
+| 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | |
+| 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | |
+| 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | |
+| 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | |
+| 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | |
+| 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | |
