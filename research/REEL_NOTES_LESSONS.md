@@ -46,3 +46,10 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - A real map rendered square must keep scale ≥ 0.65 on a 1080x1920 frame, or dark bands show top and bottom.
 - Saying "Navi Mumbai" on screen -> show 5-6 real places (Vashi, Nerul, Belapur, Kharghar, Taloja, Ulwe), each with its own coloured map-pin icon, not a single location.
 - Outro logo: always the usual ivory card + logo_gold.png (as in older reels), never a transparent white logo floating on the background - even when the reel copies another look.
+
+## 5 Dec 2026 · reel_redev_da_vs_paaa (user, before part 4)
+- Key word on screen ("फरक") came in a little before or after the voice -> each key word starts exactly at its cue minus 0.1-0.15 s (never earlier, never later); after writing scenes, list every element t0 against its spoken word time and fix any gap over 0.15 s.
+- A fast animation for a long line ("builder प्रत्येक flat सोबत…") -> the action spans the whole phrase: starts on its first word and finishes on its last word (e.g. one door per beat), so the viewer sees it happen while it is said.
+- Words on screen that are not being said -> every on-screen word is the spoken word (or its clear short form) and appears with it; nothing added just for decoration.
+- (reel_redev_change_builder) A threshold bar (51%) whose fill stops exactly on the line reads as "not enough" -> the fill reaches the line on the number word, then clearly crosses it on the approval word.
+- A drawn seal with the body's name (MahaRERA) -> always the official logo file (logo_maharera.png is in reel_teen_yantrana/site/a), never a text seal.

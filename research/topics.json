@@ -452,6 +452,7 @@
   "title": "DA झाला, builder काम करत नाही? बिल्डर बदलता येतो का?",
   "hook": "DA sign झाला, वर्षं गेली, काम सुरू नाही. आता builder बदलता येतो का?",
   "why": "Series part 4. Yes, on builder default: notice → SGM resolution → cancel DA + POA → new builder via 79A; arbitration/stay risk; RERA 15 (2/3 allottees + MahaRERA) for new projects.",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_change_builder"
  }
 ]
