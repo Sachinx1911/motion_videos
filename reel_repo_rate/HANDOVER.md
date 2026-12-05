@@ -8,7 +8,7 @@ Start a fresh session with: "reel_repo_rate/HANDOVER.md vachun pudhe chalu kar".
 - Look "Safed ledger" (`look.md`, line in `research/looks_log.md`): white fintech look, dot grid, rate line in the back, code-drawn only (gauge, counters, bars, bank, lock, stopwatch, falling calendar, statement), grid-flip transition. Logo = logo_light.png on a white chip.
 - `site/scenes.js` built on the voice cues; stage shifted 110 px down + scale 1.05; HUD (logo, section chip, progress) and grid flip are in #hud.
 - Thumbnail `out/SRS_Dwell_Repo_Rate_thumbnail.jpg` (from `site/thumb.html`).
-- First Studio render started 5 Dec (6 clips, END 83.34 s).
+- First render done 5 Dec: `out/SRS_Dwell_repo_rate.mp4` (83.3 s, 26.8 MB, -15.1 LUFS).
 
 ## Open / to check
 - Listen for the numbers: Whisper heard "पन्नास" as 15 and "सव्वीस" as 27. Check that the voice says पन्नास / सव्वीस / शेहेचाळीस correctly.
