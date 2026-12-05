@@ -14,8 +14,10 @@ Updated 5 Dec 2026.
 
 - Step 8 Render 5 Dec 2026 (user "Render kar", no review notes given): `out/SRS_Dwell_redev_da.mp4` 77.3 s, 1080x1920, -14.8 LUFS (Studio render API). Thumbnail `out/SRS_Dwell_DA_thumbnail.jpg` from `site/thumb.html` (English, like repo rate). Caption in script.md.
 
+- QC: user approved the render 5 Dec 2026 ("Barobar aahe"); pipeline.json watched=true. Committed 17f409d.
+
 ## Next
-- QC: user watches once with sound ("✓ मी बघितला"); any notes → fix + re-render. Optional YouTube title/description (see reel_repo_rate/script.md "## YouTube"). Push only on "Push kar".
+- Push only on "Push kar". Optional: YouTube title/description/tags. (done) QC: user watches once with sound ("✓ मी बघितला"); any notes → fix + re-render. Optional YouTube title/description (see reel_repo_rate/script.md "## YouTube"). Push only on "Push kar".
 - (old) Step 7: user reviews in Studio (N → click → note); fix notes in scenes.js. Then step 8 render (user "render kar"), thumbnail, caption (in script.md), commit. Push only on "Push kar".
 
 ## Waiting on user (old)
