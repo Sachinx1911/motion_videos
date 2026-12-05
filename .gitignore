@@ -1,42 +1,42 @@
 .DS_Store
 *.zip
 # render intermediates
-*/out/full.mp4
-*/out/p[0-9].mp4
-*/out/p[0-9].log
-*/out/ffmpeg2pass*
-*/out/mix.f32
-*/out/sh/
-*/out/chk/
+**/out/full.mp4
+**/out/p[0-9].mp4
+**/out/p[0-9].log
+**/out/ffmpeg2pass*
+**/out/mix.f32
+**/out/sh/
+**/out/chk/
 *.f32
 __pycache__/
 # reference videos (large)
-research/reference_styles/videos/
-*/out/qc/
-*/out/sheet.jpg
-*/raw/orig/
-*/out/chk/
+Reels/research/reference_styles/videos/
+**/out/qc/
+**/out/sheet.jpg
+**/raw/orig/
+**/out/chk/
 # scratch from render / QC (22 Nov 2026)
-*/out/parts/
-*/out/wparts/
-*/out/shw/
-*/out/sh3d/
-*/out/chk*.jpg
-*/out/*_sheet.jpg
-*/out/sheet2.jpg
-*/out/*_check.jpg
-*/out/*_crop.jpg
-*/out/wm_*.jpg
-*/out/shw_log.txt
-*/out/cues_dump.txt
-*/out/_*
-*/x/
-*/vo_t.wav
+**/out/parts/
+**/out/wparts/
+**/out/shw/
+**/out/sh3d/
+**/out/chk*.jpg
+**/out/*_sheet.jpg
+**/out/sheet2.jpg
+**/out/*_check.jpg
+**/out/*_crop.jpg
+**/out/wm_*.jpg
+**/out/shw_log.txt
+**/out/cues_dump.txt
+**/out/_*
+**/x/
+**/vo_t.wav
 reel_studio_test/
 
 # one folder with every final video + thumbnail (tools/all_videos.py; hard links / restored from git)
 All videos & thumbnails/
 # Studio render temp (5 Dec 2026)
-*/out/clips/
-*/out/mix.m4a
-*/out/sfx.json
+**/out/clips/
+**/out/mix.m4a
+**/out/sfx.json

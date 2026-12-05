@@ -1,8 +1,9 @@
 # Reels repo - short guide for Claude (keep this file short: it is read on every call)
 
 ## Where things are
-- Workflow (read first): `WORKFLOW_SIMPLE.md`. The big docs (MASTER_PROMPT, WORKFLOW_MARATHI_REELS, SKILL_*, HANDOFF_GUIDE, MOTION_GRAPHICS_GUIDE, STYLE_GUIDE_*, LOOK_REMIX) are 13-27 KB each: grep for the section you need, do not read them whole.
-- One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python tools/studio.py --port 4546`.
+- Repo layout (since 5 Dec 2026): `Reels/` = all 9:16 reel work (reel_* folders, engine, tools, sfx, brand, research, guides, All videos & thumbnails). `YouTube/` = long 16:9 videos (`YouTube/Redevelopment/`, read its HANDOVER.md). Paths below are inside `Reels/`; work from `Reels/` so relative paths (`../tools/...`) keep working. Never mix the two.
+- Workflow (read first): `Reels/WORKFLOW_SIMPLE.md`. The big docs (MASTER_PROMPT, WORKFLOW_MARATHI_REELS, SKILL_*, HANDOFF_GUIDE, MOTION_GRAPHICS_GUIDE, STYLE_GUIDE_*, LOOK_REMIX) are 13-27 KB each: grep for the section you need, do not read them whole.
+- One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python Reels/tools/studio.py --port 4546` (launch.json updated).
 
 ## Token rules (the cost is the context re-read on every call)
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
