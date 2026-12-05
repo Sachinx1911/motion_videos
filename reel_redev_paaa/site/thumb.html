@@ -1,39 +1,53 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;color:#241b33;background:linear-gradient(180deg,#c9b6ea 0%,#e2d4f4 38%,#f6dccd 72%,#ffcfa6 100%)}
-.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.7) 2.5px,transparent 3px);background-size:60px 60px;opacity:.3}
-.sun{position:absolute;left:60px;top:1180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,205,1) 0 16%,rgba(255,190,140,.5) 32%,rgba(255,180,140,0) 70%)}
-.logo{position:absolute;left:115px;top:250px;background:#fff;border:2px solid #e6dcf0;border-radius:20px;padding:12px 14px;box-shadow:0 8px 20px rgba(70,40,110,.14)}
-.kick{position:absolute;left:0;right:0;top:430px;text-align:center;font:800 40px/1 P;letter-spacing:5px;color:#5b3b8c}
-.form{position:absolute;left:110px;right:110px;top:520px;background:#fffcf7;border:5px solid #5b3b8c;border-radius:24px;box-shadow:0 30px 60px rgba(70,40,110,.22);text-align:center}
-.clip{position:absolute;top:-44px;left:50%;width:150px;height:70px;margin-left:-75px;border:11px solid #8b8fa3;border-bottom:none;border-radius:36px 36px 0 0}
-.form h1{font:900 220px/1 P;padding:56px 0 6px;color:#241b33}.form h1 span{color:#e08a12}
-.form p{font:800 60px/1.2 P;padding:0 0 46px;color:#5b3b8c}
-.pill{position:absolute;left:0;right:0;top:1060px;text-align:center}
-.pill span{display:inline-block;background:#e5483f;color:#fff;font:800 52px/1 P;padding:26px 44px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(229,72,63,.35)}
+/* Thumbnail v2 (user 5 Dec 2026: no lavender/purple): deep navy night + gold, white, one red warning */
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 72%,#1d3a6b 0%,#0f2244 45%,#0a1630 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.glow{position:absolute;left:290px;top:1150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,60,.55),rgba(255,196,60,0) 70%)}
+.logo{position:absolute;left:115px;top:250px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kick{position:absolute;left:0;right:0;top:440px;text-align:center}
+.kick span{display:inline-block;font:800 38px/1 P;letter-spacing:6px;color:#0a1630;background:#ffc53d;padding:16px 30px 12px;border-radius:10px}
+.t1{position:absolute;left:0;right:0;top:540px;text-align:center;font:900 270px/1 P;color:#fff;letter-spacing:-4px;text-shadow:0 12px 0 rgba(0,0,0,.25)}
+.t1 span{color:#ffc53d}
+.t2{position:absolute;left:0;right:0;top:830px;text-align:center;font:800 76px/1.15 P;color:#fff}
+.t2 b{color:#ffc53d;font-weight:800}
+.pill{position:absolute;left:0;right:0;top:1010px;text-align:center}
+.pill span{display:inline-block;background:#ff3b3b;color:#fff;font:800 54px/1 P;padding:26px 44px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(255,59,59,.45)}
 .cv{position:absolute;left:0;top:0}
-</style></head><body><div class="dots"></div><div class="sun"></div>
+</style></head><body><div class="grid"></div><div class="glow"></div>
 <svg class="cv" width="1080" height="1920" viewBox="0 0 1080 1920">
- <g fill="rgba(120,90,170,.3)"><rect x="0" y="1420" width="150" height="360"/><rect x="160" y="1500" width="120" height="280"/><rect x="800" y="1440" width="130" height="340"/><rect x="940" y="1380" width="140" height="400"/></g>
- <g fill="rgba(255,196,110,.8)"><rect x="30" y="1460" width="22" height="28"/><rect x="90" y="1530" width="22" height="28"/><rect x="830" y="1480" width="22" height="28"/><rect x="980" y="1430" width="22" height="28"/><rect x="1030" y="1520" width="22" height="28"/></g>
- <g transform="translate(330 1240)">
-  <rect x="-10" y="0" width="440" height="50" rx="8" fill="#5b3b8c"/>
-  <g stroke="#5b3b8c" stroke-width="5">
-   <rect x="0" y="50" width="140" height="100" fill="#f1e9fb"/><rect x="140" y="50" width="140" height="100" fill="#fff0d6"/><rect x="280" y="50" width="140" height="100" fill="#f1e9fb"/>
-   <rect x="0" y="150" width="140" height="100" fill="#f1e9fb"/><rect x="140" y="150" width="140" height="100" fill="#ffe2b0"/><rect x="280" y="150" width="140" height="100" fill="#fff0d6"/>
-   <rect x="0" y="250" width="140" height="100" fill="#fff0d6"/><rect x="140" y="250" width="140" height="100" fill="#f1e9fb"/><rect x="280" y="250" width="140" height="100" fill="#f1e9fb"/>
-   <rect x="0" y="350" width="140" height="100" fill="#f1e9fb"/><rect x="140" y="350" width="140" height="100" fill="#f1e9fb"/><rect x="280" y="350" width="140" height="100" fill="#fff0d6"/>
+ <!-- far skyline -->
+ <g fill="#132a52"><rect x="0" y="1380" width="160" height="420"/><rect x="170" y="1470" width="120" height="330"/><rect x="800" y="1420" width="130" height="380"/><rect x="940" y="1340" width="140" height="460"/></g>
+ <g fill="#ffc53d" opacity=".75"><rect x="30" y="1420" width="22" height="28"/><rect x="100" y="1500" width="22" height="28"/><rect x="200" y="1520" width="22" height="28"/><rect x="830" y="1470" width="22" height="28"/><rect x="980" y="1390" width="22" height="28"/><rect x="1030" y="1480" width="22" height="28"/><rect x="880" y="1560" width="22" height="28"/></g>
+ <!-- new tower, front cut open, one gold flat -->
+ <g transform="translate(330 1210)">
+  <rect x="-14" y="0" width="448" height="54" rx="8" fill="#e9eef7"/>
+  <g stroke="#0a1630" stroke-width="6">
+   <rect x="0" y="54" width="140" height="110" fill="#dfe7f3"/><rect x="140" y="54" width="140" height="110" fill="#f4f7fb"/><rect x="280" y="54" width="140" height="110" fill="#dfe7f3"/>
+   <rect x="0" y="164" width="140" height="110" fill="#f4f7fb"/><rect x="140" y="164" width="140" height="110" fill="#ffc53d"/><rect x="280" y="164" width="140" height="110" fill="#dfe7f3"/>
+   <rect x="0" y="274" width="140" height="110" fill="#dfe7f3"/><rect x="140" y="274" width="140" height="110" fill="#dfe7f3"/><rect x="280" y="274" width="140" height="110" fill="#f4f7fb"/>
+   <rect x="0" y="384" width="140" height="110" fill="#f4f7fb"/><rect x="140" y="384" width="140" height="110" fill="#dfe7f3"/><rect x="280" y="384" width="140" height="110" fill="#dfe7f3"/>
+   <rect x="0" y="494" width="140" height="96" fill="#dfe7f3"/><rect x="140" y="494" width="140" height="96" fill="#f4f7fb"/><rect x="280" y="494" width="140" height="96" fill="#dfe7f3"/>
   </g>
-  <g fill="#b9a3d9"><rect x="20" y="110" width="60" height="24" rx="7"/><rect x="300" y="210" width="60" height="24" rx="7"/><rect x="160" y="310" width="60" height="24" rx="7"/><rect x="20" y="410" width="60" height="24" rx="7"/></g>
-  <rect x="166" y="205" width="60" height="26" rx="7" fill="#b9a3d9"/><path d="M246 192 l12 -20 l12 20z" fill="#ffd38a"/><rect x="254" y="192" width="7" height="44" fill="#8a76a8"/>
-  <rect x="128" y="138" width="164" height="124" rx="10" fill="none" stroke="#ffb347" stroke-width="14"/>
-  <rect x="236" y="96" width="150" height="64" rx="14" fill="#ffb347" stroke="#241b33" stroke-width="5"/><text x="311" y="140" font-family="P" font-weight="900" font-size="38" text-anchor="middle" fill="#241b33">402 ✓</text>
+  <g fill="#b7c4d8"><rect x="20" y="126" width="64" height="26" rx="7"/><rect x="300" y="236" width="64" height="26" rx="7"/><rect x="160" y="346" width="64" height="26" rx="7"/><rect x="20" y="456" width="64" height="26" rx="7"/><rect x="300" y="456" width="64" height="26" rx="7"/></g>
+  <rect x="160" y="228" width="66" height="28" rx="8" fill="#0a1630" opacity=".8"/><rect x="248" y="190" width="8" height="66" fill="#0a1630" opacity=".8"/><path d="M238 196 l14 -24 l14 24z" fill="#fff"/>
+  <rect x="124" y="148" width="172" height="142" rx="12" fill="none" stroke="#fff" stroke-width="10"/>
+  <rect x="236" y="88" width="170" height="70" rx="16" fill="#fff" stroke="#0a1630" stroke-width="5"/><text x="321" y="137" font-family="P" font-weight="900" font-size="40" text-anchor="middle" fill="#0a1630">402 ✓</text>
  </g>
- <rect x="0" y="1780" width="1080" height="140" fill="#4a2f73"/><rect x="0" y="1780" width="1080" height="6" fill="#ffb347"/>
+ <!-- signed agreement with seal -->
+ <g transform="translate(700 1330) rotate(8)">
+  <rect x="0" y="0" width="250" height="320" rx="14" fill="#fff"/>
+  <text x="125" y="62" font-family="P" font-weight="900" font-size="46" text-anchor="middle" fill="#0a1630">PAAA</text>
+  <g fill="#d9e1ee"><rect x="30" y="92" width="190" height="14" rx="7"/><rect x="30" y="122" width="150" height="14" rx="7"/><rect x="30" y="152" width="175" height="14" rx="7"/><rect x="30" y="182" width="120" height="14" rx="7"/></g>
+  <path d="M34 262 q20 -30 40 0 t40 0 t36 -6" stroke="#1d3a6b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="262" r="40" fill="#ffc53d" stroke="#0a1630" stroke-width="5"/><text x="200" y="273" font-family="P" font-weight="900" font-size="30" text-anchor="middle" fill="#0a1630">✓</text>
+ </g>
+ <rect x="0" y="1800" width="1080" height="120" fill="#081127"/><rect x="0" y="1800" width="1080" height="6" fill="#ffc53d"/>
 </svg>
 <div class="logo"><img src="a/logo_light.png" style="width:142px;display:block"></div>
-<div class="kick">REDEVELOPMENT · PART 2</div>
-<div class="form"><div class="clip"></div><h1>PAAA <span>?</span></h1><p>Your flat's guarantee</p></div>
+<div class="kick"><span>REDEVELOPMENT · PART 2</span></div>
+<div class="t1">PAAA<span>?</span></div>
+<div class="t2">Your <b>flat's guarantee</b></div>
 <div class="pill"><span>Don't vacate before this!</span></div>
 </body></html>

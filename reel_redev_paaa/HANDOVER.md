@@ -11,7 +11,7 @@ Updated 5 Dec 2026.
 ## Next step (old)
 - On look OK: step 6 animation. Copy site/ setup (engine/fx/lib/cta, fonts, logo, index.html shell) from reel_redev_da/site by grep/ls, not cat; new CSS + scenes.js on Q() cues (cue times in look.md scene list). Contact sheet → Studio preview → user notes → render (on "render kar") → thumbnail (English) → YouTube title/description/tags in script.md "## YouTube" → commit. No push.
 
-- Step 8 Render 5 Dec 2026 (user "Render kar", no review notes): `out/SRS_Dwell_redev_paaa.mp4` 67.7 s, 1080x1920, -14.8 LUFS, 26.6 MB (Studio render API: GET /api/reel_redev_paaa/timeline?end=67.74 → POST /api/reel_redev_paaa/render {end,clips}). Thumbnail `out/SRS_Dwell_PAAA_thumbnail.jpg` from `site/thumb.html` (English). Caption + "## YouTube" (title, description, tags) in script.md.
+- Step 8 Render 5 Dec 2026 (user "Render kar", no review notes): `out/SRS_Dwell_redev_paaa.mp4` 67.7 s, 1080x1920, -14.8 LUFS, 26.6 MB (Studio render API: GET /api/reel_redev_paaa/timeline?end=67.74 → POST /api/reel_redev_paaa/render {end,clips}). Thumbnail `out/SRS_Dwell_PAAA_thumbnail.jpg` from `site/thumb.html` (English); v2 5 Dec 2026: user said no lavender/purple, now navy + gold + one red pill. Caption + "## YouTube" (title, description, tags) in script.md.
 
 ## Now
 - QC: user approved the render 5 Dec 2026 ("Barobar aahe, commit kar"); pipeline.json watched=true. Committed. Next: push only on "Push kar".
