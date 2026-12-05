@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(a/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:PF;font-style:italic;src:url(a/PlayfairDisplay-Italic.ttf)}
+html,body{margin:0;background:#fff}
+/* "Site sakal" look (look.md): sunrise redevelopment site, blueprint lines over the sky, code-drawn flat objects. */
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:linear-gradient(180deg,#bfe0f2 0%,#dcecf3 34%,#fbe3cf 66%,#ffd3ad 100%);color:#1d2433}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px);background-size:120px 120px;opacity:.35}
+#bgs{position:absolute;inset:0;overflow:hidden}
+#tint{position:absolute;inset:0;pointer-events:none}
+canvas{position:absolute;left:0;top:0}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#stage{position:absolute;inset:0}
+.item{position:absolute;transform-origin:50% 50%;will-change:transform}
+.item img{display:block}
+.card{background:#fffdf9;border-radius:26px;box-shadow:0 26px 50px rgba(120,70,30,.16),0 4px 12px rgba(60,40,20,.08);border:2px solid #eadfd2;overflow:hidden;color:#1d2433}
+.board{background:#fffdf9;border-radius:18px;box-shadow:0 26px 50px rgba(120,70,30,.18);border:3px solid #1d2433;overflow:hidden;color:#1d2433}
+.board .hz{height:26px;background:repeating-linear-gradient(-45deg,#ff7a1a 0 26px,#1d2433 26px 52px)}
+.lab{font:700 30px/1.3 P;color:#6b7385;letter-spacing:1px}
+.num{font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:700 42px/1 P;padding:20px 36px 16px;border-radius:999px;white-space:nowrap}
+.p-or{background:#ff7a1a;color:#fff;box-shadow:0 14px 30px rgba(255,122,26,.35)}
+.p-tl{background:#0e7c7b;color:#fff;box-shadow:0 14px 30px rgba(14,124,123,.3)}
+.p-red{background:#e5483f;color:#fff;box-shadow:0 14px 30px rgba(229,72,63,.3)}
+.p-soft{background:#fffdf9;color:#1d2433;border:3px solid #1d2433;box-shadow:0 10px 24px rgba(60,40,20,.12)}
+.chipw{text-align:center}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none}
+#grain{mix-blend-mode:multiply;opacity:.03}
+</style></head><body>
+<div id="root">
+ <div id="grid"></div>
+ <div id="bgs"></div><div id="tint"></div>
+ <canvas id="fxb" width="1080" height="1920"></canvas>
+ <div id="cam"><div id="stage"></div><canvas id="fx" width="1080" height="1920"></canvas></div>
+ <div id="hud" style="position:absolute;inset:0;pointer-events:none"></div>
+ <div id="flash"></div>
+ <canvas id="grain" width="1080" height="1920"></canvas>
+</div>
+<script src="engine.js"></script><script src="fx.js"></script><script src="lib.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+let fxb,fx,gr;const TINTS=[];
+function TINT(t0,t1,css,fade=.4){TINTS.push({t0,t1,css,fade})}
+function seek(t){
+  const c=camAt(t);document.getElementById('cam').style.transform=`translate(${c.x*.5}px,${c.y*.5}px) rotate(${c.r}deg) scale(${c.s})`;
+  document.getElementById('bgs').style.transform=`translate(${c.x*.25}px,${c.y*.25}px) scale(${1+(c.s-1)*.5})`;
+  document.getElementById('grid').style.transform=`translate(${(t*4)%120}px,${(-t*3)%120}px)`;
+  for(const b of BGS)renderBG(b,t);
+  let tc='',to=0;for(const k of TINTS){if(t>=k.t0-k.fade&&t<=k.t1+k.fade){tc=k.css;to=Math.min(clamp((t-k.t0+k.fade)/k.fade),clamp((k.t1+k.fade-t)/k.fade))}}
+  const ti=document.getElementById('tint');ti.style.background=tc;ti.style.opacity=to;
+  for(const o of ITEMS)renderItem(o,t);
+  for(const h of HOOKS)h(t);
+  fx.clearRect(0,0,W,H);drawParts(fx,t);
+  fxb.clearRect(0,0,W,H);drawAmb(fxb,t);
+  let fo=0,fcol='#fff';for(const f of FLASH){const d=t-f.t;if(d>=0&&d<.6){const v=f.a*Math.exp(-d*7);if(v>fo){fo=v;fcol=f.c}}}
+  const fl=document.getElementById('flash');fl.style.opacity=fo;fl.style.background=fcol;
+  const g=grains[Math.floor(t*24)%grains.length];gr.clearRect(0,0,W,H);gr.drawImage(g,0,0,1080,1920);
+}
+async function init(){
+  fxb=document.getElementById('fxb').getContext('2d');fx=document.getElementById('fx').getContext('2d');gr=document.getElementById('grain').getContext('2d');
+  makeGrain();buildScenes();
+  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+  const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
+  window.READY=true;
+}
+init();
+</script></body></html>
