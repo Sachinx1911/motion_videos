@@ -1,0 +1,19 @@
+# Reels repo - short guide for Claude (keep this file short: it is read on every call)
+
+## Where things are
+- Workflow (read first): `WORKFLOW_SIMPLE.md`. The big docs (MASTER_PROMPT, WORKFLOW_MARATHI_REELS, SKILL_*, HANDOFF_GUIDE, MOTION_GRAPHICS_GUIDE, STYLE_GUIDE_*, LOOK_REMIX) are 13-27 KB each: grep for the section you need, do not read them whole.
+- One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python tools/studio.py --port 4546`.
+
+## Token rules (the cost is the context re-read on every call)
+- One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
+- If `reel_<name>/HANDOVER.md` exists, read it first instead of re-exploring.
+- After about 15 review notes, after each final render, or when the session feels long: write/update `reel_<name>/HANDOVER.md` (what is done, open notes, files touched, last render path, exact next step, user decisions) and tell the user to start a fresh session with "HANDOVER.md vachun pudhe chalu kar".
+- Read a file once; re-read only the lines that changed (use offset/limit or grep).
+- Shell output: pipe long logs through `tail -n 20` or grep; renders and ffmpeg with `-v error` / `-loglevel error`. Never print whole JSON or HTML files.
+- Images: one contact sheet instead of many frames; screenshots at `scale: 0.5`; for text/layout checks use read_page / get_page_text / javascript_tool, not a screenshot. Do not re-screenshot to confirm a change that a DOM/text check can confirm.
+- Never `cat` a whole scenes.js/engine.js of another reel to copy a pattern: grep the function you need.
+- Windows: run Python with `PYTHONIOENCODING=utf-8` (Marathi text crashes cp1252), use `python` not `python3`, no PowerShell 7 cmdlets (Join-String). A failed command costs a full context re-read, so get it right first time.
+- Maps / places / directions: check the real geometry (OSM, which side, which junction) before the first render, not after the user's note.
+- Batch independent tool calls in one message. Do not repeat the plan or the user's notes back in replies.
+- Short replies: what changed, what is left. No preamble or closing fluff.
+- Do not guess flags, file paths or API names: check the code first.

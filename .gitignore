@@ -36,3 +36,7 @@ reel_studio_test/
 
 # one folder with every final video + thumbnail (tools/all_videos.py; hard links / restored from git)
 All videos & thumbnails/
+# Studio render temp (5 Dec 2026)
+*/out/clips/
+*/out/mix.m4a
+*/out/sfx.json
