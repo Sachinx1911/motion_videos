@@ -64,3 +64,23 @@ DA म्हणजे काय? 🏢 Redevelopment चा पहिला म�
 Redevelopment होणाऱ्या society तील मित्रांना पाठवा.
 * MCS Act कलम 79A, 4 जुलै 2019 चे निर्देश. ही माहिती आहे, कायदेशीर सल्ला नाही.
 #Redevelopment #DevelopmentAgreement #HousingSociety #Maharashtra #SRSDwell
+
+## YouTube
+### Title
+DA म्हणजे काय? Redevelopment मध्ये सही करण्याआधी हे 7 मुद्दे बघा #Shorts
+### Description
+Society redevelopment मध्ये सगळे DA म्हणतात. DA म्हणजे Development Agreement: society आणि builder मधला करार.
+
+◾ हा करार society आणि builder मध्ये होतो, प्रत्येक सदस्याशी वेगळा नाही
+◾ यानेच builder ला जुनी इमारत पाडून नवीन बांधायचा हक्क मिळतो
+◾ Special General Body Meeting मध्ये एकूण सदस्यांपैकी किमान 51% नी builder निवडल्यावर DA होतो
+◾ DA registered असतो, आणि सोबत builder ला Power of Attorney मिळते (society च्या वतीने परवानग्या घ्यायला)
+◾ DA मध्ये हे 7 मुद्दे हवेच: 1) प्रत्येक flat ला किती जास्त carpet area 2) काम चालू असताना भाडं 3) Corpus fund 4) मुदत: साधारण 2 वर्ष, खास कारणाने 3 5) Project किमतीच्या 20% bank guarantee 6) Amenities 7) उशीर झाला तर penalty
+◾ हे सगळ्या सदस्यांसाठी सारखं असतं. तुमचा flat नंबर, मजला, parking हे PAAA मध्ये असतं (पुढचा भाग)
+
+DA चा draft सही करण्याआधी नक्की वाचा. Redevelopment होणाऱ्या society तील मित्रांना हा व्हिडिओ पाठवा.
+* आधार: MCS Act कलम 79A अंतर्गत 4 जुलै 2019 चे redevelopment निर्देश. ही माहिती आहे, कायदेशीर सल्ला नाही; तुमच्या society साठी वकील / PMC चा सल्ला घ्या.
+
+#Shorts #Redevelopment #DevelopmentAgreement #HousingSociety #SRSDwell
+### Tags
+development agreement, DA redevelopment, society redevelopment Maharashtra, redevelopment process Marathi, section 79A MCS Act, 79A directions 2019, redevelopment bank guarantee 20 percent, corpus fund redevelopment, PAAA redevelopment, builder agreement society, housing society Mumbai Navi Mumbai, पुनर्विकास, डेव्हलपमेंट ॲग्रीमेंट, SRS Dwell
