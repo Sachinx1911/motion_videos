@@ -42,11 +42,17 @@ function GFLIP(t){const cols=6,rows=10;for(let r=0;r<rows;r++)for(let k=0;k<cols
   sfx(t-.45,'swoosh',.7);sfx(t+.05,'whoosh',.4)}
 
 // ---------- drawn objects ----------
-const gaugeSVG=`<svg viewBox="0 0 300 175" width="100%"><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="${C.line}" stroke-width="26" stroke-linecap="round"/>
- <path class="ga" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="${C.cor}" stroke-width="26" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
- <g class="nd" style="transform-origin:150px 160px"><path d="M146 160 L150 58 L154 160 Z" fill="${C.ink}"/></g><circle cx="150" cy="160" r="16" fill="${C.ink}"/><circle cx="150" cy="160" r="6" fill="#fff"/></svg>`;
+const gaugeSVG=`<svg viewBox="0 0 300 235" width="100%"><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="${C.line}" stroke-width="26" stroke-linecap="round"/>
+ <path class="gn" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="${C.mint}" stroke-width="26" stroke-linecap="round" stroke-dasharray="0 400"/>
+ <path class="ga" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="${C.cor}" stroke-width="26" stroke-linecap="round" stroke-dasharray="0 400"/>
+ <g class="old" opacity="0"><circle cx="150" cy="40" r="22" fill="none" stroke="${C.cor}" stroke-width="5"/><line x1="150" y1="14" x2="150" y2="66" stroke="${C.cor}" stroke-width="7" stroke-linecap="round"/></g>
+ <g class="nd" style="transform-origin:150px 160px"><path d="M146 160 L150 58 L154 160 Z" fill="${C.ink}"/></g><circle cx="150" cy="160" r="16" fill="${C.ink}"/><circle cx="150" cy="160" r="6" fill="#fff"/>
+ <text class="gt" x="150" y="222" text-anchor="middle" font-family="P" font-weight="800" font-size="34" fill="${C.ink}"></text></svg>`;
+// EMI gauge (user note 1): first the old EMI (green arc + amount), then the arc grows ahead to the new EMI; a dashed tick keeps the old spot
 function GAUGE(t0,t1,x,y,w,ks,o={}){return A(Object.assign({t0,t1,x,y,w,cls:'noshadow',html:gaugeSVG,enter:'pop',din:.4,z:46,float:0,exit:'fade',dout:.2,
-  draw:(t,lt,oo)=>{const v=KF(t,ks);const j=Math.sin(t*23)*.6*clamp(v);oo.el.querySelector('.nd').style.transform=`rotate(${-90+v*180+j}deg)`;oo.el.querySelector('.ga').setAttribute('stroke-dashoffset',377*(1-v))}},o))}
+  draw:(t,lt,oo)=>{const v=KF(t,ks);const j=Math.sin(t*23)*.4*clamp(v);oo.el.querySelector('.nd').style.transform=`rotate(${-90+v*180+j}deg)`;oo.el.querySelector('.ga').setAttribute('stroke-dasharray',`${377*Math.min(v,o.vOld)} 400`);oo.el.querySelector('.gn').setAttribute('stroke-dasharray',`${377*v} 400`);
+    const up=o.tUp&&t>=o.tUp;const g=oo.el.querySelector('.gt');g.innerHTML=up?`<tspan fill='${C.cor}'>${o.txt[0]}</tspan><tspan fill='${C.ink}'> → </tspan><tspan fill='${C.mint}'>${o.txt[1]}</tspan>`:`<tspan fill='${C.cor}'>आधी ${o.txt[0]}</tspan>`;g.setAttribute('font-size',up?27:34);
+    const od=oo.el.querySelector('.old');od.setAttribute('opacity',up?(Math.floor((t-o.tUp)*3)%2?0.25:1):0);od.setAttribute('transform',`rotate(${-90+o.vOld*180} 150 160)`)}},o))}
 const bankSVG=`<svg viewBox="0 0 520 430" width="100%"><path d="M30 140 L260 30 L490 140 Z" fill="#fff" stroke="${C.ind}" stroke-width="10" stroke-linejoin="round"/>
  <circle cx="260" cy="100" r="28" fill="${C.indL}"/><text x="260" y="114" text-anchor="middle" font-family="P" font-weight="800" font-size="40" fill="${C.ind}">₹</text>
  <rect x="40" y="140" width="440" height="34" rx="6" fill="${C.ind}"/><text x="260" y="166" text-anchor="middle" font-family="P" font-weight="800" font-size="24" letter-spacing="10" fill="#fff">BANK</text>
@@ -92,8 +98,8 @@ for(const s of [S[3],S[4],S[6],S[8]])GFLIP(s);
  PILL2(L(tUp)+.1,tE-.05,540,1170,'+0.50% ↑','p-coral',{sfx:'alert',sfxv:.5});punch(L(tUp),.05);
  // two groups
  CARD(L(tE),S[1]-.05,540,720,840,`<div style="display:flex;align-items:center;gap:26px"><div style="width:300px;flex:none" class="gs"></div><div><div class="lab">EMI चालू</div>
-   <div class="num" style="font-size:72px;line-height:1.15;color:${C.cor}">+₹1,500</div><div style="font:600 32px P;color:${C.mut}">दर महिन्याला*</div></div></div>`,{sfx:'whoosh'});
- GAUGE(L(tE)+.1,S[1]-.05,265,735,280,[[L(tE),0],[Q('पंधराशे'),.15],[Q('पंधराशे')+.7,.62]],{z:60});
+   <div class="num up15" style="font-size:72px;line-height:1.15;color:${C.cor}">+₹1,500</div><div style="font:600 32px P;color:${C.mut}">दर महिन्याला*</div></div></div>`,{sfx:'whoosh',draw:(t,lt,oo)=>{const p=E.back(clamp((t-L(Q('पंधराशे')))/.4));const e=oo.el.querySelector('.up15');e.style.opacity=clamp(p);e.style.transform=`scale(${.6+.4*p})`;e.style.transformOrigin='0 50%'}});
+ {const tP=Q('पंधराशे');GAUGE(L(tE)+.1,S[1]-.05,265,722,265,[[L(tE)+.1,0],[L(tE)+.8,.5],[L(tP),.5],[tP+.7,.72]],{z:60,tUp:L(tP),vOld:.5,txt:['₹41,822','₹43,391']});sfx(L(tP),'swoosh',.4)}
  CARD(L(tB),S[1]-.05,540,1150,840,`<div class="lab">घर घेणार</div><div style="font:700 36px P;color:${C.ink};margin:6px 0 16px">मिळणारं loan</div><div style="height:66px"></div>
    <div style="display:flex;justify-content:space-between;font:700 30px P;color:${C.mut}"><span>₹47.8 L</span><span style="color:${C.cor}">−₹1.7 लाख</span></div>`);
  BAR(L(tB)+.2,S[1]-.05,540,1180,768,[[L(tB)+.2,0],[L(tB)+.8,1],[Q('पावणे दोन'),1],[Q('पावणे दोन')+.7,.78]],C.ind,{xks:[[Q('पावणे दोन'),0],[Q('पावणे दोन')+.7,.22]],h:60});
@@ -222,12 +228,12 @@ for(const s of [S[3],S[4],S[6],S[8]])GFLIP(s);
  sfx(L(tX)+.3,'coin',.6);
  // calendar years falling
  TITLE(L(t50),S[8],470,[[L(t50),`₹50 लाखांचं loan`]]);
- CARD(L(t50),S[8],540,860,460,`<div style="text-align:center"><div style="background:${C.ind};color:#fff;font:700 30px/1 P;padding:14px 0 10px;margin:-30px -36px 16px">loan संपेल</div><div class="num" style="font-size:150px;line-height:1;color:${C.mint}">≈17</div><div style="font:700 36px P;color:${C.mut}">वर्ष</div></div>`,{enter:'zoom',z:44,float:0});
+ CARD(L(t50),S[8],540,860,460,`<div style="text-align:center"><div style="background:${C.ind};color:#fff;font:700 30px/1 P;padding:14px 0 10px;margin:-30px -36px 16px">loan संपेल</div><div class="num" style="font-size:150px;line-height:1;color:${C.mint}"><span style="font-size:40px;vertical-align:middle;margin-right:8px">सुमारे</span>17</div><div style="font:700 36px P;color:${C.mut}">वर्ष</div></div>`,{enter:'zoom',z:44,float:0});
  for(let k=0;k<3;k++){const tf=t3-.4+k*.28;
    A({t0:L(t50),t1:tf+.7,x:540,y:860,w:460,cls:'card',z:50-k,enter:'zoom',din:.4,float:0,exit:'fade',dout:.15,
      html:`<div style="padding:30px 36px;text-align:center"><div style="background:${C.ind};color:#fff;font:700 30px/1 P;padding:14px 0 10px;margin:-30px -36px 16px">loan संपेल</div><div class="num" style="font-size:150px;line-height:1;color:${C.ink}">${20-k}</div><div style="font:700 36px P;color:${C.mut}">वर्ष</div></div>`,
      fn:tt=>{const p=clamp((tt-tf)/.6);return p>0?{dy:p*p*900,dx:p*(k%2?-160:160),r:p*(k%2?-30:30)}:null}});sfx(tf,'paper',.45)}
- PILL2(L(t3)+.5,S[8],540,1130,'≈ 3 वर्ष आधी','p-ind');
+ PILL2(L(t3)+.5,S[8],540,1130,'सुमारे 3 वर्ष आधी','p-ind');
  CNT(L(t10),S[8],540,1320,L(t10),t10+1,0,1030000,v=>`<div class="num" style="display:inline-block;background:${C.mintL};border:3px solid ${C.mint};border-radius:26px;padding:12px 34px 6px;font-size:66px;color:${C.mint}">₹${fIN(v)} व्याज वाचलं</div>`,{sfx:'coins'});
  PART({type:'sparks',t0:t10+1,t1:t10+1.3,n:40,seed:5,x:540,y:1320,color:C.mint,speed:600,life:1.3});
 }
