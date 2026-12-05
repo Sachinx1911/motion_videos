@@ -381,5 +381,41 @@
   "hook": "1 BHK आणि 3 BHK — दोघांनी समान maintenance भरायचा का? Society मधला सर्वात मोठा वाद.",
   "why": "प्रत्येक society मध्ये हा वाद आहे; दोन्ही बाजूचे लोक comment करतात; share होतो.",
   "status": "rejected"
+ },
+ {
+  "id": "t0312b",
+  "slug": "leave_license_11",
+  "type": "भाडं · गैरसमज",
+  "title": "भाडे करार 11 महिन्यांचाच का?",
+  "hook": "11 महिन्यांचा करार म्हणजे registration नको? महाराष्ट्रात हा गैरसमज महागात पडू शकतो.",
+  "why": "प्रत्येक भाडेकरू आणि घरमालकाचा प्रश्न; myth-buster hook; comment मध्ये अनुभव येतात.",
+  "status": "new"
+ },
+ {
+  "id": "t0312c",
+  "slug": "carpet_shortfall",
+  "type": "RERA · हिशोब",
+  "title": "Possession वेळी flat लहान निघाला तर?",
+  "hook": "Agreement मध्ये 600 sq.ft, मोजल्यावर 570? पैसे परत मिळतात का?",
+  "why": "Possession च्या आधी मोजणी करायचं कारण; एक उदाहरण आणि आकडा; buyer-side.",
+  "status": "new"
+ },
+ {
+  "id": "t0312e",
+  "slug": "spec_annexure",
+  "type": "Agreement · लक्ष द्या",
+  "title": "Sample flat मधलं Italian marble तुमच्या agreement मध्ये आहे का?",
+  "hook": "Sample flat मध्ये दिसलं ते मिळेलच असं नाही. Agreement मधली specifications list तपासा.",
+  "why": "Sample flat ची ओळख आधीच्या reels मधून; प्रत्येक buyer ला लागू; checklist format.",
+  "status": "new"
+ },
+ {
+  "id": "t0312f",
+  "slug": "resale_society_noc",
+  "type": "Resale · कागद",
+  "title": "Resale flat घेताना society NOC लागते का?",
+  "hook": "Seller म्हणतो society NOC दिल्याशिवाय deal होणार नाही. खरंच?",
+  "why": "Resale buyers चा नेहमीचा गोंधळ; myth vs rule; share-worthy.",
+  "status": "new"
  }
 ]
