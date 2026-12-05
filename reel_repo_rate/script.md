@@ -49,3 +49,35 @@ Format (user 5 Dec 2026): Hook → Promise → Result → Open loop 1 → Value 
 
 ## Notes
 - Example base rate 8% is illustrative; on screen say "उदाहरण".
+
+## Short caption
+Repo rate वाढला 📈 तुमचा EMI किती वाढणार?
+RBI ने 4 डिसेंबरला repo rate 0.50% वाढवून 6% केला.
+◾ EMI चालू: ₹50 लाख, 20 वर्ष, 8% → 8.5% (उदाहरण) = EMI सुमारे +₹1,570
+◾ Bank EMI तसाच ठेवून loan 26 महिने लांबवते → सुमारे ₹10.8 लाख जास्त; EMI वाढवला तर फक्त ₹3.8 लाख
+◾ घर घेणार: ₹40,000 EMI वर loan ₹47.8 लाखांवरून सुमारे ₹46.1 लाख
+◾ Trick: floating loan वर prepayment ला दंड नाही. वर्षाला 1 जास्त EMI = सुमारे 3 वर्ष आधी, सुमारे ₹10 लाख व्याज वाचतं
+आजच तुमचं loan statement check करा. Home loan असलेल्या मित्रांना पाठवा.
+* उदाहरणातील आकडे; तुमच्या bank चा दर वेगळा असू शकतो. ही माहिती आहे, सल्ला नाही.
+#RepoRate #HomeLoan #EMI #RBI #SRSDwell
+
+## YouTube
+### Title
+Repo rate वाढला: तुमचा EMI किती वाढणार? Home loan वर ₹7 लाख वाचवायची trick #Shorts
+### Description
+RBI ने 4 डिसेंबर 2026 ला repo rate 0.50% वाढवून 6% केला. Home loan चालू असेल किंवा घर घेणार असाल, तर काय करायचं?
+
+◾ उदाहरण: ₹50 लाख, 20 वर्ष, व्याज 8% → 8.5%: EMI ₹41,822 → ₹43,391 (सुमारे +₹1,570)
+◾ Bank सहसा EMI तसाच ठेवते आणि loan 26 महिने लांबवते: सुमारे ₹10.8 लाख जास्त व्याज
+◾ EMI वाढवला तर फक्त सुमारे ₹3.8 लाख: म्हणजे सुमारे ₹7 लाखांचा फरक. Bank ला सांगा, EMI वाढवा.
+◾ Loan जुन्या MCLR वर असेल तर repo-linked वर switch करा (bank थोडी fee घेऊ शकते)
+◾ घर घेणार: ₹40,000 EMI वर 20 वर्षांचं loan ₹47.8 लाखांवरून सुमारे ₹46.1 लाख. Budget आणि down payment आधी ठरवा.
+◾ Fixed rate सुरुवातीला महाग; बहुतेक काही वर्षांनी floating होतो
+◾ Trick: floating home loan वर prepayment ला दंड नाही. दर वर्षी 1 जास्त EMI भरला तर ₹50 लाखांचं loan सुमारे 3 वर्ष आधी संपतं आणि सुमारे ₹10 लाख व्याज वाचतं.
+
+आजच तुमचं loan statement check करा. Home loan असलेल्या मित्रांना हा व्हिडिओ पाठवा.
+* आकडे उदाहरणासाठी आहेत (standard EMI formula); तुमच्या bank चा दर आणि अटी वेगळ्या असू शकतात. ही माहिती आहे, गुंतवणूक किंवा आर्थिक सल्ला नाही.
+
+#Shorts #RepoRate #HomeLoan #EMI #SRSDwell
+### Tags
+repo rate hike, RBI repo rate December 2026, repo rate 6 percent, home loan EMI increase, EMI calculator Marathi, home loan prepayment, prepayment penalty floating loan, MCLR to repo linked loan, home loan tips Marathi, loan tenure vs EMI, रेपो रेट, होम लोन EMI, SRS Dwell
