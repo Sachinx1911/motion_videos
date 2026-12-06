@@ -44,11 +44,17 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 - Ear check also: Ch4 21.8 s ("अपॉइंटमेंट लेटर द्यायचं, आणि जनरल बॉडीने" not heard by Whisper).
 - Pushed to origin on the user's word: commits up to 7135163. Later commits local only.
 
+## Animation status 7 Dec (evening)
+- User: "look A thev, pahila 2 section banav, mag mi tula final sangto karayche ka te" → Look A (navy + gold), rules in look/look.md. Shared helpers engine16/lib16.js (edit there, then tools/sync_engine.py copies into every chapter's site/).
+- Ch 0 (60.2 s) and Ch 1 (117.3 s) animated on cues and rendered with tools/render_chapter.py: out/V1_ch00.mp4 (-14.5 LUFS), out/V1_ch01.mp4 (-15.1 LUFS), both 1920x1080. Checked by contact sheet + 4 frames from the mp4s; not watched with sound by anyone yet.
+- WAITING: the user watches the two chapters and says whether to go on with Ch 2-10 in this style. Chapters 2-10 still have placeholder scenes.js.
+- Studio layout in 16:9: preview where notes were, notes in the right column (user request).
+
 ## Open user decisions (7 Dec)
 1. Look A / B / C. 2. Is "Prashant" the voice for the whole video, or Rohit for chapters 1-10? 3. "ठीक" for chapters 1-10 (+ hook stays as recorded). 4. Marathi GR comparison before more voice (recommended). 5. Pinned comment on the two "20% bank guarantee" reels.
 
 ## Exact next step
-After the look choice: write look.md, restyle engine16/index.html, animate v1/reel_ch00/site/scenes.js on the cues (60.0 s), show in Studio for notes. Then chapter voices → same per chapter → tools to join chapters (not written yet) → QC → thumbnail 1280x720 → YouTube text with real timestamps.
+After the user's go-ahead on Ch 0-1: fix his notes, then animate Ch 2-10 the same way (one chapter at a time: scenes.js → shots sheet → render_chapter.py) → join tool (not written yet) → QC → thumbnail 1280x720 → YouTube text with real timestamps.
 
 ## Open items (older)
 - Two posted reels (reel_redev_da, reel_redev_da_vs_paaa) say "20% bank guarantee" = 2019 rule; 2026 order leaves it to the general body. User has not decided on a pinned-comment update.
