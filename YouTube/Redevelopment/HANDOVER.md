@@ -39,7 +39,9 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 - User sent 7 chapter voices (all "Prashant", recorded 6 Dec = the script was in effect accepted as recorded). Ingested with tools/ingest_voice.py (file → chapter match → trim → cues → large-v3 repair of hallucinated stretches → site/cues.js → number check).
 - Trimmed lengths: Ch0 60.0 · Ch1 117.1 · Ch3 155.4 · Ch5 188.9 · Ch7 89.6 · Ch9 106.5 · Ch10 76.1 s (= 13:14). Loudness -18.6 to -22.1 LUFS (match in the mix). All spoken numbers match the script.
 - To check by ear (Whisper unsure, not numbers): Ch5 30.8 s "कॉम्पिटिशन" twice?; Ch5 94.4 s "फिजिकली" not heard; Ch1 21-25 s "पूर्ण" twice?
-- MISSING: Ch 2, 4, 6, 8. Downloads has 3 unsent files of the same session (20_09_30, 20_14_29, 20_19_42); not ingested because the user did not send them.
+- Later the same day: Ch 4 (125.7 s), Ch 6 (168.7 s), Ch 8 (114.5 s) ingested too (user: take all the files given in the other session). Numbers match. Total 10 chapters = 20:01 trimmed.
+- MISSING: only Ch 2 (कागदपत्रं आणि जमीन). No 6 Dec "Prashant" file for it in Downloads (all 10 files there are used; 20_09_30 has an identical "(1)" copy).
+- Ear check also: Ch4 21.8 s ("अपॉइंटमेंट लेटर द्यायचं, आणि जनरल बॉडीने" not heard by Whisper).
 - Pushed to origin on the user's word: commits up to 7135163. Later commits local only.
 
 ## Open user decisions (7 Dec)
