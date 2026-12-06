@@ -75,7 +75,7 @@ function buildScenes(){
   TX(q('कॅटेगरी मिळते'),TE,1540,650,'Category',{size:48,weight:700,align:'center',w:520});
   const dt=q('ते डिटेलमध्ये');
   TX(q('या कॅटेगरीज'),dt,W/2,880,'या Categories नेमकं काय सांगतात?',{size:46,weight:600,align:'center',w:1400});
-  CHIP(dt,TE,W/2,880,'Detail मध्ये · पुढच्या video त',{size:40,bg:NB,col:'#fff',w:1100});
+  CHIP(dt,TE,W/2,880,'Detail मध्ये · पुढच्या व्हिडिओत',{size:40,bg:NB,col:'#fff',w:1100});
 
   // ---------- F. Navi Mumbai example (75.4 - 93.0) ----------
   const TF=q('आणि इथे पहिला'),f1=q('सिडकोने बांधलेली'),f2=q('किंवा एन-एम-एम-सी');

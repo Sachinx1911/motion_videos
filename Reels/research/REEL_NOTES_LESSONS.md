@@ -53,3 +53,4 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - Words on screen that are not being said -> every on-screen word is the spoken word (or its clear short form) and appears with it; nothing added just for decoration.
 - (reel_redev_change_builder) A threshold bar (51%) whose fill stops exactly on the line reads as "not enough" -> the fill reaches the line on the number word, then clearly crosses it on the approval word.
 - A drawn seal with the body's name (MahaRERA) -> always the official logo file (logo_maharera.png is in reel_teen_yantrana/site/a), never a text seal.
+- "video त" (English word + separate Marathi suffix) reads broken -> when a suffix follows, write the whole word in Devanagari (व्हिडिओत), or keep the English word without a suffix. (YouTube video 1, 7 Dec 2026)

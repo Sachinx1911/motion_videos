@@ -53,8 +53,18 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 ## Open user decisions (7 Dec)
 1. Look A / B / C. 2. Is "Prashant" the voice for the whole video, or Rohit for chapters 1-10? 3. "ठीक" for chapters 1-10 (+ hook stays as recorded). 4. Marathi GR comparison before more voice (recommended). 5. Pinned comment on the two "20% bank guarantee" reels.
 
+## Full video status 7 Dec (night)
+- User: "sarv banav ani render pan kar, zal ki mi bagto ekda proper ani mag tula changes sangto".
+- Ch 2-10 scenes.js written by sub-agents in Look A (same lib16 helpers; some chapters add local icons via ICP.name=). All 11 chapters rendered: v1/reel_chNN/out/V1_chNN.mp4, 1920x1080, -14.5 to -15.1 LUFS.
+- Joined: out/SRS_Dwell_Redevelopment_V1.mp4 = 21.41 min (21:25), 1920x1080 h264 30 fps, -14.9 LUFS, 89.8 MB. Chapter timestamps in out/chapters.txt (tools/join.py writes both). Above the 18-20 min target; user not yet asked to cut.
+- tools/fix_cues.py: Latin / digit words in cue_words.json rewritten to Devanagari so word timings are aligned, not interpolated (backup cue_words_raw.json). Still interpolated: ch01 114.8-116.8, ch04 24.5-26.5, ch05 67.5-69.4, ch07 30.6-32.1. Ch10 scenes.js has a hard-coded FIX time table for steps 7-9.
+- Other tools: cue_print.py N, shots_sheet.py N t1,t2 (→ out/sheet.jpg), render_chapter.py N [N...].
+- Studio note #1 (ch00 22.98 s): English word + Marathi suffix is written fully in Devanagari ("व्हिडिओत", not "video त"). Fixed in ch00 / ch01, rule given to all chapters.
+- Checked only by contact sheets (out/chk/); nobody has watched the full video with sound. Things to look at in review: red on risk words beyond नाही / नका / रद्द (ch02, ch04, ch08); ch06 "20%" unstruck 22.5-24.8 s; ch05 chip "हा दुसरा 51%"; a few thin frames of 2-4 s; no music bed; no thumbnail yet; YouTube text in V1_SCRIPT.md section 6 still has planned timestamps.
+- WAITING: the user watches the full video and gives changes.
+
 ## Exact next step
-After the user's go-ahead on Ch 0-1: fix his notes, then animate Ch 2-10 the same way (one chapter at a time: scenes.js → shots sheet → render_chapter.py) → join tool (not written yet) → QC → thumbnail 1280x720 → YouTube text with real timestamps.
+Apply the user's notes chapter-wise (scenes.js → shots_sheet → render_chapter.py N → join.py) → thumbnail 1280x720 → YouTube title / description with timestamps from out/chapters.txt → final QC. Start a fresh session for this (context of the 7 Dec session is large).
 
 ## Open items (older)
 - Two posted reels (reel_redev_da, reel_redev_da_vs_paaa) say "20% bank guarantee" = 2019 rule; 2026 order leaves it to the general body. User has not decided on a pinned-comment update.
