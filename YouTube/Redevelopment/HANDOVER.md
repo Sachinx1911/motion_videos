@@ -40,7 +40,7 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 - Trimmed lengths: Ch0 60.0 · Ch1 117.1 · Ch3 155.4 · Ch5 188.9 · Ch7 89.6 · Ch9 106.5 · Ch10 76.1 s (= 13:14). Loudness -18.6 to -22.1 LUFS (match in the mix). All spoken numbers match the script.
 - To check by ear (Whisper unsure, not numbers): Ch5 30.8 s "कॉम्पिटिशन" twice?; Ch5 94.4 s "फिजिकली" not heard; Ch1 21-25 s "पूर्ण" twice?
 - Later the same day: Ch 4 (125.7 s), Ch 6 (168.7 s), Ch 8 (114.5 s) ingested too (user: take all the files given in the other session). Numbers match. Total 10 chapters = 20:01 trimmed.
-- MISSING: only Ch 2 (कागदपत्रं आणि जमीन). No 6 Dec "Prashant" file for it in Downloads (all 10 files there are used; 20_09_30 has an identical "(1)" copy).
+- Ch 2 voice came later (file 20_42_28, 79.9 s trimmed). ALL 11 chapter voices are in: total 21:22 trimmed. Ear check: Ch2 77-80 s last word "टाकतो" (Whisper heard "भाग भाग").
 - Ear check also: Ch4 21.8 s ("अपॉइंटमेंट लेटर द्यायचं, आणि जनरल बॉडीने" not heard by Whisper).
 - Pushed to origin on the user's word: commits up to 7135163. Later commits local only.
 
