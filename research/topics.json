@@ -453,5 +453,14 @@
   "hook": "DA sign झाला, वर्षं गेली, काम सुरू नाही. आता builder बदलता येतो का?",
   "why": "Series part 4. Yes, on builder default: notice → SGM resolution → cancel DA + POA → new builder via 79A; arbitration/stay risk; RERA 15 (2/3 allottees + MahaRERA) for new projects.",
   "status": "picked"
+ },
+ {
+  "id": "t0612a",
+  "slug": "redev_tender",
+  "type": "Redevelopment series #6 · Society · MCS Act 79A (GR 30 Sep 2026)",
+  "title": "Tender process: redevelopment साठी builder कसा निवडायचा?",
+  "hook": "Committee म्हणते, builder ठरला. पण tender झालाच नाही?",
+  "why": "Series #6 (REDEV_SERIES_PLAN). PMC project report → tender → min 3 offers (else extend) → compare area, rent, corpus, bank guarantee + builder record → shortlist to SGM (#7).",
+  "status": "picked"
  }
 ]

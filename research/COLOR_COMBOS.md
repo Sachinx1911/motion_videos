@@ -10,10 +10,10 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 3 | Teal Coral | #08343A night teal | #FF7F6B coral | #9BE3D7 mint | #FFFFFF | Navi Mumbai news, infra | |
 | 4 | Charcoal Lime | #17191C charcoal | #C6F432 lime | #FF4D4D red | #FFFFFF | breaking news, rate changes | |
 | 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | |
-| 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | |
+| 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | redev_change_builder (6 Dec 2026) |
 | 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | |
 | 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | tried for redev_da_vs_paaa, user rejected (too dark) 5 Dec 2026 |
-| 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | |
+| 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg) |
 | 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | |
 
 Custom (outside the 10): **White + logo chrome + meaning colours** (user 5 Dec 2026, after rejecting maroon, gold/brown, teal-only, plain logo-only): background white; frame (logo chip, progress, ribbon, chips) in logo champagne #A8977F; objects colourful but decent by meaning: DA navy #1E3A8A, PAAA red #E03131 (user: sky blue → red; orange and pink rejected; no per-item rainbow), green #16A34A = ok/registered, red #DC2626 = stop/penalty/wrong, yellow #FACC15 = highlight/crane; text #27272A. Used by redev_da_vs_paaa.
