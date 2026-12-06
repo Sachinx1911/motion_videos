@@ -425,7 +425,8 @@
   "title": "DA म्हणजे काय? (Development Agreement)",
   "hook": "Redevelopment मध्ये सगळे DA DA म्हणतात. पण DA म्हणजे नक्की काय, आणि त्यात तुमच्यासाठी काय लिहिलेलं हवं?",
   "why": "Series part 1 (user 5 Dec 2026). Society ↔ builder करार: FSI/area, corpus, rent, timeline, bank guarantee, POA. Simple Marathi.",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_da"
  },
  {
   "id": "t0512b",
@@ -434,7 +435,8 @@
   "title": "PAAA म्हणजे काय? तुमच्या flat ची हमी",
   "hook": "DA सोसायटीसाठी असतो. मग तुमचा flat कोणता, हे कुठे लिहिलेलं असतं?",
   "why": "Series part 2. Builder ↔ each member: flat no., floor, carpet, parking, rent, possession date; registered; don't vacate before PAAA.",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_paaa"
  },
  {
   "id": "t0512c",
@@ -443,7 +445,8 @@
   "title": "DA आणि PAAA मध्ये नक्की फरक काय?",
   "hook": "दोन्ही करार, दोन्ही बिल्डरसोबत. पण एक सोसायटीचा, एक फक्त तुमचा.",
   "why": "Series part 3. Side-by-side comparison; rule: घर रिकामं करण्याआधी PAAA registered.",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_da_vs_paaa"
  },
  {
   "id": "t0512d",
@@ -452,7 +455,8 @@
   "title": "DA झाला, builder काम करत नाही? बिल्डर बदलता येतो का?",
   "hook": "DA sign झाला, वर्षं गेली, काम सुरू नाही. आता builder बदलता येतो का?",
   "why": "Series part 4. Yes, on builder default: notice → SGM resolution → cancel DA + POA → new builder via 79A; arbitration/stay risk; RERA 15 (2/3 allottees + MahaRERA) for new projects.",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_change_builder"
  },
  {
   "id": "t0612a",
@@ -461,6 +465,7 @@
   "title": "Tender process: redevelopment साठी builder कसा निवडायचा?",
   "hook": "Committee म्हणते, builder ठरला. पण tender झालाच नाही?",
   "why": "Series #6 (REDEV_SERIES_PLAN). PMC project report → tender → min 3 offers (else extend) → compare area, rent, corpus, bank guarantee + builder record → shortlist to SGM (#7).",
-  "status": "picked"
+  "status": "picked",
+  "reel": "reel_redev_tender"
  }
 ]
