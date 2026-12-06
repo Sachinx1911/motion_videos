@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(a/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#0a1530}
+/* 16:9 long video (1920x1080). Look placeholder until the user picks one (look/look_options.jpg). */
+#root{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:P,sans-serif;background:radial-gradient(ellipse at 30% 20%,#24427f 0%,#0f1f45 55%,#0a1530 100%);color:#fff}
+#bgs{position:absolute;inset:0;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+#stage{position:absolute;inset:0}
+.item{position:absolute;transform-origin:50% 50%;will-change:transform}
+.item img{display:block}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="root">
+ <div id="bgs"></div>
+ <canvas id="fxb" width="1920" height="1080"></canvas>
+ <div id="cam"><div id="stage"></div><canvas id="fx" width="1920" height="1080"></canvas></div>
+ <div id="flash"></div>
+</div>
+<script src="engine.js"></script><script src="fx.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+let fxb,fx;
+function seek(t){
+  for(const b of BGS)renderBG(b,t);
+  for(const o of ITEMS)renderItem(o,t);
+  for(const h of HOOKS)h(t);
+  fx.clearRect(0,0,W,H);drawParts(fx,t);
+  fxb.clearRect(0,0,W,H);if(window.drawAmb)drawAmb(fxb,t);
+  let fo=0,fcol='#fff';for(const f of FLASH){const d=t-f.t;if(d>=0&&d<.6){const v=f.a*Math.exp(-d*7);if(v>fo){fo=v;fcol=f.c}}}
+  const fl=document.getElementById('flash');fl.style.opacity=fo;fl.style.background=fcol;
+}
+async function init(){
+  fxb=document.getElementById('fxb').getContext('2d');fx=document.getElementById('fx').getContext('2d');
+  buildScenes();
+  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+  const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
+  window.READY=true;
+}
+init();
+</script></body></html>

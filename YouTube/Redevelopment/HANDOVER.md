@@ -35,6 +35,13 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
   - Tested: 1920x1080 frames from render.py, Studio API + QC list in both modes, a reel frame still 1080x1920. NOT tested: the Studio UI in a browser at 16:9 (this session may not edit .claude/launch.json; the config "long-video-studio-mac" with the args above still has to be added by the user or the main session).
 - Look: 3 options rendered in look/look_options.jpg (A navy + gold, B documentary paper, C white studio). WAITING for the user's choice. v1/reel_ch00/site/scenes.js is only a placeholder.
 
+## Voice status 7 Dec (later)
+- User sent 7 chapter voices (all "Prashant", recorded 6 Dec = the script was in effect accepted as recorded). Ingested with tools/ingest_voice.py (file → chapter match → trim → cues → large-v3 repair of hallucinated stretches → site/cues.js → number check).
+- Trimmed lengths: Ch0 60.0 · Ch1 117.1 · Ch3 155.4 · Ch5 188.9 · Ch7 89.6 · Ch9 106.5 · Ch10 76.1 s (= 13:14). Loudness -18.6 to -22.1 LUFS (match in the mix). All spoken numbers match the script.
+- To check by ear (Whisper unsure, not numbers): Ch5 30.8 s "कॉम्पिटिशन" twice?; Ch5 94.4 s "फिजिकली" not heard; Ch1 21-25 s "पूर्ण" twice?
+- MISSING: Ch 2, 4, 6, 8. Downloads has 3 unsent files of the same session (20_09_30, 20_14_29, 20_19_42); not ingested because the user did not send them.
+- Pushed to origin on the user's word: commits up to 7135163. Later commits local only.
+
 ## Open user decisions (7 Dec)
 1. Look A / B / C. 2. Is "Prashant" the voice for the whole video, or Rohit for chapters 1-10? 3. "ठीक" for chapters 1-10 (+ hook stays as recorded). 4. Marathi GR comparison before more voice (recommended). 5. Pinned comment on the two "20% bank guarantee" reels.
 
