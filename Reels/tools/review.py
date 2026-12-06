@@ -144,7 +144,8 @@ def shots(reel):
     out = os.path.join(reel, '.review', 'shots'); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--allow-file-access-from-files', '--disable-web-security'])
-        pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+        VW, VH = (int(v) for v in os.environ.get('VIEW', '1080x1920').split('x'))
+        pg = b.new_page(viewport={'width': VW, 'height': VH})
         pg.goto(pathlib.Path(reel, 'site', 'index.html').resolve().as_uri()); pg.wait_for_function('window.READY===true', timeout=60000)
         for n in notes:
             f = os.path.join(out, f"note_{n['id']}.jpg")

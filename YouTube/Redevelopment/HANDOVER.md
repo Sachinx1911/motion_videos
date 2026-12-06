@@ -23,7 +23,25 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 3. Follow memory rules: script-structure (promise → value → loop), chain-reveal style, engagement CTA (comment 1-11 stage), independent buyer's voice + risks, alt hooks, YouTube title / description with chapter timestamps / tags.
 4. Show the user, wait for approval before any voice.
 
-## Open items
+## Status 7 Dec 2026 (video 1 production started)
+- Script draft 1 shown to the user (2,738 words = 19:00-19:50; HANDOVER's 2,653 was stale). Chapters 1-10 NOT yet approved ("ठीक" pending). Notes given to user: Ch 0 / Ch 1 are 17 / 29 words over target; "वोट" vs "व्होटिंग" spelling; alt hook choice open.
+- User gave the opening voice himself (6 Dec file, ElevenLabs voice "Prashant", not Rohit) and said: "pahila apan he karuya nantar mag baki rahilele karuya". It is Ch 0 word for word. Copied to v1/reel_ch00/vo.mp3; pause trim 67.1 → 60.0 s (no speed-up), -19.4 LUFS, word timings in cue_words.json, site/cues.js built.
+- Number check Ch 0: Whisper large-v3 hears "30 सप्टेंबर 2026" and "दोन हजार एकोणीस"; the turbo model mishears both years (2027 / 2001). User should listen once at 36.9 s and 42.5 s of vo_t.wav.
+- 16:9 tooling (reels unchanged, default still 1080x1920):
+  - Reels/tools/studio.py: `--root <dir>` (folder holding reel_* projects) and `--size WxH`; LONG mode (landscape) skips the 30-90 s and caption checks, 10 Mbps encode, no copy into "All videos & thumbnails". UI reads window.CANVAS (preview, safe zones, aspect ratios).
+  - Reels/tools/render.py and review.py: canvas from env VIEW=1920x1080.
+  - engine16/ = 16:9 copy of the engine (engine.js, fx.js, index.html template). Never edit Reels/engine for long videos.
+  - One chapter = one Studio project: v1/reel_chNN/ (script.md generated from V1_SCRIPT.md, vo.mp3, site/). Run: `python3 Reels/tools/studio.py --port 4547 --root YouTube/Redevelopment/v1 --size 1920x1080`.
+  - Tested: 1920x1080 frames from render.py, Studio API + QC list in both modes, a reel frame still 1080x1920. NOT tested: the Studio UI in a browser at 16:9 (this session may not edit .claude/launch.json; the config "long-video-studio-mac" with the args above still has to be added by the user or the main session).
+- Look: 3 options rendered in look/look_options.jpg (A navy + gold, B documentary paper, C white studio). WAITING for the user's choice. v1/reel_ch00/site/scenes.js is only a placeholder.
+
+## Open user decisions (7 Dec)
+1. Look A / B / C. 2. Is "Prashant" the voice for the whole video, or Rohit for chapters 1-10? 3. "ठीक" for chapters 1-10 (+ hook stays as recorded). 4. Marathi GR comparison before more voice (recommended). 5. Pinned comment on the two "20% bank guarantee" reels.
+
+## Exact next step
+After the look choice: write look.md, restyle engine16/index.html, animate v1/reel_ch00/site/scenes.js on the cues (60.0 s), show in Studio for notes. Then chapter voices → same per chapter → tools to join chapters (not written yet) → QC → thumbnail 1280x720 → YouTube text with real timestamps.
+
+## Open items (older)
 - Two posted reels (reel_redev_da, reel_redev_da_vs_paaa) say "20% bank guarantee" = 2019 rule; 2026 order leaves it to the general body. User has not decided on a pinned-comment update.
 - Official Marathi GR text (maharashtra.gov.in ref 202609301657141847) not yet compared with the English translation.
 - ⚠ list at the end of POINTS_FULL.md (CIDCO NOC, NMMC audit fine, Rules 2026 numbers, nominee vs heirs, self-redevelopment GR, minority-case citations) is needed for videos 2-4, not for video 1.

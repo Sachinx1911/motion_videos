@@ -3,7 +3,8 @@ from playwright.async_api import async_playwright
 async def main(mode, a, b, out, fps=30, step=None):
     async with async_playwright() as p:
         br=await p.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--force-color-profile=srgb','--font-render-hinting=none'])
-        pg=await br.new_page(viewport={'width':1080,'height':1920})
+        VW,VH=(int(v) for v in os.environ.get('VIEW','1080x1920').split('x'))  # long 16:9 videos: VIEW=1920x1080
+        pg=await br.new_page(viewport={'width':VW,'height':VH})
         pg.on('console', lambda m: print('CONSOLE',m.text))
         pg.on('pageerror', lambda e: print('PAGEERR',e))
         await pg.goto(pathlib.Path(os.environ.get('PAGE','site/index.html')).resolve().as_uri())

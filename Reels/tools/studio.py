@@ -12,8 +12,14 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
 from concurrent.futures import ThreadPoolExecutor
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TOOLS = os.path.join(ROOT, 'tools')
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))  # Reels/: tools, engine, sfx, themes, research
+# --root <dir>: folder that holds the reel_* project folders (default Reels/). --size WxH: canvas (default 1080x1920).
+# Long 16:9 videos: python3 Reels/tools/studio.py --port 4547 --root YouTube/Redevelopment/v1 --size 1920x1080 (one reel_chNN folder per chapter)
+ROOT = os.path.abspath(sys.argv[sys.argv.index('--root') + 1]) if '--root' in sys.argv else BASE
+CW, CH = (int(v) for v in (sys.argv[sys.argv.index('--size') + 1] if '--size' in sys.argv else '1080x1920').split('x'))
+LONG = CW > CH  # landscape long video: no reel length limit, no Instagram caption check, not copied into "All videos & thumbnails"
+os.environ['VIEW'] = f'{CW}x{CH}'  # render.py / review.py read the canvas size from here
+TOOLS = os.path.join(BASE, 'tools')
 PY = sys.executable
 STATUS, WAVE = {}, {}
 
@@ -179,7 +185,7 @@ def tweak(d, b):
 
 # ---------- pipeline: topic -> script -> voice -> look -> images -> scenes -> render -> delivery ----------
 JOBS = {}
-TOPICS = os.path.join(ROOT, 'research', 'topics.json')
+TOPICS = os.path.join(BASE, 'research', 'topics.json')
 
 
 def pj_load(d):
@@ -226,8 +232,8 @@ def qc_checks(d, probe=True):
             m = re.findall(r'I:\s+(-?[\d.]+) LUFS', r); wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(',')
             QC_CACHE[d] = (key, dur, float(m[-1]) if m else None, wh)
         _, dur, lufs, wh = QC_CACHE[d]
-        out.append({'name': 'Video 1080x1920', 'ok': wh == '1080,1920', 'info': wh.replace(',', 'x')})
-        out.append({'name': 'Length 30-90 s', 'ok': 30 <= dur <= 90, 'info': f'{dur:.1f} s'})
+        out.append({'name': f'Video {CW}x{CH}', 'ok': wh == f'{CW},{CH}', 'info': wh.replace(',', 'x')})
+        out.append({'name': 'Length' if LONG else 'Length 30-90 s', 'ok': LONG or 30 <= dur <= 90, 'info': f'{dur:.1f} s'})
         out.append({'name': 'Loudness -17 to -13 LUFS', 'ok': lufs is not None and -17 <= lufs <= -13, 'info': f'{lufs} LUFS'})
         out.append({'name': 'Video newer than code (fresh)', 'ok': os.path.getmtime(f) >= os.path.getmtime(sc) - 2, 'info': ''})
     else:
@@ -235,7 +241,7 @@ def qc_checks(d, probe=True):
     out.append({'name': 'Open notes 0', 'ok': not opn, 'info': f'{len(opn)} open'})
     out.append({'name': 'Thumbnail', 'ok': bool(th), 'info': os.path.basename(th[0]) if th else 'none'})
     yt = youtube(d); out.append({'name': 'YouTube title + description + tags', 'ok': all(yt.values()), 'info': f"title {len(yt['title'])} chars" if yt['title'] else 'no ## YouTube in script.md'})
-    out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'no caption'})
+    if not LONG: out.append({'name': 'Caption + 5 hashtags', 'ok': bool(cap) and len(tags) == 5, 'info': f'{len(tags)} hashtags' if cap else 'no caption'})
     return out
 
 
@@ -436,7 +442,7 @@ def render(reel, end, cl, only):
         run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', 'list.txt', '-c', 'copy', '../full.mp4'], cdir)
         st['step'] = 'encode'
         name = final_video(d) or f"SRS_Dwell_{reel.replace('reel_', '')}.mp4"
-        br = f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
+        br = '10000k' if LONG else f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
         vf = ['-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv']
         run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', os.devnull], out)
         run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-i', 'mix.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '2', *vf,
@@ -446,7 +452,7 @@ def render(reel, end, cl, only):
         m = re.findall(r'I:\s+(-?[\d.]+) LUFS', r)
         st.update(state='done', step='done', file=name, size=round(os.path.getsize(os.path.join(out, name)) / 1e6, 1), lufs=float(m[-1]) if m else None,
                   took=round(time.time() - st['t0']), rendered=len(todo))
-        try: run([PY, os.path.join(TOOLS, 'all_videos.py'), reel], ROOT)  # copy into "All videos & thumbnails"
+        try: LONG or run([PY, os.path.join(TOOLS, 'all_videos.py'), reel], ROOT)  # copy into "All videos & thumbnails"
         except Exception: pass
     except Exception as e:
         st.update(state='error', msg=str(e)[-500:])
@@ -473,8 +479,8 @@ def board():
     return out
 
 
-ALLV = os.path.join(ROOT, 'All videos & thumbnails')
-YTP = os.path.join(ROOT, 'research', 'youtube_posted.json')  # {"<Topic>": "YYYY-MM-DD"} = video already posted on YouTube (Gallery toggle)
+ALLV = os.path.join(BASE, 'All videos & thumbnails')
+YTP = os.path.join(BASE, 'research', 'youtube_posted.json')  # {"<Topic>": "YYYY-MM-DD"} = video already posted on YouTube (Gallery toggle)
 
 
 def yt_load():
@@ -532,7 +538,7 @@ def sfx_ns():
     if 'ns' not in SFXLIB:  # only the synth part of tools/audio.py (everything before the mix section)
         src = open(os.path.join(TOOLS, 'audio.py'), encoding='utf-8').read().split('\nimport os; END=')[0]
         ns = {'__file__': os.path.join(TOOLS, 'audio.py')}; exec(compile(src, 'audio_synth', 'exec'), ns); SFXLIB['ns'] = ns; SFXLIB['wav'] = {}
-        recorded = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(ROOT, 'sfx', '*.wav')))  # sfx/ library (recorded sounds)
+        recorded = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(BASE, 'sfx', '*.wav')))  # sfx/ library (recorded sounds)
         SFXLIB['names'] = recorded + [n for n in re.findall(r"if name=='(\w+)'", src) if n not in recorded]; SFXLIB['recorded'] = set(recorded)
     return SFXLIB
 
@@ -607,7 +613,7 @@ def remix(reel, end):
 
 def new_reel(name, theme):
     name = 'reel_' + re.sub(r'[^a-z0-9_]', '', name.lower().replace(' ', '_').replace('reel_', ''))
-    d = os.path.join(ROOT, name); th = next(t for t in THEMES if t['id'] == theme); src = os.path.join(ROOT, th['dir'])
+    d = os.path.join(ROOT, name); th = next(t for t in THEMES if t['id'] == theme); src = os.path.join(BASE, th['dir'])
     if os.path.exists(d): raise ValueError('a reel with this name already exists')
     if not os.path.exists(os.path.join(src, th['index'])): raise ValueError('theme files not found')
     os.makedirs(os.path.join(d, 'site', 'a')); os.makedirs(os.path.join(d, 'out')); os.makedirs(os.path.join(d, 'raw'))
@@ -654,7 +660,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             u = urlparse(self.path); p = unquote(u.path); q = parse_qs(u.query); seg = [s for s in p.split('/') if s]
-            if p == '/': return self.file(os.path.join(TOOLS, 'studio', 'ui.html'))
+            if p == '/':  # the UI reads the canvas size from window.CANVAS (default 1080x1920)
+                return self.send(200, open(os.path.join(TOOLS, 'studio', 'ui.html'), encoding='utf-8').read().replace('<head>', f'<head><script>window.CANVAS=[{CW},{CH}]</script>', 1), 'text/html; charset=utf-8')
             if p == '/api/reels': return self.send(200, reels())
             if p == '/api/topics': return self.send(200, topics_load())
             if p == '/api/gallery': return self.send(200, gallery())
@@ -664,7 +671,7 @@ class H(BaseHTTPRequestHandler):
                 w = sfx_wav(seg[1].replace('.wav', ''))
                 return self.send(200, w[0], 'audio/wav') if w else self.send(404, 'no', 'text/plain')
             if seg and seg[0] == 'theme': return self.file(os.path.join(TOOLS, 'studio', 'themes', os.path.basename(seg[1])))
-            if p == '/api/themes': return self.send(200, [dict(t, ok=os.path.exists(os.path.join(ROOT, t['dir'], t['index']))) for t in THEMES])
+            if p == '/api/themes': return self.send(200, [dict(t, ok=os.path.exists(os.path.join(BASE, t['dir'], t['index']))) for t in THEMES])
             if seg[0] == 'all' and len(seg) == 3 and seg[1] in ('Videos', 'Thumbnails'):
                 return self.file(os.path.join(ALLV, seg[1], os.path.basename(seg[2])))
             if p == '/api/all_videos': return self.send(200, all_videos())
@@ -770,5 +777,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = int(sys.argv[sys.argv.index('--port') + 1]) if '--port' in sys.argv else 4546
-    print(f'SRS Reel Studio -> http://localhost:{port}', flush=True)
+    print(f'SRS Reel Studio -> http://localhost:{port}  ({CW}x{CH}, {ROOT})', flush=True)
     ThreadingHTTPServer(('127.0.0.1', port), H).serve_forever()

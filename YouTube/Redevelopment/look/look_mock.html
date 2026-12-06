@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:400;src:url(../../../Reels/reel_redev_tender/site/a/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(../../../Reels/reel_redev_tender/site/a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(../../../Reels/reel_redev_tender/site/a/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../../Reels/reel_redev_tender/site/a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../../Reels/reel_redev_tender/site/a/Poppins-ExtraBold.ttf)}
+html,body{margin:0}
+#root{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:P,sans-serif;background:var(--bg);color:var(--tx)}
+.A{--bg:radial-gradient(ellipse at 30% 20%,#24427f 0%,#0f1f45 55%,#0a1530 100%);--tx:#fff;--mu:rgba(255,255,255,.72);--ac:#E9C46A;--ac2:#7FB7FF;--card:rgba(255,255,255,.07);--cardb:inset 0 0 0 1.5px rgba(255,255,255,.14);--chip:#E9C46A;--chipt:#0a1530;--line:rgba(255,255,255,.22);--ok:#5EE0A0;--bad:#FF8A7A}
+.B{--bg:#F3ECDD;--tx:#1F1B16;--mu:#6B6257;--ac:#B4451F;--ac2:#1F5F5B;--card:transparent;--cardb:none;--chip:#1F1B16;--chipt:#F3ECDD;--line:#1F1B16;--ok:#1F5F5B;--bad:#B4451F}
+.C{--bg:linear-gradient(180deg,#fff 0%,#fff 55%,#E8F3FF 100%);--tx:#0B2545;--mu:#52647F;--ac:#0077B6;--ac2:#2EC4B6;--card:#fff;--cardb:0 16px 40px rgba(11,37,69,.10);--chip:#0B2545;--chipt:#fff;--line:#C9D8EA;--ok:#16A34A;--bad:#DC2626}
+.B #root:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(60,40,10,.07) 1px,transparent 1.4px);background-size:7px 7px}
+.C #root:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,119,182,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(0,119,182,.06) 2px,transparent 2px);background-size:96px 96px;-webkit-mask-image:linear-gradient(180deg,transparent 45%,#000 95%)}
+.chip{position:absolute;left:96px;top:70px;font:700 26px/1 P;background:var(--chip);color:var(--chipt);padding:14px 24px 11px;border-radius:999px;letter-spacing:.5px}
+.logo{position:absolute;right:96px;top:70px;font:700 26px/1 P;color:var(--mu)}
+h1{position:absolute;left:96px;top:250px;width:760px;margin:0;font:800 104px/1.12 P}
+h1 b{color:var(--ac)}
+.sub{position:absolute;left:96px;top:640px;width:700px;font:500 40px/1.35 P;color:var(--mu)}
+.q{position:absolute;left:980px;width:840px;display:flex;align-items:center;gap:26px;font:600 42px/1.2 P;background:var(--card);box-shadow:var(--cardb);border-radius:22px;padding:22px 30px 18px}
+.q i{flex:0 0 64px;height:64px;border-radius:50%;background:var(--ac);color:var(--chipt);font:800 34px/64px P;text-align:center;font-style:normal}
+.B .q{border-bottom:2.5px solid var(--line);border-radius:0;padding-left:0}.B .q i{background:none;border:3px solid var(--ac);color:var(--ac);height:58px;line-height:58px}
+.B h1{font-weight:700}.C .q i{color:#fff}
+/* frame 2 */
+.big{position:absolute;top:300px;font:800 300px/1 P;font-variant-numeric:tabular-nums}
+.lab{position:absolute;font:600 44px/1.2 P;color:var(--mu)}
+.dots{position:absolute;left:96px;top:800px;display:grid;grid-template-columns:repeat(50,26px);gap:9px}
+.dots s{width:26px;height:26px;border-radius:50%;background:var(--line);opacity:.5}
+.dots s.h{background:var(--ac2);opacity:1}.dots s.y{background:var(--ac);opacity:1}
+.B .dots s{background:none;border:2.5px solid var(--line);box-sizing:border-box;opacity:.35}.B .dots s.h{border-color:var(--ac2);opacity:1}.B .dots s.y{background:var(--ac);border-color:var(--ac);opacity:1}
+.f2 h1{top:150px;width:1700px;font-size:64px}
+</style></head><body><div id="root"></div><script>
+const q=new URLSearchParams(location.search),L=q.get('look')||'A',F=q.get('f')||'1';document.body.className=L;
+const r=document.getElementById('root');
+if(F==='1'){const qs=['कधी करता येतं?','प्रोसेस कोण सुरू करतं?','पी-एम-सी कसा निवडायचा?','बिल्डर कसा निवडायचा?','घर कधी रिकामं करायचं?'];
+ r.innerHTML=`<div class="chip">Redevelopment · भाग 1</div><div class="logo">SRS Dwell</div><h1>रीडेव्हलपमेंट<br>म्हणजे <b>नेमकं काय?</b></h1><div class="sub">पहिल्या अर्जापासून नवीन घराच्या चावीपर्यंत, 11 टप्प्यांत</div>`+qs.map((t,i)=>`<div class="q" style="top:${190+i*150}px"><i>?</i>${t}</div>`).join('')}
+else{r.className='f2';let d='';for(let i=0;i<100;i++)d+=`<s class="${i<51?'y':i<67?'h':''}"></s>`;
+ r.innerHTML=`<div class="chip">3 · पहिली Special General Meeting</div><div class="logo">SRS Dwell</div><h1>100 सदस्यांच्या सोसायटीत मीटिंगचं गणित</h1>
+ <div class="big" style="left:96px;color:var(--ac2)">67</div><div class="lab" style="left:560px;top:400px">हजर हवेत<br><span style="font-size:32px">कोरम = दोन तृतीयांश</span></div>
+ <div class="big" style="left:1040px;color:var(--ac)">51</div><div class="lab" style="left:1470px;top:400px">होकार हवेत<br><span style="font-size:32px">एकूण सदस्यांच्या 51%</span></div><div class="dots">${d}</div>`}
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
