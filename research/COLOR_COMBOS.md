@@ -9,7 +9,7 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 2 | Terracotta Sand | #F3E3CC sand | #C8553D terracotta | #2F4858 slate | #1E1E1E | homes, interiors, old buildings | |
 | 3 | Teal Coral | #08343A night teal | #FF7F6B coral | #9BE3D7 mint | #FFFFFF | Navi Mumbai news, infra | |
 | 4 | Charcoal Lime | #17191C charcoal | #C6F432 lime | #FF4D4D red | #FFFFFF | breaking news, rate changes | |
-| 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | |
+| 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | vastu_disha (6 Dec 2026, on white bg) |
 | 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | redev_change_builder (6 Dec 2026) |
 | 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | |
 | 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | tried for redev_da_vs_paaa, user rejected (too dark) 5 Dec 2026 |

@@ -1,0 +1,26 @@
+You are a careful fact-checker for a Marathi Instagram reel about modern flat vastu (vastu for apartments). Use web search. Check each claim below against at least 3 independent, reputable, current sources on modern vastu for homes / apartments (well-known vastu consultants, major Indian newspapers or home portals such as Times of India, Hindustan Times, NDTV, Housing.com, MagicBricks, 99acres, NoBroker, Architectural Digest India). Do not rely on a single blog. Do not invent sources: give only URLs you actually opened.
+
+For each claim decide one verdict:
+- CONFIRMED = most sources say the same thing
+- MIXED = sources disagree (say what the main alternatives are)
+- WRONG = most sources say something different (give the correct common version)
+
+Also tell me if any line could be misleading or offensive to viewers, and suggest a safer Marathi wording if needed. Keep the same meaning and roughly the same length, because the voice is already recorded (only lines marked WRONG or MIXED may be re-recorded).
+
+CLAIMS (Marathi line from the reel → claim in English)
+1. "Mobile मधलं compass उघडा. Flat च्या मध्यभागी उभे रहा, fridge आणि लोखंडी कपाटापासून दूर. Main door मधून बाहेर बघताना, जी दिशा दिसते, ती तुमच्या flat ची दिशा." → Take the compass reading from the centre of the flat, away from metal/appliances; the flat's facing = the direction you face when looking out of the main door.
+2. "Main door: उत्तर, पूर्व, किंवा ईशान्य शुभ मानतात." → North, East and North-East main doors are considered auspicious.
+3. "South facing म्हणजे वाईटच, हा गैरसमज आहे. दाराची नेमकी जागा, जास्त महत्त्वाची." → A south-facing home is not automatically bad; the exact position of the door (pada / entrance zone) matters more.
+4. "किचन: आग्नेय (south-east) सगळ्यात चांगलं, नाहीतर वायव्य (north-west)." → Kitchen best in South-East; North-West is the accepted alternative.
+5. "Toilet: ईशान्य कोपऱ्यात किंवा घराच्या मध्यभागी नको." → Toilet should not be in the North-East or the centre (Brahmasthan) of the home.
+6. "देवघर: ईशान्य कोपऱ्यात; पूजा करताना तोंड पूर्व किंवा उत्तरेकडे; बेडरूममध्ये किंवा toilet च्या भिंतीला लागून नको." → Puja room/mandir in North-East; face East or North while praying; not in the bedroom and not against a wall shared with a toilet.
+7. "Master bedroom नैऋत्य (south-west)." → Master bedroom in South-West.
+8. "झोपताना डोकं दक्षिण किंवा पूर्वेकडे, उत्तरेकडे नको." → Sleep with head towards South or East, not North.
+9. "Bed समोर आरसा नको." → No mirror facing the bed.
+10. "Study table: अभ्यास करताना तोंड पूर्व किंवा उत्तरेकडे, पाठीमागे भिंत." → While studying face East or North, with a wall behind (not a window/door).
+11. "पैशांचं कपाट नैऋत्य भिंतीला, दार उत्तरेकडे उघडणारं." → Money cupboard/locker on the South-West wall, opening towards North.
+12. Framing: the reel says "शुभ मानतात / असं मानतात" and ends with "वास्तुइतकंच, कागदपत्रं आणि बांधकामाचा दर्जा नक्की बघा." → Is this framing fair (vastu = belief/tradition, not a guarantee)?
+
+OUTPUT — exactly this, nothing else:
+1) One markdown table with columns: # | Claim (short) | Verdict (CONFIRMED / MIXED / WRONG) | What most sources say | Sources (3+ URLs) | Suggested Marathi line (only if MIXED or WRONG, else "—")
+2) Below the table, max 5 bullet points: anything important the reel is missing or should not say.
