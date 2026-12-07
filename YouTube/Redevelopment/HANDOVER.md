@@ -63,6 +63,8 @@ Write `YouTube/Redevelopment/V1_SCRIPT.md`:
 - Checked only by contact sheets (out/chk/); nobody has watched the full video with sound. Things to look at in review: red on risk words beyond नाही / नका / रद्द (ch02, ch04, ch08); ch06 "20%" unstruck 22.5-24.8 s; ch05 chip "हा दुसरा 51%"; a few thin frames of 2-4 s; no music bed; no thumbnail yet; YouTube text in V1_SCRIPT.md section 6 still has planned timestamps.
 - WAITING: the user watches the full video and gives changes.
 
+- Later 7 Dec (user: "title thumbnail ani baki sarv banav"): out/V1_thumbnail.jpg (1280x720, source thumb/thumb.html) and out/V1_YOUTUBE.md (3 titles, description with real timestamps, tags, pinned comment, upload settings) made. If chapters are re-rendered, re-copy timestamps from out/chapters.txt.
+
 ## Exact next step
 Apply the user's notes chapter-wise (scenes.js → shots_sheet → render_chapter.py N → join.py) → thumbnail 1280x720 → YouTube title / description with timestamps from out/chapters.txt → final QC. Start a fresh session for this (context of the 7 Dec session is large).
 
