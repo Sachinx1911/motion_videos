@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:700;src:url(../v1/reel_ch00/site/a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../v1/reel_ch00/site/a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(../v1/reel_ch00/site/a/Poppins-Black.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden}
+#r{width:1280px;height:720px;position:relative;font-family:P,sans-serif;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1553c4 0%,#0b3a8f 45%,#062257 100%)}
+.a{position:absolute}
+.b{position:absolute;bottom:0;background-size:cover;background-position:center bottom;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 62%,#000 55%,transparent 100%);filter:brightness(.92)}
+.t{left:0;width:1280px;text-align:center;font-weight:900;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.35)}
+</style><div id="r">
+<div class="b" style="left:30px;width:330px;height:430px;background-image:url(old.png)"></div>
+<div class="b" style="right:30px;width:340px;height:560px;background-image:url(new.png)"></div>
+<div class="a" style="left:0;right:0;bottom:0;height:90px;background:linear-gradient(0deg,rgba(6,34,87,.9),rgba(6,34,87,0))"></div>
+<div class="a t" style="top:44px;font-size:86px;line-height:1.05;letter-spacing:-1px">SOCIETY<br>REDEVELOPMENT</div>
+<div class="a" style="left:0;width:1280px;top:258px;text-align:center"><span style="display:inline-block;background:#FFD21F;color:#0a1a45;font-weight:900;font-size:60px;padding:12px 44px 2px;border-radius:60px;box-shadow:0 8px 0 rgba(0,0,0,.3)">जुन्या घरातून नव्या घरात</span></div>
+<svg class="a" width="1280" height="720" id="s"></svg>
+<div class="a t" style="top:590px;font-size:50px;font-weight:800">मधल्या <span style="color:#FFD21F">11 Steps</span> माहीत आहेत का?</div>
+</div><script>
+const s=document.getElementById('s');let h='';const P=t=>{const x0=350,y0=560,x1=640,y1=400,x2=940,y2=500;const u=1-t;return[u*u*x0+2*u*t*x1+t*t*x2,u*u*y0+2*u*t*y1+t*t*y2]};
+let d='';for(let i=0;i<=40;i++){const[x,y]=P(i/40);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+h+=`<path d="${d}" stroke="rgba(0,0,0,.3)" stroke-width="12" fill="none" transform="translate(0 6)"/><path d="${d}" stroke="#fff" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+for(let i=0;i<11;i++){const[x,y]=P(i/10);h+=`<circle cx="${x}" cy="${y+4}" r="24" fill="rgba(0,0,0,.3)"/><circle cx="${x}" cy="${y}" r="24" fill="#FFD21F" stroke="#0a1a45" stroke-width="4"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="P" font-weight="900" font-size="27" fill="#0a1a45">${i+1}</text>`}
+s.innerHTML=h;</script>
