@@ -3,10 +3,10 @@ Topic card t0712a / `redev_pmc`. Series plan: `Reels/research/REDEV_SERIES_PLAN.
 Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 → Value 2 → CTA. ~155 words → about 62-66 s at Bunty pace (~2.5 words/s) with pauses.
 
 ## Draft 3 — ElevenLabs (paste as is) · own story-led version
-User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook (user pick, 7 Dec) "Builder पेक्षा पण, एक चुकीचा PMC, society ला जास्त महाग पडतो"; checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
+User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook (user pick, 7 Dec) "PMC. ही तीन अक्षरं..." (earlier picks dropped: too close to the reference hook); checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
 
 ```
-[serious] Builder पेक्षा पण, एक चुकीचा PMC, society ला जास्त महाग पडतो. [curious] कसा? बघा.
+[curious] PMC. ही तीन अक्षरं, कधी ऐकलीत? [serious] Redevelopment मध्ये, तुमच्या नव्या घराचं भवितव्य, यांच्यावरच ठरतं.
 
 [confident] कारण PMC हा society चा पहारेकरी. तुमचा area, भाडं, आणि करार, सगळं तोच तपासतो. म्हणून आज बघूया, त्याला नेमायचं कसं, तो करतो काय, आणि त्याची परीक्षा कशी घ्यायची.
 
