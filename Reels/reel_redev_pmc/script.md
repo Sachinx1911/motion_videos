@@ -159,3 +159,21 @@ Extra fact rows for draft 2:
 तुमच्या society च्या committee पर्यंत पाठवा.
 * MCS Act कलम 79A, सहकार विभाग GR 30 Sep 2026. ही माहिती आहे, कायदेशीर सल्ला नाही.
 #Redevelopment #HousingSociety #PMC #79A #SRSDwell
+
+## YouTube
+### Title
+Redevelopment मध्ये PMC कसा निवडायचा? निवडण्याआधी 4 प्रश्न | भाग 4 #Shorts
+
+### Description
+तुमच्या society चा PMC खरंच तुमचा आहे का? एक माणूस चुकला तर पूर्ण redevelopment चुकते.
+1) नेमणूक: किमान 3 PMC / architect कडून quotation, general body समोर ठेवायचे, सभासद निवडतात. Appointment letter society च्या नावाने.
+2) काम: building चं मोजमाप, project report (FSI, प्रत्येकाला area, भाडं), tender, offers ची तुलना, करार तपासणं, परवानग्या, OC पर्यंत बांधकामाचा दर्जा.
+3) निवडण्याआधी 4 प्रश्न: पूर्ण केलेली redevelopment प्रत्यक्ष दाखवा; तिथल्या सभासदांना स्वतः भेटा; fee, टप्पे, काम आणि exit सगळं करारात (सहीआधी वकिलाकडून वाचून); कोणत्याही builder शी संबंध नाही हे लेखी.
+4) Fee: नेमणूक society ची; बऱ्याचदा tender च्या अटीने निवडलेला builder fee भरतो. Builder ने आणलेला PMC नकोच.
+सावधान: परवानगी आधी "इतका area नक्की" म्हणणारा तपासत नाही, विकतोय.
+Source: MCS Act 1960 कलम 79A, सहकार विभाग GR 30 Sep 2026. माहितीसाठी, कायदेशीर सल्ला नाही.
+
+#Shorts #Redevelopment #HousingSociety #79A #SRSDwell
+
+### Tags
+society redevelopment, PMC, project management consultant, architect, redevelopment PMC selection, 79A, MCS Act 79A, redevelopment GR 2026, project report, quotation, general body, SGM, housing society Maharashtra, रिडेव्हलपमेंट, सोसायटी पुनर्विकास, PMC निवड, Navi Mumbai, Mumbai, SRS Dwell
