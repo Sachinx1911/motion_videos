@@ -30,7 +30,7 @@ Reference points taken (not wording): `Reels/research/clone_transcripts/videos (
 
 [serious] प्रत्यक्ष आकडे, जमिनीचा दर, premium, आणि मंजुरीवर बदलतात. म्हणून हा पूर्ण हिशोब, PMC कडून feasibility report मध्ये, लेखी मागा.
 
-[confident] हा video तुमच्या society च्या committee ला पाठवा. आणि redevelopment च्या पुढच्या भागांसाठी, आमच्या पेजला फॉलो करा.
+[curious] पुढच्या भागात बघूया, तुमच्या building चा feasibility report, नेमका कसा काढायचा. [confident] तोपर्यंत, हा video तुमच्या society च्या committee ला पाठवा. आणि पुढचा भाग चुकवू नये म्हणून, आमच्या पेजला फॉलो करा.
 
 ## End card
 UDCPR 2020 नियम 10.10.2 (CIDCO ने बांधलेल्या इमारती) · उदाहरण सोप्या हिशोबासाठी · माहितीसाठी, कायदेशीर सल्ला नाही
