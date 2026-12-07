@@ -2,8 +2,8 @@
 Voice: Bunty, `vo_orig.mp3` 165.4 s → `vo_t.wav` 148.8 s (pauses cut, no atempo, ≈ 2.45 w/s). Video ≈ 2:31 with end card.
 Times = trimmed voice (cue_words.json).
 
-## Look: white notebook page (user 7 Dec: "background white, thin lines"; cork dropped)
-- Background: plain white page with thin blue ruled lines (24 px) and a red margin line on the left, soft daylight from the top. Cards = pale cream index cards with brass pins.
+## Look: white page + light grey square grid that fades out toward the edges (user reference image, 7 Dec)
+- Background: pure white, light grey 1 px square grid (≈66 px cells at 1080 wide), grid fades out toward top, bottom and sides (radial mask). Cards = pale cream index cards with brass pins.
 - Hero object: **"हिशोब sheet"**: a pinned graph-paper sheet (A4 look) with brass push pins. Its rows fill step by step like someone writing: plot → FSI → total → carpet → members → sale → ₹ in → ₹ out → profit → surplus → per flat. It stays on the board all through steps 1-4, so the viewer sees the whole calculation grow.
 - Cards: white / pastel index cards pinned with pins (document cards, step cards), red thread between pins for "where to get it".
 - Colours by meaning (same as series): navy #2B4FA8 members, amber #F59E0B builder sale, green #16A34A surplus / ok, slate #64748B CIDCO, red #EF4444 warning / "समजा" tag; chrome = teak brown #8B5E3C chips, ruled-line blue #2B4FA8 at 16%. Orange dashed outline only marks the plot (rule).
