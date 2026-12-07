@@ -1,8 +1,43 @@
-# PMC / architect कशाला? — redevelopment series #4 (draft 2, detailed 1:30-2:00)
+# PMC / architect कशाला? — redevelopment series #4 (draft 3, detailed 1:30-2:00)
 Topic card t0712a / `redev_pmc`. Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 4. *SRS Dwell · 7 Dec 2026 · approval pending*
 Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 → Value 2 → CTA. ~155 words → about 62-66 s at Bunty pace (~2.5 words/s) with pauses.
 
-## Draft 2 — ElevenLabs (paste as is) · 247 words ≈ 1:40-1:50
+## Draft 3 — ElevenLabs (paste as is) · own story-led version
+User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook is our own meeting scene (builder brings "his" PMC); checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
+
+```
+[curious] Society ची पहिलीच redevelopment meeting. Builder येतो, आणि हसत म्हणतो, माझ्या ओळखीचा एक चांगला PMC आहे. [serious] इथेच, अर्धा खेळ हरलात.
+
+[confident] कारण PMC हा society चा पहारेकरी. तुमचा area, भाडं, आणि करार, सगळं तोच तपासतो. म्हणून आज बघूया, त्याला नेमायचं कसं, तो करतो काय, आणि त्याची परीक्षा कशी घ्यायची.
+
+[curious] पहिलं, नेमणूक.
+
+[serious] हा निर्णय committee च्या खोलीत होत नाही. किमान तीन PMC कडून quotation मागवायचे. ते general body समोर ठेवायचे. आणि सभासद मिळून, एकाची निवड करतात. Appointment letter, society च्या नावाने.
+
+[curious] मग निवड झाल्यावर, त्याचं काम काय?
+
+[serious] आधी building चं मोजमाप, आणि project report. किती FSI, प्रत्येकाला किती area, किती भाडं. मग tender तयार करणं, आणि आलेल्या offers ची शेजारी शेजारी तुलना. पुढे करार तपासणं, परवानग्या, आणि OC मिळेपर्यंत, बांधकामाच्या दर्जावर नजर.
+
+[curious] आता खरा प्रश्न. चांगला PMC ओळखायचा कसा? निवडण्याआधी, त्याची ही परीक्षा घ्या.
+
+[confident] पहिला प्रश्न. तुम्ही पूर्ण केलेली एक तरी redevelopment, आम्हाला प्रत्यक्ष दाखवा. Presentation नाही, building.
+
+दुसरा. तिथल्या सभासदांना, तुम्ही स्वतः भेटा. त्यांचा अनुभव, PMC च्या बोलण्यापेक्षा जास्त खरा.
+
+तिसरा. Fee किती, कोणत्या टप्प्यावर, कोणतं काम, आणि काम पटलं नाही तर त्याला काढायचं कसं, हे सगळं करारात. आणि सही करण्याआधी, तो करार वकिलाकडून वाचून घ्या.
+
+चौथा. कोणत्याही builder शी माझा संबंध नाही, असं त्याच्याकडून लिहून घ्या.
+
+[curious] आणि fee चं काय?
+
+[confident] PMC ला नेमते society. पण बऱ्याचदा tender मध्येच अट घालतात, की त्याची fee निवडलेला builder भरेल. [serious] फक्त एक लक्षात ठेवा. Builder ने आणलेला PMC, नकोच.
+
+[serious] आणि एक धोक्याची घंटा. कोणी आधीच म्हणाला, तुम्हाला इतका area नक्की वाढवून देतो, तर समजा, तो तपासत नाहीये, विकतोय. परवानगी आल्याशिवाय, असा आकडा कोणीच पक्का सांगू शकत नाही.
+
+[confident] हा video तुमच्या society च्या committee पर्यंत नक्की पोहोचवा. आणि redevelopment च्या पुढच्या भागांसाठी, आमच्या पेजला फॉलो करा.
+```
+
+## Draft 2 (superseded) — ElevenLabs (paste as is) · 247 words ≈ 1:40-1:50
 User asked (7 Dec): detailed 1:30-2:00 video combining draft 1 + reference reel `Reels/research/clone_transcripts/videos (5).txt` (another brand; points taken, not words).
 Pattern: Hook → Promise → Open loop 1 (कोण नेमतो) → Value 1 → Open loop 2 (काय करतो) → Value 2 → Open loop 3 (कसा ओळखायचा, 4 checks) → Value 3 → Open loop 4 (fee) → Value 4 → red flag → CTA (share + follow).
 
