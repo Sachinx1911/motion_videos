@@ -33,7 +33,7 @@ User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अ
 
 [serious] हा फक्त अंदाज आहे. जमिनीचा दर, premium, आणि बाजारभावाने आकडे बदलतात. अधिकृत report, society चा architect किंवा PMC तयार करतो. तो त्यांच्याकडूनच, लेखी घ्या. आणि तो पाहायला, सभासदांना एक रुपयाही लागत नाही.
 
-[confident] पूर्ण हिशोब, पायरी पायरीने, लवकरच आमच्या YouTube वर, मोठ्या video मध्ये. तोपर्यंत, तुमचे आकडे घालून हा हिशोब करून बघा, आणि अडलं, तर comment मध्ये विचारा. हा video तुमच्या society च्या committee ला पाठवा, आणि आमच्या पेजला फॉलो करा.
+[confident] पूर्ण हिशोब, पायरी पायरीने, आमच्या YouTube वर, मोठ्या video मध्ये. तोपर्यंत, तुमचे आकडे घालून हा हिशोब करून बघा, आणि अडलं, तर comment मध्ये विचारा. हा video तुमच्या society च्या committee ला पाठवा, आणि आमच्या पेजला फॉलो करा.
 ```
 
 ### Worked example check (all "समजा" numbers marked on screen)
