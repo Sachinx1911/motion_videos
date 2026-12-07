@@ -43,3 +43,7 @@ All videos & thumbnails/
 
 # user's reference reels (1.2 GB, not ours)
 Clone/
+
+# x264 2-pass stats (render junk)
+x264*.log
+x264*.log.mbtree
