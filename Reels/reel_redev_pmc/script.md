@@ -1,8 +1,51 @@
-# PMC / architect कशाला? — redevelopment series #4 (draft 1)
+# PMC / architect कशाला? — redevelopment series #4 (draft 2, detailed 1:30-2:00)
 Topic card t0712a / `redev_pmc`. Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 4. *SRS Dwell · 7 Dec 2026 · approval pending*
 Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 → Value 2 → CTA. ~155 words → about 62-66 s at Bunty pace (~2.5 words/s) with pauses.
 
-## ElevenLabs (paste as is, with audio tags)
+## Draft 2 — ElevenLabs (paste as is) · 247 words ≈ 1:40-1:50
+User asked (7 Dec): detailed 1:30-2:00 video combining draft 1 + reference reel `Reels/research/clone_transcripts/videos (5).txt` (another brand; points taken, not words).
+Pattern: Hook → Promise → Open loop 1 (कोण नेमतो) → Value 1 → Open loop 2 (काय करतो) → Value 2 → Open loop 3 (कसा ओळखायचा, 4 checks) → Value 3 → Open loop 4 (fee) → Value 4 → red flag → CTA (share + follow).
+
+```
+[curious] Redevelopment मध्ये, सगळ्यात महत्त्वाचा माणूस कोण? Builder नाही. तुमचा PMC.
+
+[confident] कारण तो ज्या बाजूने उभा राहतो, त्यावर ठरतं, तुम्हाला किती area मिळणार, किती भाडं, आणि करार किती सुरक्षित. आज बघूया, PMC कोण नेमतो, तो काय करतो, आणि त्याला निवडताना काय तपासायचं.
+
+[curious] पण आधी, PMC नेमतो कोण?
+
+[serious] Committee एकटी नाही. आधी किमान तीन जणांकडून quotation घ्यायचं. मग general body च्या सभेत, सभासद एकाला निवडतात. आणि त्याचं appointment letter, society देते.
+
+[curious] मग निवडल्यावर, तो नेमकं करतो काय?
+
+[serious] तो building चं मोजमाप करून, project report बनवतो. किती FSI, प्रत्येकाला किती area, किती भाडं. मग tender ची कागदपत्रं, आणि आलेल्या offers चा तुलनात्मक तक्ता. पुढे करार तपासणं, परवानग्या, आणि बांधकामाचा दर्जा, OC मिळेपर्यंत त्याचं लक्ष.
+
+[curious] आता सगळ्यात महत्त्वाचं. योग्य PMC ओळखायचा कसा? चार गोष्टी तपासा.
+
+[confident] एक. त्याने याआधी पूर्ण केलेले redevelopment projects. फक्त फोटो नको, उभ्या इमारती जाऊन बघा.
+
+दोन. त्या societies च्या सभासदांशी, स्वतः बोला. नंबर त्याच्याकडून घेऊ नका, तुम्ही शोधा.
+
+तीन. Fee, कामाची यादी, आणि काम नीट नाही झालं तर बाहेर पडण्याची अट, सगळं लेखी. आणि करार, वकिलाला दाखवल्याशिवाय सही नाही.
+
+चार. Builder शी कोणताही संबंध नाही, हे पण लेखी घ्या.
+
+[curious] आणि त्याची fee, कोण देतं?
+
+[confident] नेमणूक society ची. बऱ्याचदा tender मध्येच अट असते, की ही fee निवडलेला builder भरेल. [serious] पण builder ने सुचवलेला PMC नको. तो society चं हित, कसं बघणार?
+
+[serious] आणि जो PMC पहिल्याच meeting मध्ये सांगतो, इतका extra area पक्का, तिथेच सावध व्हा. परवानगी मिळण्याआधी, असं वचन कोणीच देऊ शकत नाही.
+
+[confident] हा video तुमच्या society च्या group वर पाठवा, आणि अशाच अपडेटसाठी, आमच्या पेजला फॉलो करा.
+```
+
+Extra fact rows for draft 2:
+| Claim | Value | Check |
+|---|---|---|
+| 4 checks (past projects, talk to members yourself, fee/scope/exit clause in writing + lawyer, no builder link in writing) | practical advice, not GR clauses | reference reel + common expert advice; voice says "तपासा" |
+| "extra area पक्का" before approval = red flag | area depends on approvals / FSI sanctioned; nobody can guarantee before plan approval | practice; framed as "सावध व्हा" |
+| Appointment letter by society | GR summaries (30 days, single source, not spoken) | — |
+
+## Draft 1 (superseded) — ElevenLabs
 [curious] Redevelopment चा पहिला सल्ला, builder कडूनच घेतलाय? मग थांबा.
 
 [confident] Builder च्या आधी, society ला स्वतःचा माणूस हवा. PMC, किंवा architect. तो कोण नेमतो, काय करतो, आणि त्याची fee कोण देतं, आज सोप्या भाषेत.
