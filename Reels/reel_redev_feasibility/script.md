@@ -69,3 +69,15 @@ Simplification (on screen as a small note): carpet and built-up treated as the s
 - `Reels/research/redev_rules.md` (27 Oct 2026 rules sheet)
 - 30 Sep 2026 GR summaries: https://calcguru.in/?p=14165 · https://www.constructionworld.in/latest-construction-news/real-estate-news/maharashtra-tightens-housing-society-redevelopment-rules/98248 · https://www.indialaw.in/md/blog/real-estate/maharashtra-housing-society-redevelopment-gr-2026/ · https://chambers.com/articles/government-of-maharashtra-issues-new-housing-society-redevelopment-framework
 - CIDCO consent / redevelopment news: https://www.freepressjournal.in/amp/mumbai/navi-mumbai-cidco-eases-consent-clause-boosting-redevelopment-prospects-in-city
+
+## Short caption
+Builder म्हणतो 35% जास्त area. पण तुमच्या plot वर खरं किती बांधता येतं? 🏗️
+◾ FSI = plot च्या किती पट बांधकाम (FSI 3 = तिप्पट)
+◾ CIDCO ची 30+ वर्षं जुनी building: UDCPR 10.10.2 · plot 1000 sq m+ आणि 15 m रस्ता = FSI 3, 9 m = 2, अरुंद = कमी
+◾ उदाहरण: 1000 sq m, 20 flats × 400 sq ft → 3,000 sq m
+◾ Rehab +35% (400 → 540 sq ft) = हक्क · Sale (incentive) समजा 80% = 800 sq m
+◾ उरलेला ≈ 1,200 sq m: society 40% / CIDCO 60% → कागदावर ≈ 250 sq ft प्रत्येक flat मागे
+❓ Offer आली की विचारा: एकूण FSI? Rehab + sale? Society चा उरलेला वाटा कुठे?
+पूर्ण हिशोब PMC कडून feasibility report मध्ये लेखी मागा. पुढच्या भागात: report कसा काढायचा.
+* UDCPR 2020 नियम 10.10.2. उदाहरण सोप्या हिशोबासाठी. माहितीसाठी, कायदेशीर सल्ला नाही.
+#Redevelopment #FSI #NaviMumbai #HousingSociety #SRSDwell
