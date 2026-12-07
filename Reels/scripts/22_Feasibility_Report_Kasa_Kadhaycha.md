@@ -1,11 +1,8 @@
 # Feasibility report कसा काढायचा? — redevelopment series #5b (FINAL script, approved 7 Dec 2026)
 Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 5b. Research + full fact table: `research.md` (same folder). *SRS Dwell · 7 Dec 2026*
-Idea approved by the user 7 Dec 2026 ("ok script ready kar"): hook 1, 5 steps, #5 numbers carried forward, look = society office cork notice board.
-Format: Hook → Promise → Open loop 1 (कोण) → Value 1 → Open loop 2 (कागद) → Value 2 → Open loop 3 (report मध्ये काय) → Value 3 (+ options) → Open loop 4 (किती दिवस) → Value 4 (GR timeline + free inspection) → Open loop 5 (fee) → Value 5 → 4 questions + red flag → CTA (next part: tender).
-Reference reels: none used for wording; points come from the GR text.
+Brief (user 7 Dec 2026): DIY rough feasibility for societies / PMCs / flat owners, 2-2.5 min. Format: Hook → 5 inputs + where to get them → 1000 sq m example → 4 steps (बांधकाम, वाटप, पैसा, उरले) → your plot size → "फक्त अंदाज, अधिकृत report लेखी घ्या" → CTA. #5 numbers carried forward.
 
 ## ElevenLabs (FINAL, approved 7 Dec 2026) · ~365 words ≈ 2:20-2:30
-User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अंदाजे", report line = "तयार करतो, त्यांच्याकडूनच लेखी घ्या" (no 2-month line). Earlier: 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH feasibility of their own society. Full step-by-step = later long YouTube video (10-20 min). Plan: `plan.md`.
 ```
 [curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच काढा. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
 
@@ -36,7 +33,11 @@ User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अ
 [serious] लक्षात ठेवा, हा हिशोब तुम्हाला माहीत नसेल, तर builder चा आकडाच, तुमचा आकडा होतो. [confident] म्हणून आजच तुमचे आकडे टाका, आणि करून बघा. अडलं, तर comment मध्ये विचारा. पूर्ण हिशोब, आमच्या YouTube वर. हा video committee ला पाठवा, आणि पुढच्या भागासाठी, आमच्या पेजला फॉलो करा.
 ```
 
-### Worked example check (all "समजा" numbers marked on screen)
+## Voice notes
+User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अंदाजे", report line = "तयार करतो, त्यांच्याकडूनच लेखी घ्या" (no 2-month line). Earlier: 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH feasibility of their own society. Full step-by-step = later long YouTube video (10-20 min). Plan: `plan.md`.
+
+
+## Worked example check (all "समजा" numbers marked on screen)
 | Step | Calc | Result |
 |---|---|---|
 | Total FSI | 1,000 × 3 | 3,000 sq m (#5) |
@@ -56,46 +57,43 @@ User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अ
 Simplifications (small note on screen): carpet = built-up for rehab as in #5; premium amounts not computed from ASR; one market rate; no TDR.
 
 ## End card
-GR 30 Sep 2026 (सहकार विभाग, कलम 79A) परिच्छेद 4, 8, 9, 10, 12 · UDCPR 10.10.2 · माहितीसाठी, कायदेशीर सल्ला नाही
+UDCPR 2020 नियम 10.10.2 · GR 30 Sep 2026 (कलम 79A) · उदाहरणातले आकडे "समजा", सोप्या हिशोबासाठी · माहितीसाठी, कायदेशीर सल्ला नाही
 
-## Beats (look: society office cork notice board, see look.md when built)
-| Part | Line | On screen |
-|---|---|---|
-| Hook | पूर्ण की अर्धा? | report booklet pinned on cork board; half its pages blank, red "?" pin |
-| Promise | 5 steps | 5 index cards pinned in a row: कोण · कागद · काय हवं · किती दिवस · तपासणी |
-| कोण | panel architect / PMC, 3 quotations, SGM, 30 दिवस | 3 quotation slips → hands raised → appointment letter "30 दिवस" chip |
-| कागद | 6 papers | society file opens; 6 equal paper cards pin up one by one with icons (lease, plans+OC, registration, members' list, audit, tax bill) |
-| Carpet check | +35% on today's carpet | members' list row zooms: 400 → 540; wrong 380 → 513 struck |
-| Report | #5 numbers | booklet pages flip: 1000 + 15 m → 3,000 · 540 × 20 · sale 800 · society 480; then chips premium FSI / TDR / parking / open space / खर्च / भाडं / corpus |
-| Options | separate report + comparison | 3 mini reports side by side + comparison table |
-| Timeline | 2 महिने → 30 दिवस → notice → 7 दिवस → committee → SGM | red thread runs pin to pin across the board |
-| Free | मोफत पाहणी | rubber stamp "मोफत पाहणी" on the notice; "copy = fee" small tag |
-| Fee | SGM ठरवते, बऱ्याचदा builder | coin path, "tender अट" tag |
-| 4 questions | checklist | 4 question cards; red-flag card "फक्त 35% देतो" → stamp "जाहिरात" |
-| CTA | next: tender | tender envelope teaser + follow |
+Beats + timings: `storyboard.md`. Look: `look.md`. Facts: `research.md`.
 
-## Fact table (draft 1 lines still used: 2 months, free inspection, architect / PMC, +35%, 10.10.2)
-| Line | Fact | Source |
-|---|---|---|
-| सरकारी panel वरचा architect, किंवा PMC | CoA-registered architect on Govt / local-authority panel, or PMC | GR para 4, 6(b)1 ✓ |
-| किमान तीन quotation, आधी committee | before the SGM | GR para 4 ✓ |
-| Redevelopment ठरवणाऱ्या सभेतच निवड | same SGM (2/3 quorum, 51%) | GR para 4, 6(b)1 ✓ |
-| तीस दिवसांत appointment letter | from the meeting date, + written agreement | GR para 8 ✓ |
-| 6 papers | lease deed / allotment, plans + OC, registration, members' list with carpet, audit / NMMC notice, tax bills | practice checklists (~); GR para 1 (dilapidated / eligible), para 9(b) conveyance info ✓ |
-| CIDCO plot: जमिनीचा मुख्य कागद = lease deed | CIDCO leases (usually 60 yrs), does not sell | reel_cidco_lease, reel_cidco_society_plot research ✓ |
-| +35% on existing carpet | UDCPR 10.10.2 2(A) | ✓ (#5) |
-| मोजमाप (survey) first | GR para 9(a) ✓ |
-| 3,000 / 540 / 800 / 480 | #5 worked example | #5 script ✓ |
-| premium FSI, TDR, parking, open space, दर्जा | GR 9(c)(d); UDCPR 10.10.2 note (premium) ✓ |
-| खर्चाचा अंदाज, भाडं, corpus | practice content of feasibility reports (~); GR 13(3) rent / transit ✓ |
-| प्रत्येक पर्यायाचा वेगळा report + तुलना | GR 9(d) ✓ (examples ours: amalgamation allowed UDCPR 10.10.2 3(i); self-redevelopment covered GR para 2) |
-| दोन महिन्यात report | from appointment, to committee | GR 9(e) ✓ |
-| तीस दिवसांत committee सभा, notice: report office मध्ये पाहायला, सूचना 7 दिवस आधी | GR 10(a)(b) ✓ |
-| Committee मंजूर करते (बदलांसह), tender मसुदा SGM मध्ये | GR 10(c) ✓ |
-| पाहायला मोफत, copy साठी ठरलेली fee | GR para 12 end ✓ |
-| Fee: रक्कम सभा ठरवते; बऱ्याचदा builder भरतो | GR 6(b)1, 8 ✓ (terms by GB); builder reimbursement = practice (~, "बऱ्याचदा") |
-| Not in voice | fee ₹/%, CIDCO NOC document list, CIDCO 51% consent change, tender "carpet OR corpus fixed" (GR 10c, saved for #6 tender) | — |
+## Short caption
+Builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility तुम्हीच काढा 🧮
+◾ आधी 5 गोष्टी: plot area (lease deed) · रस्ता · OC · आजचा carpet (मूळ करार) · बाजारभाव
+◾ 1000 sq m × FSI 3 = 3,000 sq m → CIDCO वाटा बाजूला, +60% premium → ≈ 31,000 sq ft carpet
+◾ सभासद +35%: 400 → 540 · उरलेले ≈ 20,000 sq ft builder विकणार
+◾ समजा ₹30 कोटी विक्री − ₹18 कोटी खर्च − ₹7.5 कोटी नफा = ₹4.5 कोटी उरले
+✅ प्रत्येक flat ला ≈ 690 sq ft, फक्त 540 नाही!
+अधिकृत report architect / PMC कडून लेखी घ्या. Committee ला पाठवा 📤
+* UDCPR 2020 नियम 10.10.2 · GR 30 Sep 2026. आकडे "समजा". माहितीसाठी, कायदेशीर सल्ला नाही.
+#Redevelopment #Feasibility #NaviMumbai #HousingSociety #SRSDwell
 
-## Alt hooks
-1. Architect नेमल्यापासून दोन महिने. Report यायला नियमाने एवढाच वेळ. तुमच्या society ला तो मिळाला का?
-2. Redevelopment चा पाया एकाच report वर उभा असतो. तो कोण बनवतो, कशावरून, आणि तुम्ही त्यात काय तपासायचं?
+## YouTube
+### Title
+तुमच्या Society चा Feasibility तुम्हीच काढा! Redevelopment चा सोपा हिशोब | भाग 5B #Shorts
+
+### Description
+Builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility तुम्हीच अंदाजाने काढा. 4 पायऱ्यांत सोपा हिशोब.
+आधी 5 गोष्टी गोळा करा:
+1) Plot चा area - CIDCO lease deed
+2) समोरच्या रस्त्याची रुंदी
+3) Building कोणी आणि कधी बांधली - OC
+4) प्रत्येक flat चा आजचा carpet - मूळ करार
+5) परिसरात नव्या flats चा बाजारभाव
+उदाहरण: 1000 sq m plot, 15 m रस्ता, 20 flats × 400 sq ft, CIDCO ने बांधलेली 30 वर्षं जुनी building.
+पायरी 1 - किती बांधता येतं: UDCPR 10.10.2 → FSI 3 → 3,000 sq m. CIDCO चा वाटा बाजूला, premium भरून 60% जास्त → ≈ 31,000 sq ft carpet.
+पायरी 2 - कोणाला किती: सभासदांना किमान +35% (400 → 540), 20 × 540 = 10,800 sq ft. उरलेले ≈ 20,000 sq ft builder विकणार.
+पायरी 3 - पैसा: समजा ₹15,000 / sq ft → ₹30 कोटी. खर्च समजा ₹18 कोटी. Builder चा नफा समजा 25% = ₹7.5 कोटी.
+पायरी 4 - उरले किती: 30 - 18 - 7.5 = ₹4.5 कोटी → प्रत्येक flat ला आणखी ≈ 150 sq ft → 540 नाही, ≈ 690 sq ft.
+तुमचा plot: 1,200 sq m → बांधकाम 1.2 पट, सभासदांचा area तेवढाच = फायदा वाढतो. 3,000 sq m → open space + amenity साठी थोडी जागा जाते. 1,000 पेक्षा लहान → नियम वेगळा, architect ला विचारा.
+हा फक्त अंदाज. अधिकृत report society चा architect किंवा PMC तयार करतो - तो लेखी घ्या. तो पाहायला सभासदांना एक रुपयाही लागत नाही.
+Source: UDCPR 2020 नियम 10.10.2, सहकार विभाग GR 30 Sep 2026 (कलम 79A). उदाहरणातले आकडे "समजा", सोप्या हिशोबासाठी. माहितीसाठी, कायदेशीर सल्ला नाही.
+
+#Shorts #Redevelopment #Feasibility #NaviMumbai #SRSDwell
+
+### Tags
+feasibility report, feasibility report कसा काढायचा, society redevelopment, redevelopment calculation, FSI calculation, UDCPR 10.10.2, CIDCO building redevelopment, Navi Mumbai redevelopment, rehab area, 35 percent extra area, builder offer, PMC, architect, housing society Maharashtra, रिडेव्हलपमेंट, सोसायटी पुनर्विकास, फिजिबिलिटी रिपोर्ट, SRS Dwell
