@@ -1,4 +1,4 @@
-# PMC / architect कशाला? — redevelopment series #4 (draft 3, detailed 1:30-2:00)
+# PMC / architect कशाला? — redevelopment series #4 (FINAL, approved 7 Dec 2026, detailed 1:30-2:00)
 Topic card t0712a / `redev_pmc`. Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 4. *SRS Dwell · 7 Dec 2026 · approval pending*
 Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 → Value 2 → CTA. ~155 words → about 62-66 s at Bunty pace (~2.5 words/s) with pauses.
 
