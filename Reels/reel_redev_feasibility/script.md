@@ -47,7 +47,7 @@ UDCPR 2020 नियम 10.10.2 (CIDCO ने बांधलेल्या इ
 | Per flat | 480 sq m = 5,167 sq ft / 20 | ≈ 258 sq ft "कागदावर" |
 Simplification (on screen as a small note): carpet and built-up treated as the same; no premium FSI, ancillary area, or amenity deductions. Plot ≤ 2,500 sq m so no compulsory ground open space / 5% amenity surrender (cl. 3 vi, vii).
 
-## Fact table
+## Fact table (fact-check)
 | Claim | Value | Check |
 |---|---|---|
 | Rule for CIDCO-built buildings | UDCPR 2020 Reg. 10.10.2: CIDCO-constructed, 30+ yrs (or declared dilapidated by NMMC) | local UDCPR text `research/udcpr/udcpr.txt` [11570+], as inserted by notification 12 Oct 2022 |
@@ -81,3 +81,25 @@ Builder म्हणतो 35% जास्त area. पण तुमच्य�
 पूर्ण हिशोब PMC कडून feasibility report मध्ये लेखी मागा. पुढच्या भागात: report कसा काढायचा.
 * UDCPR 2020 नियम 10.10.2. उदाहरण सोप्या हिशोबासाठी. माहितीसाठी, कायदेशीर सल्ला नाही.
 #Redevelopment #FSI #NaviMumbai #HousingSociety #SRSDwell
+
+## YouTube
+### Title
+Redevelopment मध्ये तुम्हाला किती जास्त area मिळू शकतो? FSI चा सोपा हिशोब | भाग 5 #Shorts
+
+### Description
+Builder म्हणतो 35% जास्त area देतो. पण तुमच्या plot वर खरं किती बांधता येतं? याचं उत्तर feasibility report मध्ये असतं.
+1) FSI म्हणजे plot च्या किती पट बांधकाम. FSI 3 = plot च्या तिप्पट.
+2) CIDCO ने बांधलेली, 30+ वर्षं जुनी building: UDCPR नियम 10.10.2. Plot 1000 sq m+ आणि 15 m रस्ता = FSI 3; 9 m रस्ता = FSI 2; त्याहून अरुंद रस्ता = आणखी कमी.
+3) उदाहरण: 1000 sq m plot, 15 m रस्ता, 20 flats × 400 sq ft → एकूण 3,000 sq m.
+   Rehab: प्रत्येकाला +35% (400 → 540 sq ft) - हा नियमातला हक्क.
+   Incentive (builder चा sale area): rehab च्या 70-100%, समजा 80% = 800 sq m.
+   उरलेला ≈ 1,200 sq m नियमानुसार society 40% (480) आणि CIDCO 60% (720) मध्ये वाटला जातो = कागदावर प्रत्येक flat मागे ≈ 250 sq ft.
+4) Offer आली की 3 प्रश्न: एकूण FSI किती? Rehab आणि sale area किती? Society चा उरलेला वाटा कुठे गेला?
+प्रत्यक्ष आकडे जमिनीचा दर, premium आणि मंजुरीवर बदलतात - पूर्ण हिशोब PMC कडून feasibility report मध्ये लेखी मागा.
+पुढच्या भागात: feasibility report कसा काढायचा.
+Source: UDCPR 2020 नियम 10.10.2 (Tables 10-C ते 10-F), सहकार विभाग GR 30 Sep 2026. उदाहरण सोप्या हिशोबासाठी (carpet = built-up धरलं). माहितीसाठी, कायदेशीर सल्ला नाही.
+
+#Shorts #Redevelopment #FSI #NaviMumbai #SRSDwell
+
+### Tags
+society redevelopment, feasibility report, FSI, UDCPR, UDCPR 10.10.2, CIDCO building redevelopment, Navi Mumbai redevelopment, rehab area, incentive FSI, sale area, balance FSI, CIDCO share, NMMC, housing society Maharashtra, रिडेव्हलपमेंट, सोसायटी पुनर्विकास, FSI म्हणजे काय, SRS Dwell
