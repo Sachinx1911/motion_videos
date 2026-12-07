@@ -2,7 +2,8 @@ import asyncio, sys, subprocess, json, os, pathlib
 from playwright.async_api import async_playwright
 async def main(mode, a, b, out, fps=30, step=None):
     async with async_playwright() as p:
-        br=await p.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--force-color-profile=srgb','--font-render-hinting=none'])
+        GPU=['--enable-gpu','--ignore-gpu-blocklist','--use-angle=d3d11','--enable-gpu-rasterization','--enable-zero-copy'] if os.environ.get('GPU')=='1' else []  # Windows + NVIDIA: GPU=1 python render.py ...
+        br=await p.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--force-color-profile=srgb','--font-render-hinting=none']+GPU)
         VW,VH=(int(v) for v in os.environ.get('VIEW','1080x1920').split('x'))  # long 16:9 videos: VIEW=1920x1080
         pg=await br.new_page(viewport={'width':VW,'height':VH})
         pg.on('console', lambda m: print('CONSOLE',m.text))

@@ -2,10 +2,7 @@
 Topic card t0712a / `redev_pmc`. Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 4. *SRS Dwell · 7 Dec 2026 · approval pending*
 Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 → Value 2 → CTA. ~155 words → about 62-66 s at Bunty pace (~2.5 words/s) with pauses.
 
-## Draft 3 — ElevenLabs (paste as is) · own story-led version
-User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook (user pick, 7 Dec) "तुमच्या society चा PMC, खरंच तुमचा आहे का?" (earlier picks dropped: too close to the reference hook); checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
-
-```
+## ElevenLabs (FINAL, voiced 7 Dec 2026, Rohit)
 [curious] तुमच्या society चा PMC, खरंच तुमचा आहे का? [serious] कारण हा एक माणूस चुकला, तर पूर्ण redevelopment चुकते.
 
 [confident] PMC हा society चा पहारेकरी. तुमचा area, भाडं, आणि करार, सगळं तोच तपासतो. म्हणून आज बघूया, त्याला नेमायचं कसं, तो करतो काय, आणि त्याची परीक्षा कशी घ्यायची.
@@ -35,9 +32,16 @@ User (7 Dec): draft 2 felt copied from the reference; keep all its points but ma
 [serious] आणि एक धोक्याची घंटा. कोणी आधीच म्हणाला, तुम्हाला इतका area नक्की वाढवून देतो, तर समजा, तो तपासत नाहीये, विकतोय. परवानगी आल्याशिवाय, असा आकडा कोणीच पक्का सांगू शकत नाही.
 
 [confident] हा video तुमच्या society च्या committee पर्यंत नक्की पोहोचवा. आणि redevelopment च्या पुढच्या भागांसाठी, आमच्या पेजला फॉलो करा.
-```
 
-## Draft 2 (superseded) — ElevenLabs (paste as is) · 247 words ≈ 1:40-1:50
+## End card
+माहितीसाठी, कायदेशीर सल्ला नाही
+
+## Draft 3 notes (final text is in "## ElevenLabs" above)
+User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook (user pick, 7 Dec) "तुमच्या society चा PMC, खरंच तुमचा आहे का?" (earlier picks dropped: too close to the reference hook); checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
+
+```
+(text moved to the final block above)
+ Draft 2 (superseded) — ElevenLabs (paste as is) · 247 words ≈ 1:40-1:50
 User asked (7 Dec): detailed 1:30-2:00 video combining draft 1 + reference reel `Reels/research/clone_transcripts/videos (5).txt` (another brand; points taken, not words).
 Pattern: Hook → Promise → Open loop 1 (कोण नेमतो) → Value 1 → Open loop 2 (काय करतो) → Value 2 → Open loop 3 (कसा ओळखायचा, 4 checks) → Value 3 → Open loop 4 (fee) → Value 4 → red flag → CTA (share + follow).
 
@@ -80,7 +84,7 @@ Extra fact rows for draft 2:
 | "extra area पक्का" before approval = red flag | area depends on approvals / FSI sanctioned; nobody can guarantee before plan approval | practice; framed as "सावध व्हा" |
 | Appointment letter by society | GR summaries (30 days, single source, not spoken) | — |
 
-## Draft 1 (superseded) — ElevenLabs
+## Draft 1 (superseded) — Eleven Labs
 [curious] Redevelopment चा पहिला सल्ला, builder कडूनच घेतलाय? मग थांबा.
 
 [confident] Builder च्या आधी, society ला स्वतःचा माणूस हवा. PMC, किंवा architect. तो कोण नेमतो, काय करतो, आणि त्याची fee कोण देतं, आज सोप्या भाषेत.
@@ -97,7 +101,8 @@ Extra fact rows for draft 2:
 
 [confident] अशाच अपडेटसाठी, आमच्या पेजला फॉलो करा.
 
-End card: माहितीसाठी, कायदेशीर सल्ला नाही
+## End card
+माहितीसाठी, कायदेशीर सल्ला नाही
 
 ## Beats
 | Part | Line | On screen |
@@ -142,3 +147,15 @@ End card: माहितीसाठी, कायदेशीर सल्ल�
 
 ## Fact check (7 Dec, after approval)
 - Min 3 quotations (CoA-registered architects / PMCs on govt or local-authority panel) before the SGM, and selection by general body: Legal500 step-by-step on the 2026 GR (https://www.legal500.com/intelligence/india/real-estate-and-construction/maharashtras-2026-redevelopment-gr-the-new-rules-for-housing-societies-and-developers-step-by-step) + dhubgroup FAQ. Official GR PDF still not found online; old 2009/2019 text said 5, so on screen say only "किमान 3" and the end card stays "माहितीसाठी".
+
+## Short caption
+तुमच्या society चा PMC, खरंच तुमचा आहे का? 🏗️
+◾ नेमणूक committee च्या खोलीत नाही: किमान 3 quotations, निवड general body ची
+◾ Appointment letter society च्या नावाने
+◾ काम: मोजमाप, project report (FSI, area, भाडं), tender, offers ची तुलना, करार, परवानग्या, OC पर्यंत दर्जा
+◾ निवडण्याआधी 4 प्रश्न: पूर्ण केलेलं काम प्रत्यक्ष दाखवा · तिथल्या सभासदांना स्वतः भेटा · fee, टप्पे, काम, exit सगळं करारात (वकिलाकडून वाचून) · builder शी संबंध नाही हे लेखी
+◾ Fee बऱ्याचदा tender च्या अटीने निवडलेला builder भरतो, पण builder ने आणलेला PMC नकोच
+⚠ परवानगी आधी "इतका area नक्की" म्हणणारा तपासत नाही, विकतोय
+तुमच्या society च्या committee पर्यंत पाठवा.
+* MCS Act कलम 79A, सहकार विभाग GR 30 Sep 2026. ही माहिती आहे, कायदेशीर सल्ला नाही.
+#Redevelopment #HousingSociety #PMC #79A #SRSDwell
