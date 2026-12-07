@@ -1,21 +1,21 @@
-# Feasibility report कसा काढायचा? — redevelopment series #5b (DRAFT 3, 7 Dec 2026, waiting for approval)
+# Feasibility report कसा काढायचा? — redevelopment series #5b (FINAL script, approved 7 Dec 2026)
 Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 5b. Research + full fact table: `research.md` (same folder). *SRS Dwell · 7 Dec 2026*
 Idea approved by the user 7 Dec 2026 ("ok script ready kar"): hook 1, 5 steps, #5 numbers carried forward, look = society office cork notice board.
 Format: Hook → Promise → Open loop 1 (कोण) → Value 1 → Open loop 2 (कागद) → Value 2 → Open loop 3 (report मध्ये काय) → Value 3 (+ options) → Open loop 4 (किती दिवस) → Value 4 (GR timeline + free inspection) → Open loop 5 (fee) → Value 5 → 4 questions + red flag → CTA (next part: tender).
 Reference reels: none used for wording; points come from the GR text.
 
-## ElevenLabs (DRAFT 3, 7 Dec 2026) · ~360 words ≈ 2:20-2:30
-User (7 Dec): 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH feasibility of their own society. Full step-by-step = later long YouTube video (10-20 min). Plan: `plan.md`.
+## ElevenLabs (FINAL, approved 7 Dec 2026) · ~365 words ≈ 2:20-2:30
+User final edits (7 Dec): "एक हजार" everywhere for the plot, no "अंदाजे", report line = "तयार करतो, त्यांच्याकडूनच लेखी घ्या" (no 2-month line). Earlier: 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH feasibility of their own society. Full step-by-step = later long YouTube video (10-20 min). Plan: `plan.md`.
 ```
-[curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच अंदाजे काढा. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
+[curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच काढा. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
 
 [serious] आधी, पाच गोष्टी गोळा करा. एक, plot चा area. तो CIDCO च्या lease deed वर मिळेल. दोन, समोरच्या रस्त्याची रुंदी. तीन, building कोणी आणि कधी बांधली. हे OC वर असतं. चार, प्रत्येक flat चा आजचा carpet. तो तुमच्या मूळ करारात. आणि पाच, परिसरात नव्या flats चा बाजारभाव.
 
-[confident] आता उदाहरण घेऊ. हजार square meter चा plot, पंधरा मीटर रस्ता, वीस flats, प्रत्येकी चारशे square feet. CIDCO ने बांधलेली, तीस वर्षं जुनी building.
+[confident] आता उदाहरण घेऊ. एक हजार square meter चा plot, पंधरा मीटर रस्ता, वीस flats, प्रत्येकी चारशे square feet. CIDCO ने बांधलेली, तीस वर्षं जुनी building.
 
 [curious] पायरी एक. किती बांधता येतं?
 
-[serious] अशा building ला UDCPR चा नियम, दहा पूर्णांक दहा पूर्णांक दोन. हजार square meter चा plot, आणि पंधरा मीटर रस्ता, म्हणजे FSI तीन. हजार गुणिले तीन, तीन हजार square meter. यातला CIDCO चा वाटा बाजूला काढा, आणि premium भरून मिळणारं, साठ टक्के जास्तीचं बांधकाम मिळवा. हातात येतो, साधारण एकतीस हजार square feet carpet.
+[serious] अशा building ला UDCPR चा नियम, दहा पूर्णांक दहा पूर्णांक दोन. एक हजार square meter चा plot, आणि पंधरा मीटर रस्ता, म्हणजे FSI तीन. एक हजार गुणिले तीन, तीन हजार square meter. यातला CIDCO चा वाटा बाजूला काढा, आणि premium भरून मिळणारं, साठ टक्के जास्तीचं बांधकाम मिळवा. हातात येतो, साधारण एकतीस हजार square feet carpet.
 
 [curious] पायरी दोन. कोणाला किती?
 
@@ -29,9 +29,9 @@ User (7 Dec): 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH fe
 
 [confident] तीस मधून अठरा, आणि साडेसात वजा केले, की उरतात साडेचार कोटी. हे पैसे, तुमच्या जास्तीच्या area चे. म्हणजे प्रत्येक flat ला, आणखी साधारण दीडशे square feet. पाचशे चाळीस नाही, जवळपास सहाशे नव्वद.
 
-[serious] आता तुमचा plot. बाराशे square meter असेल, तर बांधकाम एक पूर्णांक दोन पट होतं, पण सभासदांचा area तेवढाच. म्हणजे तुमचा फायदा वाढतो. तीन हजार असेल, तर open space आणि amenity साठी, थोडी जागा जाते. आणि हजारपेक्षा लहान असेल, तर नियम वेगळा, architect ला विचारा.
+[serious] आता तुमचा plot. बाराशे square meter असेल, तर बांधकाम एक पूर्णांक दोन पट होतं, पण सभासदांचा area तेवढाच. म्हणजे तुमचा फायदा वाढतो. तीन हजार असेल, तर open space आणि amenity साठी, थोडी जागा जाते. आणि एक हजारपेक्षा लहान असेल, तर नियम वेगळा, architect ला विचारा.
 
-[serious] हा फक्त अंदाज आहे. जमिनीचा दर, premium, आणि बाजारभावाने आकडे बदलतात. अधिकृत report, society चा architect किंवा PMC, दोन महिन्यात देतो. आणि तो पाहायला, सभासदांना एक रुपयाही लागत नाही.
+[serious] हा फक्त अंदाज आहे. जमिनीचा दर, premium, आणि बाजारभावाने आकडे बदलतात. अधिकृत report, society चा architect किंवा PMC तयार करतो. तो त्यांच्याकडूनच, लेखी घ्या. आणि तो पाहायला, सभासदांना एक रुपयाही लागत नाही.
 
 [confident] पूर्ण हिशोब, पायरी पायरीने, लवकरच आमच्या YouTube वर, मोठ्या video मध्ये. तोपर्यंत, तुमचे आकडे घालून हा हिशोब करून बघा, आणि अडलं, तर comment मध्ये विचारा. हा video तुमच्या society च्या committee ला पाठवा, आणि आमच्या पेजला फॉलो करा.
 ```
