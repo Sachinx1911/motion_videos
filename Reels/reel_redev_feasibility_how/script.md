@@ -7,7 +7,7 @@ Reference reels: none used for wording; points come from the GR text.
 ## ElevenLabs (DRAFT 2, 7 Dec 2026) · ~430 words ≈ 2:45-2:55
 User (7 Dec): hook in his style; goal = by the end viewers can work out their OWN society's feasibility. Method follows the user's own reference workbooks (private, not in repo): area part, then money part. Draft 1 (process / documents / fee) shrunk to one caution line.
 ```
-[curious] तुमची society, redevelopment ला जाणार आहे? [confident] तर मग, builder येण्याआधी, तुमच्या society चा feasibility, तुम्हीच काढायला शिका. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
+[curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच काढायला शिका. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
 
 [serious] त्यासाठी फक्त चार आकडे लागतात. Lease deed वरून plot चा area. समोरच्या रस्त्याची रुंदी. प्रत्येक flat चा आजचा carpet. आणि building कोणी बांधली, किती जुनी. [confident] आपण मागच्या भागातलंच उदाहरण घेऊ. हजार square meter चा plot, पंधरा मीटर रस्ता, वीस flats, प्रत्येकी चारशे square feet. CIDCO ने बांधलेली, तीस वर्षं जुनी building.
 
