@@ -467,5 +467,15 @@
   "why": "Series #6 (REDEV_SERIES_PLAN). PMC project report → tender → min 3 offers (else extend) → compare area, rent, corpus, bank guarantee + builder record → shortlist to SGM (#7).",
   "status": "picked",
   "reel": "reel_redev_tender"
+ },
+ {
+  "id": "t0712a",
+  "slug": "redev_pmc",
+  "type": "Redevelopment series #4 · Society · MCS Act 79A (GR 30 Sep 2026)",
+  "title": "PMC / architect कशाला?",
+  "hook": "Redevelopment चा पहिला सल्ला, builder कडूनच घेतलाय? मग थांबा.",
+  "why": "Series #4 (REDEV_SERIES_PLAN). Min 3 quotations → general body picks PMC → project report, tender papers, comparison table, DA/approvals/quality check; society appoints, fee often a tender condition on the builder; builder-suggested PMC = conflict.",
+  "status": "picked",
+  "reel": "reel_redev_pmc"
  }
 ]
