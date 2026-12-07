@@ -1,5 +1,5 @@
 # Video 1 - YouTube upload text (7 Dec 2026)
-File: out/SRS_Dwell_Redevelopment_V1.mp4 (21:25, 1920x1080) · Thumbnail: out/V1_thumbnail.jpg (1280x720)
+File: out/SRS_Dwell_Redevelopment_V1.mp4 (21:25, 1920x1080) · Thumbnail (FINAL, chosen by the user 7 Dec): out/V1_thumbnail.jpg (1280x720)
 
 ## Title (recommended first; all ≤ 70 chars)
 1. Society Redevelopment 2026: नवे नियम, अर्जापासून चावीपर्यंत 11 Steps
