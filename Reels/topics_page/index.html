@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRS Dwell content list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working studio board, calm and clear, for one owner ticking off reels.
+   IDEA: a production ledger with a brass seal - each topic is a ruled line, done lines get the gold stamp.
+   PICTURE: the progress ledger at top - one big done/total figure and a bar per plan.
+   COLOUR and TYPE: SRS Dwell navy #15264a dominant, gold #c9a66f support, coral #e8382a only for "बाकी" counts; Mukta.
+   LAYOUT: summary band, then sticky filter row, then grouped ruled list; add form in a dialog panel. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#0e1830);--panel:light-dark(#ffffff,#16244a);--ink:light-dark(#0d1729,#eef0f6);--mute:light-dark(#5b6478,#a7b0c6);
+--navy:#15264a;--gold:#c9a66f;--goldl:light-dark(#f4ead6,#3a3424);--line:light-dark(#e3ddd0,#26355e);--coral:#e8382a;--yel:light-dark(#fff3c4,#4a4120);--grn:light-dark(#e3f3e6,#1f3b2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 26px}
+.top h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+.top .sub{color:#c9d2e8;margin:6px 0 18px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center;max-width:1240px}
+.big{font-size:clamp(48px,9vw,84px);font-weight:800;line-height:1;color:var(--gold)}
+.big small{font-size:24px;color:#c9d2e8;font-weight:600}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.bar:hover,.bar.on{background:#ffffff14}
+.track{height:12px;background:#ffffff1f;border-radius:6px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}.track .d{background:var(--gold)}.track .s{background:#f2dfb6aa}
+.bar b{text-align:right;font-weight:600;white-space:nowrap}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:22px;padding:0 14px;height:40px;font:inherit;font-size:15px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;height:42px}
+textarea{height:auto}
+#q{flex:1 1 200px}
+.btn{height:42px;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--gold);color:#15264a}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--coral);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:10px max(5vw,16px) 60px;max-width:1240px}
+h2{font-size:22px;margin:28px 0 4px;color:light-dark(var(--navy),var(--gold))}
+h3{font-size:15px;margin:16px 0 4px;color:var(--mute);font-weight:600}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);padding:9px 12px}
+.row:first-of-type{border-radius:10px 10px 0 0}
+.row.done{background:var(--grn)}.row.script{background:var(--yel)}.row.no{opacity:.55}
+.row .t{font-size:16px}.row .m{font-size:13px;color:var(--mute)}
+.row select{height:40px;font-size:15px;width:150px}
+.edit{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;height:40px;padding:0 8px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+#msg{padding:14px max(5vw,16px);color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0d172999}
+.dlg{padding:22px;display:grid;gap:12px}
+.dlg h2{margin:0}
+.dlg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .track{grid-column:1/-1;order:3}
+.row{grid-template-columns:minmax(0,1fr) auto}.row select{grid-column:1/-1;width:100%;order:3}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .5s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>SRS Dwell content list</h1>
+  <p class="sub">Reels आणि YouTube: कोणते topic झाले, कोणते बाकी. Status बदला, नवीन topic जोडा, सगळं आपोआप save होतं.</p>
+  <div class="hero">
+    <div class="big" id="big">0<small> / 0 झाले</small></div>
+    <div class="bars" id="bars"></div>
+  </div>
+</header>
+<div class="filters">
+  <button class="chip on" data-s="all">सगळे</button>
+  <button class="chip" data-s="todo">⬜ बाकी</button>
+  <button class="chip" data-s="script">🟡 script तयार</button>
+  <button class="chip" data-s="done">✅ झाले</button>
+  <input id="q" type="search" placeholder="Topic शोधा…" aria-label="Topic शोधा">
+  <button class="btn" id="addBtn">+ नवीन topic</button>
+</div>
+<div id="msg">List load होत आहे…</div>
+<main id="list"></main>
+
+<dialog id="dlg"><form class="dlg" id="frm">
+  <h2 id="dlgT">नवीन topic</h2>
+  <label>Topic<input id="fTitle" required></label>
+  <label>Plan<input id="fPlan" list="plans" required></label>
+  <label>गट<input id="fGroup" list="groups"></label>
+  <label>Status<select id="fStatus"></select></label>
+  <label>Reel folder<input id="fFolder"></label>
+  <label>Post तारीख<input id="fDate" type="date"></label>
+  <label>Note<textarea id="fNote" rows="2"></textarea></label>
+  <div class="acts">
+    <button type="button" class="btn red" id="delBtn" hidden>Delete</button>
+    <button type="button" class="btn ghost" id="cancel">रद्द</button>
+    <button class="btn" type="submit">Save</button>
+  </div>
+  <p id="delAsk" hidden>हा topic काढायचा? <button type="button" class="btn red" id="delYes">हो, काढा</button></p>
+</form></dialog>
+<datalist id="plans"></datalist><datalist id="groups"></datalist>
+
+<script>
+{
+const ST={todo:'⬜ बाकी',script:'🟡 script तयार',done:'✅ झाला',no:'❌ नको'};
+const PLAN_ORDER=['Redevelopment series','Phase 1: घर घेण्याआधी','Topic bank (ideas)','Phase 2: Design & Colour','Phase 3: Interiors','YouTube'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],filt='all',q='',planF='',col=null,editing=null;
+const $=id=>document.getElementById(id);
+$('fStatus').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const plans=()=>{const s=[...new Set(rows.map(r=>r.plan))];return s.sort((a,b)=>(PLAN_ORDER.indexOf(a)+1||99)-(PLAN_ORDER.indexOf(b)+1||99))};
+
+function render(){
+  const done=rows.filter(r=>r.status==='done').length,live=rows.filter(r=>r.status!=='no').length;
+  $('big').innerHTML=`${done}<small> / ${live} झाले</small>`;
+  $('bars').innerHTML=plans().map(p=>{const a=rows.filter(r=>r.plan===p&&r.status!=='no'),d=a.filter(r=>r.status==='done').length,s=a.filter(r=>r.status==='script').length,n=a.length||1;
+    return `<div class="bar${planF===p?' on':''}" data-p="${esc(p)}" role="button" tabindex="0"><span>${esc(p)}</span><span class="track"><i class="d" style="width:${d/n*100}%"></i><i class="s" style="width:${s/n*100}%"></i></span><b>${d} / ${a.length}</b></div>`}).join('');
+  $('plans').innerHTML=plans().map(p=>`<option value="${esc(p)}">`).join('');
+  $('groups').innerHTML=[...new Set(rows.map(r=>r.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('');
+  const ql=q.toLowerCase();
+  const vis=rows.filter(r=>(filt==='all'||r.status===filt)&&(!planF||r.plan===planF)&&(!ql||(r.title+' '+r.group+' '+r.note+' '+r.folder).toLowerCase().includes(ql)));
+  let h='';
+  for(const p of plans()){const pr=vis.filter(r=>r.plan===p);if(!pr.length)continue;
+    h+=`<h2>${esc(p)}</h2>`;
+    for(const g of [...new Set(pr.map(r=>r.group||''))]){
+      if(g)h+=`<h3>${esc(g)}</h3>`;
+      h+=pr.filter(r=>(r.group||'')===g).map(r=>`<div class="row ${r.status}"><select data-id="${esc(r.id)}" aria-label="Status">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select><div><div class="t">${esc(r.title)}</div><div class="m">${[r.folder,r.date,r.note].filter(Boolean).map(esc).join(' · ')}</div></div><button class="edit" data-e="${esc(r.id)}">बदला</button></div>`).join('');
+    }}
+  $('list').innerHTML=h||'<div class="empty">इथे काही नाही. Filter बदला किंवा नवीन topic जोडा.</div>';
+}
+
+function openDlg(r){editing=r;$('dlgT').textContent=r?'Topic बदला':'नवीन topic';$('delBtn').hidden=!r;$('delAsk').hidden=true;
+  $('fTitle').value=r?.title||'';$('fPlan').value=r?.plan||planF||'Topic bank (ideas)';$('fGroup').value=r?.group||'';
+  $('fStatus').value=r?.status||'todo';$('fFolder').value=r?.folder||'';$('fDate').value=/^\d{4}-\d\d-\d\d$/.test(r?.date||'')?r.date:'';$('fNote').value=r?.note||'';$('dlg').showModal()}
+
+async function save(id,data){if(!col)return;try{await col.doc(id).set(data)}catch(e){$('msg').textContent='Save झालं नाही: '+e.message}}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){filt=c.dataset.s;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()}
+  const b=e.target.closest('.bar');if(b){planF=planF===b.dataset.p?'':b.dataset.p;render()}
+  const ed=e.target.closest('[data-e]');if(ed)openDlg(rows.find(r=>r.id===ed.dataset.e));
+});
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('.bar');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-id]');if(!s)return;const r=rows.find(x=>x.id===s.dataset.id);if(!r)return;
+  r.status=s.value;if(r.status==='done'&&!r.date){const d=new Date();r.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  const {id,...data}=r;save(id,data);render()});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+$('addBtn').addEventListener('click',()=>openDlg(null));
+$('cancel').addEventListener('click',()=>$('dlg').close());
+$('delBtn').addEventListener('click',()=>{$('delAsk').hidden=false});
+$('delYes').addEventListener('click',async()=>{if(editing&&col){try{await col.doc(editing.id).delete()}catch(e){$('msg').textContent='Delete झालं नाही: '+e.message}}rows=rows.filter(r=>r!==editing);$('dlg').close();render()});
+$('frm').addEventListener('submit',e=>{e.preventDefault();
+  const data={title:$('fTitle').value.trim(),plan:$('fPlan').value.trim(),group:$('fGroup').value.trim(),status:$('fStatus').value,folder:$('fFolder').value.trim(),date:$('fDate').value,note:$('fNote').value.trim(),
+    kind:editing?.kind||($('fPlan').value.trim()==='YouTube'?'yt':'reel'),order:editing?.order||(Math.max(0,...rows.map(r=>r.order||0))+1)};
+  if(!data.title||!data.plan)return;
+  const id=editing?.id||('t'+Date.now().toString(36));
+  if(editing)Object.assign(editing,data);else rows.push({id,...data});
+  save(id,data);$('dlg').close();render()});
+
+render();
+const timer=setTimeout(()=>{$('msg').textContent='List load होत नाही. Page पुन्हा उघडा (Claude मध्ये sign in असायला हवं).'},10000);
+(async()=>{
+  const db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(timer);$('msg').textContent='Save करण्याची सोय इथे चालू नाही. claude.ai वर sign in करून हा page उघडा.';return}
+  col=db.collection('topics');
+  col.orderBy('order').onSnapshot(snap=>{clearTimeout(timer);
+    rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('msg').textContent=rows.length?'':'अजून एकही topic नाही. "+ नवीन topic" ने जोडा.';$('msg').hidden=!!rows.length;render()},
+    err=>{clearTimeout(timer);$('msg').textContent='List load होत नाही: '+err.message});
+})();
+}
+</script>
+</body>
+</html>
