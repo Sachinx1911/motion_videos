@@ -1,9 +1,9 @@
-# Feasibility report: तुम्हाला किती जास्त area मिळू शकतो? — redevelopment series #5 (DRAFT 1, approval pending)
+# Feasibility report: तुम्हाला किती जास्त area मिळू शकतो? — redevelopment series #5 (FINAL, approved 7 Dec 2026)
 Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 5. Topic `topics/r005`. *SRS Dwell · 7 Dec 2026*
 Format: Hook → Promise → Open loop 1 (FSI काय) → Value 1 → Open loop 2 (तुमचा FSI किती) → Value 2 (10.10.2, plot + road) → Worked example (rehab, incentive) → Open loop 3 (उरलेला FSI) → Value 3 (balance sharing) → 3 questions → caution → CTA.
 Reference points taken (not wording): `Reels/research/clone_transcripts/videos (9).txt` (CIDCO 30+ yr building, 10.10.2, plot + road width, 1000 sq m + 15 m = FSI 3, 9 m differs, don't trust one FSI figure, rehab / incentive / sale). Ours adds: the actual worked numbers, the balance-FSI sharing with CIDCO (society share), 3 questions, "+35% हा हक्क".
 
-## ElevenLabs (paste as is) · ~290 words ≈ 1:55-2:00
+## ElevenLabs (FINAL, approved 7 Dec 2026) · ~290 words ≈ 1:55-2:00
 [curious] Builder म्हणतो, तुम्हाला पस्तीस टक्के जास्त area देतो. [serious] पण तुमच्या plot वर, खरं किती बांधता येतं, हे तुम्हाला माहीत आहे का?
 
 [confident] याचं उत्तर असतं, feasibility report मध्ये. आज नवी मुंबईच्या एका उदाहरणातून, FSI, rehab area, आणि sale area, सोप्या भाषेत बघूया.

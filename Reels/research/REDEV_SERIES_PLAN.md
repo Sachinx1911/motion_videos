@@ -7,7 +7,8 @@ Order follows the real 79A process (MCS Act Sec 79A directions, 4 July 2019). On
 | 2 | Structural audit: C1, C2-A, C2-B, C3 | Start | who does it, what each category means |
 | 3 | Redevelopment ची सुरुवात कशी? (requisition + पहिली SGM) | Decision | members' written request, special general body meeting, 51% of total members |
 | 4 | PMC / architect कशाला? | Preparation | appointed by society, project report, feasibility, fee |
-| 5 | Feasibility report: तुम्हाला किती जास्त area मिळू शकतो? | Preparation | FSI, UDCPR, rehab area, sale area (simple) |
+| 5 | Feasibility report: तुम्हाला किती जास्त area मिळू शकतो? | Preparation | FSI, UDCPR, rehab area, sale area (simple) ✅ script approved 7 Dec 2026 (reel_redev_feasibility) |
+| 5b | Feasibility report कसा काढायचा? (user ask, 7 Dec 2026: next after #5) | Preparation | who prepares it (PMC/architect), documents the society gives, what the report must contain, cost, who pays, GR timelines |
 | 6 | Tender process: builder कसा निवडायचा? | Selection | tender, min offers, compare offers (area, rent, corpus, BG) |
 | 7 | Builder निवडीची SGM (51%, Registrar प्रतिनिधी, video) | Selection | legal vote, what makes it valid |
 | 8 | LOI म्हणजे काय? | Selection | letter of intent before DA |
