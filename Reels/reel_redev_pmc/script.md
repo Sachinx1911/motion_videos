@@ -6,9 +6,9 @@ Format: Hook → Promise → Result → Open loop 1 → Value 1 → Open loop 2 
 User (7 Dec): draft 2 felt copied from the reference; keep all its points but make it fully ours. Changes: hook (user pick, 7 Dec) "तुमच्या society चा PMC, खरंच तुमचा आहे का?" (earlier picks dropped: too close to the reference hook); checks framed as "PMC ची परीक्षा" (4 questions to ask him), new wording for every check; red flag reworded ("तपासत नाहीये, विकतोय"); CTA = send to your committee + follow. No reference phrasing kept.
 
 ```
-[curious] तुमच्या society चा PMC, खरंच तुमचा आहे का?
+[curious] तुमच्या society चा PMC, खरंच तुमचा आहे का? [serious] कारण हा एक माणूस चुकला, तर पूर्ण redevelopment चुकते.
 
-[confident] कारण PMC हा society चा पहारेकरी. तुमचा area, भाडं, आणि करार, सगळं तोच तपासतो. म्हणून आज बघूया, त्याला नेमायचं कसं, तो करतो काय, आणि त्याची परीक्षा कशी घ्यायची.
+[confident] PMC हा society चा पहारेकरी. तुमचा area, भाडं, आणि करार, सगळं तोच तपासतो. म्हणून आज बघूया, त्याला नेमायचं कसं, तो करतो काय, आणि त्याची परीक्षा कशी घ्यायची.
 
 [curious] पहिलं, नेमणूक.
 
