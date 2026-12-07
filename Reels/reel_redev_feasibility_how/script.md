@@ -1,37 +1,39 @@
-# Feasibility report कसा काढायचा? — redevelopment series #5b (DRAFT 2, 7 Dec 2026, waiting for approval)
+# Feasibility report कसा काढायचा? — redevelopment series #5b (DRAFT 3, 7 Dec 2026, waiting for approval)
 Series plan: `Reels/research/REDEV_SERIES_PLAN.md` row 5b. Research + full fact table: `research.md` (same folder). *SRS Dwell · 7 Dec 2026*
 Idea approved by the user 7 Dec 2026 ("ok script ready kar"): hook 1, 5 steps, #5 numbers carried forward, look = society office cork notice board.
 Format: Hook → Promise → Open loop 1 (कोण) → Value 1 → Open loop 2 (कागद) → Value 2 → Open loop 3 (report मध्ये काय) → Value 3 (+ options) → Open loop 4 (किती दिवस) → Value 4 (GR timeline + free inspection) → Open loop 5 (fee) → Value 5 → 4 questions + red flag → CTA (next part: tender).
 Reference reels: none used for wording; points come from the GR text.
 
-## ElevenLabs (DRAFT 2, 7 Dec 2026) · ~430 words ≈ 2:45-2:55
-User (7 Dec): hook in his style; goal = by the end viewers can work out their OWN society's feasibility. Method follows the user's own reference workbooks (private, not in repo): area part, then money part. Draft 1 (process / documents / fee) shrunk to one caution line.
+## ElevenLabs (DRAFT 3, 7 Dec 2026) · ~360 words ≈ 2:20-2:30
+User (7 Dec): 2-2.5 min (max 3), not too detailed; viewers should get a ROUGH feasibility of their own society. Full step-by-step = later long YouTube video (10-20 min). Plan: `plan.md`.
 ```
-[curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच काढायला शिका. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
+[curious] तुमची society, redevelopment ला जाणार आहे? किंवा process, सुरू झाली आहे? [confident] तर मग, builder च्या offer वर सही करण्याआधी, तुमच्या society चा feasibility, तुम्हीच अंदाजे काढा. हा video संपेपर्यंत, तुम्हाला तो काढता येईल.
 
-[serious] त्यासाठी फक्त चार आकडे लागतात. Lease deed वरून plot चा area. समोरच्या रस्त्याची रुंदी. प्रत्येक flat चा आजचा carpet. आणि building कोणी बांधली, किती जुनी. [confident] आपण मागच्या भागातलंच उदाहरण घेऊ. हजार square meter चा plot, पंधरा मीटर रस्ता, वीस flats, प्रत्येकी चारशे square feet. CIDCO ने बांधलेली, तीस वर्षं जुनी building.
+[serious] आधी, पाच गोष्टी गोळा करा. एक, plot चा area. तो CIDCO च्या lease deed वर मिळेल. दोन, समोरच्या रस्त्याची रुंदी. तीन, building कोणी आणि कधी बांधली. हे OC वर असतं. चार, प्रत्येक flat चा आजचा carpet. तो तुमच्या मूळ करारात. आणि पाच, परिसरात नव्या flats चा बाजारभाव.
 
-[curious] पायरी एक. एकूण किती बांधता येतं?
+[confident] आता उदाहरण घेऊ. हजार square meter चा plot, पंधरा मीटर रस्ता, वीस flats, प्रत्येकी चारशे square feet. CIDCO ने बांधलेली, तीस वर्षं जुनी building.
 
-[serious] Plot गुणिले FSI. हजार गुणिले तीन, तीन हजार square meter. यातला CIDCO चा वाटा, सातशे वीस, बाजूला काढा. उरतात बावीसशे ऐंशी. आता premium भरून, ancillary, साठ टक्के जास्त. म्हणजे साधारण छत्तीसशे पन्नास square meter बांधकाम. त्यातून भिंती, जिने वजा केले, की carpet उरतो, साधारण एकतीस हजार square feet.
+[curious] पायरी एक. किती बांधता येतं?
 
-[curious] पायरी दोन. सभासदांचा area.
+[serious] अशा building ला UDCPR चा नियम, दहा पूर्णांक दहा पूर्णांक दोन. हजार square meter चा plot, आणि पंधरा मीटर रस्ता, म्हणजे FSI तीन. हजार गुणिले तीन, तीन हजार square meter. यातला CIDCO चा वाटा बाजूला काढा, आणि premium भरून मिळणारं, साठ टक्के जास्तीचं बांधकाम मिळवा. हातात येतो, साधारण एकतीस हजार square feet carpet.
 
-[serious] प्रत्येकाला किमान पाचशे चाळीस. वीस flats, म्हणजे दहा हजार आठशे. उरलेले साधारण वीस हजार square feet, builder चा sale area.
+[curious] पायरी दोन. कोणाला किती?
+
+[serious] सभासदांना किमान, पस्तीस टक्के जास्त. चारशेचे, पाचशे चाळीस. वीस flats, म्हणजे दहा हजार आठशे. उरलेले साधारण वीस हजार square feet, builder विकणार.
 
 [curious] पायरी तीन. पैसा.
 
-[serious] समजा, बाजारभाव पंधरा हजार रुपये square foot. वीस हजार गुणिले पंधरा हजार, म्हणजे तीस कोटी उत्पन्न. आता खर्च. बांधकाम, CIDCO च्या वाट्यासकट, साधारण बारा कोटी. भाडं, shifting, आणि corpus, दीड कोटी. Premium, परवानग्या, stamp duty, आणि fees, समजा साडेचार कोटी. एकूण, अठरा कोटी.
+[serious] समजा बाजारभाव, पंधरा हजार रुपये square foot. तर विक्रीतून येतात, तीस कोटी. खर्च: बांधकाम, भाडं, corpus, premium, परवानग्या, सगळं मिळून, समजा अठरा कोटी. आणि builder चा नफा, समजा पंचवीस टक्के, म्हणजे साडेसात कोटी.
 
 [curious] पायरी चार. उरले किती?
 
-[serious] तीस मधून अठरा, म्हणजे बारा कोटी. Builder चा योग्य नफा, समजा पंचवीस टक्के, म्हणजे साडेसात कोटी. तरीही उरतात, साडेचार कोटी. [confident] हे पैसे, तुमच्या जास्तीच्या area चे. पंधरा हजारच्या भावाने, साधारण तीन हजार square feet. म्हणजे प्रत्येक flat ला, आणखी दीडशे. पाचशे चाळीस नाही, साधारण सहाशे नव्वद square feet.
+[confident] तीस मधून अठरा, आणि साडेसात वजा केले, की उरतात साडेचार कोटी. हे पैसे, तुमच्या जास्तीच्या area चे. म्हणजे प्रत्येक flat ला, आणखी साधारण दीडशे square feet. पाचशे चाळीस नाही, जवळपास सहाशे नव्वद.
 
-[confident] म्हणूनच, पस्तीस टक्के हा फक्त किमान हक्क आहे. खरा आकडा, हा हिशोब ठरवतो.
+[serious] आता तुमचा plot. बाराशे square meter असेल, तर बांधकाम एक पूर्णांक दोन पट होतं, पण सभासदांचा area तेवढाच. म्हणजे तुमचा फायदा वाढतो. तीन हजार असेल, तर open space आणि amenity साठी, थोडी जागा जाते. आणि हजारपेक्षा लहान असेल, तर नियम वेगळा, architect ला विचारा.
 
-[serious] अर्थात, हे उदाहरण आहे. जमिनीचा दर, premium, आणि बाजारभाव बदलला, की आकडे बदलतात. म्हणून अधिकृत report, society ने नेमलेला architect किंवा PMC, नेमणुकीपासून दोन महिन्यात देतो. आणि तो पाहायला, सभासदांना एक रुपयाही लागत नाही.
+[serious] हा फक्त अंदाज आहे. जमिनीचा दर, premium, आणि बाजारभावाने आकडे बदलतात. अधिकृत report, society चा architect किंवा PMC, दोन महिन्यात देतो. आणि तो पाहायला, सभासदांना एक रुपयाही लागत नाही.
 
-[confident] आता तुमच्या society चे चार आकडे घ्या, आणि हाच हिशोब करून बघा. काही अडलं, तर comment मध्ये विचारा. [curious] पुढच्या भागात, tender. Builder कसा निवडायचा. [confident] तोपर्यंत, हा video तुमच्या society च्या committee ला पाठवा, आणि आमच्या पेजला फॉलो करा.
+[confident] पूर्ण हिशोब, पायरी पायरीने, लवकरच आमच्या YouTube वर, मोठ्या video मध्ये. तोपर्यंत, तुमचे आकडे घालून हा हिशोब करून बघा, आणि अडलं, तर comment मध्ये विचारा. हा video तुमच्या society च्या committee ला पाठवा, आणि आमच्या पेजला फॉलो करा.
 ```
 
 ### Worked example check (all "समजा" numbers marked on screen)
