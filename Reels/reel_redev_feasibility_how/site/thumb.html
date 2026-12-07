@@ -1,33 +1,23 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-/* Thumbnail redev #5b Feasibility कसा काढायचा: series navy + gold + red pill, hero = pinned हिशोब sheet */
-body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 72%,#1d3a6b 0%,#0f2244 45%,#0a1630 100%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px}
-.glow{position:absolute;left:140px;top:1080px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,60,.35),rgba(255,196,60,0) 70%)}
-.logo{position:absolute;left:115px;top:250px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.kick{position:absolute;left:0;right:0;top:440px;text-align:center}
-.kick span{display:inline-block;font:800 38px/1 P;letter-spacing:6px;color:#0a1630;background:#ffc53d;padding:16px 30px 12px;border-radius:10px}
-.t1{position:absolute;left:0;right:0;top:545px;text-align:center;font:900 150px/1 P;color:#ffc53d;letter-spacing:-2px;text-shadow:0 12px 0 rgba(0,0,0,.25)}
-.t2{position:absolute;left:0;right:0;top:730px;text-align:center;font:800 96px/1.2 P;color:#fff;white-space:nowrap}
-.pill{position:absolute;left:0;right:0;top:900px;text-align:center}
-.pill span{display:inline-block;background:#ff3b3b;color:#fff;font:800 56px/1 P;padding:26px 44px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(255,59,59,.45)}
-.sheet{position:absolute;left:150px;top:1110px;width:780px;background:#fff;border-radius:18px;padding:60px 46px 30px;color:#1F2937;transform:rotate(-2deg);box-shadow:0 24px 60px rgba(0,0,0,.45);
- background-image:linear-gradient(rgba(43,79,168,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(43,79,168,.10) 2px,transparent 2px);background-size:40px 40px}
-.pin{position:absolute;left:372px;top:-18px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde68a,#ca8a04 70%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
-.h{font:800 40px/1 P;color:#2B4FA8;border-bottom:5px solid #2B4FA8;padding-bottom:16px;margin-bottom:10px;text-align:center}
-.r{display:flex;justify-content:space-between;font:800 46px/1 P;padding:22px 0 16px;border-bottom:3px dashed #cbd5e1}
-.r b{font-weight:900;color:#2B4FA8}.r.g b{color:#16A34A;font-size:60px}.r.g{border:0}
-</style></head><body><div class="grid"></div><div class="glow"></div>
+/* Thumbnail v2 (user 7 Dec: simple, one clear question, few words/elements): navy, one question, one big number pair, one red pill */
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 60%,#1d3a6b 0%,#0f2244 50%,#0a1630 100%)}
+.logo{position:absolute;left:115px;top:250px;background:#fff;border-radius:20px;padding:12px 14px}
+.q{position:absolute;left:0;right:0;top:540px;text-align:center;font:900 104px/1.3 P;white-space:nowrap}
+.q b{color:#ffc53d}
+.num{position:absolute;left:0;right:0;top:920px;display:flex;justify-content:center;align-items:center;gap:28px}
+.old{font:900 130px/1 P;color:#94a3b8;position:relative}
+.old:after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:14px;background:#ff3b3b;transform:rotate(-8deg);border-radius:7px}
+.arr{font:900 100px/1 P;color:#fff}
+.new{font:900 185px/1 P;color:#22c55e;text-shadow:0 10px 0 rgba(0,0,0,.3)}
+.unit{position:absolute;left:0;right:0;top:1130px;text-align:center;font:800 64px/1 P;color:#cbd5e1}
+.pill{position:absolute;left:0;right:0;top:1320px;text-align:center}
+.pill span{display:inline-block;background:#ff3b3b;color:#fff;font:900 72px/1 P;padding:32px 56px 24px;border-radius:999px;box-shadow:0 14px 34px rgba(255,59,59,.45)}
+</style></head><body>
 <div class="logo"><img src="a/logo_light.png" style="width:142px;display:block"></div>
-<div class="kick"><span>REDEVELOPMENT · PART 5B</span></div>
-<div class="t1">FEASIBILITY</div>
-<div class="t2">तुम्हीच काढा!</div>
-<div class="pill"><span>4 पायऱ्यांत सोपा हिशोब</span></div>
-<div class="sheet"><div class="pin"></div><div class="h">हिशोब sheet</div>
-<div class="r"><span>1,000 × FSI 3</span><b>3,000 sq m</b></div>
-<div class="r"><span>सभासद +35%</span><b>540 sq ft</b></div>
-<div class="r"><span>उरले</span><b>₹4.5 कोटी</b></div>
-<div class="r g"><span>प्रत्येक flat</span><b>≈ 690 sq ft</b></div></div>
-<svg style="position:absolute;left:0;top:0" width="1080" height="1920"><rect x="0" y="1800" width="1080" height="120" fill="#081127"/><rect x="0" y="1800" width="1080" height="6" fill="#ffc53d"/></svg>
+<div class="q">तुमच्या flat ला<br><b>किती मिळणार?</b></div>
+<div class="num"><span class="old">540</span><span class="arr">→</span><span class="new">690?</span></div>
+<div class="unit">sq ft</div>
+<div class="pill"><span>हिशोब तुम्हीच करा</span></div>
 </body></html>

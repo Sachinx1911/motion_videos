@@ -5,4 +5,4 @@
 - Colours by meaning: navy members, amber #F59E0B builder sale / premium, green #16A34A surplus, slate #64748B CIDCO, red #EF4444 "समजा / उदाहरण" tags. Orange dashed only on the plot outline.
 - Model: iso plot + road + FSI column (CIDCO block slides off, amber +60% grows dashed on top).
 - Transitions: tear-off (sheet ripped up off the pin) at section changes; pin-stab drops for small beats.
-- Thumbnail: series style (navy + gold kicker + red pill) with the हिशोब sheet as hero (`site/thumb.html`).
+- Thumbnail v2 (user 7 Dec: simple): navy, "तुमच्या flat ला किती मिळणार?", 540 struck → 690? sq ft, red pill "हिशोब तुम्हीच करा" (`site/thumb.html`).
