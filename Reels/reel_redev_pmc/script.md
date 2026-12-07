@@ -139,3 +139,6 @@ End card: माहितीसाठी, कायदेशीर सल्ल�
 - https://kanoonforall.com/section-79a-of-maharashtra-co-operative-society-act-1960/
 - http://mnapmc.com/redevelopment_pmc.html
 - https://www.godbolemukadam.com/pdfs/redevelopment_guidelines_english.pdf (old 2009 directive)
+
+## Fact check (7 Dec, after approval)
+- Min 3 quotations (CoA-registered architects / PMCs on govt or local-authority panel) before the SGM, and selection by general body: Legal500 step-by-step on the 2026 GR (https://www.legal500.com/intelligence/india/real-estate-and-construction/maharashtras-2026-redevelopment-gr-the-new-rules-for-housing-societies-and-developers-step-by-step) + dhubgroup FAQ. Official GR PDF still not found online; old 2009/2019 text said 5, so on screen say only "किमान 3" and the end card stays "माहितीसाठी".
