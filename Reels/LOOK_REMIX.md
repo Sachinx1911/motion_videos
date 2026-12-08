@@ -65,7 +65,7 @@ Before writing scenes, Claude writes `look.md` in the reel folder (5-8 lines) an
 - What is new vs the last 3 reels: ...
 Then adds one line to `research/looks_log.md`. Helpers from the theme folders (doc.js, gold.js, lib.js) may be reused, but restyled, and new drawings are added to the shared library rather than copied per reel.
 
-## 5. Documentary board look (engine/board.js, added 8 Dec 2026; idea from cinematic-skill, notes in research/CINEMATIC_SKILL_NOTES.md)
+## 5. Documentary board look - DO NOT USE (user, 8 Dec 2026: "hi style nako ahe aplyala ithun pudhe"; only the RERA reel keeps it) (engine/board.js, added 8 Dec 2026; idea from cinematic-skill, notes in research/CINEMATIC_SKILL_NOTES.md)
 Good for document-heavy topics (DA, PAAA, GR, Index II, agreements, a case with many papers). Still a NEW look per reel: change the surface (cork / linen / slate / blueprint or a new `tex`), paper colours, pin/tape, stamp colours.
 - One board, clusters per section (about one paper's width apart), ONE continuous camera (`SHOT`), no cuts. Travel along a `BSTRING` (this leads to that) or whip (auto swoosh).
 - One hero per line: spotlight on it (`rad`, `dim`), the rest dims. Land the camera about 0.3 s AFTER the hero appears. Hero zoom 1.25-1.35 on 9:16.
