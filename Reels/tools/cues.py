@@ -12,12 +12,15 @@ try:  # Mac (Apple silicon)
     def _run(seg, lang):
         return mlx_whisper.transcribe(seg, path_or_hf_repo=MODEL, language=lang, word_timestamps=True, condition_on_previous_text=False, temperature=0)['segments']
 except ImportError:  # Windows / Linux: same turbo model via faster-whisper (GPU if present)
+    import site, glob as _g  # Windows: CUDA dlls from the nvidia pip packages (cublas, cudnn), else GPU fails and falls back to CPU
+    for _d in _g.glob(os.path.join(site.getsitepackages()[-1], 'nvidia', '*', 'bin')):
+        os.add_dll_directory(_d); os.environ['PATH'] = _d + os.pathsep + os.environ['PATH']
     from faster_whisper import WhisperModel
     _M = 'mobiuslabsgmbh/faster-whisper-large-v3-turbo'
     try:  # GPU only if CUDA libraries really load (a test pass on 1 s of silence)
         _fw = WhisperModel(_M, device='cuda', compute_type='float16'); list(_fw.transcribe(np.zeros(sr, np.float32))[0])
     except Exception:
-        _fw = WhisperModel(_M, device='cpu', compute_type='int8')
+        _fw = WhisperModel(_M, device='cpu', compute_type='int8'); print('cues: CUDA failed, using CPU')
     def _run(seg, lang):
         segs, _ = _fw.transcribe(seg, language=lang, word_timestamps=True, condition_on_previous_text=False, temperature=0, vad_filter=False)
         return [{'words': [{'word': w.word, 'start': w.start, 'end': w.end} for w in (s.words or [])]} for s in segs]

@@ -39,7 +39,7 @@ Format: Hook → Promise → Open loop 1 (airport) → Value 1 → Open loop 2 (
 [confident] तुमचा node कोणता, comment मध्ये लिहा. आणि अशा खऱ्या आकड्यांसाठी, SRS Dwell ला फॉलो करा.
 ```
 
-### Alt hooks (pick one, or keep the one above)
+## Alt hooks (not voiced)
 ```
 1. [curious] Airport ला एक वर्ष झालं. Panvel मध्ये दर, शहात्तर टक्क्यांनी वाढले. [serious] पण यातली बहुतेक वाढ, airport उघडण्याआधीच झाली होती.
 2. [curious] Navi Mumbai airport जवळ घर घ्यायचंय? [serious] थांबा. आधी हे तीन आकडे बघा.
