@@ -34,7 +34,7 @@ function PLAN(mode){
    <g class="sh sh2" style="opacity:0" fill="none" stroke="${PE}" stroke-width="${wall}"><rect x="${150+wall/2}" y="${wall/2}" width="${450-wall}" height="${380-wall}"/><line x1="400" y1="0" x2="400" y2="220"/><line x1="150" y1="220" x2="600" y2="220"/><line x1="450" y1="220" x2="450" y2="380"/></g>
    <g font-family="P" font-weight="700" font-size="28" fill="#5b5446" text-anchor="middle"><text x="275" y="120">Bedroom</text><text x="500" y="120">Kitchen</text><text x="300" y="305">Hall</text><text x="525" y="305">Bath</text></g></svg>`;
 }
-const RINGSPAN=(txt,cls,col=GR)=>`<span class="${cls}" style="position:relative;display:inline-block;padding:0 6px">${txt}<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="position:absolute;left:-10%;top:-14%;width:120%;height:128%;overflow:visible"><path d="M86 7 C 66 -3, 18 -1, 6 15 C -2 31, 42 43, 80 35 C 99 29, 97 11, 78 5" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></span>`;
+const RINGSPAN=(txt,cls,col=GR)=>`<span class="${cls}" style="position:relative;display:inline-block;padding:0 6px">${txt}<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="position:absolute;left:-10%;top:-14%;width:120%;height:128%;overflow:visible"><path d="M86 7 C 66 -3, 18 -1, 6 15 C -2 31, 42 43, 80 35 C 99 29, 97 11, 78 5" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></span>`;
 const showAt=(sel,times)=>(t,lt,oo)=>{times.forEach((tt,i)=>{const e=oo.el.querySelector(sel+i);if(e)e.style.opacity=clamp((t-tt)/.3)})};
 
 function buildScenes(){
@@ -138,7 +138,7 @@ function buildScenes(){
     LBL(c(25),1700,4450,'दर महिन्याला व्याज',{size:50});}
   PAPER(l(26)-.1,2250,4420,380,HD('Refund',40)+HR+`<div style="font:800 36px/1.3 P;text-align:center">पूर्ण पैसे<br>+ व्याज</div>`,{rot:-2,tag:false,sfx:''});
   sfx(c(26),'paper',.35);
-  PAPER(l(27)-.1,1700,4800,640,HD('व्याजदर (महाराष्ट्र)',40)+HR+`<div style="font:700 38px/1.3 P;text-align:center">SBI सर्वात जास्त MCLR<br><span style="font:900 64px/1.4 P;color:${GR}">${RINGSPAN('+ 2%','r2')}</span></div>`,{rot:1,tag:false,sfx:'',rings:[['.r2',c(27)]]});
+  PAPER(l(27)-.1,1700,4800,640,HD('व्याजदर (महाराष्ट्र)',40)+HR+`<div style="font:700 38px/1.3 P;text-align:center">SBI सर्वात जास्त MCLR<br><span style="font:900 64px/1.4 P;color:${GR}">${RINGSPAN('+ 2%','r2')}</span></div>`,{rot:1,tag:false,sfx:'',rings:[['.r2',Math.max(l(27)+.8,c(27)-1.1)]]});
   // 6 दोष
   BCARD(l(28)-.1,9999,2800,4050,560,'बांधकामातील दोष',['ताबा मिळाल्यावर'],{band:GR,rot:-1,sfx:''});
   BSTAMP(c(28),9999,2980,4250,'5 वर्षं',{w:330,size:70,col:GR,rot:-7});

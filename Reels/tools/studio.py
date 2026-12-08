@@ -59,7 +59,9 @@ def reels():
 
 
 def final_video(d):
-    fs = [f for f in glob.glob(os.path.join(d, 'out', 'SRS_*.mp4'))]
+    # final = SRS_*.mp4 or a YouTube-title name; skip work files (full, p1.., parts, previews)
+    work = re.compile(r'^(full|p\d+|part\d*|c_\d+|preview.*|test.*|tmp.*)\.mp4$', re.I)
+    fs = [f for f in glob.glob(os.path.join(d, 'out', '*.mp4')) if not work.match(os.path.basename(f))]
     return os.path.basename(max(fs, key=os.path.getmtime)) if fs else None
 
 
