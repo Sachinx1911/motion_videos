@@ -2,7 +2,7 @@
 *SRS Dwell · draft 1 · 8 Dec 2026 · approval pending.* Post window: 22-25 Dec 2026 (commercial flights started 25 Dec 2025).
 Format: Hook → Promise → Open loop 1 (airport) → Value 1 → Open loop 2 (दर) → Value 2 → Twist (आधीच वाढले + supply) → Open loop 3 (घ्यावं की थांबावं) → Value 3 (3 checks) → disclaimer → CTA. Target 1:50-2:00.
 
-## ElevenLabs (draft 1)
+## ElevenLabs (draft 2, ending trimmed to fit 1876 characters)
 ```
 [curious] Navi Mumbai airport सुरू होऊन, एक वर्ष झालं. [serious] आणि Ulwe, Panvel, Kharghar मध्ये, घर शोधणाऱ्या प्रत्येकाचा एकच प्रश्न. दर किती वाढले? आणि आता घ्यावं, की थांबावं?
 
@@ -28,15 +28,15 @@ Format: Hook → Promise → Open loop 1 (airport) → Value 1 → Open loop 2 (
 
 [confident] राहायला घर हवंय, आणि बजेट बसतंय, तर फक्त दर पडण्याची वाट बघून फायदा नाही. पण फक्त airport च्या नावावर पैसा लावणार असाल, तर तीन गोष्टी तपासा.
 
-[confident] एक. Brochure मधला दर नाही, त्या building मध्ये प्रत्यक्ष नोंदवलेले व्यवहार, IGR वर बघा.
+[confident] एक. Brochure चा दर नाही, IGR वर प्रत्यक्ष नोंदवलेले व्यवहार बघा.
 
-दोन. Under construction असेल, तर MahaRERA वर, ताबा देण्याची तारीख, आणि बांधकाम किती झालंय, ते तपासा.
+दोन. MahaRERA वर, ताबा देण्याची तारीख, आणि बांधकाम किती झालंय, ते तपासा.
 
-तीन. Airport फक्त दहा मिनिटांवर, हे जाहिरातीवर सोडू नका. स्वतः गाडी चालवून, वेळ मोजा.
+तीन. Airport दहा मिनिटांवर? स्वतः गाडी चालवून, वेळ मोजा.
 
-[serious] हे आकडे माहितीसाठी आहेत, गुंतवणुकीचा सल्ला नाही. निर्णय, तुमचा.
+[serious] हे आकडे माहितीसाठी, गुंतवणुकीचा सल्ला नाही.
 
-[confident] तुमचं घर airport च्या कोणत्या बाजूला आहे, comment मध्ये तुमचा node लिहा. आणि असेच खरे आकडे हवे असतील, तर SRS Dwell ला फॉलो करा.
+[confident] तुमचा node कोणता, comment मध्ये लिहा. आणि अशा खऱ्या आकड्यांसाठी, SRS Dwell ला फॉलो करा.
 ```
 
 ### Alt hooks (pick one, or keep the one above)
