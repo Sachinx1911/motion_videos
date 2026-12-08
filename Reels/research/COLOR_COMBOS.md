@@ -11,7 +11,7 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 4 | Charcoal Lime | #17191C charcoal | #C6F432 lime | #FF4D4D red | #FFFFFF | breaking news, rate changes | |
 | 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | vastu_disha (6 Dec 2026, on white bg) |
 | 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | redev_change_builder (6 Dec 2026) |
-| 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | |
+| 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | rera_before_after (8 Dec 2026, board look) |
 | 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | tried for redev_da_vs_paaa, user rejected (too dark) 5 Dec 2026 |
 | 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg) |
 | 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | |

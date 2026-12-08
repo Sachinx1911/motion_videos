@@ -75,7 +75,7 @@ function BDOC(t0,t1,x,y,w,o={}){
   o=Object.assign({head:'',sub:'',rows:9,line:'',lineAt:4,rot:-1.5,paper:'#FBF8F1',pin:true,tag:'नमुना',seal:false,enter:'zoom',din:.5,sfx:'pop',sfxv:.5},o);
   const rowsA=_rows(o.lineAt,w,t0*7+1),rowsB=_rows(Math.max(0,o.rows-o.lineAt),w,t0*7+2);
   const html=`<div style="position:relative;background:${o.paper};padding:${w*.09}px ${w*.08}px ${w*.07}px;border-radius:6px;box-shadow:0 26px 40px rgba(0,0,0,.32),0 4px 10px rgba(0,0,0,.2);color:${BINK}">
-   ${o.pin?`<span style="position:absolute;left:50%;top:-16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8f,${BRED} 55%,#7d1610);box-shadow:0 6px 8px rgba(0,0,0,.4)"></span>`:''}
+   ${o.pin?`<span style="position:absolute;left:50%;top:-16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffaa,${o.pinCol||BRED} 55%,#00000088);box-shadow:0 6px 8px rgba(0,0,0,.4)"></span>`:''}
    ${o.seal?`<div style="position:absolute;right:${w*.07}px;top:${w*.07}px;width:${w*.17}px;height:${w*.17}px;border-radius:50%;border:5px double #8a7a55;opacity:.55"></div>`:''}
    <div style="font:800 ${Math.round(w*.085)}px/1.15 P;text-align:center">${o.head}</div>
    ${o.sub?`<div style="font:600 ${Math.round(w*.05)}px/1.2 P;text-align:center;color:#6b6457;margin-top:8px">${o.sub}</div>`:''}
