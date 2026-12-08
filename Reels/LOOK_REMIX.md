@@ -64,3 +64,13 @@ Before writing scenes, Claude writes `look.md` in the reel folder (5-8 lines) an
 - Transition: ...
 - What is new vs the last 3 reels: ...
 Then adds one line to `research/looks_log.md`. Helpers from the theme folders (doc.js, gold.js, lib.js) may be reused, but restyled, and new drawings are added to the shared library rather than copied per reel.
+
+## 5. Documentary board look (engine/board.js, added 8 Dec 2026; idea from cinematic-skill, notes in research/CINEMATIC_SKILL_NOTES.md)
+Good for document-heavy topics (DA, PAAA, GR, Index II, agreements, a case with many papers). Still a NEW look per reel: change the surface (cork / linen / slate / blueprint or a new `tex`), paper colours, pin/tape, stamp colours.
+- One board, clusters per section (about one paper's width apart), ONE continuous camera (`SHOT`), no cuts. Travel along a `BSTRING` (this leads to that) or whip (auto swoosh).
+- One hero per line: spotlight on it (`rad`, `dim`), the rest dims. Land the camera about 0.3 s AFTER the hero appears. Hero zoom 1.25-1.35 on 9:16.
+- Hits land on the word with `Q('शब्द')`: `BSTAMP` (shake + impact), `BMARK` highlight/ring, `BCOUNT`, `BLABEL`.
+- Papers are recreations: grey rows + one real line + `नमुना` tag. Never fake body text, never a real person's document.
+- End on a pull-back that reads as one composed board + one big label/number (screen-fixed title pill above it).
+- Keep the surface low-contrast and grain off (file size). Plan it first in `beats.md` (research/BEAT_TABLE_TEMPLATE.md, `tools/beats_lint.py`).
+- Demo: reel_board_demo/out/Board look demo.mp4 (9 s). Not used in a real reel yet: check looks_log before using it.

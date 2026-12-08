@@ -59,6 +59,7 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 - Three sounds only: soft pop on labels, swoosh on cuts, impact / stamp on the 3-4 big reveals. Plus typing ticks + click on the comment box.
 - One sound per beat: never two sounds within 0.15 s. Each sound lands on its word and its visual.
 - Voice clearly louder than effects. Final loudness about -15 LUFS.
+- A riser ends ON the section start (not after it). The big boom / impact only once or twice per reel, on the biggest reveal.
 
 ## 9. Content rules
 - Every number has a source and date; fact-check table in the script file. Unverified claims are left out.
@@ -74,3 +75,5 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 
 ## 11. Pre-render checklist (one pass, before every render)
 1. No overlaps (top band especially). 2. No gradient text. 3. Fresh navy, daylight hook. 4. Text on its word. 5. Slot grid respected. 6. Sounds not doubled. 7. Safe area respected. 8. Outro: logo + Follow under it, short ending. 9. Sources in footer. 10. File under 29 MB, about -15 LUFS.
+11. Text readable on a phone: nothing under 32 px rendered at a hero hold (`python ../tools/textsize.py t1,t2,...`). 12. No dark text on a dark background (dark text only on paper / cards / a solid light bar). 13. Nothing important cut by the frame edge, no empty frame in the middle of a camera move. 14. Spotlight / focus is on the hero the voice is talking about (it does not lag behind the camera). 15. Each line has ONE hero (beats.md, `tools/beats_lint.py`). 16. Recreated documents show grey rows + one real line + `नमुना`, never invented text that looks real.
+- YouTube upload: make `out/<title>.srt` with `python ../tools/srt.py` and upload it as subtitles (script spelling). Never burned into the video.
