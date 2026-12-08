@@ -1,10 +1,7 @@
-# Look — RERA: 2016 आधी vs नंतर (documentary board, first real reel with engine/board.js)
-
-- **World:** one big "case board" on a peach-cream linen surface (custom `tex`, base #F3E6D6, speckle k .35, grain off, light tone → spotlight dims the rest to warm grey). Board 3400 x 5200, one continuous camera, no cuts.
-- **Colours (COLOR_COMBOS #7 Forest Peach, first use):** forest green #2D6A4F = "RERA नंतर" (stamps, pins, strings, ticks); peach #F28C6B + bright coral #ff5a48 = "2016 आधी" problems (strike, ring, crossed months); ink #1B2A24 text; papers ivory #FBF8F1. Navy only in the SRS Dwell logo/CTA chrome. Orange stays only for marking plan areas (super built-up shading on the flat plan).
-- **Before vs after in the paper itself:** cluster A papers are aged (yellowed #EFE2C4, torn corner, coffee ring, red pins); clusters B-E papers are crisp white with green pins and clean tape. The viewer sees the change before any word.
-- **Hero objects:** advance पावती, brochure, calendar with months crossed, flat plan (stairs/lobby shaded), court file stack, RERA Act paper + green "संसद मंजूर" stamp, 1 मे 2017 date card, six numbered case papers (certificate, passbook 70%, carpet plan, 10% पावती, delay calendar + refund cheque, 5-year card + crack), 53,000+ counter, 79% bar, flat ad poster with QR, phone. All code-drawn board items (BDOC / BCARD / BCOUNT / BSTAMP / BMARK / BSTRING) tagged नमुना; no real document, no real QR.
-- **Photos (optional, 4 Flow stills, user makes):** under-construction site with idle crane (A), happy family at possession (E), cracked wall (C6), stalled half-built tower (D). Without them the board still works with drawings.
-- **Camera / transition:** glide + string ride (camera follows the green string from one paper to the next); whip only between clusters (auto swoosh). Final pull-back = whole board + one screen-fixed title pill "RERA: 2016 आधी vs नंतर".
-- **Ambient:** slow handheld drift, soft spotlight, paper shadows; nothing static more than ~3 s.
-- **New vs last 3 (PMC white desk · foam model studio · white grid + index cards):** first board/camera-ride reel, warm peach linen instead of white, aged-vs-crisp paper story, green-string travel.
+# Look — RERA: 2016 आधी vs नंतर — REMAKE (8 Dec 2026)
+User: "documentary style nako" → "redevelopment madhe kiti jast area (Feasibility) chi style use kar" → v3 tracing-table variant rejected → "agodar cha chan toch kar ani video banav" = storyboard v2.
+- World: Feasibility reel look (reel_redev_feasibility/look.md): pale sage cutting mat, top daylight spot, ruler progress bar, green section chip (red for "2016 आधी").
+- Hero: code-drawn iso foam model (site/scenes.js helpers box / plotBase / skel / tower): skeleton + crane = 2016 आधी, white tower = नंतर. Orange dashed only for plot (500 sq m) and carpet area.
+- Colours: navy flat/buyer, amber builder / super built-up parts, green RERA नंतर, red risk, slate court.
+- Transitions: turntable spin (S1, S2, S4, S6, S8, S11) + foam-board slide (S3, S5, S7, S9, S10, S12).
+- Old documentary board version: site_board/ + out/old_board_version/ (kept, not used).

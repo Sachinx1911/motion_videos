@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(a/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#000}
+/* RERA reel: peach linen case board (look.md) *//
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:#F3E6D6}
+#bgs{position:absolute;inset:0;overflow:hidden}#tint{position:absolute;inset:0;pointer-events:none}
+canvas{position:absolute;left:0;top:0}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}#stage{position:absolute;inset:0}
+.item{position:absolute;transform-origin:50% 50%;will-change:transform}.item img{display:block}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none}
+#grain{mix-blend-mode:overlay;opacity:0}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 55%,rgba(90,60,30,.16))}
+</style></head><body>
+<div id="root">
+ <div id="bgs"></div><div id="tint"></div>
+ <canvas id="fxb" width="1080" height="1920"></canvas>
+ <div id="cam"><div id="stage"></div><canvas id="fx" width="1080" height="1920"></canvas></div>
+ <div id="vig"></div>
+ <div id="hud" style="position:absolute;inset:0;pointer-events:none"><img src="a/logo.png" style="position:absolute;left:36px;top:58px;width:170px;filter:drop-shadow(0 4px 10px rgba(255,255,255,.7))"></div>
+ <div id="flash"></div>
+ <canvas id="grain" width="1080" height="1920"></canvas>
+</div>
+<script src="engine.js"></script><script src="fx.js"></script><script src="board.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+let fxb,fx,gr;const TINTS=[];
+function seek(t){
+  const c=camAt(t);document.getElementById('cam').style.transform=`translate(${c.x*.3}px,${c.y*.3}px) rotate(${c.r}deg) scale(${1+(c.s-1)*.6})`;
+  for(const o of ITEMS)renderItem(o,t);
+  for(const h of HOOKS)h(t);
+  fx.clearRect(0,0,W,H);drawParts(fx,t);
+  fxb.clearRect(0,0,W,H);
+  let fo=0,fcol='#fff';for(const f of FLASH){const d=t-f.t;if(d>=0&&d<.6){const v=f.a*Math.exp(-d*7);if(v>fo){fo=v;fcol=f.c}}}
+  const fl=document.getElementById('flash');fl.style.opacity=fo;fl.style.background=fcol;
+  const g=grains[Math.floor(t*24)%grains.length];gr.clearRect(0,0,W,H);gr.drawImage(g,0,0,1080,1920);
+}
+async function init(){
+  fxb=document.getElementById('fxb').getContext('2d');fx=document.getElementById('fx').getContext('2d');gr=document.getElementById('grain').getContext('2d');
+  makeGrain();buildScenes();
+  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+  window.READY=true;
+}
+init();
+</script></body></html>

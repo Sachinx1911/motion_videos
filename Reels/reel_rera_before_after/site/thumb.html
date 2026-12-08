@@ -1,16 +1,19 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
-@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
-@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
-html,body{margin:0}
-#t{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F3E6D6;font-family:P}
-.ph{position:absolute;background:#fff;padding:22px 22px 26px;box-shadow:0 30px 50px rgba(70,45,20,.3)}
-.ph img{display:block;width:100%;aspect-ratio:.82;object-fit:cover}
-</style></head><body><div id="t">
- <div class="ph" style="left:70px;top:820px;width:430px;transform:rotate(-4deg)"><img src="a/R3.jpg"></div>
- <div class="ph" style="left:560px;top:880px;width:430px;transform:rotate(3deg)"><img src="a/R4.jpg"></div>
- <div style="position:absolute;left:0;right:0;top:250px;text-align:center"><span style="display:inline-block;background:#fff;color:#1B2A24;font:900 92px/1.15 P;padding:30px 46px 20px;border-radius:30px;box-shadow:0 20px 40px rgba(70,45,20,.25)">RERA ने काय<br>बदललं?</span></div>
- <div style="position:absolute;left:0;right:0;top:560px;text-align:center;font:900 300px/1 P;color:#2D6A4F;text-shadow:0 14px 30px rgba(45,106,79,.25)">6</div>
- <div style="position:absolute;left:0;right:0;top:1560px;text-align:center"><span style="display:inline-block;background:#2D6A4F;color:#fff;font:800 66px/1 P;padding:30px 48px 22px;border-radius:999px;box-shadow:0 16px 30px rgba(0,0,0,.25)">Flat खरेदीचे नवे नियम</span></div>
- <img src="a/logo.png" style="position:absolute;left:40px;top:60px;width:190px">
-</div></body></html>
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+body{margin:0}#r{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:radial-gradient(120% 70% at 50% 18%,#F7FAF8 0%,#E7EFEA 55%,#D9E5DE 100%)}
+#g{position:absolute;inset:0;background-image:linear-gradient(rgba(47,93,80,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(47,93,80,.16) 2px,transparent 2px),linear-gradient(rgba(47,93,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,93,80,.07) 1px,transparent 1px);background-size:300px 300px,300px 300px,60px 60px,60px 60px}
+.c{position:absolute;left:0;right:0;text-align:center}
+.lab{position:absolute;font:800 46px/1 P;color:#fff;padding:16px 28px 12px;border-radius:16px;box-shadow:0 10px 22px rgba(36,73,63,.2)}
+</style></head><body><div id="r"><div id="g"></div>
+<div style="position:absolute;left:115px;top:255px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 20px rgba(36,73,63,.14)"><img src="a/logo_light.png" style="width:142px;display:block"></div>
+<div class="c" style="top:430px;font:900 92px/1.2 P;color:#22302A">RERA नंतर flat खरेदीत<br><span style="color:#16A34A">काय बदललं?</span></div>
+<div id="m" style="position:absolute;left:0;top:480px;width:1080px;height:1100px"></div>
+<div class="lab" style="left:150px;top:740px;background:#EF4444">2016 आधी</div>
+<div class="lab" style="left:700px;top:680px;background:#16A34A">आता</div>
+<div class="c" style="top:1240px;display:flex;justify-content:center;align-items:center;gap:30px"><span style="font:900 300px/1 P;color:#16A34A;text-shadow:0 10px 0 #fff">6</span><span style="font:900 96px/1.1 P;color:#22302A;text-align:left">नियम<br>बदलले</span></div>
+<div class="c" style="top:1560px"><span style="display:inline-block;background:#2F5D50;color:#fff;font:800 54px/1 P;padding:24px 44px 20px;border-radius:999px;box-shadow:0 12px 26px rgba(36,73,63,.22)">2016 आधी vs नंतर</span></div>
+</div><script src="scenes.js"></script><script>
+let s=plotBase(300,700,200,100,{road:.3})+skel(300,678,100,50,230,{crane:true,t:0,tarp:true})+plotBase(790,660,200,100,{road:.3})+tower(790,638,100,50,340,{lit:k=>k%3!==1});
+s+=`<path d="M470 520 Q545 470 610 520" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round"/><polygon points="600,500 640,535 595,545" fill="#16A34A"/>`;
+document.getElementById('m').innerHTML=SVGM(s);
+</script></body></html>

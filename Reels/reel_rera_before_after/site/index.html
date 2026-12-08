@@ -6,35 +6,58 @@
 @font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
 @font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
-html,body{margin:0;background:#000}
-/* RERA reel: peach linen case board (look.md) *//
-#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:#F3E6D6}
-#bgs{position:absolute;inset:0;overflow:hidden}#tint{position:absolute;inset:0;pointer-events:none}
+html,body{margin:0;background:#fff}
+/* RERA 2016 आधी vs नंतर (remake, 8 Dec 2026): Feasibility model-studio look (user choice) - sage cutting mat, iso foam model. */
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:radial-gradient(120% 70% at 50% 18%,#F7FAF8 0%,#E7EFEA 55%,#D9E5DE 100%);color:#22302A}
+#grid{position:absolute;inset:-300px;background-image:linear-gradient(rgba(47,93,80,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(47,93,80,.16) 2px,transparent 2px),linear-gradient(rgba(47,93,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,93,80,.07) 1px,transparent 1px);background-size:300px 300px,300px 300px,60px 60px,60px 60px;opacity:.9}
+.glass{background:#fff;border-radius:22px;box-shadow:0 22px 44px rgba(39,39,42,.14),0 3px 10px rgba(39,39,42,.06);border:3px solid #A8977F}
+#bgs{position:absolute;inset:0;overflow:hidden}
+#tint{position:absolute;inset:0;pointer-events:none}
 canvas{position:absolute;left:0;top:0}
-#cam{position:absolute;inset:0;transform-origin:50% 45%}#stage{position:absolute;inset:0}
-.item{position:absolute;transform-origin:50% 50%;will-change:transform}.item img{display:block}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#stage{position:absolute;inset:0}
+.item{position:absolute;transform-origin:50% 50%;will-change:transform}
+.item img{display:block}
+.card{background:#fff;border-radius:22px;box-shadow:0 22px 44px rgba(39,39,42,.14),0 3px 10px rgba(39,39,42,.06);border:3px solid #A8977F;overflow:hidden;color:#27272A}
+.strip{display:flex;align-items:center;gap:16px;background:#fff;border-radius:16px;border-left:12px solid #1E3A8A;box-shadow:0 12px 26px rgba(39,39,42,.13);padding:12px 18px 10px 12px;color:#27272A;font:700 30px/1.15 P;white-space:nowrap}
+.strip .ic{flex:0 0 72px;height:72px;border-radius:50%;background:#8C7A63;display:flex;align-items:center;justify-content:center}
+.strip .v{margin-left:auto;font:700 24px/1 P;color:#B91C1C;background:#FEE2E2;border-radius:10px;padding:8px 10px 6px}
+.strip.pa{border-left-color:#E03131}
+
+.num{font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:700 42px/1 P;padding:20px 36px 16px;border-radius:999px;white-space:nowrap}
+.p-gold{background:#1E3A8A;color:#fff;box-shadow:0 12px 26px rgba(30,58,138,.22)}
+.p-cream{background:#E03131;color:#fff;box-shadow:0 12px 26px rgba(224,49,49,.22)}
+.p-red{background:#DC2626;color:#fff;box-shadow:0 12px 26px rgba(220,38,38,.3)}
+.p-out{background:#fff;color:#27272A;border:3px solid #A8977F;box-shadow:0 8px 20px rgba(39,39,42,.1)}
+.chipw{text-align:center}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none}
-#grain{mix-blend-mode:overlay;opacity:0}
-#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 55%,rgba(90,60,30,.16))}
+#grain{mix-blend-mode:multiply;opacity:.025}
 </style></head><body>
 <div id="root">
+ <div id="grid"></div>
  <div id="bgs"></div><div id="tint"></div>
  <canvas id="fxb" width="1080" height="1920"></canvas>
  <div id="cam"><div id="stage"></div><canvas id="fx" width="1080" height="1920"></canvas></div>
- <div id="vig"></div>
- <div id="hud" style="position:absolute;inset:0;pointer-events:none"><img src="a/logo.png" style="position:absolute;left:36px;top:58px;width:170px;filter:drop-shadow(0 4px 10px rgba(255,255,255,.7))"></div>
+ <div id="hud" style="position:absolute;inset:0;pointer-events:none"></div>
  <div id="flash"></div>
  <canvas id="grain" width="1080" height="1920"></canvas>
 </div>
-<script src="engine.js"></script><script src="fx.js"></script><script src="board.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script src="engine.js"></script><script src="fx.js"></script><script src="lib.js"></script><script src="cta.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
 <script>
 let fxb,fx,gr;const TINTS=[];
+function TINT(t0,t1,css,fade=.4){TINTS.push({t0,t1,css,fade})}
 function seek(t){
-  const c=camAt(t);document.getElementById('cam').style.transform=`translate(${c.x*.3}px,${c.y*.3}px) rotate(${c.r}deg) scale(${1+(c.s-1)*.6})`;
+  const c=camAt(t);document.getElementById('cam').style.transform=`translate(${c.x*.5}px,${c.y*.5}px) rotate(${c.r}deg) scale(${c.s})`;
+  document.getElementById('bgs').style.transform=`translate(${c.x*.25}px,${c.y*.25}px) scale(${1+(c.s-1)*.5})`;
+  document.getElementById('grid').style.transform=`translate(${(t*3)%300}px,${(-t*2)%300}px)`;
+  for(const b of BGS)renderBG(b,t);
+  let tc='',to=0;for(const k of TINTS){if(t>=k.t0-k.fade&&t<=k.t1+k.fade){tc=k.css;to=Math.min(clamp((t-k.t0+k.fade)/k.fade),clamp((k.t1+k.fade-t)/k.fade))}}
+  const ti=document.getElementById('tint');ti.style.background=tc;ti.style.opacity=to;
   for(const o of ITEMS)renderItem(o,t);
   for(const h of HOOKS)h(t);
   fx.clearRect(0,0,W,H);drawParts(fx,t);
-  fxb.clearRect(0,0,W,H);
+  fxb.clearRect(0,0,W,H);drawAmb(fxb,t);
   let fo=0,fcol='#fff';for(const f of FLASH){const d=t-f.t;if(d>=0&&d<.6){const v=f.a*Math.exp(-d*7);if(v>fo){fo=v;fcol=f.c}}}
   const fl=document.getElementById('flash');fl.style.opacity=fo;fl.style.background=fcol;
   const g=grains[Math.floor(t*24)%grains.length];gr.clearRect(0,0,W,H);gr.drawImage(g,0,0,1080,1920);
@@ -44,6 +67,7 @@ async function init(){
   makeGrain();buildScenes();
   for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
+  const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
   window.READY=true;
 }
 init();
