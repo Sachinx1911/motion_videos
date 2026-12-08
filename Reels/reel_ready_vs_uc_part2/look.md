@@ -1,0 +1,12 @@
+# Look (proposal, 8 Dec 2026) - waiting for user's OK
+- World / background: "Billing counter": deep emerald counter top (#0E3B2E), cream thermal-paper receipts printing down from the top edge. One mustard tape line "₹45 लाख" crosses the screen all reel long; it is the hero. No photos, all code-drawn.
+- Accent pair + shape language: Emerald Mustard (COLOR_COMBOS #1, unused): mustard #F4C95D = 1% side / facts, red-orange #E4572E = 5% side / warning, cream text. Shapes: receipt strips with torn zig-zag edge, round % tokens, thin ruler ticks. Logo on a white chip.
+- Hero objects per section:
+  - Promise: two receipts print side by side (₹45 लाख / ₹46 लाख), GST line counts up to ₹45,000 and ₹2,30,000; gap chip "+₹1,85,000". Small label "carpet 60 sq.m पर्यंत" under the first receipt. Part 1 callback: Part 1 thumbnail as a small card for 1.5 s.
+  - Value 1: one price marker slides up a vertical ruler; the moment it crosses the mustard line the % token flips 1 → 5 and the whole receipt turns red-orange ("एक रुपया जास्त").
+  - Value 2: one receipt prints line by line: Flat 44,00,000 · Parking 2,00,000 · (development, amenity, legal as grey lines) · Total 46,00,000 → crosses the line → 5%. Stamp duty and maintenance print on a separate small slip that stays outside.
+  - Value 3: top-view flat plan with a tape measure growing 645 → 700 sq.ft, city chips "MMR 60 sq.m" / "पुणे, नाशिक, नागपूर 90 sq.m"; Thane example receipt ₹40,000 struck → ₹2,00,000. Two ticks "किंमत ✓ + माप ✓" must both light for the 1% token. Instalment slips (4 small) each with the same % token.
+  - CTA: standard engine/cta.js comment box ("1 की 5?") + Follow flip.
+- Ambient layer: none (voice-synced motion only; every element enters on its word).
+- Transition: receipt tear (paper tear along the zig-zag edge); not used in the last 3 reels (model studio cuts, split-flap, grid page).
+- New vs last 3 reels: dark emerald world (last three were sage studio, white grid, sky blue), receipts as the main object, one line that stays on screen as the story's spine.
