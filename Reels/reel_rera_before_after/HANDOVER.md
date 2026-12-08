@@ -12,9 +12,12 @@
 - Audio `out/mix.m4a` (-15.5 LUFS), SFX `out/sfx.json`, SRT `out/captions.srt` (56 captions), thumbnail `out/RERA आधी आणि नंतर - Flat खरेदीचे 6 नियम बदलले - thumbnail.jpg` (`site/thumb.html`).
 - Render: GPU=1, 4 parts `out/p1..p4.mp4` (0 / 32.715 / 65.43 / 98.145 / 130.86).
 
+## Studio review round 1 (8 notes, all fixed, 8 Dec 2026)
+- 2.6 s readable paper; 82 s rate card is a PAPER with RINGSPAN '+ 2%'; 90 s crack ellipse + arrow + 'दोष' label; 91 s 'डिसेंबर 2025' card + file stack fill the gap; 79% stamp moved off the bar; R4 poster and MahaRERA QR card are separate, label inside the frame; ending = 6-row summary + coral pill + follow + sources.
+- Final re-render (GPU) 130.86 s, 28.6 MB, copied to All videos & thumbnails/Videos.
+
 ## Next
-- concat p1-p4 → `out/full.mp4` → 2-pass x264 ~1610k (28.3 MB target for 130.86 s) + mix.m4a → `out/RERA आधी आणि नंतर - Flat खरेदीचे 6 नियम बदलले.mp4`; copy to `All videos & thumbnails`.
-- Commit + push (pull first). Only this folder + engine/board.js + research/looks_log.md + research/COLOR_COMBOS.md.
+- Wait for the user's next Studio notes. Studio expects SRS_*.mp4 names: asked whether to change tools/studio.py, no answer yet (do not change it without a yes).
 
 ## User decisions
 - Topic RERA before/after; script approved ("ok banav"); beats approved; 4 photos made by the user.

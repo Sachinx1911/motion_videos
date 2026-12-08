@@ -55,7 +55,8 @@ RERA Act 2016 (कलम 3, 4, 13, 14, 18) · MahaRERA Rules 2017 (नियम 
 * RERA Act 2016 · MahaRERA Rules 2017. माहितीसाठी, कायदेशीर सल्ला नाही.
 #RERA #MahaRERA #FlatBuyer #RealEstate #SRSDwell
 
-Facts + sources: `research.md`.
+## Fact-check table
+सर्व आकडे, कलमं आणि sources: `research.md` (8 Dec 2026).
 
 ## YouTube
 ### Title

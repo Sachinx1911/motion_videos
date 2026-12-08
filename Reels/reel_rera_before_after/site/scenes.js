@@ -6,13 +6,14 @@ let END=0;
 
 // ---------- small board helpers (all ride the camera) ----------
 const PIN=col=>`<span style="position:absolute;left:50%;top:-16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffaa,${col} 55%,#00000088);box-shadow:0 6px 8px rgba(0,0,0,.35);z-index:3"></span>`;
-const TAG=`<div style="position:absolute;right:16px;bottom:10px;font:700 24px/1 P;color:#a89a80;letter-spacing:.04em">नमुना</div>`;
+const TAG=`<div style="position:absolute;left:16px;bottom:12px;font:700 30px/1 P;color:#6f6450;background:rgba(255,255,255,.55);padding:6px 12px 3px;border-radius:8px;letter-spacing:.03em">नमुना</div>`;
 const RING=`<div style="position:absolute;right:12%;top:18%;width:150px;height:150px;border-radius:50%;border:12px solid rgba(140,90,40,.13);pointer-events:none"></div>`;
 function PAPER(t0,x,y,w,inner,o={}){
   o=Object.assign({paper:WHITE,rot:-1.5,pin:GR,enter:'zoom',din:.45,tag:true,pad:.075,aged:false,z:12},o);
+  if(o.rings){const md0=o.draw;o.rings.forEach(([,tm])=>sfx(tm,'pen',.35));o.draw=(t,lt,oo)=>{o.rings.forEach(([sel,tm])=>{const e=oo.el.querySelector(sel+' path');if(e)e.style.strokeDashoffset=1-E.out(clamp((t-tm)/.5))});if(md0)md0(t,lt,oo)}}
   if(o.marks){const md=o.draw;o.marks.forEach(([,tm])=>sfx(tm,'pen',.35));o.draw=(t,lt,oo)=>{o.marks.forEach(([sel,tm])=>{const e=oo.el.querySelector(sel);if(e)e.style.backgroundSize=(100*E.out(clamp((t-tm)/.45)))+'% 78%'});if(md)md(t,lt,oo)}}
   const torn=o.aged?';clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%)':'';
-  const html=`<div style="position:relative"><div style="position:relative;background:${o.paper};padding:${Math.round(w*o.pad)}px;border-radius:6px;box-shadow:0 26px 40px rgba(70,45,20,.26),0 4px 10px rgba(0,0,0,.12);color:${INK}${torn}">${o.aged?RING:''}${inner}${o.tag?TAG:''}</div>${o.pin?PIN(o.pin):''}</div>`;
+  const html=`<div style="position:relative"><div style="position:relative;background:${o.paper};padding:${Math.round(w*o.pad)}px ${Math.round(w*o.pad)}px ${Math.round(w*o.pad)+(o.tag?34:0)}px;border-radius:6px;box-shadow:0 26px 40px rgba(70,45,20,.26),0 4px 10px rgba(0,0,0,.12);color:${INK}${torn}">${o.aged?RING:''}${inner}${o.tag?TAG:''}</div>${o.pin?PIN(o.pin):''}</div>`;
   return _B({t0,t1:o.t1||9999,x,y,w,html,rot:o.rot,enter:o.enter,din:o.din,sfx:o.sfx||'',sfxv:o.sfxv||.4,draw:o.draw,z:o.z});
 }
 const HD=(s,fs,col=INK,al='center')=>`<div style="font:800 ${fs}px/1.18 P;color:${col};text-align:${al}">${s}</div>`;
@@ -33,6 +34,7 @@ function PLAN(mode){
    <g class="sh sh2" style="opacity:0" fill="none" stroke="${PE}" stroke-width="${wall}"><rect x="${150+wall/2}" y="${wall/2}" width="${450-wall}" height="${380-wall}"/><line x1="400" y1="0" x2="400" y2="220"/><line x1="150" y1="220" x2="600" y2="220"/><line x1="450" y1="220" x2="450" y2="380"/></g>
    <g font-family="P" font-weight="700" font-size="28" fill="#5b5446" text-anchor="middle"><text x="275" y="120">Bedroom</text><text x="500" y="120">Kitchen</text><text x="300" y="305">Hall</text><text x="525" y="305">Bath</text></g></svg>`;
 }
+const RINGSPAN=(txt,cls,col=GR)=>`<span class="${cls}" style="position:relative;display:inline-block;padding:0 6px">${txt}<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="position:absolute;left:-10%;top:-14%;width:120%;height:128%;overflow:visible"><path d="M86 7 C 66 -3, 18 -1, 6 15 C -2 31, 42 43, 80 35 C 99 29, 97 11, 78 5" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></span>`;
 const showAt=(sel,times)=>(t,lt,oo)=>{times.forEach((tt,i)=>{const e=oo.el.querySelector(sel+i);if(e)e.style.opacity=clamp((t-tt)/.3)})};
 
 function buildScenes(){
@@ -51,8 +53,8 @@ function buildScenes(){
     13:[1700,3600,.38,0],14:[600,3150,1.25,-1],15:[620,3200,1.35,-.5],16:[600,3330,1.45,-.5],17:[1150,3450,1.5,1],18:[1700,3150,1.3,0],
     19:[2250,3520,1.6,1],20:[1950,3080,.8,0],21:[2800,3150,1.3,1],22:[600,4150,1.3,-1],23:[1150,4420,1.45,1],24:[1700,4150,1.3,0],
     25:[1700,4180,1.38,.3],26:[2250,4420,1.45,-1],27:[1700,4800,1.35,0],28:[2800,4050,1.3,1],29:[2800,4800,1.35,-.5],30:[2800,4830,1.25,0],
-    31:[600,5400,1.2,0],32:[600,5550,.85,0],33:[1450,5400,1.25,0],34:[1450,6000,1.3,0],35:[600,6300,1.2,-1],36:[1450,6600,1.3,0],
-    37:[2700,5750,1.15,1],38:[2950,6120,1.4,1],39:[2800,6700,1.3,0],40:[1700,3600,.25,0],41:[1700,3600,.257,0]};
+    31:[600,5300,1.15,0],32:[600,5550,.85,0],33:[1450,5400,1.25,0],34:[1450,6000,1.3,0],35:[600,6300,1.2,-1],36:[1450,6600,1.3,0],
+    37:[2560,5750,1.15,1],38:[3000,5900,1.25,0],39:[2800,6700,1.3,0],40:[1700,3600,.25,0],41:[1700,3600,.257,0]};
   const spot=z=>z>1?{rad:470,dim:.32}:z>.6?{rad:900,dim:.18}:{rad:2600,dim:0};
   SHOT(0,650,700,1.05,-3,spot(1));
   let dep=0;
@@ -76,7 +78,7 @@ function buildScenes(){
     LBL(c(4),1400,1110,'super built-up',{bg:CO,sfx:'pen'});
     LBL(c(5),1400,1860,'+ ₹ तुमच्या किंमतीत',{bg:INK,size:50});}
   PAPER(l(6)-.1,2100,1700,460,HD('ताबा तारीख',44)+HR+`<div style="font:800 64px/1.2 P;text-align:center">__ / __ / ____</div>`+ROWS(2,5),{paper:AGED,aged:true,pin:CO,rot:2,sfx:''});
-  BSTAMP(c(6),9999,2150,1760,'?',{w:200,size:150,col:CO,rot:8,fx:false});sfx(c(6),'stamp',.45);
+  BSTAMP(c(6),9999,2275,1830,'?',{w:200,size:150,col:CO,rot:8,fx:false});sfx(c(6),'stamp',.45);
   PAPER(l(7)-.1,2050,980,480,HD('दुसरा project',46,CO)+HR+ROWS(3,6),{paper:AGED,aged:true,pin:CO,rot:-2,sfx:''});
   BSTRING(l(7)+.1,[760,560],[2050,800],{col:CO,persist:true,dur:1.1,sfx:false});
   LBL(c(7),2050,1250,'तुमचे पैसे →',{bg:CO,size:50,sfx:'swoosh'});
@@ -136,37 +138,40 @@ function buildScenes(){
     LBL(c(25),1700,4450,'दर महिन्याला व्याज',{size:50});}
   PAPER(l(26)-.1,2250,4420,380,HD('Refund',40)+HR+`<div style="font:800 36px/1.3 P;text-align:center">पूर्ण पैसे<br>+ व्याज</div>`,{rot:-2,tag:false,sfx:''});
   sfx(c(26),'paper',.35);
-  BCARD(l(27)-.1,9999,1700,4800,560,'व्याजदर (महाराष्ट्र)',['SBI सर्वात जास्त MCLR + 2%'],{band:GR,rot:1,sfx:''});
-  BMARK('ring',c(27),9999,1880,4860,220,80,{col:GR,sfx:false});sfx(c(27),'pop',.4);
+  PAPER(l(27)-.1,1700,4800,640,HD('व्याजदर (महाराष्ट्र)',40)+HR+`<div style="font:700 38px/1.3 P;text-align:center">SBI सर्वात जास्त MCLR<br><span style="font:900 64px/1.4 P;color:${GR}">${RINGSPAN('+ 2%','r2')}</span></div>`,{rot:1,tag:false,sfx:'',rings:[['.r2',c(27)]]});
   // 6 दोष
   BCARD(l(28)-.1,9999,2800,4050,560,'बांधकामातील दोष',['ताबा मिळाल्यावर'],{band:GR,rot:-1,sfx:''});
   BSTAMP(c(28),9999,2980,4250,'5 वर्षं',{w:330,size:70,col:GR,rot:-7});
   BPHOTO(l(29)-.1,9999,2800,4800,500,'R2.jpg',{ratio:.82,rot:1.5,sfx:''});
-  BMARK('ring',c(29),9999,2830,4760,300,380,{col:CO,sfx:false});sfx(c(29),'pen',.35);
-  BMARK('tick',c(30),9999,2640,5050,90,70,{col:GR,sw:14,sfx:false});
+  { const t0=c(29);
+    _B({t0:t0-.02,t1:9999,x:2860,y:4770,w:900,enter:'fade',din:.01,z:36,html:`<svg viewBox="-450 -450 900 900" width="900" height="900" style="overflow:visible;display:block"><path class="e" d="M 0 -95 A 255 95 0 1 0 1 -95" transform="rotate(-62)" fill="none" stroke="${CO}" stroke-width="13" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><g class="ar" style="opacity:0"><path class="a" d="M 300 360 L 150 120" stroke="${CO}" stroke-width="14" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><path d="M 150 120 L 218 140 M 150 120 L 156 191" stroke="${CO}" stroke-width="14" stroke-linecap="round" fill="none"/></g></svg>`,
+      draw:(t,lt,oo)=>{const p=E.out(clamp((t-t0)/.5)),q=E.out(clamp((t-t0-.45)/.35));oo.el.querySelector('.e').style.strokeDashoffset=1-p;oo.el.querySelector('.a').style.strokeDashoffset=1-q;oo.el.querySelector('.ar').style.opacity=q>0?1:0}});
+    sfx(t0,'pen',.35);
+    LBL(t0+.5,3110,5200,'दोष',{bg:CO,size:56,sfx:false});}
   LBL(c(30),2830,5070,'30 दिवसांत · मोफत',{size:50});
 
   // ================= D · आज: आकडे =================
-  BCOUNT(c(31)-.1,9999,600,5400,0,53000,v=>v.toLocaleString('en-IN')+'+',{size:110,bg:'#DCEFE3',col:GR,cap:'MahaRERA projects'});
+  BCARD(l(31)-.1,9999,600,5110,520,'डिसेंबर 2025',['MahaRERA चे आकडे'],{band:GR,rot:-1.5,sfx:'paper',sfxv:.35});
+  BCOUNT(c(31)-.12,9999,600,5420,0,53000,v=>v.toLocaleString('en-IN')+'+',{size:110,bg:'#DCEFE3',col:GR,cap:'MahaRERA projects'});
   { const st=[[-24,16,-3],[14,-8,2],[0,0,0]].map(([dx,dy,r])=>`<div style="position:absolute;inset:0;transform:translate(${dx}px,${dy}px) rotate(${r}deg);background:${WHITE};border-radius:6px;box-shadow:0 10px 18px rgba(70,45,20,.18)"></div>`).join('');
-    _B({t0:l(32)-.1,t1:9999,x:600,y:5670,w:560,z:15,enter:'up',din:.4,html:`<div style="position:relative;height:200px">${st}<div style="position:absolute;inset:0;padding:26px 30px">${ROWS(4,16)}</div></div>`});
-    LBL(c(32),600,5810,'डिसेंबर 2025 पर्यंत',{size:48,sfx:'paper'});}
+    _B({t0:l(31)+.3,t1:9999,x:600,y:5670,w:560,z:15,enter:'up',din:.4,html:`<div style="position:relative;height:200px">${st}<div style="position:absolute;inset:0;padding:26px 30px">${ROWS(4,16)}</div></div>`});
+    LBL(c(32),600,5810,'नोंदणी झालेले projects',{size:48,sfx:'paper'});}
   PAPER(l(33)-.1,1450,5400,600,HD('तक्रारी',50)+SUBT('MahaRERA कडे',30)+HR+ROWS(4,17),{rot:1,sfx:''});
   sfx(c(33),'paper',.35);
   { const t0=c(34);
     _B({t0:l(34)-.1,t1:9999,x:1450,y:6000,w:640,enter:'zoom',din:.4,html:`<div style="background:${WHITE};padding:30px;border-radius:8px;box-shadow:0 20px 32px rgba(70,45,20,.22)"><div style="display:flex;height:100px;border-radius:10px;overflow:hidden;border:3px solid ${INK}"><div class="b79" style="width:0;background:${CO}"></div><div style="flex:1;background:#DCEFE3"></div></div><div style="display:flex;justify-content:space-between;margin-top:14px;font:700 30px/1.2 P"><span style="color:${CO}">RERA आधीचे projects</span><span style="color:${GR}">नंतरचे</span></div></div>`,
       draw:(t,lt,oo)=>{oo.el.querySelector('.b79').style.width=(79*E.out(clamp((t-t0)/.7)))+'%'}});
-    BSTAMP(t0+.05,9999,1320,5890,'79%',{w:300,size:96,col:CO,rot:-6});}
+    BSTAMP(t0+.05,9999,1450,5770,'79%',{w:300,size:96,col:CO,rot:-4});}
   BPHOTO(l(35)-.1,9999,600,6300,560,'R3.jpg',{ratio:.82,rot:-2,sfx:'paper',sfxv:.3});
   LBL(c(35),600,6670,'आजही अडकतात',{bg:CO,size:50,sfx:false});
   PAPER(l(36)-.1,1450,6600,520,HD('MahaRERA',48,GR)+SUBT('तक्रार इथे करा',32)+`<div style="margin:20px auto 4px;width:170px;height:230px;border:10px solid ${GR};border-radius:12px 12px 0 0;position:relative;background:#DCEFE3"><div style="position:absolute;right:18px;top:110px;width:22px;height:22px;border-radius:50%;background:${GR}"></div></div>`,{rot:-1,sfx:''});
   LBL(c(36),1450,6900,'एक दार',{size:60,sfx:'swoosh'});
 
   // ================= E · तुम्ही काय कराल =================
-  BPHOTO(l(37)-.1,9999,2700,5750,620,'R4.jpg',{ratio:.82,rot:1.5,cap:'Flat ची जाहिरात',sfx:'swoosh',sfxv:.3});
+  BPHOTO(l(37)-.1,9999,2560,5750,600,'R4.jpg',{ratio:.82,rot:1.5,cap:'Flat ची जाहिरात',sfx:'swoosh',sfxv:.3});
   { const R=rnd(5);let q='';for(let y=0;y<9;y++)for(let x=0;x<9;x++){const fin=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);if(fin?((x%3!==1||y%3!==1)&&!(x%6===1&&y%6===1))||(x%3===1&&y%3===1):R()>.5)q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
-    PAPER(l(38)-.1,2990,6040,260,`<svg viewBox="0 0 9 9" width="100%" style="display:block" fill="${INK}">${q}</svg><div style="font:800 28px/1.2 P;text-align:center;margin-top:8px">MahaRERA नं.</div>`,{rot:-3,pin:false,tag:true,pad:.09,sfx:''});
-    LBL(c(38),2800,6330,'MahaRERA नंबर तपासा',{size:46,sfx:'pop'});}
+    PAPER(l(38)-.1,3120,5760,360,HD('MahaRERA',40,GR)+`<div style="margin:14px auto 10px;width:250px"><svg viewBox="0 0 9 9" width="100%" style="display:block" fill="${INK}">${q}</svg></div><div style="font:700 30px/1.25 P;text-align:center">नोंदणी क्रमांक<br>P ________</div>`,{rot:2,pin:GR,tag:true,pad:.08,sfx:''});
+    LBL(c(38),2980,6170,'MahaRERA नंबर तपासा',{size:46,sfx:'pop'});}
   { const tk=[Q('नोंदणी',l(39)),Q('तारीख',l(39)),Q('बांधकाम',l(39))],labels=['नोंदणी','ताबा तारीख','बांधकाम किती'];
     _B({t0:l(39)-.1,t1:9999,x:2800,y:6700,w:380,enter:'up',din:.4,html:`<div style="background:#1f2a26;border-radius:46px;padding:22px 16px;box-shadow:0 24px 36px rgba(0,0,0,.3)"><div style="background:#fff;border-radius:30px;padding:26px 20px 30px"><div style="font:800 30px/1.2 P;color:${GR};text-align:center;margin-bottom:16px">MahaRERA</div>${labels.map((s,i)=>`<div style="display:flex;align-items:center;gap:12px;margin:12px 0;font:700 32px/1.2 P;color:${INK}"><span class="k${i}" style="opacity:0;display:inline-block;width:46px;height:46px;border-radius:50%;background:${GR};color:#fff;text-align:center;font:900 32px/46px P">✓</span>${s}</div>`).join('')}</div></div>`,
       draw:showAt('.k',tk)});
@@ -175,8 +180,13 @@ function buildScenes(){
   // ================= pull-back + CTA (screen-fixed, same peach world) =================
   A({t0:c(40),t1:END+1,x:540,y:330,w:960,enter:'up',float:0,z:650,sfx:'swoosh',sfxv:.3,
      html:`<div style="text-align:center"><span style="display:inline-block;background:#fff;color:${INK};font:800 60px/1 P;padding:22px 36px 16px;border-radius:999px;box-shadow:0 14px 30px rgba(70,45,20,.3)">RERA: 2016 आधी <span style="display:inline-block;background:${GR};color:#fff;padding:8px 18px 4px;border-radius:999px">vs नंतर</span></span></div>`});
-  FOLLOW_FLIP(L[40]-.05,END+1,c(41),{y:1300,col:GR});
-  A({t0:L[40]+.2,t1:END+1,x:540,y:1640,w:980,enter:'fade',din:.4,float:0,z:640,html:`<div style="text-align:center"><span style="display:inline-block;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 20px;font:600 22px/1.5 P;color:${INK}">RERA Act 2016 (कलम 3, 4, 13, 14, 18) · MahaRERA Rules 2017 (नियम 18) · आकडे: MahaRERA, सप्टें-डिसें 2025 · माहितीसाठी, कायदेशीर सल्ला नाही</span></div>`});
+  A({t0:c(40)-.2,t1:END+1,x:540,y:960,w:1080,enter:'fade',din:.5,float:0,z:60,html:`<div style="height:1920px;background:rgba(243,230,214,.82)"></div>`});
+  { const pts=[['नोंदणी','500 sq m / 8+ flats'],['70%','वेगळ्या खात्यात'],['Carpet','वरच विक्री'],['10%','करारापूर्वी कमाल advance'],['उशीर','व्याज किंवा refund'],['5 वर्षं','दोष मोफत दुरुस्त']];
+    pts.forEach(([a,b],i)=>A({t0:c(40)+.15+i*.16,t1:END+1,x:540,y:560+i*118,w:900,enter:'up',din:.35,float:0,z:645,sfx:i===0?'pop':'',sfxv:.35,
+      html:`<div style="display:flex;align-items:center;gap:22px;background:#fff;border-radius:22px;padding:16px 26px 12px;box-shadow:0 10px 24px rgba(70,45,20,.18)"><span style="flex:none;width:64px;height:64px;border-radius:50%;background:${GR};color:#fff;font:900 38px/64px P;text-align:center">${i+1}</span><span style="font:800 44px/1.2 P;color:${GR};min-width:190px">${a}</span><span style="font:700 38px/1.2 P;color:${INK}">${b}</span></div>`}));
+    A({t0:c(40)+1.2,t1:END+1,x:540,y:1290,w:900,enter:'pop',din:.35,float:0,z:645,sfx:'',html:`<div style="text-align:center"><span style="display:inline-block;background:${CO};color:#fff;font:800 42px/1 P;padding:20px 30px 14px;border-radius:999px">Flat घेण्याआधी MahaRERA नंबर तपासा</span></div>`});}
+  FOLLOW_FLIP(L[40]-.05,END+1,c(41),{y:1450,col:GR});
+  A({t0:L[40]+.2,t1:END+1,x:540,y:1660,w:980,enter:'fade',din:.4,float:0,z:640,html:`<div style="text-align:center"><span style="display:inline-block;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 20px;font:600 22px/1.5 P;color:${INK}">RERA Act 2016 (कलम 3, 4, 13, 14, 18) · MahaRERA Rules 2017 (नियम 18) · आकडे: MahaRERA, सप्टें-डिसें 2025 · माहितीसाठी, कायदेशीर सल्ला नाही</span></div>`});
 
   // one sound per beat: nothing within 0.15 s of another (the stronger one stays)
   {const PRI={stamp:3,impact:3,thud:2,click:2,swoosh:1.5};const k=[];
