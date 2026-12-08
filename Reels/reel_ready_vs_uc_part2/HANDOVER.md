@@ -25,3 +25,10 @@ Part 2 of the Ready vs UC GST reel ("45 लाखांची रेषा": GST
 
 ## Files touched
 reel_ready_vs_uc_part2/* · research/INSTAGRAM_INSIGHTS.md · research/looks_log.md · research/COLOR_COMBOS.md
+
+## Update 9 Dec 2026 (after render)
+- User asked: white background like the Feasibility video -> scenes.js now on white page + 66 px grid fading at edges; text ink, emerald only on dark pills / icons. look.md still describes the emerald version (colours and objects are the same).
+- Final render: out/SRS_Dwell_ready_vs_uc_part2.mp4 (1080x1920, 113.1 s, -15.2 LUFS). Thumbnail: out/SRS_Dwell_GST_45_Lakh_Line_thumbnail.jpg (site/thumb.html). Synced to "All videos & thumbnails" as Ready_vs_UC_Part2_2026-12-09.
+- Studio QC: 9 of 10 pass; only "Length 30-90 s" fails (113.1 s, user chose to keep the length).
+- Studio's Render button uses confirm(); the Browser pane cancels it, so set window.confirm=()=>true in the page first.
+- Left: user watches once with sound ("✓ मी बघितला") and sends notes if any; publish / push only on his word.
