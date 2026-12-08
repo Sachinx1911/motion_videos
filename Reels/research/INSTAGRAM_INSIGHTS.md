@@ -31,3 +31,12 @@ Followers: 4,359 (3 Nov). Followers gained: +375 on 31 Oct, +110 on 1 Nov.
 
 ## Best time to post (Metricool, IST)
 Weekdays 10:00 (peak; Fri 10:00 highest, Wed/Thu next), second peak 18:00. Weekends about half. Avoid after 21:00.
+
+## Ready vs UC (GST) reel, checked 8 Dec 2026 (for Part 2)
+- Instagram (posted 7 Oct, same day as 2 other reels): 3,912 views, reach 2,959, 3-s view rate 57.7% (skip 42.3%), avg watch 34.95 s (2nd best of 54 reels; best = Rent vs Buy 36.5 s), saves 60, shares 100, likes 89, comments 0. Share rate 3.4% and save rate 2.0% of reach = same level as the 621K "7 नवे नियम" reel. So: strong hold and sharing, weak distribution. Not viral on Instagram.
+- YouTube Shorts (uploaded 8 Dec ~10:00 IST, id SUFIFn6A1Kc): 31K views and ~400 likes within the first day, 3 comments. This is where it is "viral". YouTube is not connected in Metricool (only Instagram), figures read from the public channel page; avg watch / retention only in YouTube Studio.
+- Channel top Shorts for scale: Rent vs Buy 587K, 7 नवे नियम 254K, एक सभासद 151K, 30 वर्षांची building 76K.
+- Viewer comments (YouTube): "रेडी घ्या"; one viewer believes GST is charged at every stage on development charges, parking, construction payment and registration ("1.5 करोड चा flat + 50 लाख GST साठी") = open question: GST exactly on what, and how much in total.
+- IG reels Nov-Dec: best 3-s rates 65-74% all open with a rupee figure or a named two-way comparison (Rent vs Buy 68.7%, ₹6.20 करोड़ 65%, flat lottery 70.5%).
+- YouTube Studio (user's screenshots, 8 Dec 23:23, 13.4 h after upload; Short length 1:37): 42.0K views (typical band far lower), engaged views 25.8K, stayed to watch 66.7% / swiped away 33.3%, average view duration 0:53 (1:04 at 5 h; typical 0:39-1:00), watch time 394.8 h, likes 401, shares 23, subscribers +118, 60-minute views 4,335 and still steady. Source: Shorts feed 98.0%, External 0.8% (all WhatsApp), YouTube search 0.8%. Mobile 97.7%. Retention graph not ready (takes up to 2 days).
+- Reading: feed-driven, not share- or search-driven. The driver is hook (2 of 3 stay) plus a long hold (53 s of 97 s); the weak side is shares (23) and comments (3).
