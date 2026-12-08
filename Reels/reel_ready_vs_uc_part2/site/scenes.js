@@ -206,7 +206,7 @@ CUT(90.9);
 
 // ================= 9 · CTA 97.6 - END =================
 CUT(97.6);
-T(97.6,101.95,540,600,`<div class="hd">तुमच्या flat वर<br><span style="color:${C.rd}">किती % GST?</span></div>`);
+T(97.6,101.95,540,600,`<div class="hd" style="line-height:1.5">तुमच्या flat वर<br><span style="color:${C.rd}">किती % GST?</span></div>`);
 TOK(99.9,101.95,340,900,'1%','m',230);T(100.2,101.95,540,900,`<div style="font:900 56px/1 P;color:${C.cr}">की</div>`,{w:160,dy:0});TOK(100.5,101.95,740,900,'5%','r',230);
 COMMENT_BOX(L(101.3)-.25,105.3,101.3,101.85,'माझ्या flat वर 5% 😮',{col:C.rdD});
 A({t0:L(102.0),t1:105.3,x:540,y:800,w:560,cls:'noshadow',z:30,enter:'fade',din:.4,exit:'fade',dout:.25,float:0,fn:soft(40),sfx:'paper',sfxv:.22,html:'',

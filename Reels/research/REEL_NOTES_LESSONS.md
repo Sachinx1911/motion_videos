@@ -54,3 +54,6 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - (reel_redev_change_builder) A threshold bar (51%) whose fill stops exactly on the line reads as "not enough" -> the fill reaches the line on the number word, then clearly crosses it on the approval word.
 - A drawn seal with the body's name (MahaRERA) -> always the official logo file (logo_maharera.png is in reel_teen_yantrana/site/a), never a text seal.
 - "video त" (English word + separate Marathi suffix) reads broken -> when a suffix follows, write the whole word in Devanagari (व्हिडिओत), or keep the English word without a suffix. (YouTube video 1, 7 Dec 2026)
+
+## 9 Dec 2026 · reel_ready_vs_uc_part2
+- Two-line Devanagari heading at line-height 1.15 looked stuck together ("chikatle ahet") -> two-line Marathi headings need line-height 1.45-1.5 (matras and ascenders need the room).
