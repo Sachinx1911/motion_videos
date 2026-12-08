@@ -66,6 +66,8 @@ Format: Hook → Promise → Open loop 1 (airport) → Value 1 → Open loop 2 (
 
 Not used (could not verify): portal asking rates (Ulwe 15,450 / Panvel 13,750 / Vashi 31,500), JLL "27% in 5 years", 24x7 date (Feb 2026 planned; Aug 2026 report says 24 h open but night flights not started), Knight Frank Navi Mumbai Q3 2026 % (no article found), PropEquity NM Q3 sales +12% (page blocked).
 
+Look note (user, 8 Dec 2026): "documentary style नको" = no case board / board.js, no sepia archive photos, no slow narrator-film feel, no paper or cork boards. Use our bright motion-graphics style, with a new look per looks_log.
+
 Map check (before first render): OSM geometry of NMIA runway/terminal vs Ulwe, Panvel, Kharghar, Taloja, Dronagiri, Atal Setu landing (Chirle) — to do at build.
 
 ## Thumbnail
