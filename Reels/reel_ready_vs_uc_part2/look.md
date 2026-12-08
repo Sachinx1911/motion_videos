@@ -1,4 +1,4 @@
-# Look (proposal, 8 Dec 2026) - waiting for user's OK
+# Look (approved by user 8 Dec 2026: "look thik")
 - World / background: "Billing counter": deep emerald counter top (#0E3B2E), cream thermal-paper receipts printing down from the top edge. One mustard tape line "₹45 लाख" crosses the screen all reel long; it is the hero. No photos, all code-drawn.
 - Accent pair + shape language: Emerald Mustard (COLOR_COMBOS #1, unused): mustard #F4C95D = 1% side / facts, red-orange #E4572E = 5% side / warning, cream text. Shapes: receipt strips with torn zig-zag edge, round % tokens, thin ruler ticks. Logo on a white chip.
 - Hero objects per section:

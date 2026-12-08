@@ -1,0 +1,27 @@
+# HANDOVER - reel_ready_vs_uc_part2 (8 Dec 2026)
+Part 2 of the Ready vs UC GST reel ("45 लाखांची रेषा": GST 1% vs 5%). Part 1 = video_creation/reels/reel_ready_vs_uc.
+
+## Done
+- Part 1 numbers (Instagram via Metricool, YouTube Studio screenshots from the user): research/INSTAGRAM_INSIGHTS.md, last section. Viral on YouTube Shorts (98% Shorts feed, 66.7% stayed, 0:53 avg of 1:37), not on Instagram.
+- script.md: approved script (user gave the voice), fact table from primary CBIC text, alt hooks, caption, YouTube text.
+- Voice: vo.mp3 (122 s) -> vo_t.wav 111 s (pauses trimmed, no speed-up). User confirmed numbers by ear ("akde barobar") and length ("lambi thev").
+- cue_words.json: Whisper repeated words at 77.2 s and 92.1 s; removed (original kept as cue_words_raw.json). site/cues.js made with tools/make_cues_js.py.
+- look.md approved ("Billing counter", Emerald Mustard #1). looks_log + COLOR_COMBOS updated.
+- site/scenes.js v1 written, checked on two contact sheets (out/sheet_a.jpg, out/sheet_b.jpg). out/mix.m4a built (audio.json bed 0.07). END = 113.1 s.
+
+## User decisions
+- Angle 1 (45 लाखांची रेषा); keep full length (about 113 s; Studio QC "Length 30-90 s" will stay red, user accepted the length); look OK.
+- No push, no Metricool scheduling without his word.
+
+## Open / next step
+1. User reviews in Studio (http://localhost:4546 -> Ready vs UC Part2 -> Review) and sends notes. Fix notes; add general ones to research/REEL_NOTES_LESSONS.md.
+2. "render kar" -> final out/SRS_*.mp4 (Studio Render button or its render job).
+3. Thumbnail (template reel_flat_price_why/site/thumb.html, grid-safe) -> out/*thumbnail*.jpg; run tools/all_videos.py sync.
+4. QC tab green (except length), user watches once; update this file.
+5. Optional: user sends Part 1's YouTube retention graph (ready about 10 Dec); use it if a clear drop point shows.
+
+## Fact caveat
+"No change in 2026" to the 1% / 5% rates and the Rs 45 lakh cap rests on secondary sources (no amending notification found). Caption and outro carry "8 Dec 2026 पर्यंत".
+
+## Files touched
+reel_ready_vs_uc_part2/* · research/INSTAGRAM_INSIGHTS.md · research/looks_log.md · research/COLOR_COMBOS.md

@@ -19,9 +19,9 @@ Why this shape (YouTube Studio, 8 Dec): Part 1 is feed-driven (98% Shorts feed),
 
 [excited] तुमच्या फ्लॅटवर किती टक्के जी एस टी लागला, एक की पाच? कमेंटमध्ये लिहा! ॲग्रीमेंट आधी, बिल्डरकडून जी एस टी चा हिशोब लेखी घ्या. फ्लॅट बुक करणाऱ्या मित्राला हा व्हिडिओ पाठवा, आणि अशाच माहितीसाठी, एस आर एस ड्वेलला फॉलो करा!
 ```
-About 255 spoken words ≈ 95-100 s at Part 1's pace. If too long, drop the last two sentences of Value 3 ("आणि हो ... पाच टक्के") = minus about 8 s.
 
 ## Beats (same text, labelled)
+Length note: 255 spoken words ≈ 95-100 s at Part 1's pace. If too long, drop the last two sentences of Value 3 ("आणि हो ... पाच टक्के") = minus about 8 s.
 - Promise: 45 लाख → GST 45 हजार; 46 लाख → 2.30 लाख; gap 1.85 लाख; Part 1 callback; "तीन गोष्टी, तिसरी बहुतेकांना माहीत नसते"
 - Value 1: ₹45 लाखांची रेषा, एक रुपया जास्त = पूर्ण रकमेवर 5%
 - Open loop 1: "44 लाखांचा घेतला की काम झालं? नाही! खरा सापळा इथेच"
