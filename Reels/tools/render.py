@@ -1,8 +1,9 @@
 import asyncio, sys, subprocess, json, os, pathlib
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import encoder  # CPU / GPU encoder choice (ENCODER env)
 async def main(mode, a, b, out, fps=30, step=None):
     async with async_playwright() as p:
-        GPU=['--enable-gpu','--ignore-gpu-blocklist','--use-angle=d3d11','--enable-gpu-rasterization','--enable-zero-copy'] if os.environ.get('GPU')=='1' else []  # Windows + NVIDIA: GPU=1 python render.py ...
+        GPU=['--enable-gpu','--ignore-gpu-blocklist','--use-angle='+('d3d11' if sys.platform=='win32' else 'metal' if sys.platform=='darwin' else 'gl'),'--enable-gpu-rasterization','--enable-zero-copy'] if os.environ.get('GPU')=='1' else []  # Windows + NVIDIA: GPU=1 python render.py ...
         br=await p.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--force-color-profile=srgb','--font-render-hinting=none']+GPU)
         VW,VH=(int(v) for v in os.environ.get('VIEW','1080x1920').split('x'))  # long 16:9 videos: VIEW=1920x1080
         pg=await br.new_page(viewport={'width':VW,'height':VH})
@@ -19,7 +20,7 @@ async def main(mode, a, b, out, fps=30, step=None):
             await br.close(); return
         a=float(a); b=float(b)
         n0=round(a*fps); n1=round(b*fps)
-        ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(fps),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+        ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(fps),'-c:v','mjpeg','-i','-',*encoder.clip_args(),out],stdin=subprocess.PIPE)
         import time; T=time.time()
         for n in range(n0,n1):
             await pg.evaluate(f'seek({n/fps})')

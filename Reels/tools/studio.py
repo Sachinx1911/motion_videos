@@ -446,8 +446,12 @@ def render(reel, end, cl, only):
         name = final_video(d) or f"SRS_Dwell_{reel.replace('reel_', '')}.mp4"
         br = '10000k' if LONG else f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
         vf = ['-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv']
-        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', os.devnull], out)
-        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-i', 'mix.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '2', *vf,
+        sys.path.insert(0, TOOLS); import encoder; enc = encoder.pick(); st['encoder'] = enc  # ENCODER env: libx264 (CPU, default) or a GPU encoder
+        if enc == 'libx264':
+            run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '1', *vf, '-an', '-f', 'mp4', os.devnull], out)
+            vargs = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', br, '-pass', '2']
+        else: vargs = encoder.final_args(br, enc)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', 'full.mp4', '-i', 'mix.m4a', '-map', '0:v', '-map', '1:a', *vargs, *vf,
              '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', name], out)
         st['step'] = 'check'
         r = subprocess.run(['ffmpeg', '-i', name, '-af', 'ebur128', '-f', 'null', '-'], cwd=out, capture_output=True, text=True).stderr
