@@ -1,3 +1,9 @@
+# >>> 2D BUILD STATE (9 Dec 2026, Windows) <<<
+- Cut-outs: `cut3d.py` keys 15 elements out of `site/a/bg/f_*.jpg` (ISNet mask + grey-studio key, mode 2 adds the colour key for grey concrete) → `site/a/cut/*.png` (in git). Used: airport, house, coins_plane, gates, calendar, plane_up, board, map, towers, tower_one, scanner, stopwatch, car_side.
+- `site/scenes.js` = new 2D build (light grey studio + spotlight, title y 450 / hero ~1000 / caption ~1525, runway progress bar with plane, FLY = white panel + plane sweep at 10.2/28.05/53.8/77.6/104.55, SHOVE slide-blur at the other cuts). Bars and price line are drawn in code. Old 3D: `site/scenes_3d.js` + `site/index_3d.html`. index.html has no 3D frame layer now.
+- Contact sheet `out/sheet2d.jpg` (shots in out/sh3) sent to the user: WAITING for notes.
+- Next after OK: `GPU=1 render.py sfx 0 0 out/sfx.json` → `END=110.5 python ../tools/audio.py` (new SFX) → 4 parts `GPU=1 render.py video` → concat → x264 2100k + out/mix.m4a → replace out/SRS_nmia_one_year.mp4, thumbnail in 2D look, all_videos.py, looks_log "2D engine + Blender cut-outs".
+
 # >>> NEXT: REBUILD IN OUR REGULAR 2D STYLE (user, 9 Dec 2026 evening) <<<
 User did NOT like the full-Blender 3D video ("3D तेवढं प्रॉपर नाही वाटत"). Make it like our regular reels (clear, easy to understand: big objects centre, pills, counters, text on the spoken word, slot grid, progress bar, big transitions; e.g. reel_flat_keys / reel_redev_pmc engine style, light bg), and use ONLY the Blender-made elements as cut-outs (aeroplane etc., shown properly). Whole video in Blender was not needed.
 The 3D-render video `out/SRS_nmia_one_year.mp4` (+ `All videos & thumbnails/Videos/36_Nmia_One_Year_2026-12-09.mp4`) is the REJECTED version: do not post; replace both with the 2D build (same file names), and redo the thumbnail in the 2D look.
