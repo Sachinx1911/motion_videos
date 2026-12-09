@@ -319,6 +319,8 @@ S.render.filepath = OUT
 if os.environ.get('NO_RENDER'):  # open the shot in the Blender window to look at it (no render)
     S.frame_start, S.frame_end = F(T0), F(T1) - 1
     S.frame_set(F(T0))
+    if os.environ.get('SAVE_BLEND'):  # SAVE_BLEND=<path.blend>: keep the built shot as a .blend file to open later
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAVE_BLEND'])
 elif len(argv) > 2:      # one still at a given time, half size, for checking
     S.frame_set(F(float(argv[2])))
     S.render.resolution_percentage = 50
