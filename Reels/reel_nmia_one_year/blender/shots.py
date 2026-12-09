@@ -316,7 +316,10 @@ try:
 except Exception as e:
     print('skip samples', e)
 S.render.filepath = OUT
-if len(argv) > 2:      # one still at a given time, half size, for checking
+if os.environ.get('NO_RENDER'):  # open the shot in the Blender window to look at it (no render)
+    S.frame_start, S.frame_end = F(T0), F(T1) - 1
+    S.frame_set(F(T0))
+elif len(argv) > 2:      # one still at a given time, half size, for checking
     S.frame_set(F(float(argv[2])))
     S.render.resolution_percentage = 50
     S.render.filepath = OUT + f'check_{N:02d}_'
