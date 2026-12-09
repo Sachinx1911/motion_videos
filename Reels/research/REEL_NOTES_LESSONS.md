@@ -57,3 +57,8 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 
 ## 9 Dec 2026 · reel_ready_vs_uc_part2
 - Two-line Devanagari heading at line-height 1.15 looked stuck together ("chikatle ahet") -> two-line Marathi headings need line-height 1.45-1.5 (matras and ascenders need the room).
+
+## 9 Dec 2026 · reel_nominee_not_owner (autopilot)
+- Dark night-teal background split into two coloured lanes ("baground changale nahiye") -> the page's house look: white page + dot grid (reel_redev_pmc, reel_ready_vs_uc_part2 final), white cards with champagne #A8977F border, navy #1E3A8A, red #DC2626 warning, green #16A34A ok, dark text #27272A. A theme (duel / gold / documentary) changes the layout and hero idea, never the background.
+- Coral #FF7F6B used as "red" was not read as red ("red color nit disat nahiye") -> warnings and the key negative word in true red #DC2626 with white text.
+- A coloured light bar sweeping across the frame as the section transition ("transection changale disat nahiye") -> whip-pan, society gate or tear-off; no light-bar sweeps.
