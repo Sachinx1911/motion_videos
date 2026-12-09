@@ -26,6 +26,8 @@ Post window 22-25 Dec 2026 (commercial flights started 25 Dec 2025). Target 1:50
 - Known to fix: terminal roof should be the real golden wavy roof with arches and the ATC tower the real brick-coloured block (refs sent in chat only, see nmia_aerial_mint.webp for the roof); right wing cut by the frame in airport still; boarding pass and gate cut by the frame in the security still; towers still slightly cut right.
 - Voice: `vo_t.wav` was missing on the Mac; re-made with `tools/trim.py` (109.94 s, no atempo). `vo.mp3` here is still the untrimmed original (118.6 s).
 
+- Refs added later on 9 Dec (in `refs/`, not in git: stock images): crane_side / construction_* (lattice mast + jib, yellow in the refs; the towers.py crane is a plain red box mast, redo it as a lattice), flip_board_dark / flip_board_orange (departure board: dark panel, yellow header, flap cells), calendar_green / calendar_blue (desk calendar with rings, big 3D date).
+
 ## Next step (exact)
 1. Ask / wait for the user's word on the Blender look (stills above).
 2. Build the remaining sets in the same kit: split-flap departure board (40,00,000+ / 45), 3D index bars 100 → 176 / 164 with "+76%", node map (Ulwe / Panvel / Kharghar pins + boarding-pass price cards), price line that takes off before the Dec 2025 marker, two roads (home vs investment), car + stopwatch, calendar "25 DEC 2025".
