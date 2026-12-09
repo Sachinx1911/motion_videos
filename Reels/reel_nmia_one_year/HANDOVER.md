@@ -1,7 +1,19 @@
 # HANDOVER: reel_nmia_one_year ("Navi Mumbai airport ला 1 वर्ष: दर किती वाढले? घ्यावं की थांबावं?") — 8 Dec 2026
 Post window 22-25 Dec 2026 (commercial flights started 25 Dec 2025). Target 1:50-2:00.
 
-## Done
+# STATUS 9 Dec 2026 afternoon (Windows): FINAL RENDER DONE
+- Blender 5.3.1 installed on Windows. All 13 shots rendered on the RTX 3050 with `python blender/run_win.py` (EEVEE, 2 at a time, kills Blender when it hangs after "Blender quit") → `site/a/bg/f_0000..3317.jpg` (all 3318, not in git), ~2 h.
+- `.blend` per shot: `blender/scenes/shot_XX.blend` (not in git; make with `NO_RENDER=1 SAVE_BLEND=<abs path> blender -b -P blender/shots.py -- x <shot>`). Blender GUI stays black while a render uses the GPU: pause renders first.
+- Contact sheet checked; fixed: "ANAROCK च्या अहवालानुसार" moved to y 1660 (it covered the bar labels).
+- Video: 4 parts `GPU=1 ENCODER=nvenc render.py video` (108 s) → concat → x264 2100k + `out/mix.m4a` → **`out/SRS_nmia_one_year.mp4`** 110.5 s, 1080x1920, -15.4 LUFS. Copied by all_videos.py as `All videos & thumbnails/Videos/36_Nmia_One_Year_2026-12-09.mp4`.
+- Thumbnail `out/SRS_Dwell_nmia_one_year_thumbnail.jpg` (site/thumb.html: question, red +76%, pill "Panvel · 2021 → 2026", 3D airport f_3240). `youtube.txt` written from script.md. looks_log line updated ("Studio toy 3D"). Content list row `topics/r_nmia_one_year` (status script, note "video ready, post 22-25 Dec").
+- User rule (9 Dec): for 3D reels give all scenes in Blender for notes BEFORE the full render (memory blender-scenes-first).
+## Open
+- User watches once with sound; notes → fix → re-render only changed shots/parts.
+- After posting (22-25 Dec): set the content-list row status to "done".
+- Still from the look: golden wavy terminal roof, brick ATC tower, lattice crane (not done).
+
+## Done (8-9 Dec)
 - Research + fact table with dated sources: `script.md` "## Facts" (ANAROCK via Business Today 22 Aug 2026; InvestoXpert via Business Today 6 Jan 2026; NMIA via IANS 25 Nov 2026). Unverified numbers deliberately left out (listed under the table).
 - Script: draft 2, trimmed by the user's rule to fit 1876 ElevenLabs characters (1857). User voiced it (Bunty) = approved.
 - Voice: `vo_orig.mp3` 118.6 s → `vo_t.wav` 109.9 s (trim.py, no atempo). All numbers checked spoken right (Whisper wrote Ulwe as 17,500; clip re-checked in words = "चौदा हजार पाचशे").

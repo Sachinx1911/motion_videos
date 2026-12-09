@@ -51,7 +51,7 @@ function buildScenes(){
   sfx(Q('चाळीस')-LEAD,'typing',.5);sfx(Q('पंचेचाळीस')-LEAD,'pop_ui',.5);sfx(Q('Abu')-LEAD,'typing',.4);sfx(Q('पंधरा')-LEAD,'typing',.4);
   // 6-7 · index 2021 = 100 -> Panvel 176, Navi Mumbai 164, +76%
   HD(Q('घरांचे'),35.6,300,'घरांचे दर किती वाढले?',{fs:68});
-  SRC(Q('ANAROCK'),43.4,1440,'ANAROCK च्या अहवालानुसार');
+  SRC(Q('ANAROCK'),43.4,1660,'ANAROCK च्या अहवालानुसार');
   PL(Q('दोन हजार एकवीसचा'),35.6,540,440,'2021 चा दर = 100',{e:'rise'});
   sfx(Q('Panvel',35)-LEAD,'chime_rise',.4);sfx(Q('एकशे चौसष्टवर')-LEAD,'chime_rise',.4);
   HD(Q('पाच वर्षांत'),43.45,290,'5 वर्षांत, Panvel मध्ये',{fs:60});
