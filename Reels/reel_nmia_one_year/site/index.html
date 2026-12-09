@@ -9,8 +9,9 @@
 @font-face{font-family:PF;font-style:italic;src:url(a/PlayfairDisplay-Italic.ttf)}
 html,body{margin:0;background:#fff}
 /* PMC / architect (redev #4): DA vs PAAA look (user 7 Dec 2026): white bg + dot grid, logo champagne chrome, objects by meaning: navy = society / PMC, grey = builder, green = ok, red = warning. */
-#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:linear-gradient(180deg,#FFFFFF 0%,#FAFBFD 60%,#F3F5FA 100%);color:#27272A}
-#grid{position:absolute;inset:-120px;background-image:radial-gradient(rgba(39,39,42,.10) 2px,transparent 2.5px);background-size:60px 60px;opacity:.6}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;background:#D8DADF;color:#1F2937}
+#grid{display:none}
+#bg3d{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
 .glass{background:#fff;border-radius:22px;box-shadow:0 22px 44px rgba(39,39,42,.14),0 3px 10px rgba(39,39,42,.06);border:3px solid #A8977F}
 #bgs{position:absolute;inset:0;overflow:hidden}
 #tint{position:absolute;inset:0;pointer-events:none}
@@ -33,11 +34,11 @@ canvas{position:absolute;left:0;top:0}
 .p-out{background:#fff;color:#27272A;border:3px solid #A8977F;box-shadow:0 8px 20px rgba(39,39,42,.1)}
 .chipw{text-align:center}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none}
-#grain{mix-blend-mode:multiply;opacity:.025}
+#grain{display:none}
 </style></head><body>
 <div id="root">
  <div id="grid"></div>
- <div id="bgs"></div><div id="tint"></div>
+ <div id="bgs"><img id="bg3d"></div><div id="tint"></div>
  <canvas id="fxb" width="1080" height="1920"></canvas>
  <div id="cam"><div id="stage"></div><canvas id="fx" width="1080" height="1920"></canvas></div>
  <div id="hud" style="position:absolute;inset:0;pointer-events:none"></div>
@@ -48,7 +49,10 @@ canvas{position:absolute;left:0;top:0}
 <script>
 let fxb,fx,gr;const TINTS=[];
 function TINT(t0,t1,css,fade=.4){TINTS.push({t0,t1,css,fade})}
-function seek(t){
+const LASTF=3317;let _bgn=-1;
+function setBG(t){const n=Math.max(0,Math.min(LASTF,Math.round(t*30)));const im=document.getElementById('bg3d');if(n!==_bgn){_bgn=n;im.src='a/bg/f_'+String(n).padStart(4,'0')+'.jpg'}return im.decode().catch(()=>0)}
+function seek(t){seek0(t);return setBG(t)}  // returns a promise: render.py awaits it, so the 3D frame is decoded before the screenshot
+function seek0(t){
   const c=camAt(t);document.getElementById('cam').style.transform=`translate(${c.x*.5}px,${c.y*.5}px) rotate(${c.r}deg) scale(${c.s})`;
   document.getElementById('bgs').style.transform=`translate(${c.x*.25}px,${c.y*.25}px) scale(${1+(c.s-1)*.5})`;
   document.getElementById('grid').style.transform=`translate(${(t*4)%120}px,${(-t*3)%120}px)`;

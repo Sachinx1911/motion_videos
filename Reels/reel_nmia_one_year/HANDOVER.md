@@ -31,7 +31,24 @@ Post window 22-25 Dec 2026 (commercial flights started 25 Dec 2025). Target 1:50
 - 9 Dec, later: user said "ST bus nako" (the two ST bus photos were dropped) and asked for the storyboard first, then the build. Made `blender/models.py` (all model functions), `blender/sb.py` (one still per scene: `blender -b -P blender/sb.py -- /abs/out/sb3d/S01.png 1`), `sb/make_sb3d.py` → `out/storyboard_3d.html` + `out/storyboard_3d.jpg` (14 scenes, 3D still + the words on screen + voice line + what moves). Sent to the user; WAITING for notes / "बनव".
 - Known flaws in the storyboard stills to fix in the build: S1/S14 airport set cut at the left edge and the 3D title too close to the chips; S8 map tile cut at the edges; S11 house and plane cut at the top; S12 scanner set too small and labels overlap; two-line headlines need line-height 1.45; scene 12/13 split time (97.0 s) is a guess, take it from cues.js.
 
+## BUILD STATE (9 Dec 2026, evening; user said "ok banav video", then "push kar, office madhe pudhe")
+- Storyboard `out/storyboard_3d.jpg` approved ("ok banav video").
+- `blender/shots.py` = the 13 animated 3D shots (scene 6 and 7 are one shot). Frame numbers are GLOBAL reel frames at 30 fps (frame = round(t*30)), written as `site/a/bg/f_####.jpg` (0000..3317). Every action starts at its word time - 0.12 s (times typed in from site/cues.js). EEVEE, 20 samples.
+  Render one shot: `blender -b -P blender/shots.py -- <ABS path>/site/a/bg/f_ <shot>` with shot = 1 2 3 4 5 6 8 9 10 11 12 13 14. One check still: add a time, e.g. `... f_ 9 60.0`.
+- `site/a/bg/` is NOT in git (3,318 JPGs, .gitignore). On the Mac the render was running when this was written (about 10% done, ~2 h for all, 3 shots in parallel). **On another machine render all 13 shots again first** (Windows: use the full path to blender.exe; `linear()` in shots.py does nothing on Blender 5, harmless).
+- `site/scenes.js` = words only, on top of the 3D frames (EL / HD / PL / TAG / BADGE / LOGOROW helpers, Q('phrase') cues, LEAD 0.12). `site/index.html`: `seek(t)` now returns a promise (waits for the 3D frame to decode), tools/render.py awaits it. Page loads without errors (82 items).
+- Audio done: `out/sfx.json` (render.py sfx), `audio.json` {"bed": 0.07}, `END=110.5 python ../tools/audio.py` → `out/mix.m4a` 110.5 s, -15.4 LUFS. Needs `vo_t.f32` / `vo_t.wav` (gitignored): on a new machine run `python ../tools/trim.py` in the reel folder first (gives 109.94 s, same as the cues).
+- NOT checked yet: positions of the words against the moving 3D (tags on the map pins in scene 8, labels under the gate boards in scene 3, the two white labels on the flip board in scene 5, pills beside the roads in scene 11). Do one contact sheet before the final render.
+
 ## Next step (exact)
+1. Make sure `site/a/bg/` has f_0000..f_3317 (render missing shots, see above).
+2. Contact sheet: `python ../tools/render.py shots 2.6,8.5,13.4,19.8,23,27.6,34,39.9,43,47,51.5,57,63.5,66,72,76.5,82,87.8,91.5,96,99,103,106.5,109.8 0 out/sh` then `python ../tools/sheet.py 6`; fix word positions in scenes.js.
+3. Final: `python ../tools/render.py clip 0 110.5 out/v.mp4` (check render.py for the exact mode name), mux with `out/mix.m4a` → `out/SRS_nmia_one_year.mp4` (1080x1920).
+4. Thumbnail (template reel_flat_price_why/site/thumb.html: question + "+76%" + pill "Panvel · 2021 → 2026", a Blender still of the airport as the picture), check `## Short caption` (5 hashtags) and `## YouTube` in script.md, pipeline.json, open Reel Studio (launch config "reel-studio", port 4546) on Pipeline, `python ../tools/all_videos.py`, looks_log line ("Studio toy 3D"), lessons line, content-list row (artifact 5761d679-8257-4b13-9c22-19151a5ec2dc, collection `topics`, group "CIDCO / Navi Mumbai").
+5. Still open from the look: real golden wavy terminal roof and brick ATC tower (refs were only in chat), lattice crane.
+
+## Older notes (before the build)
+
 1. Ask / wait for the user's word on the Blender look (stills above).
 2. Build the remaining sets in the same kit: split-flap departure board (40,00,000+ / 45), 3D index bars 100 → 176 / 164 with "+76%", node map (Ulwe / Panvel / Kharghar pins + boarding-pass price cards), price line that takes off before the Dec 2025 marker, two roads (home vs investment), car + stopwatch, calendar "25 DEC 2025".
 3. One contact sheet of the 14 scenes (stills from Blender + text mock-up) → `out/storyboard.jpg`, send, wait for notes.
