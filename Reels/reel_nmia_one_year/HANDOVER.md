@@ -13,10 +13,21 @@ Post window 22-25 Dec 2026 (commercial flights started 25 Dec 2025). Target 1:50
 
 ## User decisions
 - "documentary style नको" (no case board, no sepia, no paper/cork boards).
-- Everything heavy on GPU (Whisper cuda, render GPU=1; check nvidia-smi).
-- Look + storyboard NOT approved: the user will send a reference video for the style. Next: watch it, then make a NEW storyboard image in that style, wait for the user's notes, only then build.
+- 9 Dec 2026 (Mac): the "Terminal daylight" 2D look was never approved. The user sent a reference (glossy red bus on a light grey seamless studio, clean toy-like 3D) and said: use such elements, build it in Blender, let's try. Then sent ~30 reference images (now in `refs/`, named by object). So the look is now **"Studio toy 3D"**: Blender 5.2 (`/opt/homebrew/bin/blender`, EEVEE, ~2.5 s per 1080x1920 frame on the M4), light grey seamless studio, palette red #E8473F / white / charcoal / dark glass, cream only for the terminal roof, small green trees, soft sun shadows.
+- Marathi text is NOT made in Blender (no Devanagari shaping): Blender renders the 3D shots, the usual engine (`site/`) puts the words, numbers, logo and CTA on top at cue - 0.12 s. Latin 3D titles (Poppins) are fine in Blender.
+- The user has NOT yet said OK to the Blender look or to any storyboard. Do not build the full reel before that.
+
+## Blender work so far (9 Dec 2026, nothing final)
+- `blender/kit.py` = materials + box/cyl/ball/prism helpers + `studio(cam, target, lens)` (floor, world whose camera colour hides the horizon, sun, 9:16 camera, EEVEE). Scripts start with `exec(open(kit.py).read())`. Run: `blender -b -P blender/<set>.py -- /abs/out.png`.
+- `blender/airport.py` → `out/blender_airport.png`: runway with real markings, parallel taxiway, Terminal 1 (round head house + pier + jet bridges), 4 parked planes, ATC tower, A320-like plane taking off, 3D title "Navi Mumbai International Airport". Second arg `anim` renders a 90-frame take-off (not rendered yet with this set).
+- `blender/security.py` → `out/blender_security.png`: x-ray scanner + belt, 3 suitcases, walk-through gate, boarding pass (for the "3 checks" beat).
+- `blender/towers.py` → `out/blender_towers.png`: finished flat towers with balconies, under-construction frames, tower crane, trees (for "Panvel 42,330+ homes, 91% under construction" and the node price cards).
+- `blender/scene_test.py` + `out/blender_test_takeoff.mp4`: first rough test, superseded.
+- Known to fix: terminal roof should be the real golden wavy roof with arches and the ATC tower the real brick-coloured block (refs sent in chat only, see nmia_aerial_mint.webp for the roof); right wing cut by the frame in airport still; boarding pass and gate cut by the frame in the security still; towers still slightly cut right.
+- Voice: `vo_t.wav` was missing on the Mac; re-made with `tools/trim.py` (109.94 s, no atempo). `vo.mp3` here is still the untrimmed original (118.6 s).
 
 ## Next step (exact)
-1. `git pull`. Get the user's reference video; study style (colours, transitions, text entry, pace, map treatment).
-2. Redo `look.md` + `sb/sb.html` → `out/storyboard.jpg` in that style (render via playwright with GPU flags), send image, wait for notes.
-3. After "बनव": write `site/scenes.js` on cues (Q('phrase')), QC contact sheet (tools/sheet.py, overlap.py), `GPU=1 render.py`, audio.py with END≈110.5, encode, thumbnail (question + +76% + pill "Panvel · 2021 → 2026"), youtube.txt, update looks_log line, content-list row (artifact 5761d679-8257-4b13-9c22-19151a5ec2dc, collection `topics`, group "CIDCO / Navi Mumbai").
+1. Ask / wait for the user's word on the Blender look (stills above).
+2. Build the remaining sets in the same kit: split-flap departure board (40,00,000+ / 45), 3D index bars 100 → 176 / 164 with "+76%", node map (Ulwe / Panvel / Kharghar pins + boarding-pass price cards), price line that takes off before the Dec 2025 marker, two roads (home vs investment), car + stopwatch, calendar "25 DEC 2025".
+3. One contact sheet of the 14 scenes (stills from Blender + text mock-up) → `out/storyboard.jpg`, send, wait for notes.
+4. After "बनव": render each shot as a PNG sequence → mp4 clips in `site/a/`, write `site/scenes.js` (video layers + text on cues, Q('phrase')), SFX + `tools/audio.py` with END≈110.5, final render, thumbnail (question + +76% + pill "Panvel · 2021 → 2026"), check caption + `## YouTube` block in script.md, Studio-ready, `tools/all_videos.py`, looks_log line, content-list row (artifact 5761d679-8257-4b13-9c22-19151a5ec2dc, collection `topics`, group "CIDCO / Navi Mumbai").
