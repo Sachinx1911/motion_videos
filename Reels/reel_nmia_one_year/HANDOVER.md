@@ -27,6 +27,7 @@ Post window 22-25 Dec 2026 (commercial flights started 25 Dec 2025). Target 1:50
 - Voice: `vo_t.wav` was missing on the Mac; re-made with `tools/trim.py` (109.94 s, no atempo). `vo.mp3` here is still the untrimmed original (118.6 s).
 
 - Refs added later on 9 Dec (in `refs/`, not in git: stock images): crane_side / construction_* (lattice mast + jib, yellow in the refs; the towers.py crane is a plain red box mast, redo it as a lattice), flip_board_dark / flip_board_orange (departure board: dark panel, yellow header, flap cells), calendar_green / calendar_blue (desk calendar with rings, big 3D date).
+- Third batch of refs (9 Dec, `refs/`): calendar_red_* (red header + rings: matches the palette, use this one), car_* (sedan / hatchback, clay white one fits the look), stopwatch_red / stopwatch_silver, tag_* (price tag with ring; red one fits), map_pin_* (red pin on a white 3D block map / road tile: use for Ulwe, Panvel, Kharghar), logo_igr.png (IGR Maharashtra logo for check 1; logo_igr_dark is the same on black).
 
 ## Next step (exact)
 1. Ask / wait for the user's word on the Blender look (stills above).
