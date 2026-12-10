@@ -85,3 +85,70 @@ Checkability: A = official/published rate exists, B = industry reports + listing
 1. Account name (the folder `New Account/` is a placeholder).
 2. Language: the references are Hindi/Hinglish; Marathi, Hindi or both?
 3. Size: both references are 16:9 long videos (4.6 and 5.3 min), not 9:16 reels. Do we make (a) 60-90 s vertical reels in this format, (b) 4-5 min 16:9 videos like these, or (c) both from one script?
+
+---
+
+# Batch 2 - 10 more topics (11 Dec 2026)
+
+Done so far: chai tapri (batch 1 #2), auto rickshaw (batch 1 #1). Still unused from batch 1: petrol pump, Ola/Uber cab, vada pav, kiraye ka flat, multiplex, Zomato order, paani tanker, kirana.
+Same warning: every figure is a rough ESTIMATE for the hook; verify on script day. A = published rate, B = reports/listings, C = street knowledge.
+
+## 1. Doodh - 1 litre (RECOMMENDED NEXT)
+- Hook: "Ek litre doodh aap Rs 62 mein kharidte ho. Ek gaay roz 10 litre deti hai, matlab mahine ke ~Rs 18,000. Toh kisan ki jeb mein kitna bachta hai?"
+- Cost heads: dairy/co-op's cut (processing, packing, transport, retailer margin) - what the farmer is paid per litre - chara + daana - dawai/doctor - gaay ki EMI or price - sookhe mahine (dry period) - mazdoori.
+- Angle: of Rs 62 how much reaches the village; one cow is not a business, ten are.
+- Check: A/B. Co-op procurement prices and retail MRP are published; feed cost from NDDB/ICAR studies. Follows the chai video naturally (milk was the biggest cut there).
+
+## 2. Medical store - Rs 100 ki dawai
+- Hook: "Medical store roz ~Rs 15,000 ki dawai bechta hai, mahine ke Rs 4.5 lakh. Toh dukaan wala kitna kamata hai?"
+- Cost heads: company price - stockist margin - retailer margin (fixed by rule for scheduled drugs) - discount given to customer - expiry/returns - pharmacist salary + licence - rent + AC/fridge.
+- Angle: branded vs generic margin; online pharmacy discount vs the shop.
+- Check: A. DPCO trade margins (about 16% retailer, 8% wholesaler on scheduled drugs) are official.
+
+## 3. LPG cylinder - 1 cylinder
+- Hook: "Ek gas cylinder ~Rs 940 ka. Agency mahine mein 8,000 cylinder deti hai, matlab ~Rs 75 lakh. Toh agency malik kitna kamata hai?"
+- Cost heads: oil company price - tax - distributor commission (the owner's only part) - delivery boys - godown + tempo - shortage/leak - office staff.
+- Angle: Rs 940 mein se agency ke ~Rs 70 (estimate); delivery boy's tip question.
+- Check: A. Distributor commission and price build-up are published (PPAC / oil companies).
+
+## 4. Sabzi - 1 kilo tamatar
+- Hook: "Aap tamatar Rs 40 kilo kharidte ho. Kisan ek acre se 10 ton nikalta hai, matlab Rs 4 lakh. Toh kisan ko kitna milta hai?"
+- Cost heads (walk the chain backwards): thele wala - mandi wholesaler - commission agent (aadhat) - transport + crates - sadna/wastage - beej, khaad, dawai, mazdoori - kisan.
+- Angle: the tomato's price doubles twice between the farm and your bag.
+- Check: A/B. RBI study on farmer's share of the consumer rupee for tomato/onion/potato; Agmarknet mandi prices.
+
+## 5. Pani puri thela - 1 plate
+- Hook: "Ek plate pani puri Rs 20 ki. Shaam ke 5 ghante mein 300 plate, matlab mahine ke ~Rs 1.8 lakh. Toh thele wala kitna kamata hai?"
+- Cost heads: puri - aloo/chana - masala + imli + pudina - paani + barf - plates/donas - jagah/hafta - helper.
+- Angle: only 5 hours of selling but 6 hours of preparation at home; family labour nobody counts.
+- Check: C. Mandi prices public; volumes are street numbers (show ranges).
+
+## 6. Tractor - 1 ghanta jutai
+- Hook: "Tractor ek ghante ki jutai ke ~Rs 900 leta hai. Season mein roz 8 ghante, matlab mahine ke Rs 2 lakh. Toh tractor malik kitna kamata hai?"
+- Cost heads: diesel - bank EMI - driver - implement (rotavator/cultivator) wear - service + tyres - insurance - off-season idle months.
+- Angle: 60 working days a year pay 12 months of EMI.
+- Check: B. Custom-hiring rates are published by state agri departments; tractor price and diesel are official.
+
+## 7. Saloon - 1 haircut
+- Hook: "Ek haircut Rs 100 ka. Din mein 25 customer, matlab mahine ke Rs 75,000. Toh saloon wala kitna kamata hai?"
+- Cost heads: shop rent - karigar's share (often 40-50%) - bijli + AC - blades, cream, colour - chair/mirror loan - slow weekdays - licence.
+- Angle: chair-rent model; why the owner pushes facial and colour.
+- Check: C. Rent from listings; split is street knowledge.
+
+## 8. Shaadi ka tent/DJ - 1 shaadi
+- Hook: "Ek shaadi mein tent-light-DJ ka bill ~Rs 1.5 lakh. Season mein 20 shaadi, matlab Rs 30 lakh. Toh tent wala kitna kamata hai?"
+- Cost heads: saamaan ka loan (tent, kursi, light, sound) - mazdoor - tempo + diesel - generator - toot-phoot/chori - godown rent - 8 off-season months.
+- Angle: 40 wedding dates a year decide the whole income.
+- Check: C. Hard to source; needs 2-3 real owners.
+
+## 9. Mobile recharge dukaan - Rs 299 ka recharge
+- Hook: "Recharge ki dukaan roz ~Rs 30,000 ka recharge karti hai, mahine ke Rs 9 lakh. Toh dukaan wala kitna kamata hai?"
+- Cost heads: company ko - distributor - retailer commission (a few percent) - UPI se khud recharge karne wale customer (lost sales) - shop rent - bijli - working capital locked in balance.
+- Angle: Rs 299 par dukaan ke ~Rs 8 (estimate); why every such shop now sells covers, glass and repairs.
+- Check: B. Commission slabs from distributor sheets / trade reports; changes often.
+
+## 10. ATM - 1 transaction
+- Hook: "Ek ATM se roz 100 log paisa nikalte hain. Toh jis dukaan ke bahar ATM laga hai, ya jisne ATM lagaya hai, wo kitna kamata hai?"
+- Cost heads: interchange fee per transaction - cash loading/van - machine EMI or deposit - rent to shop owner - bijli + AC + internet - guard/cleaning - downtime.
+- Angle: bank pays a fixed fee per withdrawal; below ~100 transactions a day the machine loses money.
+- Check: A/B. RBI interchange fee is official; franchise costs from white-label ATM operators' sheets.
