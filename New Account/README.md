@@ -17,6 +17,7 @@ Reels for a new account, separate from SRS Dwell (@srsdwell). The format will fo
 
 ## Status
 - [ ] Account name, niche, language, audience (ask the user)
-- [ ] 2 reference reels received and analysed
+- [x] 2 reference reels received and analysed (11 Dec 2026: `references/ANALYSIS.md`; both are 16:9, 4.6 and 5.3 min, channel "Hisab Kaisa")
+- [ ] Topic picked from `research/topics.md` (10 topics, auto rickshaw recommended); reel or long video?
 - [ ] Format + look proposal approved
 - [ ] First reel

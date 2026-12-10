@@ -47,3 +47,7 @@ Clone/
 # x264 2-pass stats (render junk)
 x264*.log
 x264*.log.mbtree
+
+# New Account: reference reels + analysis scratch
+New Account/references/*.mp4
+New Account/references/work_*/
