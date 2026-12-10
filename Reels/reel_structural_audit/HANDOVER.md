@@ -9,9 +9,9 @@
 - Thumbnail: out/SRS_Dwell_Structural_Audit_thumbnail.jpg (site/thumb.html): "बिल्डिंग 30 वर्षांची?" + big C1 + signal row + pill "घर रिकामं करावं लागेल?".
 
 ## Open
-- No review notes yet. User should watch once with sound (QC gate).
+- User watched and approved: "video thik ahe" (10 Dec 2026). Tracker r002 marked done.
 - Bye-law 77 frequencies from secondary sources only (gazette text not opened).
-- Topic tracker r002 can be marked done once the user OKs the video. Publish only on the user's word.
+- Publish only on the user's word.
 
 ## Render recipe (Windows)
 cd Reels/tools; GPU=1 python -c "import studio; studio.render('reel_structural_audit',85.5,[[0,29],[29,58],[58,85.5]],None)"
