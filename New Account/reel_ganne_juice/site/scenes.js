@@ -2,7 +2,7 @@
 // Rules: every element starts at its spoken word minus LEAD (q()); numbers count for their phrase; nothing loops or floats.
 const END=278.0, LEAD=.12;window.END=END;   // Studio reads window.END for the timeline length
 const C={bg:'#F3E7D3',paper:'#FFFAF0',tan:'#E4D2B4',ink:'#2F2A26',mu:'#7B6A5B',road:'#555A60',cane:'#C9BE55',caneD:'#B5A945',node:'#8F8A30',leaf:'#7FA646',gan:'#9A7B2F',ice:'#5FA8CC',iceL:'#DDEFF5',lem:'#E3C628',lemD:'#B08F0C',cup:'#A99F92',mach:'#73808A',machD:'#566169',help:'#C8552F',spot:'#555A60',red:'#D62828',green:'#4F9A5B',sky:'#CFE3E6',skin:'#C98F62',juice:'#B7C24A',sun:'#F08A24',hi:'#F2C230'};
-const LOG=[];let UID=0,PAR=null;const CHANNEL='Mr. Sachin Thombare';
+const LOG=[];let UID=0,PAR=null;const CHANNEL='Asli Tasveer';
 const q=(ph,after)=>Q(ph,after)-LEAD;
 const RU=`<svg viewBox="0 0 62 100" style="display:inline-block;height:.79em;width:.47em;margin-right:.07em;overflow:visible"><path d="M2 8H60M2 34H60M2 8H20Q46 8 46 34Q46 60 18 60H6L42 99" fill="none" stroke="currentColor" stroke-width="14"/></svg>`;
 const R=s=>RU+s, IN=n=>n.toLocaleString('en-IN');

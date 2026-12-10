@@ -1,6 +1,6 @@
 # reel_ganne_juice - HANDOVER (11 Dec 2026, after the first full render)
 
-Video 3 of the new account (YouTube channel "Mr. Sachin Thombare"): "Ek glass ganne ka juice Rs 20, toh juice wala kitna kamata hai?". 16:9, 1920x1080, 30 fps, 278 s, Hindi/Hinglish, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`; build method copied from `../reel_auto_rickshaw/` (tools explained in `../reel_chai_tapri/HANDOVER.md`).
+Video 3 of the new account (YouTube channel name on screen "Asli Tasveer", user 11 Dec): "Ek glass ganne ka juice Rs 20, toh juice wala kitna kamata hai?". 16:9, 1920x1080, 30 fps, 278 s, Hindi/Hinglish, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`; build method copied from `../reel_auto_rickshaw/` (tools explained in `../reel_chai_tapri/HANDOVER.md`).
 
 ## Done
 - Fact table, script, hooks, caption, YouTube text: `script.md` (city Hyderabad; per glass: ganna 6 + barf 1 + nimbu-masala 1 + glass 1 + machine 1.50 + helper 2 + jagah 1 + nuksaan 0.50 + juice wala 6 = 20; season 1,80,000 -> 15,000 a month).

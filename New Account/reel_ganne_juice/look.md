@@ -6,7 +6,7 @@ Frame: 1920x1080, 30 fps, shared engine with `VIEW=1920x1080` (same setup as `..
 - Cut-paper layers on warm cream paper, soft drop shadows, paper grain, no outlines, no photos, no 3D. All art drawn in code.
 - Not used (reference channel's identity): chalkboard, cartoon street, munim mascot, bill printer, weighing scale. Not the SRS Dwell navy + gold look either.
 - Type as before: big numbers in the heavy condensed face (Impact with the code-drawn rupee sign), labels in Poppins, Roman-script Hinglish, Latin digits.
-- Series constants kept: cream background, cardamom green = the owner's money only, red = loss only, watermark "Mr. Sachin Thombare" top-right, end card with the channel name.
+- Series constants kept: cream background, cardamom green = the owner's money only, red = loss only, watermark "Asli Tasveer" top-right, end card with the channel name.
 - This video's own colours: cane yellow-olive, juice lime, summer-sun orange awning, ice blue, lemon yellow, mandi brown, machine steel, helper terracotta, footpath asphalt. Each cost head keeps its colour in its place and in its pieces of the stalk.
 
 ## This video's running-total device: the cane stalk
