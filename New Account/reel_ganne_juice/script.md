@@ -1,6 +1,6 @@
 # Ganne ka juice - 1 glass Rs 20 (script v1, 11 Dec 2026)
 
-Status: DRAFT for the user's approval. Do not record the voice before the fact table below is approved.
+Status: voice recorded by the user on 11 Dec 2026 as written (`vo.mp3`, ElevenLabs "Prashant", 275.5 s); video built from it.
 Format: 16:9 (1920x1080), 4-5 min, Hindi/Hinglish, one video for YouTube + Instagram. Series template: `../references/ANALYSIS.md` section 2; earlier videos `../reel_chai_tapri/`, `../reel_auto_rickshaw/`.
 Voice text, paste-ready for ElevenLabs: `vo_text.txt` (705 words; about 4 min 45 s at the pace of the auto voice, 2.48 words/s).
 

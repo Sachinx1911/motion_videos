@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+html,body{margin:0}
+/* YouTube thumbnail 1280x720, same Kagaz cut-out family as the chai thumbnail. Render: python3 tools/thumb.py -> out/thumbnail_1280x720.jpg */
+#t{width:1280px;height:720px;position:relative;overflow:hidden;background:#F3E7D3;font-family:P}
+.n{font-family:Impact,sans-serif;line-height:1}.pp{filter:drop-shadow(0 8px 7px rgba(70,40,15,.3))}.pps{filter:drop-shadow(0 4px 4px rgba(70,40,15,.26))}
+svg{display:block;overflow:visible}.a{position:absolute}
+#grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply}
+</style></head><body><div id="t"></div>
+<script src="engine.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+document.getElementById('t').innerHTML=`
+<div class="a" style="left:80px;top:200px">${glassSVG(230,'₹20')}</div>
+<div class="a n" style="left:380px;top:44px;font-size:128px;color:${C.ink}">1 GLASS ${R('20')}</div>
+<div class="a pp" style="left:376px;top:190px;background:${C.ink};border-radius:12px;padding:14px 26px 10px;transform:rotate(-2deg)"><span class="n" style="font-size:66px;color:${C.hi}">JUICE WALE KE KITNE?</span></div>
+<div class="a pp" style="left:400px;top:340px;background:${C.paper};border-radius:10px;padding:14px 22px;transform:rotate(2deg);font-size:31px;font-weight:700;color:${C.ink}">Ganna · Barf · Machine · Helper · Jagah</div>
+<div class="a pp" style="left:640px;top:450px;white-space:nowrap;background:${C.help};border-radius:10px;padding:14px 26px 10px;transform:rotate(-2deg)"><span class="n" style="font-size:56px;color:#fff">1 GLASS KA HISAAB</span></div>
+<div class="a pps" style="left:60px;top:610px;width:1160px;height:60px;border-radius:30px;overflow:hidden;display:flex">${[[6,C.gan],[1,C.ice],[1,C.lem],[1,C.cup],[1.5,C.mach],[2,C.help],[1,C.spot],[.5,C.red]].map(([v,c])=>`<div style="width:${v*58}px;background:${c}"></div>`).join('')}<div class="n" style="flex:1;background:${C.green};color:#fff;font-size:50px;text-align:center;line-height:60px">?</div></div>
+<svg id="grain" width="1280" height="720"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .30  0 0 0 .16 0"/></filter><rect width="1280" height="720" filter="url(#gr)"/></svg>`;
+document.fonts.load('700 40px P').then(()=>document.fonts.load('90px Impact')).then(()=>window.READY=true);
+</script></body></html>
