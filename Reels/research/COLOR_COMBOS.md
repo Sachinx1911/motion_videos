@@ -7,7 +7,7 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 |---|---|---|---|---|---|---|---|
 | 1 | Emerald Mustard | #0E3B2E dark green | #F4C95D mustard | #E4572E red-orange (warning) | #FFF8E7 cream | money, investment, savings | ready_vs_uc_part2 (8 Dec 2026) |
 | 2 | Terracotta Sand | #F3E3CC sand | #C8553D terracotta | #2F4858 slate | #1E1E1E | homes, interiors, old buildings | tried for redev_pmc 7 Dec 2026, user chose the DA vs PAAA look instead |
-| 3 | Teal Coral | #08343A night teal | #FF7F6B coral | #9BE3D7 mint | #FFFFFF | Navi Mumbai news, infra | |
+| 3 | Teal Coral | #08343A night teal | #FF7F6B coral | #9BE3D7 mint | #FFFFFF | Navi Mumbai news, infra | nominee_not_owner (9 Dec 2026, autopilot) |
 | 4 | Charcoal Lime | #17191C charcoal | #C6F432 lime | #FF4D4D red | #FFFFFF | breaking news, rate changes | |
 | 5 | Royal Sunshine | #1747C9 royal blue | #FFD23F yellow | #7FD1FF light blue | #FFFFFF | govt schemes, CIDCO lottery | vastu_disha (6 Dec 2026, on white bg) |
 | 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | redev_change_builder (6 Dec 2026) |
