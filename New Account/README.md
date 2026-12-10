@@ -22,3 +22,4 @@ Reels for a new account, separate from SRS Dwell (@srsdwell). The format will fo
 - [ ] Script figures + look approved (`reel_chai_tapri/script.md`, `look.md`), voice recorded
 - [ ] Format + look proposal approved
 - [ ] First reel
+- [x] Third reference analysed (11 Dec 2026: `references/ANALYSIS_debt_trap.md`; 16:9, 8 min, vintage map + paper motion graphics, world-debt explainer). Account for it not confirmed by the user yet
