@@ -324,3 +324,4 @@ element start | spoken word start | lead (target 0.12) | word | element
  247.11 |  247.23 |  0.12 | चाय | chai ki tapri kholne ki baat karta hai
  249.83 |  249.95 |  0.12 | ऐसे | aise hi hisaab ke liye
  251.11 |  251.23 |  0.12 | फ़ॉलो | Follow tile
+ 251.11 |  251.23 |  0.12 | फ़ॉलो | Mr. Sachin Thombare

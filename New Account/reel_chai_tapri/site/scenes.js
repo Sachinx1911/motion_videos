@@ -2,7 +2,7 @@
 // Rules: every element starts at its spoken word minus LEAD (q()); numbers count for their phrase; nothing loops or floats.
 const END=253.4, LEAD=.12;window.END=END;   // Studio reads window.END for the timeline length
 const C={bg:'#F3E7D3',paper:'#FFFAF0',tan:'#E4D2B4',brown:'#4A2C1A',chai:'#B5713A',foam:'#D39A62',terra:'#C8552F',steel:'#8D99A6',steelD:'#687581',flame:'#F08A24',green:'#4F9A5B',red:'#D62828',ink:'#3A2416',mu:'#7B604B',blue:'#4F7FA6'};
-const LOG=[];let UID=0,PAR=null;
+const LOG=[];let UID=0,PAR=null;const CHANNEL='Mr. Sachin Thombare';
 const q=(ph,after)=>Q(ph,after)-LEAD;
 const RU=`<svg viewBox="0 0 62 100" style="display:inline-block;height:.79em;width:.47em;margin-right:.07em;overflow:visible"><path d="M2 8H60M2 34H60M2 8H20Q46 8 46 34Q46 60 18 60H6L42 99" fill="none" stroke="currentColor" stroke-width="14"/></svg>`;
 const R=s=>RU+s, IN=n=>n.toLocaleString('en-IN');
@@ -99,6 +99,8 @@ function DRAIN(t0,t1,from,to,label,amt){const i=ROWN++,cx=130+i*158,cy=950,keep=
   PAR=keep}
 
 function buildScenes(){
+  // channel name (user, 11 Dec 2026): small watermark top-right for the whole video + on the end card
+  PAR=null;A({t0:.4,t1:END+2,x:1920-56-190,y:44,w:380,z:80,enter:'fade',din:.5,exit:'fade',float:0,html:`<div style="font:600 24px/1 P;text-align:right;color:${C.mu};opacity:.8;white-space:nowrap">${CHANNEL}</div>`});
   // ===== 1. Hook: 1 cup Rs 10 -> 400 cups -> 4,000/day -> 1,20,000/month =====
   SCENE(-1,9.1);
   S(-.5,250,290,190,cupSVG(190,{sh:'pp'}),{name:'hook cup',v:'lay'});
@@ -323,5 +325,6 @@ function buildScenes(){
    S(q('दोस्त को भेजो'),560,480,250,tile(pl,'BHEJO'),{name:'Share tile',v:'lay',rot:1.5,sfx:'pop_ui',sfxv:.35});
    T(q('जो नौकरी छोड़कर'),96,720,'us dost ko, jo naukri chhodkar',{size:40,weight:600,w:900});T(q('चाय की टपरी खोलने'),96,780,'chai ki tapri kholne ki baat karta hai',{size:40,weight:600,color:C.terra,w:900});
    S(q('फ़ॉलो करना'),870,480,250,tile(fo,'FOLLOW'),{name:'Follow tile',v:'lay',rot:-1,sfx:'chime_magic',sfxv:.35});
-   T(q('ऐसे ही हिसाब'),96,900,'aise hi hisaab ke liye',{size:44,weight:700,color:C.mu,w:900})}
+   T(q('ऐसे ही हिसाब'),96,900,'aise hi hisaab ke liye',{size:44,weight:700,color:C.mu,w:900});
+   TAG(q('फ़ॉलो करना'),1460,900,CHANNEL,{imp:1,size:54,bg:C.terra,col:'#fff',w:720,rot:1.5,v:'lay'})}
 }

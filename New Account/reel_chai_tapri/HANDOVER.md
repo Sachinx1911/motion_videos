@@ -17,12 +17,12 @@ Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account 
 ## User decisions
 - Topic chai tapri; Hindi/Hinglish; 16:9, 4-5 min, same video on YouTube and Instagram; script recorded as written.
 - 11 Dec: storyboard `out/storyboard_layout.jpg` and the Kagaz cut-out look approved ("storyboard thik aahe, video banvayla suru kar").
-- NOT yet answered: account name (no watermark, no name on the end card until given).
+- 11 Dec, later: the videos go on the user's YouTube channel "Mr. Sachin Thombare" (other kinds of videos will go there too). Watermark (top-right, whole video) and end-card tag added (`CHANNEL` in scenes.js) and the video rendered again. A series tag ("Kitna Bachta Hai" was my suggestion) is NOT decided and not on screen.
 
 ## Open points
 1. Rs 59 at 3:12 (192.5 s). Whisper (both models) writes the digits "69" there, but when it is made to write words it writes "उनसठ" (59), also when prompted with "उनहत्तर". My reading: the voice says उनसठ and the "69" is Whisper's digit conversion. The screen shows the correct Rs 59. The user should listen once at 3:10-3:14; if it really sounds like 69, regenerate only "एक घंटे के लगभग उनसठ रुपये।", splice it in, rerun `tools/big_words.py` + `tools/make_cues.py` (scenes follow the cues by themselves) and render again.
 2. Differences from the storyboard, on purpose: the gas cylinder is blue (19 kg commercial cylinders are blue, and red is kept for the loss only); the cart awning and the "Hisaab poora" tab are orange/brown, not green (green is kept for the owner's money); the struck number at the reveal reads "SAVA LAKH" because that is what the voice says there (the hook shows 1,20,000).
-3. Account name: add the watermark and the name on the end card (scene 17/18 in scenes.js) when the user gives it, then render again.
+3. Series name / thumbnail series tag: not decided.
 4. Bed music is the shared tool's synthesized bed at 0.05; the user has not said what the reference's music sounds like.
 5. User review notes on the render: none yet.
 
