@@ -1,26 +1,28 @@
-# reel_chai_tapri - HANDOVER (11 Dec 2026)
+# reel_chai_tapri - HANDOVER (11 Dec 2026, after the first full render)
 
-Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account (name still pending). 16:9, 1920x1080, Hindi/Hinglish, one file for YouTube + Instagram. Format copied from the two "Hisab Kaisa" references (`../references/ANALYSIS.md`), look is our own.
+Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account (name still pending). 16:9, 1920x1080, 30 fps, 253.4 s, Hindi/Hinglish, one file for YouTube + Instagram. Format copied from the two "Hisab Kaisa" references (`../references/ANALYSIS.md`), look is our own ("Kagaz cut-out", `look.md`).
 
 ## Done
-- Reference analysis + 10 topics: `../references/ANALYSIS.md`, `../research/topics.md`.
-- Script v1 with fact table, beats, caption, YouTube text: `script.md`. Voice text: `vo_text.txt` (658 words).
-- Look proposal: `look.md` ("Kagaz cut-out" + the Rs 10 glass that drains at every cost stop; alternative "Steel counter").
-- Voice received 11 Dec: `vo.mp3` (ElevenLabs "Gautam - Crisp Hindi Narrator", 253.1 s, no pause longer than 0.6 s, so no trim needed; never speed it up). `vo_t.wav` = same audio, mono (gitignored). Word timings: `cue_words.json` (Whisper turbo, lang hi).
+- Script, fact table, caption, YouTube text: `script.md`. Voice text: `vo_text.txt`. Voice: `vo.mp3` (ElevenLabs "Gautam", 253.1 s, used as recorded: no trim, no speed change).
+- Word timings: `tools/big_words.py` (whisper large-v3, whole voice, 25 s windows) -> `cue_words_big.json`; `tools/make_cues.py` merges it with the turbo list `cue_words.json` for the holes at window edges, expands digits to Hindi words, aligns to `vo_text.txt` -> `cue_words_fixed.json` + `site/cues.js` (658 words, 7 interpolated). Phrase table: `cues.log`. The three broken stretches (125-133, 151-157, 190-193 s) are clean now.
+- Site: `site/` = engine.js + fx.js copied from `SRS Dwell/YouTube/Redevelopment/engine16/` (originals untouched), own `index.html` (cream paper + grain, no chip/logo), `scenes.js` (all 18 beats, all art drawn in code), fonts Poppins in `site/a/`, numbers in the system font Impact with a code-drawn rupee sign (Impact has no rupee glyph).
+- Every element starts at its spoken word minus 0.12 s through `q('spoken words')`. Check table: `python3 tools/qc.py cues` -> `out/cue_table.txt` (325 elements, 0 off; "in-phrase sequence" rows are the pouches / calendar days / hour blocks that fill during their phrase).
+- The Rs 10 glass (`GLASS()` + `DRAIN()` in scenes.js): right side from 48 s, drains 10.00 -> 7.20 -> 6.00 -> 5.10 -> 4.60 -> 3.60 -> 2.85 -> 2.35 with a labelled cup per stop in the bottom row; moves to the centre-left at the reveal and turns green; in the recap the bands return to their slots and the counter sums to exactly 10.00; comes back on the bad day at 0.60.
+- Sound: shared `SRS Dwell/Reels/tools/audio.py` with `sfx/` sounds (pop_ui, paper_rustle, water_drop, chime_rise, chime_magic, pop_bubbles), bed 0.05 (`audio.json`), final file levelled to -14 LUFS.
+- Render: `python3 tools/render_full.py` (about 25 min; `--audio` = mix only) -> `out/chai_tapri_1920x1080.mp4`. Thumbnail: `python3 tools/thumb.py` (`site/thumb.html`) -> `out/thumbnail_1280x720.jpg`. YouTube text + chapters + caption: `out/youtube.txt`.
+- QC sheets: `python3 tools/qc.py sheet <name> t1,t2,...` -> `out/chk_<name>.jpg` (gitignored).
 
 ## User decisions
-- Topic chai tapri; Hindi/Hinglish; 16:9, 4-5 min like the references, same video on YouTube and Instagram.
-- The user recorded the voice from `vo_text.txt` without asking for changes: script taken as approved.
-- 11 Dec, later: layout storyboard `out/storyboard_layout.jpg` / `.html` (15 key frames, cut-out look, Rs 10 glass on the right) shown; user: "storyboard thik aahe, video banvayla suru kar". Look = Kagaz cut-out, approved. Build exactly these frames.
-- NOT yet answered: account name (leave "[account name]" off the watermark/end card until given), what the reference's music/voice sound like.
+- Topic chai tapri; Hindi/Hinglish; 16:9, 4-5 min, same video on YouTube and Instagram; script recorded as written.
+- 11 Dec: storyboard `out/storyboard_layout.jpg` and the Kagaz cut-out look approved ("storyboard thik aahe, video banvayla suru kar").
+- NOT yet answered: account name (no watermark, no name on the end card until given).
 
-## Open problems in the word timings
-- `cue_words.json` has hallucinated loops at about 125-133 s ("kiraya aur upar ka kharcha ... 75 paise") and 151-157 s (reveal: "roz ke 940, mahine ke sava lakh nahin, lagbhag 28 hazaar"), and a repeat at 190-193 s. These stretches must be re-transcribed (whisper large-v3, see `SRS Dwell/YouTube/Redevelopment/tools/ingest_voice.py` for the repair method) or aligned by hand before scenes are timed. They are the most important cues of the video (reveal).
-- Number check: at about 190 s the script says "unsath" (59 rupees per hour); Whisper wrote 69. Either Whisper misheard or the voice said the wrong number. Verify (large-v3 or the user's ear) BEFORE building; if the voice is wrong, the user regenerates only that sentence.
-- Digits and Latin words in the cues (400, 62, follow) need rewriting to Devanagari for `make_cues_js.py` (pattern: `SRS Dwell/YouTube/Redevelopment/tools/fix_cues.py`).
+## Open points
+1. Rs 59 at 3:12 (192.5 s). Whisper (both models) writes the digits "69" there, but when it is made to write words it writes "उनसठ" (59), also when prompted with "उनहत्तर". My reading: the voice says उनसठ and the "69" is Whisper's digit conversion. The screen shows the correct Rs 59. The user should listen once at 3:10-3:14; if it really sounds like 69, regenerate only "एक घंटे के लगभग उनसठ रुपये।", splice it in, rerun `tools/big_words.py` + `tools/make_cues.py` (scenes follow the cues by themselves) and render again.
+2. Differences from the storyboard, on purpose: the gas cylinder is blue (19 kg commercial cylinders are blue, and red is kept for the loss only); the cart awning and the "Hisaab poora" tab are orange/brown, not green (green is kept for the owner's money); the struck number at the reveal reads "SAVA LAKH" because that is what the voice says there (the hook shows 1,20,000).
+3. Account name: add the watermark and the name on the end card (scene 17/18 in scenes.js) when the user gives it, then render again.
+4. Bed music is the shared tool's synthesized bed at 0.05; the user has not said what the reference's music sounds like.
+5. User review notes on the render: none yet.
 
-## Next step (fresh session)
-1. Fix the cue holes above; build `site/` from the 16:9 engine copy `SRS Dwell/YouTube/Redevelopment/engine16/` (copy into this reel's `site/`, do not edit the original; never edit `SRS Dwell/Reels/engine` for 16:9). Render with `VIEW=1920x1080` (`SRS Dwell/Reels/tools/render.py`).
-2. Build the look from `look.md` + the approved storyboard (shapes there are rough placeholders: draw them properly), all 18 beats on cues (every element 0.12 s before its word).
-3. Contact sheet QC, render, -14 LUFS (YouTube level), thumbnail 1280x720, YouTube text from `script.md`.
-4. Read `SRS Dwell/Reels/research/REEL_NOTES_LESSONS.md` before writing scenes. No git push unless the user says so.
+## Next step
+Show the render to the user, collect notes, fix in `site/scenes.js`, check with `tools/qc.py`, render again. No git push unless the user says so.

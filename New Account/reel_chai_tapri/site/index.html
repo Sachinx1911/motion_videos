@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+html,body{margin:0;background:#2a1c12}
+/* Chai tapri, new account: 16:9 (1920x1080), "Kagaz cut-out" look (look.md). Engine = copy of SRS Dwell/YouTube/Redevelopment/engine16. */
+#root{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:P,sans-serif;background:#F3E7D3;color:#3A2416}
+#stage{position:absolute;inset:0}
+.scn{position:absolute;inset:0;z-index:5}
+.item{position:absolute;transform-origin:50% 50%;will-change:transform}
+.n{font-family:Impact,'Anton',sans-serif;font-weight:400;line-height:1}
+.pp{filter:drop-shadow(0 6px 5px rgba(70,40,15,.26))}
+.pps{filter:drop-shadow(0 3px 3px rgba(70,40,15,.24))}
+svg{display:block;overflow:visible}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:900;opacity:.5;mix-blend-mode:multiply}
+</style></head><body>
+<div id="root">
+ <div id="stage"></div>
+ <svg id="grain" width="1920" height="1080"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .30  0 0 0 .16 0"/></filter><rect width="1920" height="1080" filter="url(#gr)"/></svg>
+</div>
+<script src="engine.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+function seek(t){for(const o of ITEMS)renderItem(o,t);for(const h of HOOKS)h(t)}
+async function init(){
+  buildScenes();
+  for(const w of [500,600,700,800]){await document.fonts.load(w+' 50px P','Aa123₹')}await document.fonts.load('90px Impact','123');await document.fonts.ready;
+  window.READY=true;
+}
+init();
+</script></body></html>
