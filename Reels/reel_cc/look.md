@@ -1,0 +1,9 @@
+# Look: "Gate pass" (proposed 10 Dec 2026)
+- World / background: morning sky #DCEFFB over an earth band #E9D6B0; a construction site behind a green corrugated hoarding with one gate. Flat illustration, code-drawn. Faint tower crane far behind.
+- Accent + shape language: hoarding green #1F7A5A (site / allowed), safety yellow #FFC93C = the CC paper (gate pass), fresh navy #15264A text/HUD, coral #FF5A48 only for अनधिकृत / दंड / खोटा, green #2D9C5A tick = approved. Orange #FF8A1F ONLY for marking: the dashed "permission line" (how high the builder may build) and the CC date/floors box on the phone. Rounded pills, slightly tilted paper.
+- Hero objects: locked site gate + yellow padlock · builder (helmet, vest) with an empty paper slot · first brick · yellow CC certificate (unlocks the gate) · authority chips BMC / NMMC / CIDCO + approval stamp · step strip IOD → CC → तपासणी → पुढचा CC · plinth slab + orange permission line that moves up · calendar "1 वर्ष" + renewal arrow · building with red stamps दंड / गुन्हा / पाडकाम · news card डोंबिवली 65 · MahaRERA phone → Documents → CC · split CC = बांधायची (crane) / OC = राहायची (lit windows + family) · layout sheet teaser for part 2 · CTA comment box "CC".
+- Ambient layer: clouds drift, dust specks over the site, crane jib swings slowly, padlock / CC glint.
+- Transition: hoarding panels slide across (corrugated sheets close and open like a site gate). Not used in the last 3 (water-drop ripple, scan-line wipe, door swing).
+- Blur behind only at 2 reveals: "अनधिकृत" (hook 2) and the Dombivli 65 card.
+- New vs last 3: sky-blue morning site (not sand, concrete grey, white page), gate-pass metaphor, permission line; no pipe, no scan line, no highlighter, no signal lights. No photos, no Blender, no board style.
+- Storyboard: storyboard/storyboard.jpg (12 frames, times from cue_words.json).
