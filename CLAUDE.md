@@ -1,9 +1,10 @@
 # Reels repo - short guide for Claude (keep this file short: it is read on every call)
 
 ## Where things are
-- Repo layout (since 5 Dec 2026): `Reels/` = all 9:16 reel work (reel_* folders, engine, tools, sfx, brand, research, guides, All videos & thumbnails). `YouTube/` = long 16:9 videos (`YouTube/Redevelopment/`, read its HANDOVER.md). Paths below are inside `Reels/`; work from `Reels/` so relative paths (`../tools/...`) keep working. Never mix the two.
-- Workflow (read first): `Reels/WORKFLOW_SIMPLE.md`. The big docs (MASTER_PROMPT, WORKFLOW_MARATHI_REELS, SKILL_*, HANDOFF_GUIDE, MOTION_GRAPHICS_GUIDE, STYLE_GUIDE_*, LOOK_REMIX) are 13-27 KB each: grep for the section you need, do not read them whole.
-- One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python Reels/tools/studio.py --port 4546` (launch.json updated).
+- Accounts (since 11 Dec 2026): one top folder per Instagram/YouTube account. `SRS Dwell/` = everything for @srsdwell. `New Account/` = the second page (read its README.md; its reels, scripts and research go only there, never into `SRS Dwell/`). Shared engine and tools stay in `SRS Dwell/Reels/engine` and `SRS Dwell/Reels/tools`.
+- SRS Dwell layout: `SRS Dwell/Reels/` = all 9:16 reel work (reel_* folders, engine, tools, sfx, brand, research, guides, All videos & thumbnails). `SRS Dwell/YouTube/` = long 16:9 videos (`SRS Dwell/YouTube/Redevelopment/`, read its HANDOVER.md). Paths below are inside `SRS Dwell/Reels/`; work from `SRS Dwell/Reels/` so relative paths (`../tools/...`) keep working. Never mix the two.
+- Workflow (read first): `SRS Dwell/Reels/WORKFLOW_SIMPLE.md`. The big docs (MASTER_PROMPT, WORKFLOW_MARATHI_REELS, SKILL_*, HANDOFF_GUIDE, MOTION_GRAPHICS_GUIDE, STYLE_GUIDE_*, LOOK_REMIX) are 13-27 KB each: grep for the section you need, do not read them whole.
+- One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python "SRS Dwell/Reels/tools/studio.py" --port 4546` (launch.json updated).
 
 ## Token rules (the cost is the context re-read on every call)
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.

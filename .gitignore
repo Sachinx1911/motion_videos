@@ -11,7 +11,7 @@
 *.f32
 __pycache__/
 # reference videos (large)
-Reels/research/reference_styles/videos/
+SRS Dwell/Reels/research/reference_styles/videos/
 **/out/qc/
 **/out/sheet.jpg
 **/raw/orig/

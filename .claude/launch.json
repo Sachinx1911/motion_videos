@@ -5,7 +5,7 @@
       "name": "reel-studio-windows",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "Reels/tools/studio.py",
+        "SRS Dwell/Reels/tools/studio.py",
         "--port",
         "4546"
       ],
@@ -15,7 +15,7 @@
       "name": "reel-studio-mac",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "Reels/tools/studio.py",
+        "SRS Dwell/Reels/tools/studio.py",
         "--port",
         "4546"
       ],
