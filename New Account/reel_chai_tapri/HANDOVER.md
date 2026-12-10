@@ -12,6 +12,8 @@ Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account 
 - Render: `python3 tools/render_full.py` (about 25 min; `--audio` = mix only) -> `out/chai_tapri_1920x1080.mp4`. Thumbnail: `python3 tools/thumb.py` (`site/thumb.html`) -> `out/thumbnail_1280x720.jpg`. YouTube text + chapters + caption: `out/youtube.txt`.
 - QC sheets: `python3 tools/qc.py sheet <name> t1,t2,...` -> `out/chk_<name>.jpg` (gitignored).
 
+- Studio: the reel opens in Reel Studio with `python3 "SRS Dwell/Reels/tools/studio.py" --port 4548 --root "New Account" --size 1920x1080` (run from the repo root; the :4546 Studio only lists `SRS Dwell/Reels`). `script.md` has `## Short caption`, `## YouTube` (### Title/Description/Tags) and `## ElevenLabs` so Studio's checks and Delivery page read them; scenes.js sets `window.END`. A launch.json entry for this could not be added from a side session.
+
 ## User decisions
 - Topic chai tapri; Hindi/Hinglish; 16:9, 4-5 min, same video on YouTube and Instagram; script recorded as written.
 - 11 Dec: storyboard `out/storyboard_layout.jpg` and the Kagaz cut-out look approved ("storyboard thik aahe, video banvayla suru kar").

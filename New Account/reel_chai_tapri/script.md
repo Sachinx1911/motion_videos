@@ -56,11 +56,51 @@ Not copied from the reference: "Part N" (we say "pehla padaav ..."), "hisaab bar
 2. "Chai wala roz chaar hazaar ka galla ginta hai. Ghar kitna le jaata hai?"
 3. "Naukri chhodkar chai ki tapri kholni hai? Pehle ye hisaab dekh lo."
 
-## Caption (Instagram)
+## Short caption
 Ek cup chai Rs 10. Din ke 400 cup, mahine ke Rs 1.2 lakh. Toh chai wale ki jeb mein kitna bachta hai? Doodh, gas, cup, helper, jagah: ek cup ka poora hisaab. Rate har shehar mein alag hain, ye ek andaza hai. Aapke shehar mein ek cup chai kitne ki hai? Comment mein likho.
 #chai #chaiwala #hisaab #business #paisa
 
 ## YouTube
-Title: Ek cup chai Rs 10, toh chai wala kitna kamata hai? | 1 cup ka poora hisaab
-Description: Ek cup chai Rs 10, din mein 400 cup, mahine ke Rs 1.2 lakh. Is video mein ek cup ke peeche chalkar poora hisaab kholte hain: doodh, patti-cheeni, gas, cup, helper, jagah aur nuksaan. Aakhir mein: chai wale ke haath mein asal mein kitna aata hai, aur asli khel kya hai. Doodh aur gas ke bhaav Delhi ke company rate hain (December 2026); baaki aankde ek andaza hain aur har shehar mein alag honge.
-Tags: chai wala kitna kamata hai, chai tapri business, tea stall profit, chai ka business, ek cup chai ka hisaab, small business India, chai stall income
+### Title
+Ek cup chai Rs 10, toh chai wala kitna kamata hai? | 1 cup ka poora hisaab
+
+### Description
+Ek cup chai Rs 10, din mein 400 cup, mahine ke Rs 1.2 lakh. Is video mein ek cup ke peeche chalkar poora hisaab kholte hain: doodh, patti-cheeni, gas, cup, helper, jagah aur nuksaan. Aakhir mein: chai wale ke haath mein asal mein kitna aata hai, aur asli khel kya hai. Doodh aur gas ke bhaav Delhi ke company rate hain (December 2026); baaki aankde ek andaza hain aur har shehar mein alag honge.
+
+### Tags
+chai wala kitna kamata hai, chai tapri business, tea stall profit, chai ka business, ek cup chai ka hisaab, small business India, chai stall income
+
+## ElevenLabs
+एक कप चाय, दस रुपये। दिन में चार सौ कप, यानी रोज़ चार हज़ार रुपये। महीने का एक लाख बीस हज़ार।
+
+तो चाय वाला महीने के सवा लाख कमा रहा होगा? या ये पैसा कहीं और जा रहा है? दूध वाले के पास, गैस वाले के पास, या जगह के मालिक की जेब में? आज दस रुपये के एक कप के पीछे चलकर पूरा हिसाब खोलते हैं। और आखिर में वो सच, जो चाय वाले के बारे में आपकी सोच बदल देगा।
+
+एक बात पहले। रेट हर शहर और हर टपरी के अलग हैं। दूध और गैस के भाव कंपनी के हैं, बाकी हिसाब एक अंदाज़ा है।
+
+पहला पड़ाव, टपरी। दिल्ली का एक ऑफ़िस वाला इलाका। सुबह पाँच बजे चूल्हा जलता है, रात नौ बजे बुझता है। छोटा कप, दस रुपये। अच्छे दिन में लगभग चार सौ कप।
+
+दूसरा पड़ाव, दूध। चार सौ कप के लिए लगभग अठारह लीटर दूध लगता है। दिल्ली में टोंड दूध आज बासठ रुपये लीटर। अठारह गुणा बासठ, ग्यारह सौ सोलह रुपये रोज़। यानी हर कप में दो रुपये अस्सी पैसे का दूध। दस में से सबसे बड़ा हिस्सा यहीं गया।
+
+तीसरा पड़ाव, पत्ती और चीनी। आठ सौ ग्राम चाय पत्ती, सवा तीन किलो चीनी, ऊपर से अदरक और इलायची। रोज़ के लगभग चार सौ अस्सी रुपये। हर कप पे एक रुपया बीस पैसे।
+
+चौथा पड़ाव, गैस। उन्नीस किलो का कमर्शियल सिलेंडर, दिल्ली में अट्ठाईस सौ चालीस रुपये का। दिन भर चूल्हा जले तो लगभग आठ दिन चलता है। रोज़ के साढ़े तीन सौ। हर कप पे नब्बे पैसे।
+
+पाँचवाँ पड़ाव, कप। काग़ज़ का एक कप लगभग पचास पैसे का। चार सौ कप, दो सौ रुपये रोज़। जो आप पीकर फेंक देते हो, वो भी हिसाब में है।
+
+छठा पड़ाव, हेल्पर। चाय पहुँचाना, गिलास धोना, पैसे गिनना। लगभग बारह हज़ार रुपये महीना, खाना अलग। यानी चार सौ रुपये रोज़। हर कप पे एक रुपया।
+
+सातवाँ पड़ाव, जगह। टपरी जहाँ खड़ी है, वो जगह मुफ़्त नहीं है। किराया और ऊपर का खर्चा मिला के लगभग नौ हज़ार महीना। हर कप पे पचहत्तर पैसे। और एक खर्चा जो किसी हिसाब में नहीं लिखा जाता। जो चाय गिर गई, जो उधार गई, जो मुफ़्त पिलानी पड़ी। दिन के लगभग बीस कप। हर कप पे पचास पैसे।
+
+अब जो बचा, वो चाय वाले का। दस रुपये में से सिर्फ़ दो रुपये पैंतीस पैसे। चार सौ कप पे रोज़ के नौ सौ चालीस। महीने के सवा लाख नहीं, लगभग अट्ठाईस हज़ार।
+
+तो एक कप चाय, दस रुपये। अब देखिए किसका कितना। दूध, दो रुपये अस्सी पैसे। पत्ती और चीनी, एक रुपया बीस पैसे। गैस, नब्बे पैसे। कप, पचास पैसे। हेल्पर, एक रुपया। जगह, पचहत्तर पैसे। नुकसान, पचास पैसे। और चाय वाला, दो रुपये पैंतीस पैसे। कुल दस रुपये। हिसाब पूरा।
+
+अब वो सच। हर कप में दूध का हिस्सा, चाय वाले के अपने हिस्से से बड़ा है। और चाय वाला सोलह घंटे खड़ा रहता है। नौ सौ चालीस को सोलह से भाग दो। एक घंटे के लगभग उनसठ रुपये। बिना छुट्टी, बिना बीमारी की छुट्टी।
+
+और बुरा दिन। बारिश, ऑफ़िस बंद, सिर्फ़ दो सौ कप। हेल्पर और जगह का खर्चा फिर भी पूरा। उस दिन जेब में बचते हैं सिर्फ़ एक सौ बीस रुपये। रोज़ के पहले एक सौ सत्तर कप तो सिर्फ़ खर्चा निकालते हैं।
+
+लेकिन वही चाय, वही पत्ती, बस जगह बदल दो। स्टेशन के बाहर, दिन के आठ सौ कप। एक हेल्पर और रख लो, तब भी महीने के लगभग पैंसठ हज़ार। चाय का असली खेल स्वाद नहीं, जगह है।
+
+तो टपरी खोलने का सोच रहे हो, तो तीन बातें। पहले जगह देखो, फिर चूल्हा ख़रीदो। एक दिन खड़े होकर गिनो, वहाँ से कितने लोग गुज़रते हैं। और दो सौ कप से कम का भरोसा हो, तो हेल्पर मत रखो।
+
+आपके शहर में एक कप चाय कितने की है? कमेंट में ज़रूर लिखना। वीडियो अच्छी लगी हो तो लाइक करो। उस दोस्त को भेजो जो नौकरी छोड़कर चाय की टपरी खोलने की बात करता है। और ऐसे ही हिसाब के लिए फ़ॉलो करना मत भूलना।
