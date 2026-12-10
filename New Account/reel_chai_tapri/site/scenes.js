@@ -2,7 +2,7 @@
 // Rules: every element starts at its spoken word minus LEAD (q()); numbers count for their phrase; nothing loops or floats.
 const END=253.4, LEAD=.12;window.END=END;   // Studio reads window.END for the timeline length
 const C={bg:'#F3E7D3',paper:'#FFFAF0',tan:'#E4D2B4',brown:'#4A2C1A',chai:'#B5713A',foam:'#D39A62',terra:'#C8552F',steel:'#8D99A6',steelD:'#687581',flame:'#F08A24',green:'#4F9A5B',red:'#D62828',ink:'#3A2416',mu:'#7B604B',blue:'#4F7FA6'};
-const LOG=[];let UID=0,PAR=null;const CHANNEL='Mr. Sachin Thombare';
+const LOG=[];let UID=0,PAR=null;const CHANNEL='Asli Tasveer';
 const q=(ph,after)=>Q(ph,after)-LEAD;
 const RU=`<svg viewBox="0 0 62 100" style="display:inline-block;height:.79em;width:.47em;margin-right:.07em;overflow:visible"><path d="M2 8H60M2 34H60M2 8H20Q46 8 46 34Q46 60 18 60H6L42 99" fill="none" stroke="currentColor" stroke-width="14"/></svg>`;
 const R=s=>RU+s, IN=n=>n.toLocaleString('en-IN');
