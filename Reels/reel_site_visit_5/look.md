@@ -1,4 +1,4 @@
-# Look: "Site tour, highlighter" (proposal, 10 Dec 2026, waiting for the user's OK)
+# Look: "Site tour, highlighter" (approved by the user 10 Dec 2026)
 - World / background: the house page (white #F6F5F1 + dot grid, lesson 9 Dec). The reel is a walk through a site visit: the sales-office desk → sample flat → brochure → layout board → key handover. No photos; drawn objects only.
 - Colours: COLOR_COMBOS #4 Charcoal Lime, used on white. Charcoal #17191C ink and cards, lime #C6F432 only as a highlighter stroke on the key word or clause (the "what the salesman did not say" mark). True red #DC2626 = warning, green #16A34A = buyer's right, champagne #A8977F card border.
 - Shape language: white cards with thin charcoal line-art, highlighter swipes, small stamped section tags ("RERA कलम 12" …) in charcoal pills.
