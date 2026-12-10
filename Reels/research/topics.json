@@ -1,5 +1,15 @@
 [
  {
+  "id": "t1012a",
+  "slug": "site_visit_5",
+  "type": "Buyer's real experience · Site visit · RERA Act 2016 + MahaRERA",
+  "title": "Site visit ला गेल्यावर salesman कधीच सांगत नाही अशा 5 गोष्टी",
+  "hook": "साइट व्हिजिटला सेल्समन सगळं दाखवतो. पण पाच गोष्टी, तो कधीच सांगत नाही.",
+  "why": "User pick 10 Dec 2026 (buyer's experience list). Sample flat = promise (S.12), amenity + OC dates in agreement (Order 57/2024), plan change needs 2/3 consent (S.14(2)), agent registration + QR, 5-year defect repair (S.14(3)).",
+  "status": "picked",
+  "reel": "reel_site_visit_5"
+ },
+ {
   "id": "t0412a",
   "slug": "nm_race_traffic",
   "type": "बातमी · 4 Dec · Navi Mumbai",
