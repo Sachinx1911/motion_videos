@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(../../reel_site_visit_5/site/a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../reel_site_visit_5/site/a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../reel_site_visit_5/site/a/Poppins-ExtraBold.ttf)}
+body{margin:0;background:#2a2a2a;font-family:P;color:#fff;padding:28px}
+h1{font-size:30px;margin:0 0 6px}p.sub{margin:0 0 20px;color:#bbb;font-size:17px}
+.g{display:grid;grid-template-columns:repeat(4,405px);gap:28px}
+.c{font-size:17px;line-height:1.35;margin-top:8px;color:#eee}.c b{color:#F2A58E}
+svg{width:405px;height:720px;border-radius:14px;display:block}
+</style></head><body>
+<h1>Home loan चे 5 charges — Look "Leaking pipe" storyboard</h1>
+<p class="sub">Terracotta Sand · वाळू रंगाचा दिवस · बँक → pipe → घर · प्रत्येक charge = एक valve, पैसे jar मध्ये गळतात · transition: पाण्याच्या थेंबाची ripple</p>
+<div class="g" id="g"></div>
+<script>
+const S='#F3E3CC',T='#C8553D',L='#2F4858',G='#2D9C5A',C='#E9B949';
+const txt=(x,y,s,t,f=L,w=800,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-weight="${w}" text-anchor="${a}" font-family="P">${t}</text>`;
+const pill=(x,y,w,h,f,t,s=44,tc='#fff')=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${f}"/>`+txt(x,y+s*0.36,s,t,tc);
+const bank=(x,y)=>`<g transform="translate(${x},${y})"><polygon points="-130,0 0,-70 130,0" fill="${L}"/><rect x="-115" y="0" width="230" height="20" fill="${L}"/>${[-80,-27,27,80].map(c=>`<rect x="${c-12}" y="25" width="24" height="110" fill="${L}"/>`).join('')}<rect x="-130" y="135" width="260" height="22" fill="${L}"/>${txt(0,-12,30,'BANK','#F3E3CC')}</g>`;
+const house=(x,y,sc=1)=>`<g transform="translate(${x},${y}) scale(${sc})"><polygon points="-150,0 0,-120 150,0" fill="${T}"/><rect x="-120" y="0" width="240" height="170" fill="#fff" stroke="${L}" stroke-width="6"/><rect x="-30" y="70" width="60" height="100" fill="${L}"/><rect x="-95" y="35" width="45" height="45" fill="#BFD7E0" stroke="${L}" stroke-width="5"/><rect x="50" y="35" width="45" height="45" fill="#BFD7E0" stroke="${L}" stroke-width="5"/></g>`;
+const pipe=d=>`<path d="${d}" fill="none" stroke="#7A4A2E" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#B87333" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#E0A273" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 70" opacity=".9"/>`;
+const valve=(x,y,n,on,col=T)=>`<g transform="translate(${x},${y})"><rect x="-40" y="-40" width="80" height="80" rx="14" fill="${L}"/><circle r="44" cy="-82" fill="${on?col:'#fff'}" stroke="${L}" stroke-width="8"/>${txt(0,-66,46,n,on?'#fff':L)}<rect x="-8" y="-40" width="16" height="0" fill="${L}"/></g>`;
+const coin=(x,y,r=22)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C}" stroke="#A8801F" stroke-width="5"/>${txt(x,y+r*.42,r*1.1,'₹','#7a5a10')}`;
+const drip=(x,y)=>coin(x,y)+coin(x+6,y+70,18)+`<path d="M${x-6} ${y+150} q6 -22 12 0 a6 6 0 1 1 -12 0" fill="${T}"/>`;
+const jar=(x,y,amt,fill)=>`<g transform="translate(${x},${y})"><rect x="-120" y="0" width="240" height="250" rx="26" fill="#ffffff88" stroke="${L}" stroke-width="7"/><rect x="-112" y="${250-fill}" width="224" height="${fill-8}" rx="18" fill="${C}" opacity=".85"/>${Array.from({length:6},(_,i)=>coin(-70+i*28,240-fill+30+(i%2)*20,20)).join('')}<rect x="-150" y="-80" width="300" height="70" rx="16" fill="${T}"/>${txt(0,-30,42,amt,'#fff')}</g>`;
+const avatar=(x,y,c,lab,tool)=>`<g transform="translate(${x},${y})"><circle r="52" cy="-60" fill="#E8B894"/><rect x="-75" y="0" width="150" height="160" rx="60" fill="${c}"/>${txt(0,215,38,lab,L)}${tool}</g>`;
+const card=(x,y,w,h,inner,f='#fff')=>`<g><rect x="${x+10}" y="${y+12}" width="${w}" height="${h}" rx="26" fill="#00000022"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${f}" stroke="${L}" stroke-width="5"/>${inner}</g>`;
+const grain=`<rect width="1080" height="1920" fill="${S}"/><circle cx="900" cy="230" r="150" fill="#FBEFD9"/>`;
+const counter=(n)=>`<g transform="translate(940,120)"><rect x="-90" y="-50" width="180" height="96" rx="48" fill="${L}"/>${txt(0,18,48,n+'/5','#fff')}</g>`;
+const logo=`<rect x="60" y="80" width="150" height="56" rx="12" fill="${L}"/>${txt(135,118,26,'SRS Dwell','#F3E3CC',700)}`;
+const mainPipe='M300 520 L300 760 L780 760 L780 1180 L300 1180 L300 1420';
+const F=[
+['0-8 s · HOOK', `big <b>"5"</b> frame 1 वर pipe च्या पहिल्या valve वर · बँक → pipe → घर · ₹50 लाख coins वाहतात · "bank सांगत नाही" stamp`,
+ grain+logo+bank(300,380)+pipe(mainPipe)+house(300,1560,.9)+`<g>${coin(540,760)}${coin(640,760)}${coin(780,960)}</g>`+txt(700,560,330,'5',T)+pill(700,640,420,84,L,'bank सांगत नाही',40)+card(560,1340,420,150,txt(770,1405,40,'₹50 लाख मंजूर',L)+txt(770,1460,30,'होम लोन',T,700))],
+['8-13 s · TWIST', `दोन chips: <b>काही कमी करता येतात</b> (terracotta) / <b>काही नियमाने घेताच येत नाहीत</b> (green) · pipe मागे धूसर`,
+ grain+logo+`<g opacity=".25">${bank(300,380)}${pipe(mainPipe)}${house(300,1560,.9)}</g>`+pill(540,820,860,130,T,'काही कमी करता येतात',52)+pill(540,1020,940,130,G,'काही घेताच येत नाहीत ✓',52)+txt(540,1260,60,'एकेक ऐका 👇',L)],
+['13-24 s · #1 PROCESSING FEE', `valve <b>1</b> शब्दावर उघडतो, coins jar मध्ये गळतात · jar meter <b>₹30-60 हजार</b> पर्यंत मोजतो · chip "0.5-1% + 18% GST" · "विचारा → कमी"`,
+ grain+logo+counter(1)+bank(250,380)+pipe('M250 520 L250 700 L900 700')+valve(560,700,'1',true)+drip(560,780)+jar(560,1080,'₹30-60 हजार',150)+pill(540,1500,700,100,L,'0.5-1% + 18% GST',46)+pill(540,1640,560,90,G,'विचारा → कमी ✓',40)],
+['24-33 s · #2 LEGAL + VALUATION', `valve <b>2</b> · बँकेचा <b>वकील</b> (file + tick) आणि <b>engineer</b> (helmet + tape) avatars pop · दोघांची फी jar मध्ये · "फी तुमची"`,
+ grain+logo+counter(2)+pipe('M0 560 L1080 560')+valve(320,560,'1',false)+valve(760,560,'2',true)+drip(760,640)+
+ avatar(300,1080,L,'बँकेचा वकील',`<rect x="60" y="-20" width="80" height="100" rx="8" fill="#fff" stroke="${L}" stroke-width="5"/><path d="M78 30 l15 15 l30 -35" stroke="${G}" stroke-width="9" fill="none"/>`)+
+ avatar(780,1080,'#E07A2E','Engineer',`<path d="M-58 -78 a58 50 0 0 1 116 0 z" fill="#FFD23F" stroke="${L}" stroke-width="5"/>`)+pill(540,1560,560,110,T,'फी तुमची',54)],
+['33-36 s · LOOP 1', `pipe थांबतो, थेंब हवेत थांबतो · question card <b>"लोन मिळालं, खर्च संपला?"</b> · मग ripple wipe`,
+ grain+logo+`<g opacity=".3">${pipe(mainPipe)}</g>`+`<path d="M540 520 q40 70 0 110 q-40 -40 0 -110" fill="${T}"/>`+card(120,760,840,360,txt(540,900,70,'लोन मिळालं,',L)+txt(540,1010,70,'खर्च संपला?',T))+`<circle cx="540" cy="1420" r="120" fill="none" stroke="${T}" stroke-width="6" opacity=".6"/><circle cx="540" cy="1420" r="200" fill="none" stroke="${T}" stroke-width="4" opacity=".35"/>`],
+['36-46 s · #3 गहाण खत STAMP DUTY', `घराला <b>गहाण खत</b> deed card बांधलेलं · rubber stamp slams "<b>0.3%</b>" · jar <b>₹15,000</b> · footer "म. मुद्रांक अधिनियम अनु. 6"`,
+ grain+logo+counter(3)+house(300,560,.8)+pipe('M300 720 L300 820 L1080 820')+valve(700,820,'3',true)+drip(700,900)+card(120,1120,520,420,txt(380,1210,50,'गहाण खत',L)+`<line x1="170" y1="1260" x2="590" y2="1260" stroke="${L}" stroke-width="4"/><line x1="170" y1="1310" x2="540" y2="1310" stroke="#bbb" stroke-width="10"/><line x1="170" y1="1360" x2="560" y2="1360" stroke="#bbb" stroke-width="10"/>`+`<g transform="rotate(-12 420 1440)"><rect x="300" y="1395" width="250" height="100" rx="12" fill="none" stroke="${T}" stroke-width="9"/>${txt(425,1470,64,'0.3%',T)}</g>`)+jar(830,1160,'₹15,000',110)+txt(540,1820,26,'म. मुद्रांक अधिनियम अनु. 6',L,500)],
+['46-60 s · #4 INSURANCE', `pipe वर <b>छत्री</b> clip होते: "घ्यावंच लागेल?" · तीन कंपन्यांचे chips, बोट तुमच्या निवडीवर · premium थेंब परत loan मध्ये → ticker "<b>20 वर्षं व्याज</b>" · "1 जाने 2027: सक्ती = चुकीची विक्री (RBI)"`,
+ grain+logo+counter(4)+pipe('M0 520 L1080 520')+`<g transform="translate(540,400)"><path d="M-170 0 a170 150 0 0 1 340 0 z" fill="${T}"/><path d="M0 0 v120 q0 40 -40 40" stroke="${L}" stroke-width="12" fill="none"/></g>`+
+ txt(540,740,52,'बँक सांगेल तीच कंपनी?',L)+pill(260,860,220,90,'#fff','A',44,L)+pill(540,860,220,90,'#fff','B',44,L)+pill(820,860,220,90,G,'तुमची ✓',38)+
+ card(140,1000,800,260,txt(540,1090,46,'premium → loan',L)+txt(540,1190,72,'20 वर्षं व्याज',T))+pill(540,1420,900,110,L,'1 जाने 2027: सक्ती = mis-selling',40)+txt(540,1540,28,'RBI Responsible Business Conduct Amendment 2026',L,500)],
+['60-70 s · LOOP 2 + #5 PREPAYMENT', `"लवकर फेडलं, तर पेनल्टी?" · valve <b>5</b> वर हिरवं lock <b>₹0</b> लागतं, एकही थेंब नाही · chip "Floating + स्वतःचं घर" · लहान "Fixed: करार तपासा"`,
+ grain+logo+counter(5)+txt(540,330,54,'लवकर फेडलं, तर पेनल्टी?',L)+pipe('M0 620 L1080 620')+valve(540,620,'5',true,G)+`<g transform="translate(540,900)"><rect x="-150" y="0" width="300" height="230" rx="30" fill="${G}"/><path d="M-90 0 v-70 a90 90 0 0 1 180 0 v70" stroke="${G}" stroke-width="34" fill="none"/>${txt(0,150,110,'₹0','#fff')}</g>`+pill(540,1340,760,110,G,'Floating + स्वतःचं घर',46)+txt(540,1480,34,'Fixed rate: करार तपासा',L,500)],
+['70-79 s · KFS PAYOFF', `<b>KFS</b> sheet pipe वर सरकते, ओळी tick होतात · यादीत नसलेला charge coin "<b>?</b>" sheet वर आदळून परत उडतो · "KFS मध्ये नाही = घेता येत नाही"`,
+ grain+logo+card(150,330,780,980,txt(540,450,80,'KFS',L)+txt(540,510,30,'Key Fact Statement',T,700)+['Processing fee','Legal + valuation','Stamp duty','Insurance','Prepayment'].map((t,i)=>txt(240,620+i*120,40,t,L,500,'start')+`<path d="M800 ${598+i*120} l20 20 l40 -45" stroke="${G}" stroke-width="10" fill="none"/>`).join(''))+`<g>${coin(940,1400,50)}</g>`+txt(940,1420,60,'?','#7a5a10')+`<path d="M900 1350 q-60 -80 -10 -160" stroke="${T}" stroke-width="6" fill="none" stroke-dasharray="14 12"/>`+pill(540,1600,900,120,T,'KFS मध्ये नाही = घेता येत नाही',42)],
+['79-88 s · CTA', `engine/cta.js comment box: <b>"KFS"</b> टाइप होतं + नंबर · Follow flip · footer "उदाहरण ₹50 लाख · आर्थिक सल्ला नाही"`,
+ grain+logo+`<g opacity=".3">${pipe('M300 400 L300 600 L780 600')}${house(780,760,.7)}</g>`+card(120,980,840,300,txt(540,1080,40,'कोणता charge लागला?',L)+`<rect x="180" y="1140" width="720" height="100" rx="50" fill="#F3E3CC"/>`+txt(230,1210,50,'KFS 3',L,700,'start'))+pill(540,1460,420,110,T,'Follow',52)+txt(540,1820,26,'* उदाहरण ₹50 लाख · दर बँकेनुसार · आर्थिक सल्ला नाही',L,500)],
+];
+document.getElementById('g').innerHTML=F.map(([h,c,b])=>`<div><svg viewBox="0 0 1080 1920">${b}</svg><div class="c"><b>${h}</b><br>${c}</div></div>`).join('');
+</script></body></html>
