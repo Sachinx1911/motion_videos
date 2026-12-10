@@ -6,7 +6,7 @@ Frame: 1920x1080, 30 fps, shared engine with `VIEW=1920x1080` (same setup as `..
 - Cut-paper layers on warm cream paper, soft drop shadows, paper grain, no outlines, no photos, no 3D. All art drawn in code.
 - Not used (reference channel's identity): chalkboard, cartoon street, munim mascot, bill printer, weighing scale. Not the SRS Dwell navy + gold look either.
 - Type as in the chai video: big numbers in the heavy condensed face (Impact with the code-drawn rupee sign), labels in Poppins, Roman-script Hinglish, Latin digits.
-- Series constants kept: cream background, cardamom green = the owner's/driver's money only, red = loss only, watermark "Mr. Sachin Thombare" top-right, end card with the channel name.
+- Series constants kept: cream background, cardamom green = the owner's/driver's money only, red = loss only, watermark "Asli Tasveer" top-right, end card with the channel name.
 - This video's own colours: Delhi auto in bottle green with a yellow hood, asphalt grey road, CNG blue, bank terracotta, RTO steel grey, garage amber. Each cost head keeps its colour in its place, its band in the meter and its tab.
 
 ## This video's running-total device: the fare meter

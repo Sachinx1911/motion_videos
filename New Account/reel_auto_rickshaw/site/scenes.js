@@ -2,7 +2,7 @@
 // Rules: every element starts at its spoken word minus LEAD (q()); numbers count for their phrase; nothing loops or floats.
 const END=278.4, LEAD=.12;window.END=END;   // Studio reads window.END for the timeline length
 const C={bg:'#F3E7D3',paper:'#FFFAF0',tan:'#E4D2B4',ink:'#2F2A26',mu:'#7B6A5B',road:'#555A60',auto:'#1F6B4A',autoD:'#17523A',hood:'#F2C230',cng:'#3E7CB1',terra:'#C8552F',steel:'#8D99A6',steelD:'#687581',amber:'#F08A24',green:'#4F9A5B',red:'#D62828',sky:'#CFE3E6',skin:'#C98F62'};
-const LOG=[];let UID=0,PAR=null;const CHANNEL='Mr. Sachin Thombare';
+const LOG=[];let UID=0,PAR=null;const CHANNEL='Asli Tasveer';
 const q=(ph,after)=>Q(ph,after)-LEAD;
 const RU=`<svg viewBox="0 0 62 100" style="display:inline-block;height:.79em;width:.47em;margin-right:.07em;overflow:visible"><path d="M2 8H60M2 34H60M2 8H20Q46 8 46 34Q46 60 18 60H6L42 99" fill="none" stroke="currentColor" stroke-width="14"/></svg>`;
 const R=s=>RU+s, IN=n=>n.toLocaleString('en-IN');
@@ -93,7 +93,7 @@ function buildScenes(){
   TAG(q('और हिसाब सरकारी'),720,880,'Hisaab sarkari meter se',{size:46,bg:C.ink,col:'#F8E9CF',w:900});TAG(q('मोल-भाव से नहीं'),1400,880,'mol-bhaav se nahin',{size:40,w:560,rot:2});
 
   // the meter: from the stand to the recap
-  TABEND=rc+.1;MAIN=METER({name:'1,800',t0:q('मीटर गिरते ही'),t1:rc+.2,x:1640,green:q('वो ऑटो वाले का'),labs:[[-1e9,'meter mein bacha'],[q('वो ऑटो वाले का'),'auto wale ka']],moves:[{t:rv,dur:.8,x:300}]});
+  TABEND=rc+.1;MAIN=METER({name:'1,800',t0:q('मीटर गिरते ही'),t1:rc+.2,x:1640,green:q('वो ऑटो वाले का'),labs:[[-1e9,'meter mein bacha'],[q('वो ऑटो वाले का'),'auto wale ka']],moves:[{t:rv-.4,dur:.55,x:300}]});
 
   // ===== 4. Stop 1: Stand =====
   SC(p1,p2);HEAD(1,'Stand',C.auto,p1,q('स्टैंड दिल्ली'));

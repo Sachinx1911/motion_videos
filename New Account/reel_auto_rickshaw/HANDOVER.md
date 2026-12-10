@@ -1,6 +1,6 @@
 # reel_auto_rickshaw - HANDOVER (11 Dec 2026, after the first full render)
 
-Video 2 of the new account (YouTube channel "Mr. Sachin Thombare"): "Auto ka meter roz Rs 1,800, toh auto wala kitna kamata hai?". 16:9, 1920x1080, 30 fps, 278.4 s, Hindi/Hinglish, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`; build method copied from `../reel_chai_tapri/` (its HANDOVER.md explains the tools).
+Video 2 of the new account (YouTube channel "Asli Tasveer" (user, 11 Dec: not "Mr. Sachin Thombare")): "Auto ka meter roz Rs 1,800, toh auto wala kitna kamata hai?". 16:9, 1920x1080, 30 fps, 278.4 s, Hindi/Hinglish, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`; build method copied from `../reel_chai_tapri/` (its HANDOVER.md explains the tools).
 
 ## Done
 - Fact table, script, hooks, caption, YouTube text: `script.md` (city Delhi; split CNG 575 + kist 300 + kaagaz 25 + garage 100 + auto wala 800 = 1,800; renter 825).
@@ -15,7 +15,7 @@ Video 2 of the new account (YouTube channel "Mr. Sachin Thombare"): "Auto ka met
 - Sent the voice without comments on the fact table or storyboard; taken as approval of the script as written. No explicit word yet on: rent Rs 400/day and garage Rs 2,500/month (weak rows), the permit black-market line (kept out), the look.
 
 ## Open points
-1. At 2:24 (144 s) the meter slides from the right to the left and crosses the "Ab jo bacha…" line for about 0.8 s. Fix: start that text after the move (`rv+.8`) or move the meter before `rv`.
+1. Fixed in render 2 (11 Dec): channel name on watermark + end card = "Asli Tasveer"; the meter now moves left just before "Ab jo bacha" (rv-.4, .55 s) and no longer crosses the text.
 2. First frame has the auto and "1 auto · 1 din" but no number; the first number (Rs 75) lands at about 3 s.
 3. Differences from the storyboard: at the reveal the meter goes left and the bottom tabs stay; "after the loan" scene has no meter (800 -> 1,100 count and a falling Kist tab instead).
 4. User review notes on the render: none yet. Bed music = shared tool's bed at 0.05.

@@ -246,5 +246,5 @@ element start | spoken word start | lead (target 0.12) | word | element
  267.36 |  267.48 |  0.12 | लाइक | LIKE
  267.88 |  268.00 |  0.12 | उस | SHARE
  271.14 |  271.26 |  0.12 | दस | us dost ko, jo ₹10 ke liye behas karta hai
- 274.80 |  274.92 |  0.12 | सब्सक्राइब | Mr. Sachin Thombare
+ 274.80 |  274.92 |  0.12 | सब्सक्राइब | Asli Tasveer
  274.80 |  274.92 |  0.12 | सब्सक्राइब | SUBSCRIBE
