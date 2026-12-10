@@ -1,23 +1,24 @@
-# reel_auto_rickshaw - HANDOVER (11 Dec 2026, script + storyboard stage)
+# reel_auto_rickshaw - HANDOVER (11 Dec 2026, after the first full render)
 
-Video 2 of the new account (YouTube channel "Mr. Sachin Thombare"): "Auto ka meter roz Rs 1,800, toh auto wala kitna kamata hai?". 16:9, 1920x1080, Hindi/Hinglish, 4-5 min, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`, series example `../reel_chai_tapri/` (read its HANDOVER.md for the build method: engine copy, cue tools, qc, render).
+Video 2 of the new account (YouTube channel "Mr. Sachin Thombare"): "Auto ka meter roz Rs 1,800, toh auto wala kitna kamata hai?". 16:9, 1920x1080, 30 fps, 278.4 s, Hindi/Hinglish, one file for YouTube + Instagram. Format from `../references/ANALYSIS.md`; build method copied from `../reel_chai_tapri/` (its HANDOVER.md explains the tools).
 
 ## Done
-- Fact check (web, 11 Dec 2026) and fact table: `script.md`. City = Delhi (fare notification 9 Jan 2023: Rs 30 / 1.5 km + Rs 11/km; IGL CNG Rs 86.98/kg).
-- Day's split, exact: CNG 575 + bank kist 300 + kaagaz 25 + garage 100 + auto wala 800 = 1,800. Month 45,000 -> 20,000 (25 days). Renter: 1,800 - 575 - 400 = 825.
-- Voice text `vo_text.txt` (688 words, about 4 min 25 s), same text under `## ElevenLabs` in `script.md`; beats, 3 hooks, caption, YouTube title/description/tags are in `script.md`.
-- Look `look.md` (Kagaz cut-out family; device = fare meter counting down) and layout storyboard `out/storyboard_layout.html` + `.jpg` (15 frames).
+- Fact table, script, hooks, caption, YouTube text: `script.md` (city Delhi; split CNG 575 + kist 300 + kaagaz 25 + garage 100 + auto wala 800 = 1,800; renter 825).
+- Voice: `vo.mp3`, sent by the user on 11 Dec (ElevenLabs "Prashant - Warm, Clear Hindi Explainer", 277.0 s), used as recorded. Whisper heard every number as written in the script (75, 24, 1800, 45,000, 165, 825, "200 se bhi kam" ...).
+- Cues: `tools/big_words.py` -> `cue_words_big.json`; `tools/make_cues.py` (number table and split-number groups rewritten for this script; `cue_words.json` is an empty list because there were no holes) -> `site/cues.js`, 688 words, 1 interpolated. Phrase table `cues.log`.
+- Site: `site/` (engine.js, fx.js, index.html, fonts copied from the chai reel), `site/scenes.js` = all 16 beats, art drawn in code. Device: `METER()` + `CUT()` (fare meter counts 1,800 -> 1,225 -> 925 -> 900 -> 800 with a paper tab per stop; second meter on the bad day 900 -> 187).
+- Cue check: `python3 tools/qc.py cues` -> `out/cue_table.txt`, 249 elements, 0 off.
+- Render: `python3 tools/render_full.py` (about 25 min) -> `out/auto_rickshaw_1920x1080.mp4` (25 MB, -14 LUFS). Thumbnail `python3 tools/thumb.py` -> `out/thumbnail_1280x720.jpg`. YouTube text + chapters + caption: `out/youtube.txt`.
+- Studio: `python3 "SRS Dwell/Reels/tools/studio.py" --port 4548 --root "New Account" --size 1920x1080` from the repo root.
 
-## Not done
-No voice, no cues, no `site/`, no render. Nothing built yet on purpose.
+## User decisions
+- Sent the voice without comments on the fact table or storyboard; taken as approval of the script as written. No explicit word yet on: rent Rs 400/day and garage Rs 2,500/month (weak rows), the permit black-market line (kept out), the look.
 
-## Waiting for the user
-1. Approve the fact table. Weak rows: garage Rs 2,500/month (no source) and rent Rs 400/day (one driver's quote, Jan 2025). If rent is 500, "ab wo sach" flips and that paragraph must be rewritten before recording.
-2. Decide: mention Delhi's permit black market (drivers claim "2 lakh ka auto 10 lakh mein") or keep it out (now: out, unverified).
-3. Approve the storyboard / look.
-4. Record the voice from `vo_text.txt` (ElevenLabs "Gautam" as in video 1) and save it as `vo.mp3` here. Re-check the IGL price page on recording day.
+## Open points
+1. At 2:24 (144 s) the meter slides from the right to the left and crosses the "Ab jo bacha…" line for about 0.8 s. Fix: start that text after the move (`rv+.8`) or move the meter before `rv`.
+2. First frame has the auto and "1 auto · 1 din" but no number; the first number (Rs 75) lands at about 3 s.
+3. Differences from the storyboard: at the reveal the meter goes left and the bottom tabs stay; "after the loan" scene has no meter (800 -> 1,100 count and a falling Kist tab instead).
+4. User review notes on the render: none yet. Bed music = shared tool's bed at 0.05.
 
-## Next step after approval + voice
-Copy the build setup from `../reel_chai_tapri/` (site/engine.js, fx.js, index.html, tools/) into this folder, make cues from `vo.mp3`, write `site/scenes.js` from the storyboard with the meter device, check the cue table, render with `VIEW=1920x1080`, thumbnail, Studio on :4548. Listen for "एक सौ पैंसठ" (165) and "पचहत्तर" (75) in the voice; the screen shows the digits.
-
-Rules: work only in this folder; never edit `SRS Dwell/` or `../reel_chai_tapri/`; local commits only, no git push unless the user says so.
+## Next step
+Show the render, collect notes, fix in `site/scenes.js`, `tools/qc.py cues` + a sheet, render again. No git push unless the user says so. Never edit `SRS Dwell/` or `../reel_chai_tapri/`.

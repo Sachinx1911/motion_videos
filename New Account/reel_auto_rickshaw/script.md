@@ -1,8 +1,8 @@
 # Auto rickshaw - 1 din, Rs 1,800 ka meter (script v1, 11 Dec 2026)
 
-Status: DRAFT for the user's approval. Do not record the voice before the fact table below is approved.
+Status: voice recorded by the user on 11 Dec 2026 as written (`vo.mp3`, ElevenLabs "Prashant", 277.0 s); video built from it.
 Format: 16:9 (1920x1080), 4-5 min, Hindi/Hinglish, one video for YouTube + Instagram. Series template: `../references/ANALYSIS.md` section 2; worked example `../reel_chai_tapri/`.
-Voice text, paste-ready for ElevenLabs: `vo_text.txt` (688 words; the chai voice ran 658 words in 253 s, so expect about 4 min 25 s).
+Voice text, paste-ready for ElevenLabs: `vo_text.txt` (688 words; recorded length 4 min 37 s).
 
 ## Why Delhi
 Both anchor prices are officially published there and easy to re-check on the recording day: the meter fare (Transport Department notification, 9 Jan 2023, still in force) and the CNG price (IGL's own price page). It also matches the Hindi audience of the first video. Mumbai was the other candidate (MMRTA fare Rs 27 / Rs 18.22 per km from 1 Sep 2026, MGL CNG Rs 88), but its fare changed three months ago and news reports disagree on details.
