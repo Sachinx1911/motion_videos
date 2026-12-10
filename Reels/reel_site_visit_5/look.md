@@ -1,0 +1,15 @@
+# Look: "Site tour, highlighter" (proposal, 10 Dec 2026, waiting for the user's OK)
+- World / background: the house page (white #F6F5F1 + dot grid, lesson 9 Dec). The reel is a walk through a site visit: the sales-office desk → sample flat → brochure → layout board → key handover. No photos; drawn objects only.
+- Colours: COLOR_COMBOS #4 Charcoal Lime, used on white. Charcoal #17191C ink and cards, lime #C6F432 only as a highlighter stroke on the key word or clause (the "what the salesman did not say" mark). True red #DC2626 = warning, green #16A34A = buyer's right, champagne #A8977F card border.
+- Shape language: white cards with thin charcoal line-art, highlighter swipes, small stamped section tags ("RERA कलम 12" …) in charcoal pills.
+- Hero objects:
+  - Hook: a huge "5" on frame 1; sample flat, garden and pool chips pass; a counter "0/5" top-right ticks once per point.
+  - 1: line-art sample flat draws itself, camera icon flash on "फोटो", brochure card slides beside it; "वचन" highlighted.
+  - 2: brochure page with clubhouse + pool icons; on "तारीख" each icon gets a date tag, then the agreement page with "Annexure-1" line highlighted.
+  - Loop 1 / 3: layout plan with a green garden; a hand tries to erase it, a 3×3 buyer grid fills 6/9 = 2/3 with ✓ before the change is allowed.
+  - 4: agent ID card with a "MahaRERA नोंदणी" line; a phone scans the ad's QR code, 2 rows appear: तक्रारी · नकाशातले बदल.
+  - Loop 2 / 5: key drops into a palm; a 5-year strip with a crack icon → a 30-day calendar counts down to "मोफत".
+  - Recap: 5 rows of a checklist, each highlighted in lime on its word; insight line "संरक्षण कागदात असतं".
+- Motion: calm pass (soft fade-rise 0.6 s, no punch / whip / float), every element on its spoken word (cue − 0.12 s), no ambient layer, no light-bar sweeps.
+- Transition: "door opens" (the sample flat door) between the sections. Not used in the last 3 reels (paper rustle, lane divider, turntable).
+- What is new vs the last 3: no emerald, no night teal, no foam model; first highlighter / line-art site-tour reel.
