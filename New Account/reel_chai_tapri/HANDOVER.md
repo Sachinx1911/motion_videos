@@ -11,7 +11,8 @@ Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account 
 ## User decisions
 - Topic chai tapri; Hindi/Hinglish; 16:9, 4-5 min like the references, same video on YouTube and Instagram.
 - The user recorded the voice from `vo_text.txt` without asking for changes: script taken as approved.
-- NOT yet answered: look (cut-out recommended vs steel counter), account name, what the reference's music/voice sound like.
+- 11 Dec, later: layout storyboard `out/storyboard_layout.jpg` / `.html` (15 key frames, cut-out look, Rs 10 glass on the right) shown; user: "storyboard thik aahe, video banvayla suru kar". Look = Kagaz cut-out, approved. Build exactly these frames.
+- NOT yet answered: account name (leave "[account name]" off the watermark/end card until given), what the reference's music/voice sound like.
 
 ## Open problems in the word timings
 - `cue_words.json` has hallucinated loops at about 125-133 s ("kiraya aur upar ka kharcha ... 75 paise") and 151-157 s (reveal: "roz ke 940, mahine ke sava lakh nahin, lagbhag 28 hazaar"), and a repeat at 190-193 s. These stretches must be re-transcribed (whisper large-v3, see `SRS Dwell/YouTube/Redevelopment/tools/ingest_voice.py` for the repair method) or aligned by hand before scenes are timed. They are the most important cues of the video (reveal).
@@ -20,6 +21,6 @@ Video: "Ek cup chai Rs 10, toh chai wala kitna kamata hai?" for the new account 
 
 ## Next step (fresh session)
 1. Fix the cue holes above; build `site/` from the 16:9 engine copy `SRS Dwell/YouTube/Redevelopment/engine16/` (copy into this reel's `site/`, do not edit the original; never edit `SRS Dwell/Reels/engine` for 16:9). Render with `VIEW=1920x1080` (`SRS Dwell/Reels/tools/render.py`).
-2. Build the look from `look.md` (cut-out unless the user chose otherwise): first ONE still of the glass + one cost stop for the user's approval, then all 18 beats on cues (every element 0.12 s before its word).
+2. Build the look from `look.md` + the approved storyboard (shapes there are rough placeholders: draw them properly), all 18 beats on cues (every element 0.12 s before its word).
 3. Contact sheet QC, render, -14 LUFS (YouTube level), thumbnail 1280x720, YouTube text from `script.md`.
 4. Read `SRS Dwell/Reels/research/REEL_NOTES_LESSONS.md` before writing scenes. No git push unless the user says so.
