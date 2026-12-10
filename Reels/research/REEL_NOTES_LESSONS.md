@@ -62,3 +62,8 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - Dark night-teal background split into two coloured lanes ("baground changale nahiye") -> the page's house look: white page + dot grid (reel_redev_pmc, reel_ready_vs_uc_part2 final), white cards with champagne #A8977F border, navy #1E3A8A, red #DC2626 warning, green #16A34A ok, dark text #27272A. A theme (duel / gold / documentary) changes the layout and hero idea, never the background.
 - Coral #FF7F6B used as "red" was not read as red ("red color nit disat nahiye") -> warnings and the key negative word in true red #DC2626 with white text.
 - A coloured light bar sweeping across the frame as the section transition ("transection changale disat nahiye") -> whip-pan, society gate or tear-off; no light-bar sweeps.
+
+## 10 Dec 2026 · reel_site_visit_5 (Site tour, highlighter)
+- The hook number shown from frame 1 before it is spoken ("5 गोष्टी") -> even the hook number comes in on its spoken word.
+- Door-swing transition between sections ("door che transition kadun tak") -> no door transition; plain soft cross-fade.
+- A small icon for a thing the voice names as a picture ("ब्रोशरमधलं गार्डन") -> draw a full little scene (trees, lawn, path, bench, flowers), not one icon on a card.

@@ -56,6 +56,15 @@ const CHK=`<svg viewBox="0 0 100 100" width="100%"><circle cx="50" cy="50" r="46
 const BAD=`<svg viewBox="0 0 100 100" width="100%"><circle cx="50" cy="50" r="46" fill="${C.redD}" stroke="#fff" stroke-width="7"/><path d="M32 32 L68 68 M68 32 L32 68" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>`;
 const CALI=(w=40)=>`<svg viewBox="0 0 100 100" width="${w}" style="vertical-align:-6px"><rect x="8" y="16" width="84" height="76" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="8"/><path d="M8 38 h84 M30 6 v20 M70 6 v20" stroke="${C.ink}" stroke-width="8"/></svg>`;
 
+const GARDEN=`<svg viewBox="0 0 800 380" width="100%" style="display:block;border-radius:16px">
+ <rect width="800" height="380" fill="#E0F2FE"/><circle cx="680" cy="70" r="38" fill="#FDE68A"/>
+ <path d="M0 200 C160 170 300 190 420 180 S680 160 800 185 V380 H0 Z" fill="#86EFAC"/>
+ <path d="M0 250 C200 225 420 240 800 228 V380 H0 Z" fill="#4ADE80"/>
+ <path d="M330 380 C360 320 400 280 430 236 L470 236 C460 280 470 330 520 380 Z" fill="#F5E6C8" stroke="#E7D3A8" stroke-width="3"/>
+ ${[[90,150,62],[200,130,74],[620,140,70],[730,165,56]].map(([x,y,r])=>`<rect x="${x-8}" y="${y+r-14}" width="16" height="${70}" rx="6" fill="#92400E"/><circle cx="${x}" cy="${y}" r="${r}" fill="#16A34A"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.55}" fill="#22C55E"/>`).join('')}
+ <g transform="translate(560 262)"><rect x="0" y="0" width="130" height="14" rx="5" fill="#92400E"/><rect x="0" y="-30" width="130" height="12" rx="5" fill="#B45309"/><rect x="10" y="14" width="10" height="30" fill="#78350F"/><rect x="110" y="14" width="10" height="30" fill="#78350F"/></g>
+ ${[[90,300,'#F472B6'],[130,320,'#FACC15'],[170,298,'#F87171'],[250,330,'#F472B6'],[650,330,'#FACC15'],[700,345,'#F87171']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join('')}
+ <rect x="0" y="0" width="800" height="380" fill="none" stroke="#17191C" stroke-width="6" rx="16"/></svg>`;
 function buildScenes(){
 const L=t=>Math.max(0,t-.12);
 const END=94.4;window.END=END;
@@ -74,7 +83,8 @@ const ICON=(t0,t1,x,y,w,svg,o={})=>X(t0,t1,x,y,w,svg,Object.assign({enter:'zoom'
 const HEAD=(tN,tT,t1,n,title)=>X(tN,t1,540,450,1000,`<div class="hd"><span class="nb">${n}</span><span class="rv" data-t="${L(tT)}">${title}</span></div>`,{dy:-30,z:44,sfx:'pop',sfxv:.22});
 const TAG=(t0,t1,y,txt)=>X(t0,t1,540,y,700,`<span class="tag">${txt}</span>`,{dy:14,z:42});
 // transition: the sample-flat door covers the frame, then swings open on its hinge (one soft swoosh)
-const DOOR=t=>{sfx(t+.02,'swoosh',.25);
+const DOOR=t=>{};  // user 10 Dec: door transition नको, plain cross-fade
+const DOOR_OLD=t=>{sfx(t+.02,'swoosh',.25);
   A({t0:t-.36,t1:t+.6,x:540,y:960,w:1080,cls:'noshadow',z:500,enter:'fade',din:.22,exit:'fade',dout:.14,float:0,
    html:`<div style="width:1080px;height:1920px;perspective:2600px"><div class="dr" style="position:absolute;inset:0;transform-origin:0 50%;background:#FBFAF7;border:26px solid ${C.ink};box-sizing:border-box;box-shadow:30px 0 60px rgba(0,0,0,.25)">
      <div style="position:absolute;left:90px;right:90px;top:120px;height:700px;border:6px solid #D6D3CC;border-radius:10px"></div><div style="position:absolute;left:90px;right:90px;top:920px;height:860px;border:6px solid #D6D3CC;border-radius:10px"></div>
@@ -97,10 +107,9 @@ A({parent:hud(),t0:L(14.78),t1:L(81.08),x:905,y:300,w:190,cls:'noshadow',z:600,e
  // साइट व्हिजिट 0.0 · सेल्समन 0.82
  A({t0:-.5,t1,x:540,y:470,w:900,cls:'noshadow',z:40,enter:'fade',din:.01,exit:'fade',dout:.25,float:0,
    html:`<div class="hd" style="font-size:58px">साइट व्हिजिट</div>`});
- // the 5 is on frame 1 (hook number); highlighter under it on "पाच" 5.64, "गोष्टी" 5.96
- A({t0:-.5,t1,x:540,y:770,w:900,cls:'noshadow',z:40,enter:'fade',din:.01,exit:'fade',dout:.25,float:0,draw:REV,
-   html:`<div style="display:flex;align-items:center;justify-content:center;gap:30px"><span class="hl" data-h="${L(5.64)}" style="font:900 330px/1 P;color:${C.ink};padding:0 30px">5</span>
-     <span class="rv" data-t="${L(5.96)}" style="font:900 76px/1.35 P;color:${C.ink};text-align:left">गोष्टी</span></div>`});
+ // "5 गोष्टी" comes in on its word (user note 10 Dec: not before it is spoken): पाच 5.64, गोष्टी 5.96, highlighter on पाच
+ X(5.64,t1,540,770,900,`<div style="display:flex;align-items:center;justify-content:center;gap:30px"><span class="hl" data-h="${L(5.64)+.3}" style="font:900 330px/1 P;color:${C.ink};padding:0 30px">5</span>
+     <span class="rv" data-t="${L(5.96)}" style="font:900 76px/1.35 P;color:${C.ink};text-align:left">गोष्टी</span></div>`,{enter:'zoom',din:.45,fn:null,sfx:'pop',sfxv:.3});
  P(0.82,t1,540,1010,'सेल्समन','k',{st:'font-size:50px'});
  // सॅम्पल फ्लॅट 2.58 · गार्डन 3.76 · स्विमिंग पूल 4.46 (what he shows), greyed out on "कधीच" 6.76
  const SH=(t0,x,svg,lab)=>X(t0,t1,x,y0,280,`<div class="cd" style="padding:22px 10px 14px">${svg}<div style="font:800 38px/1.45 P;margin-top:6px">${lab}</div></div>`,
@@ -172,9 +181,9 @@ DOOR(L(30.76));
 
 // ================= LOOP 1 · 40.2 - 44.42 : the brochure garden, changed later? =================
 {const t1=L(44.42);
- X(40.94,t1,540,800,560,`<div class="cd" style="padding:28px 20px 20px">${TREE(170)}<div style="font:800 48px/1.45 P;margin-top:8px">ब्रोशरमधलं गार्डन</div></div>`,{sfx:'paper',sfxv:.2});
- P(42.28,t1,540,1100,'नंतर बदललं तर?','w',{st:'font-size:54px;padding:20px 44px 14px'});
- P(43.89,t1,540,1290,'नाही.','k',{st:'font-size:56px;padding:18px 54px 12px',sfx:'pop',sfxv:.25});
+ X(40.94,t1,540,800,860,`<div class="cd" style="padding:18px 18px 14px">${GARDEN}<div style="font:800 48px/1.45 P;margin-top:8px">ब्रोशरमधलं गार्डन</div></div>`,{sfx:'paper',sfxv:.2,dy:20});
+ P(42.28,t1,540,1170,'नंतर बदललं तर?','w',{st:'font-size:54px;padding:20px 44px 14px'});
+ P(43.89,t1,540,1340,'नाही.','k',{st:'font-size:56px;padding:18px 54px 12px',sfx:'pop',sfxv:.25});
 }
 
 // ================= 3 · 44.42 - 52.06 : plan change needs 2/3 written consent =================
