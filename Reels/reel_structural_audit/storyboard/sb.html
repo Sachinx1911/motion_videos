@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(../../reel_site_visit_5/site/a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(../../reel_site_visit_5/site/a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../reel_site_visit_5/site/a/Poppins-ExtraBold.ttf)}
+body{margin:0;background:#2a2a2a;font-family:P;color:#fff;padding:28px}
+h1{font-size:30px;margin:0 0 6px}p.sub{margin:0 0 20px;color:#bbb;font-size:17px}
+.g{display:grid;grid-template-columns:repeat(5,405px);gap:28px}
+.c{font-size:17px;line-height:1.35;margin-top:8px;color:#eee}.c b{color:#7FE0D4}
+svg{width:405px;height:720px;border-radius:14px;display:block}
+</style></head><body>
+<h1>Structural audit: C1 ते C3 — Look "Signal check" storyboard</h1>
+<p class="sub">Concrete daylight · जुनी building + engineer ची scan line · 4 दिव्यांचा signal tower = 4 कोड (लाल · amber · पिवळा · हिरवा) · transition: scan-line wipe</p>
+<div class="g" id="g"></div>
+<script>
+const BG='#E8EAED',N='#15264A',R='#FF5A48',A='#F59E2B',Y='#FFD23F',G='#2D9C5A',M='#2EC4B6',W='#fff';
+const COL={'C1':R,'C2-A':A,'C2-B':Y,'C3':G};
+const txt=(x,y,s,t,f=N,w=800,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-weight="${w}" text-anchor="${a}" font-family="P">${t}</text>`;
+const pill=(x,y,w,h,f,t,s=44,tc=W)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${f}"/>`+txt(x,y+s*0.36,s,t,tc);
+const card=(x,y,w,h,inner,f=W)=>`<g><rect x="${x+8}" y="${y+12}" width="${w}" height="${h}" rx="26" fill="#0000001c"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${f}"/>${inner}</g>`;
+const bg=(scanY)=>{let s=`<rect width="1080" height="1920" fill="${BG}"/>`;
+ for(let i=0;i<1080;i+=60)s+=`<line x1="${i}" y1="0" x2="${i}" y2="1920" stroke="#D6DADF" stroke-width="2"/>`;
+ for(let i=0;i<1920;i+=60)s+=`<line x1="0" y1="${i}" x2="1080" y2="${i}" stroke="#D6DADF" stroke-width="2"/>`;
+ s+=`<path d="M40 1700 l40 -30 l20 40 l50 -20" stroke="#C3C8CE" stroke-width="4" fill="none"/><path d="M980 300 l-30 40 l25 20 l-20 50" stroke="#C3C8CE" stroke-width="4" fill="none"/>`;
+ if(scanY)s+=`<rect x="0" y="${scanY-60}" width="1080" height="60" fill="${M}" opacity=".12"/><line x1="0" y1="${scanY}" x2="1080" y2="${scanY}" stroke="${M}" stroke-width="6"/>`;
+ return s};
+const logo=`<rect x="60" y="80" width="170" height="60" rx="14" fill="${N}"/>${txt(145,120,28,'SRS Dwell',W,700)}`;
+const prog=(p)=>`<rect x="60" y="1830" width="960" height="12" rx="6" fill="#CDD2D8"/><rect x="60" y="1830" width="${960*p}" height="12" rx="6" fill="${N}"/>`;
+// old society building, flat illustration
+const bldg=(x,y,sc=1,o={})=>{let s=`<g transform="translate(${x},${y}) scale(${sc})">`;
+ s+=`<rect x="-230" y="-600" width="460" height="600" fill="${o.ghost?'none':'#D9CDB9'}" stroke="${N}" stroke-width="8" ${o.ghost?'stroke-dasharray="20 14"':''}/>`;
+ if(!o.ghost){s+=`<rect x="-250" y="-630" width="500" height="34" fill="#B9AC97" stroke="${N}" stroke-width="8"/>`;
+ s+=`<path d="M-200 -420 q30 60 -10 120" stroke="#9C8E78" stroke-width="14" fill="none" opacity=".5"/>`;
+ for(let r=0;r<4;r++)for(let c=0;c<3;c++){const lit=o.lit&&((r+c)%2==0);s+=`<rect x="${-170+c*120}" y="${-560+r*140}" width="90" height="90" fill="${lit?'#FFE9A6':'#9FC1D3'}" stroke="${N}" stroke-width="6"/>`;}
+ s+=`<rect x="-45" y="-110" width="90" height="110" fill="${N}"/>`;
+ const cc=o.crack||'#6B5E4C';s+=`<path d="M60 -600 l-25 70 l30 40 l-35 80 l25 50" stroke="${cc}" stroke-width="${o.crack?9:5}" fill="none"/><path d="M-120 -260 l40 30 l-10 40 l35 30" stroke="${cc}" stroke-width="${o.crack?9:5}" fill="none"/>`;
+ if(o.scaffold){for(let i=-260;i<=260;i+=104)s+=`<line x1="${i}" y1="-640" x2="${i}" y2="0" stroke="#8A8F98" stroke-width="10"/>`;for(let j=-600;j<=0;j+=120)s+=`<line x1="-270" y1="${j}" x2="270" y2="${j}" stroke="#8A8F98" stroke-width="10"/>`;}
+ if(o.patch)s+=`<rect x="-150" y="-290" width="110" height="60" rx="10" fill="${G}" opacity=".85"/>`;
+ if(o.plate)s+=`<rect x="-120" y="-720" width="240" height="70" rx="12" fill="${N}"/>${txt(0,-672,40,o.plate,W)}`;}
+ return s+`</g>`};
+// signal tower: 4 lights
+const tower=(x,y,on=[],sc=1)=>{let s=`<g transform="translate(${x},${y}) scale(${sc})"><rect x="-80" y="0" width="160" height="560" rx="40" fill="${N}"/><rect x="-12" y="560" width="24" height="90" fill="${N}"/>`;
+ ['C1','C2-A','C2-B','C3'].forEach((k,i)=>{const a=on.includes(k);s+=`<circle cx="0" cy="${75+i*135}" r="56" fill="${a?COL[k]:'#2B3B5E'}" ${a?`stroke="${W}" stroke-width="6"`:''}/>${txt(0,75+i*135+12,k.length>2?28:36,k,a?(k=='C2-B'?N:W):'#6E7C99')}`;});
+ return s+`</g>`};
+const engineer=(x,y)=>`<g transform="translate(${x},${y})"><circle r="60" cy="-70" fill="#C98E67"/><path d="M-70 -95 a70 62 0 0 1 140 0 z" fill="${Y}" stroke="${N}" stroke-width="6"/><rect x="-80" y="-5" width="160" height="190" rx="60" fill="${N}"/><rect x="-50" y="40" width="100" height="70" rx="10" fill="${W}"/>${txt(0,85,24,'ID',N)}</g>`;
+const notice=(x,y,rot=-6)=>`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="-140" y="-90" width="280" height="190" rx="10" fill="${W}" stroke="${N}" stroke-width="5"/>${txt(0,-30,40,'नोटीस',R)}<rect x="-100" y="0" width="200" height="12" rx="6" fill="#C9CED6"/><rect x="-100" y="30" width="150" height="12" rx="6" fill="#C9CED6"/><circle cx="0" cy="-90" r="14" fill="${R}"/></g>`;
+const report=(x,y,sc=1,code)=>`<g transform="translate(${x},${y}) scale(${sc})"><rect x="-170" y="-220" width="340" height="440" rx="18" fill="${W}" stroke="${N}" stroke-width="6"/>${txt(0,-160,32,'AUDIT REPORT',N)}${[0,1,2,3].map(i=>`<rect x="-120" y="${-110+i*44}" width="${i%2?180:240}" height="14" rx="7" fill="#C9CED6"/>`).join('')}<rect x="-130" y="80" width="260" height="100" rx="16" fill="${code?COL[code]:'#E1E4E8'}"/>${txt(0,148,code?60:44,code||'कोड ?',code?(code=='C2-B'?N:W):'#7A8494')}</g>`;
+const qcard=(t1,t2)=>card(110,640,860,420,txt(540,800,58,t1,N)+txt(540,900,58,t2,N)+txt(540,1010,110,'?',R));
+const people=(x,y,n,dir=0,c=N)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x+i*70*(dir||1)},${y})"><circle r="22" cy="-70" fill="${c}"/><rect x="-24" y="-45" width="48" height="70" rx="20" fill="${c}"/></g>`).join('')+(dir?`<path d="M${x-40} ${y+50} h${dir*260}" stroke="${N}" stroke-width="8" marker-end="url(#ar)"/>`:'');
+const box=(x,y)=>`<rect x="${x}" y="${y}" width="70" height="56" rx="6" fill="#C99A62" stroke="${N}" stroke-width="5"/>`;
+const scale=(x,y)=>`<g transform="translate(${x},${y}) rotate(-6)"><line x1="-330" y1="0" x2="330" y2="0" stroke="${N}" stroke-width="14"/><circle r="20" fill="${N}"/>${card(-450,20,260,150,txt(-320,85,34,'दुरुस्ती',N)+txt(-320,135,34,'खर्च',N),'#FFF4D6')}${card(190,20,260,150,txt(320,85,34,'redev',N)+txt(320,135,34,'फायदा',N),'#DFF3E7')}</g><path d="M${x} ${y} v170" stroke="${N}" stroke-width="14"/><rect x="${x-90}" y="${y+170}" width="180" height="24" rx="12" fill="${N}"/>`;
+const defs=`<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${N}"/></marker></defs>`;
+const F=[];
+// 1 Hook
+F.push([bg(1180)+logo+txt(540,470,190,'30 वर्षं',N)+bldg(540,1380,0.95,{plate:'1996'})+['C1','C2-A','C2-B','C3'].map((k,i)=>pill(195+i*230,1560,200,86,COL[k],k,40,k=='C2-B'?N:W)).join('')+card(160,1640,760,120,txt(540,1718,44,'राहणार की रिकामं?',N))+prog(.04),
+ '<b>Promise 0-13 s</b> · frame 1: मोठं "30 वर्षं" (daylight), जुनी building, scan line वरून खाली जाते; "सी-वन…सी-थ्री" वर 4 कोड chips एकेक pop'].concat());
+// 2 V1
+F.push([bg(0)+logo+txt(540,330,64,'ऑडिट कोण करतं?',N)+pill(540,440,420,96,N,'सोसायटी',52)+card(90,540,900,170,txt(540,615,48,'15-30 वर्षं → दर 5 वर्षं',N)+txt(540,680,30,'आदर्श उपविधी 77',`#6E7C99`,500))+card(90,740,900,150,txt(540,835,48,'30+ वर्षं → दर 3 वर्षं',R))+engineer(330,1250)+card(470,1120,500,260,txt(720,1200,38,'Structural',N)+txt(720,1255,38,'engineer',N)+pill(720,1330,400,70,M,'BMC / NMMC panel',30,N))+pill(540,1560,520,90,G,'✓ licensed',44)+prog(.2),
+ '<b>V1 13-27 s</b> · society seal stamp, दोन वेळापत्रक rows calendar ticks सोबत; engineer (helmet) + ID card "panel · licensed" flip']);
+// 3 Loop1
+F.push([bg(0)+logo+tower(540,1120,[],.75)+qcard('सगळ्यात भीतीदायक','कोड कोणता?')+prog(.33),
+ '<b>Loop 1 27-29.5 s</b> · report येतो, signal tower अंधारात, 4 दिवे flicker; question card']);
+// 4 V2 C1
+F.push([bg(0)+logo+tower(160,520,['C1'],.55)+pill(640,420,560,110,R,'C1 · अतिधोकादायक',48)+bldg(560,1350,0.85,{crack:R})+notice(820,820)+people(250,1520,3,1)+box(700,1470)+box(780,1470)+card(140,1610,800,130,txt(540,1695,50,'रिकामं + पाडा',R))+prog(.42),
+ '<b>V2 · C1 29.6-38.5 s</b> · लाल दिवा पेटतो (impact), cracks लाल glow, नोटीस pin होते, कुटुंब + boxes बाहेर; "रिकामं + पाडा" (blur behind, key reveal 1)']);
+// 5 V2 C2-A / C2-B
+F.push([bg(0)+logo+tower(160,520,['C1','C2-A','C2-B'],.55)+pill(640,400,560,96,A,'C2-A',48)+txt(640,520,40,'मोठी दुरुस्ती · आधी रिकामं',N)+bldg(330,1220,0.5,{scaffold:1})+people(560,1180,2,1)+pill(640,700,560,96,Y,'C2-B',48,N)+bldg(760,1560,0.5,{scaffold:1,lit:1})+txt(640,820,40,'मोठी दुरुस्ती · घरात राहून',N)+prog(.5),
+ '<b>V2 · C2-A / C2-B 38.6-45.5 s</b> · amber: scaffolding + कुटुंब बाहेर (परत येण्याचा बाण) · पिवळा: scaffolding, खिडक्या उजळलेल्या = लोक आत']);
+// 6 V2 C3
+F.push([bg(0)+logo+tower(160,520,['C1','C2-A','C2-B','C3'],.55)+pill(640,420,560,110,G,'C3',56)+bldg(560,1400,0.9,{lit:1,patch:1})+card(140,1600,800,130,txt(540,1685,50,'फक्त किरकोळ दुरुस्ती',G))+prog(.57),
+ '<b>V2 · C3 45.6-47.8 s</b> · हिरवा दिवा, एक crack वर हिरवा patch (paint roller swipe); tower चे 4 दिवे पूर्ण']);
+// 7 Loop2
+F.push([bg(0)+logo+bldg(540,1500,0.8,{})+bldg(540,1500,1.15,{ghost:1})+qcard('रिडेव्हलपमेंटसाठी','याचा अर्थ काय?')+prog(.61),
+ '<b>Loop 2 47.8-50.6 s</b> · जुन्या building मागे नव्या tower ची dashed outline (blueprint ghost); question card']);
+// 8 V3 GB
+F.push([bg(0)+logo+report(270,560,.7,'C1')+txt(720,470,44,'धोकादायक',R)+txt(720,540,44,'+ DCR पात्र',N)+`<path d="M520 640 h340" stroke="${N}" stroke-width="10" marker-end="url(#ar)"/>`+card(160,760,760,300,txt(540,850,46,'General Body',N)+Array.from({length:9},(_,i)=>`<g transform="translate(${290+i*62},960)"><circle r="20" cy="-30" fill="${i<7?G:'#AAB2BE'}"/><rect x="-20" y="-8" width="40" height="50" rx="16" fill="${i<7?G:'#AAB2BE'}"/></g>`).join(''))+pill(540,1140,620,100,G,'निर्णय घेऊ शकते',48)+txt(540,1300,38,'C2 / C3 असेल तर:',N,700)+scale(540,1420)+prog(.75),
+ '<b>V3 50.7-64.4 s</b> · C1 report → "धोकादायक + DCR पात्र" → GB हात वर (हिरवे), pill · C2/C3: तराजू दुरुस्ती खर्च ⇄ redev फायदा, हलकेच डोलतो']);
+// 9 V3 buyer
+F.push([bg(1300)+logo+txt(540,360,54,'जुन्या building मध्ये',N)+txt(540,440,54,'घर घेताना',N)+report(540,860,1,'C2-B')+card(150,1240,780,300,txt(300,1340,46,'☐ कोड कोणता?',N,700,'start')+txt(300,1450,46,'☐ दुरुस्ती झाली?',N,700,'start')+`<path d="M210 1322 l18 22 l34 -44" stroke="${G}" stroke-width="12" fill="none"/>`)+pill(540,1640,600,96,N,'शेवटचा report मागा',44)+prog(.9),
+ '<b>V3 64.4-72.7 s</b> · society कडून report slide in, scan line कोड वाचते; 2-ओळ checklist ticks on word (blur behind, key reveal 2)']);
+// 10 CTA
+F.push([bg(0)+logo+tower(540,330,['C1','C2-A','C2-B','C3'],.45)+card(110,700,860,420,txt(540,800,48,'तुमच्या building चा कोड?',N)+`<rect x="170" y="860" width="740" height="110" rx="20" fill="#F1F3F5" stroke="#C9CED6" stroke-width="4"/>`+txt(200,935,48,'C1 / C2 / C3 |',N,700,'start')+pill(540,1050,300,80,R,'Comment',36))+pill(540,1300,420,110,N,'Follow',54)+txt(540,1460,36,'Redevelopment series',N,700)+prog(1),
+ '<b>CTA 72.7-81.5 s</b> · comment box टाइप होतो "C1 / C2 / C3", Follow flip; त्याच concrete theme मध्ये outro']);
+document.getElementById('g').innerHTML=F.map(([s,c])=>`<div><svg viewBox="0 0 1080 1920">${defs}${s}</svg><div class="c">${c}</div></div>`).join('');
+</script></body></html>
