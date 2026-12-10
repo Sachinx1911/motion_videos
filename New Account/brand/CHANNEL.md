@@ -8,7 +8,8 @@ Tagline: आँकड़ों के पीछे की असली तस्
 - `logo.png` (800x800, YouTube/Instagram profile picture; safe inside the round crop), source `logo.svg`
 - `wordmark.png` (1600x520, for banner / end card / thumbnails), source `wordmark.svg`
 - Colours: dark brown #24160E, cream #FFF8EA, flame orange #F2913D, terracotta #C8643C, steel #8E979E, green #5E9B62 (green = "what is really left")
-- Meaning of the mark: the orange corners are a camera's focus frame; the picture inside is the money split into layers, and the green band at the bottom is the real share.
+- Logo = option A "Lens" (user's choice, 11 Dec 2026): a magnifying glass over the money split as a pie, rupee sign in the centre; the green slice is the real share. Other options kept in `options/`.
+- `banner_2560x1440.jpg` (YouTube upload size; name, logo and tagline inside the 1235x338 centre safe area), `banner_1024x576.png` (size the user asked for; below YouTube's 2048x1152 minimum), source `banner.svg`.
 
 ## Description (paste into YouTube "About")
 जो दिखता है, वो पूरी तस्वीर नहीं होती।
