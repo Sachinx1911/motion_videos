@@ -35,7 +35,9 @@ Asli Tasveer: Hindi explainers on how everyday businesses in India really earn -
 नया वीडियो हर हफ़्ते ▶️
 
 ## Channel keywords (YouTube Studio → Settings → Channel → Keywords)
-"asli tasveer" "असली तस्वीर" "kitna kamata hai" "business ka hisaab" "small business india" "business explained hindi" "paisa kahan jata hai" "kamai ka sach" "dhanda" "business ideas hindi" "business model explained" "indian economy hindi" "money explained hindi" "finance hindi" "real estate hindi" "chai wala kitna kamata hai" "auto wala kitna kamata hai" "explainer hindi" "infographic hindi" "hindi documentary"
+Comma-separated, no quotes (the user found on 11 Dec 2026 that the quoted form does not paste properly):
+
+asli tasveer, असली तस्वीर, kitna kamata hai, business ka hisaab, small business india, business explained hindi, paisa kahan jata hai, kamai ka sach, dhanda, business ideas hindi, business model explained, indian economy hindi, money explained hindi, finance hindi, real estate hindi, chai wala kitna kamata hai, auto wala kitna kamata hai, explainer hindi, infographic hindi, hindi documentary
 
 ## Standard tags to add under every video (then add the video's own topic tags)
 asli tasveer, kitna kamata hai, business ka hisaab, business explained in hindi, small business india, paisa kahan jata hai, kamai ka sach, business model hindi, hindi explainer, india business
