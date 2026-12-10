@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+html,body{margin:0}
+/* Instagram cover 1080x1920 (9:16). Everything important sits in the middle 1080x1350 (y 285-1635) so the profile grid crop keeps it. Render: python3 tools/thumb.py insta -> out/thumbnail_insta_1080x1920.jpg */
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F3E7D3;font-family:P}
+.n{font-family:Impact,sans-serif;line-height:1}.pp{filter:drop-shadow(0 8px 7px rgba(70,40,15,.3))}
+svg{display:block;overflow:visible}.a{position:absolute}
+#grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply}
+</style></head><body><div id="t"></div>
+<script src="engine.js"></script><script src="cues.js"></script><script src="scenes.js"></script>
+<script>
+document.getElementById('t').innerHTML=`
+<div class="a n" style="left:0;width:1080px;top:330px;text-align:center;font-size:150px;color:${C.ink}">METER ${R('1,800')}</div>
+<div class="a pp" style="left:110px;top:520px;width:860px;box-sizing:border-box;text-align:center;background:${C.ink};border-radius:14px;padding:20px 20px 14px;transform:rotate(-2deg)"><span class="n" style="font-size:92px;color:${C.hood}">AUTO WALE KE KITNE?</span></div>
+<div class="a" style="left:60px;top:900px">${autoSVG(560,{pass:1})}</div>
+<div class="a" style="left:0;top:1320px;width:1080px">${roadH}</div>
+<div class="a pp" style="left:720px;top:740px;width:280px"><div style="position:relative;height:120px;background:${C.ink};border-radius:14px"><div style="position:absolute;inset:12px;background:#15110E;border-radius:8px"></div><div class="n" style="position:absolute;left:0;right:0;top:22px;text-align:center;font-size:78px;color:${C.hood}">${R('1,800')}</div></div>
+ <div style="margin:16px auto 0;width:190px;height:420px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column"><div style="height:134px;background:${C.cng}"></div><div style="height:70px;background:${C.terra}"></div><div style="height:6px;background:${C.steelD}"></div><div style="height:23px;background:${C.amber}"></div><div class="n" style="flex:1;background:${C.green};color:#fff;font-size:120px;text-align:center;line-height:187px">?</div></div></div>
+<div class="a pp" style="left:130px;top:1440px;background:${C.paper};border-radius:10px;padding:16px 26px;transform:rotate(2deg);font-size:42px;font-weight:700;color:${C.ink}">CNG · Kist · Kaagaz · Garage</div>
+<div class="a pp" style="left:300px;top:1540px;background:${C.terra};border-radius:10px;padding:14px 28px 10px;transform:rotate(-2deg)"><span class="n" style="font-size:66px;color:#fff">1 DIN KA HISAAB</span></div>
+<div class="a" style="left:0;width:1080px;top:1790px;text-align:center;font-size:34px;font-weight:700;color:${C.mu}">${CHANNEL}</div>
+<svg id="grain" width="1080" height="1920"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .30  0 0 0 .16 0"/></filter><rect width="1080" height="1920" filter="url(#gr)"/></svg>`;
+document.fonts.load('700 40px P').then(()=>document.fonts.load('90px Impact')).then(()=>window.READY=true);
+</script></body></html>
