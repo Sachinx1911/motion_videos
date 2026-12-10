@@ -152,3 +152,69 @@ Same warning: every figure is a rough ESTIMATE for the hook; verify on script da
 - Cost heads: interchange fee per transaction - cash loading/van - machine EMI or deposit - rent to shop owner - bijli + AC + internet - guard/cleaning - downtime.
 - Angle: bank pays a fixed fee per withdrawal; below ~100 transactions a day the machine loses money.
 - Check: A/B. RBI interchange fee is official; franchise costs from white-label ATM operators' sheets.
+
+---
+
+# Batch 3 - 10 more topics (11 Dec 2026)
+
+Same warning: every figure is a rough ESTIMATE for the hook; verify on script day. A = published rate, B = reports/listings, C = street knowledge.
+
+## 1. Sunar - Rs 1 lakh ka haar (RECOMMENDED)
+- Hook: "Aapne sunar se Rs 1 lakh ka haar kharida. Dukaan roz 5 aise bill kaatti hai, matlab mahine ke Rs 1.5 crore. Toh sunar kitna kamata hai?"
+- Cost heads: sone ka bhaav (the biggest part) - making charge - wastage - GST 3% - karigar - hallmark + shop rent + security - stock ka byaaj (gold lying in the showcase).
+- Angle: of Rs 1 lakh the gold itself is most of it; the real income is making charge and the buy-back cut when you sell old gold.
+- Check: A/B. Daily gold rate (IBJA), GST and hallmark fee are official; big brands publish making charges.
+
+## 2. Delivery boy - 1 order
+- Hook: "Ek delivery ke ~Rs 30 milte hain. Din mein 25 order, matlab mahine ke ~Rs 22,000... ya usse bhi kam? Petrol aur bike kaat ke kitna bachta hai?"
+- Cost heads: petrol - bike EMI/kiraya - service + tyre - mobile data + phone - waiting time with no order - incentive jo target par hi milta hai - chalaan/accident.
+- Angle: per-hour earning after costs vs minimum wage; 12 hours on the road.
+- Check: B. Platform payout reports and rider surveys (several published studies); petrol is official.
+
+## 3. Anda - 1 anda
+- Hook: "Ek anda aap Rs 7 mein kharidte ho. Ek poultry farm mein 10,000 murgi, roz ~9,000 ande, matlab mahine ke Rs 19 lakh. Toh farm malik kitna kamata hai?"
+- Cost heads: retailer + wholesaler margin - farm gate rate (NECC) - daana (the biggest cost) - chooze + dawai - bijli + mazdoor - shed ka loan - mare hue pakshi/toote ande.
+- Angle: margin of a few paise per egg; one feed-price jump wipes the month.
+- Check: A/B. NECC publishes daily farm rates; feed prices from trade data.
+
+## 4. Builder - 1 flat
+- Hook: "Ek 2BHK flat Rs 80 lakh ka. Building mein 100 flat, matlab Rs 80 crore. Toh builder kitna kamata hai?"
+- Cost heads: zameen - construction per sq ft - sarkari premium/approval fees - bank ka byaaj - GST + stamp duty (buyer pays, not the builder's) - marketing + broker - unsold flats/delay.
+- Angle: land and interest eat more than cement and steel; delay kills the profit. Uses the user's real-estate knowledge.
+- Check: B. Listed developers' annual reports give margins; construction cost from industry reports.
+
+## 5. Ganne ka juice - 1 glass
+- Hook: "Ek glass ganne ka juice Rs 20 ka. Garmi mein din ke 300 glass, matlab mahine ke Rs 1.8 lakh. Toh juice wala kitna kamata hai?"
+- Cost heads: ganna - barf + nimbu + pudina - machine (diesel/bijli) - glass/plastic - jagah - helper - 7 mahine band (season sirf garmi).
+- Angle: four summer months must feed the whole year.
+- Check: C. Cane price has an official floor (FRP) but street cane is costlier; volumes are street numbers.
+
+## 6. Private bus - 1 trip
+- Hook: "Ek sleeper bus Dilli se Jaipur ek seat ke Rs 600 leti hai. 36 seat, roz 2 trip, matlab mahine ke Rs 13 lakh. Toh bus malik kitna kamata hai?"
+- Cost heads: diesel - toll - bus ki EMI - driver + conductor - permit + road tax - booking app commission - khaali seats - tyre/service.
+- Angle: the last 8 seats are the profit; weekday trips run at a loss.
+- Check: B. Fare from booking apps, toll and diesel official, app commission from reports.
+
+## 7. Xerox dukaan - 1 page
+- Hook: "Ek photocopy Rs 2 ki. College ke bahar roz 3,000 page, matlab mahine ke Rs 1.8 lakh. Toh xerox wala kitna kamata hai?"
+- Cost heads: kagaz ka rim - toner/drum - machine ki EMI ya kiraya - mechanic - bijli - dukaan ka kiraya - chhuttiyon ke mahine.
+- Angle: paper and toner per page are checkable to the paisa; exam season makes the year.
+- Check: B. Paper ream and toner yield are published by suppliers; rent from listings.
+
+## 8. Parking - 1 gaadi
+- Hook: "Mall ki parking ek gaadi ke Rs 40 leti hai. Din mein 1,500 gaadi, matlab mahine ke Rs 18 lakh. Toh parking wala kitna kamata hai?"
+- Cost heads: mall/nagar nigam ko theke ki rakam - staff - machine + software - GST - bijli - nuksaan ke claim - khaali weekdays.
+- Angle: the contractor bids a fixed amount first; he earns only after that is recovered.
+- Check: B/C. Municipal parking tenders are public documents; mall contracts are not.
+
+## 9. Coaching class - 1 student
+- Hook: "Ek student ki coaching fees Rs 60,000 saal ki. Ek batch mein 100 bachche, matlab Rs 60 lakh. Toh coaching wala kitna kamata hai?"
+- Cost heads: teachers' salary (star teacher sabse mehenga) - building rent - ads + hoardings - GST 18% - scholarship/discount - test series + material - refund/dropouts.
+- Angle: marketing spend per admission; one star teacher leaving breaks the centre.
+- Check: B. Listed/large coaching companies' filings; GST official.
+
+## 10. Gym - 1 membership
+- Hook: "Gym ki membership Rs 1,500 mahina. 400 member, matlab mahine ke Rs 6 lakh. Toh gym malik kitna kamata hai?"
+- Cost heads: jagah ka kiraya - machines ki EMI - trainers - bijli + AC - repair - jo member January mein aate hain aur March mein gayab - discount offers.
+- Angle: the gym earns from people who pay and do not come.
+- Check: C. Rent and equipment from listings; member numbers are street knowledge.
