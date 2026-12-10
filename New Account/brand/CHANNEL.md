@@ -1,6 +1,6 @@
 # Asli Tasveer - channel kit (11 Dec 2026)
 
-Name chosen by the user on 11 Dec 2026: "Asli Tasveer". A web search found no YouTube channel or Instagram account with this name; handle availability is confirmed only when the account is created. Preferred handle `@aslitasveer` (fallbacks `@asli.tasveer`, `@aslitasveer.in`); use the same one on YouTube and Instagram.
+Channel is live (created by the user, 11 Dec 2026): https://www.youtube.com/@Asli.Tasveer , handle `@Asli.Tasveer`. Checked that day: banner, logo (brown) and description are in place; no videos yet. Use the same handle on Instagram if it is free.
 
 Tagline: आँकड़ों के पीछे की असली तस्वीर
 
