@@ -1,0 +1,707 @@
+{
+ "style": "High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+ "chars": {
+  "RAVI": "Character turnaround sheet on a plain light-grey background: the same character shown full body front view, three-quarter view, side profile and back view, plus a close-up of the face and a close-up of both hands. Neutral standing pose, even soft studio light. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "MAA": "Character turnaround sheet on a plain light-grey background: the same character shown full body front view, three-quarter view, side profile and back view, plus a close-up of the face and a close-up of both hands. Neutral standing pose, even soft studio light. MAA, a 55-year-old Indian mother: short, soft round face, kind smile lines, grey hair pulled into a low bun, small round red bindi, thin gold-rimmed round glasses, wears a bottle-green cotton saree with a thin maroon border, two red glass bangles on each wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "KAKA": "Character turnaround sheet on a plain light-grey background: the same character shown full body front view, three-quarter view, side profile and back view, plus a close-up of the face and a close-up of both hands. Neutral standing pose, even soft studio light. KAKA, a 70-year-old thin Indian tea seller: bald on top with white hair at the sides, thick white moustache, deep wrinkles, bony arms, wears a white sleeveless cotton vest and a faded blue checked lungi, a red-and-white checked towel over his LEFT shoulder. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "LANDLORD": "Character turnaround sheet on a plain light-grey background: the same character shown full body front view, three-quarter view, side profile and back view, plus a close-up of the face and a close-up of both hands. Neutral standing pose, even soft studio light. LANDLORD, a 55-year-old heavy-set Indian man: round belly, thinning black hair combed back, thick black moustache, gold-rimmed rectangular glasses, wears a crisp white kurta and white pyjama, a gold wristwatch on his left wrist, stern face. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "DOCTOR": "Character turnaround sheet on a plain light-grey background: the same character shown full body front view, three-quarter view, side profile and back view, plus a close-up of the face and a close-up of both hands. Neutral standing pose, even soft studio light. DOCTOR, a 40-year-old Indian woman doctor: hair tied in a low bun, small black-framed glasses, tired kind face, wears a white doctor's coat over light-blue scrubs, a stethoscope around her neck. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere."
+ },
+ "locs": {
+  "L0": "Empty establishing shot, no people. MAA'S KITCHEN, a small old Indian home kitchen at dusk: floor-level seating on a woven straw mat in the foreground; on the RIGHT a low brick platform with a black iron tawa on a two-burner gas stove; steel utensils on wooden shelves on the back wall; a small window on the LEFT of the back wall with warm golden sunset light pouring in; yellow-ochre walls with soft cracks. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L1": "Empty establishing shot, no people. RAVI'S RENTED ROOM, a tiny 10 by 10 foot room in an old city building: a single black iron bed with a thin blue-checked sheet against the BACK wall on the RIGHT side; a window with an iron grille on the BACK wall on the LEFT, looking onto a lane; a wooden door on the LEFT wall; a paper wall calendar on the RIGHT wall above a small wooden table with a steel water bottle; a slow ceiling fan; peeling turquoise paint. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L2": "Empty establishing shot, no people. CHAI STALL LANE at night: a narrow old Indian lane with cobblestones; the wooden chai stall stands on the RIGHT side of frame with a rusty corrugated tin roof and a rolling metal shutter rolled up above it; on the stall counter: a clay stove with glowing coals, a dented steel kettle, a wire rack of small clear glasses, jars of biscuits; a small blank tin plate for a QR code is nailed to the stall's LEFT wooden post; warm string bulbs hang across the lane; old houses with green doors on the LEFT. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L3": "Empty establishing shot, no people. OLD BUILDING LANDING in morning light: Ravi's turquoise wooden door on the LEFT of frame, open inward; a narrow stone staircase going DOWN on the RIGHT side with a black iron railing; cracked lime-washed walls, an electricity meter box, a small window with daylight. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L4": "Empty establishing shot, no people. RAINY CITY STREET at dusk: heavy rain, wet reflective road, a yellow-and-black auto rickshaw, blurred shop lights and street lamps, puddles; traffic moves from frame LEFT to frame RIGHT. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L5": "Empty establishing shot, no people. GOVERNMENT HOSPITAL CORRIDOR: a long straight corridor going away from camera; lower half of the walls pale green, upper half cream; flickering tube lights on the ceiling; steel benches along the LEFT wall; ward doors with frosted glass on the RIGHT wall; worn stone floor. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+  "L6": "Empty establishing shot, no people. HOSPITAL WARD: a single iron hospital bed against the RIGHT wall with a white sheet and a pale blue blanket; a window behind the head of the bed on the BACK wall with soft grey daylight; a steel drip stand on the LEFT side of the bed with a clear drip bag; a small steel side table; pale green walls. Wide 24mm, eye level. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere."
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "t": 0.0,
+   "d": 6.7,
+   "beat": "आईच्या हातची गरम पोळी (आठवण)",
+   "chars": [
+    "RAVI",
+    "MAA"
+   ],
+   "loc": "L0",
+   "cam": "Medium two-shot, 35mm, eye level of a seated person, slow push-in. RAVI frame LEFT sitting cross-legged, MAA frame RIGHT kneeling by the stove.",
+   "start": "RAVI's RIGHT hand rests on his knee, the roti lies untouched on his plate; MAA's hands rest in her lap, she watches him.",
+   "end": "RAVI and MAA smiling at each other, his RIGHT hand near his mouth, the plate on the mat with the torn roti; nobody moves.",
+   "image": "Medium two-shot at seated eye level in MAA'S KITCHEN. RAVI sits cross-legged on the straw mat on the LEFT of frame, facing right, holding an empty steel plate in his LEFT hand. MAA kneels on the RIGHT of frame beside the gas stove, facing left toward him, holding a puffed hot roti with steel tongs in her RIGHT hand, steam rising. Warm golden sunset light from the window behind, background softly blurred.",
+   "video": "MAA leans forward and places the hot roti from her tongs onto RAVI's steel plate, then smiles warmly at him; RAVI looks up at her and smiles back. Slow steady push-in. Steam drifts up from the roti.",
+   "refs": [
+    "RAVI sheet",
+    "MAA sheet",
+    "L0 plate"
+   ],
+   "clip": 8,
+   "note": "✅ सरांनी OK केलेला पहिला clip (A01) तोच ठेवला. हा shot पुन्हा बनवायचा नाही.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = MAA character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L0 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Inside MAA'S KITCHEN (use the kitchen reference image as the exact room). RAVI sits cross-legged on the straw mat on the LEFT of frame, body turned three-quarters to the right. A steel plate with ONE roti already on it rests on the mat in front of his knees. MAA sits on a low wooden stool on the RIGHT of frame, next to the gas stove, turned three-quarters to the left, looking at him. The stove is behind her on the right, the small window with golden light is behind RAVI on the left. Camera: medium two-shot, 35mm lens, at seated eye level (about 1 metre high), 2 metres in front of them, both faces visible. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI's RIGHT hand rests on his knee, the roti lies untouched on his plate; MAA's hands rest in her lap, she watches him. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. MAA, a 55-year-old Indian mother: short, soft round face, kind smile lines, grey hair pulled into a low bun, small round red bindi, thin gold-rimmed round glasses, wears a bottle-green cotton saree with a thin maroon border, two red glass bangles on each wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Inside MAA'S KITCHEN (use the kitchen reference image as the exact room). RAVI sits cross-legged on the straw mat on the LEFT of frame, body turned three-quarters to the right. A steel plate with ONE roti already on it rests on the mat in front of his knees. MAA sits on a low wooden stool on the RIGHT of frame, next to the gas stove, turned three-quarters to the left, looking at him. The stove is behind her on the right, the small window with golden light is behind RAVI on the left. Camera: medium two-shot, 35mm lens, at seated eye level (about 1 metre high), 2 metres in front of them, both faces visible. START (first frame): RAVI's RIGHT hand rests on his knee, the roti lies untouched on his plate; MAA's hands rest in her lap, she watches him. ACTION, in this order: 0.0-2.0 s: RAVI tears a small piece of roti with the fingers of his RIGHT hand (the plate stays on the mat). 2.0-4.0 s: He eats the piece and closes his eyes for a moment, enjoying it. 4.0-6.0 s: He opens his eyes and smiles at MAA; MAA smiles back warmly and tilts her head. 6.0-8.0 s: Both hold this smiling pose, only steam drifts from the roti. END (last frame, hold this pose still): RAVI and MAA smiling at each other, his RIGHT hand near his mouth, the plate on the mat with the torn roti; nobody moves. CAMERA MOVE: very slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "माँ के हाथ की रोटी. दुनिया की सबसे सस्ती चीज़ लगती है. जब तक, जेब में पैसे होते हैं."
+  },
+  {
+   "id": "S02",
+   "t": 6.7,
+   "d": 1.0,
+   "beat": "हातात फक्त थोडी चिल्लर",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Top-down macro insert, 100mm, locked-off, night lamp light.",
+   "start": "Three coins and one crumpled 10-rupee note lie in the middle of the LEFT palm; the RIGHT index finger rests at the palm's edge.",
+   "end": "Coins spread in the open LEFT palm, finger still.",
+   "image": "Top-down extreme close-up of RAVI's open LEFT palm with a thin red thread on the wrist, holding three small coins and one crumpled faded brown 10-rupee note; his RIGHT index finger rests at the edge of the palm. Under the hand, out of focus, a blue-checked bed sheet. Dim warm night lamp light from the left, very shallow depth of field.",
+   "video": "RAVI's RIGHT index finger slowly slides the coins apart one by one in his LEFT palm, then stops; the palm sinks slightly with a small sigh. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L1 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night, on RAVI's bed in his room. Top-down view straight down onto his open LEFT palm held above the blue-checked bed sheet. 100mm macro. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Three coins and one crumpled 10-rupee note lie in the middle of the LEFT palm; the RIGHT index finger rests at the palm's edge. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night, on RAVI's bed in his room. Top-down view straight down onto his open LEFT palm held above the blue-checked bed sheet. 100mm macro. START (first frame): Three coins and one crumpled 10-rupee note lie in the middle of the LEFT palm; the RIGHT index finger rests at the palm's edge. ACTION, in this order: 0.0-2.5 s: The RIGHT index finger slides the coins apart one by one. 2.5-4.0 s: The finger stops; the palm sinks a little, as if he sighs. END (last frame, hold this pose still): Coins spread in the open LEFT palm, finger still. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "महीने की आख़िरी तारीख़."
+  },
+  {
+   "id": "S02c",
+   "t": 7.7,
+   "d": 1.3,
+   "beat": "महिन्याची शेवटची तारीख: 31 ला लाल गोल",
+   "chars": [
+    "RAVI (hand only)"
+   ],
+   "loc": "L1",
+   "cam": "Close-up, 85mm, straight-on to the wall calendar, locked-off.",
+   "start": "No circle yet; the RIGHT hand holds an uncapped red marker with its tip just left of the date 31.",
+   "end": "Calendar alone, a red circle around 31.",
+   "image": "Straight-on close-up of a paper wall calendar on a peeling turquoise wall: a clean month grid with large black dates 1 to 31, the last row ending with 31 at the bottom right. RAVI's RIGHT hand (grey check shirt cuff, no thread on this wrist) enters from the right holding an uncapped red marker, its tip just next to the number 31. Night, warm lamp light.",
+   "video": "The hand slowly draws one smooth red circle around the date 31, then lifts and moves out of frame to the right. The calendar and all numbers stay exactly the same. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L1 plate"
+   ],
+   "clip": 4,
+   "note": "या एकाच clip मध्ये अंक हवेत: on_screen_text चालू ठेवायचं.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night, RAVI's room, the paper wall calendar on the right wall (from the room reference). Camera straight-on to the calendar, 85mm, close-up; only the calendar and his RIGHT hand in frame. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: No circle yet; the RIGHT hand holds an uncapped red marker with its tip just left of the date 31. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night, RAVI's room, the paper wall calendar on the right wall (from the room reference). Camera straight-on to the calendar, 85mm, close-up; only the calendar and his RIGHT hand in frame. START (first frame): No circle yet; the RIGHT hand holds an uncapped red marker with its tip just left of the date 31. ACTION, in this order: 0.0-2.5 s: The marker draws one smooth red circle around 31. 2.5-4.0 s: The hand lifts away and leaves frame to the right. END (last frame, hold this pose still): Calendar alone, a red circle around 31. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "(आख़िरी तारीख़)"
+  },
+  {
+   "id": "S03",
+   "t": 9.0,
+   "d": 2.2,
+   "beat": "PHONE: account मध्ये ₹212 (SMS)",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Over-the-shoulder insert over RAVI's RIGHT shoulder, 50mm, locked-off; he sits on the bed at night, phone in RIGHT hand.",
+   "start": "Phone upright in RIGHT hand, green screen facing camera, thumb on the phone's side.",
+   "end": "Same pose, phone still.",
+   "image": "Over-the-shoulder shot from behind RAVI's RIGHT shoulder: he sits on the iron bed at night in his small room, holding a black smartphone upright in his RIGHT hand at chest height; the phone screen is flat, evenly lit pure chroma green #00FF00 with no icons and no text, fully visible and large in frame. His messy black hair and the check shirt shoulder are soft in the foreground; the dark room and window grille blurred behind.",
+   "video": "RAVI holds the phone almost still and breathes slowly; his thumb rests on the side of the phone. The green screen stays flat, fully visible and facing the camera. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "L1 plate"
+   ],
+   "clip": 4,
+   "note": "Green screen: इथे आपली ₹212 SMS screen बसेल.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night, RAVI sits on the edge of his bed (room reference), facing the window wall. Camera behind his RIGHT shoulder, over-the-shoulder, 50mm, at his shoulder height. The phone in his RIGHT hand is held up at chest height in the centre of frame. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright in RIGHT hand, green screen facing camera, thumb on the phone's side. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night, RAVI sits on the edge of his bed (room reference), facing the window wall. Camera behind his RIGHT shoulder, over-the-shoulder, 50mm, at his shoulder height. The phone in his RIGHT hand is held up at chest height in the centre of frame. START (first frame): Phone upright in RIGHT hand, green screen facing camera, thumb on the phone's side. ACTION, in this order: 0.0-4.0 s: He holds the phone almost still and breathes slowly; his shoulder rises and falls once. END (last frame, hold this pose still): Same pose, phone still. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Account में, दो सौ बारह रुपये."
+  },
+  {
+   "id": "S04",
+   "t": 11.2,
+   "d": 1.4,
+   "beat": "रवि screen कडे बघतो, उत्सुक",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Medium close-up, 50mm, slightly low angle, his face lit from below by the phone glow.",
+   "start": "He looks down at the phone, neutral face.",
+   "end": "Leaning in, eyes narrowed, lit from below.",
+   "image": "Medium close-up of RAVI sitting on his iron bed at night, facing camera slightly to the right, looking down at a phone held in his RIGHT hand just below the frame; cool white phone glow lights his face from below; the ceiling fan and window grille dark and blurred behind; red thread visible on his left wrist resting on his knee.",
+   "video": "RAVI frowns slightly and leans a little closer to the phone, curious; the ceiling fan turns slowly behind him. Slow push-in.",
+   "refs": [
+    "RAVI sheet",
+    "L1 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night, RAVI sits on his bed; camera in front of him slightly below eye level, 50mm medium close-up, the phone just below frame in his RIGHT hand lighting his face from below. Window grille and ceiling fan behind him, blurred. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: He looks down at the phone, neutral face. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night, RAVI sits on his bed; camera in front of him slightly below eye level, 50mm medium close-up, the phone just below frame in his RIGHT hand lighting his face from below. Window grille and ceiling fan behind him, blurred. START (first frame): He looks down at the phone, neutral face. ACTION, in this order: 0.0-2.0 s: His eyebrows pull together, curious. 2.0-4.0 s: He leans a little closer toward the phone. END (last frame, hold this pose still): Leaning in, eyes narrowed, lit from below. CAMERA MOVE: slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "रात को phone पर,"
+  },
+  {
+   "id": "S05",
+   "t": 12.6,
+   "d": 7.9,
+   "beat": "PHONE: नवीन app 'समय Pay' install होतं",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Close-up insert of the phone in RIGHT hand, 85mm, very slow push-in, dark room bokeh.",
+   "start": "Phone upright, green screen fully visible, thumb on the side.",
+   "end": "Same, slightly closer.",
+   "image": "Close-up of RAVI's RIGHT hand holding a black smartphone upright, facing the camera, at night; the screen is flat, evenly lit pure chroma green #00FF00 with no icons and no text, filling a third of the frame. Behind, out of focus: the blue-checked bed sheet and the dark room.",
+   "video": "The hand holds the phone almost still with a tiny natural tremor; very slow push-in toward the screen. The green screen stays flat and fully visible.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L1 plate"
+   ],
+   "clip": 8,
+   "note": "Green screen: install screen + 'पैसे नहीं? समय से pay करें'.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night, close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; bed sheet and dark room blurred behind. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen fully visible, thumb on the side. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night, close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; bed sheet and dark room blurred behind. START (first frame): Phone upright, green screen fully visible, thumb on the side. ACTION, in this order: 0.0-8.0 s: The hand holds the phone almost still with a tiny natural tremor. END (last frame, hold this pose still): Same, slightly closer. CAMERA MOVE: very slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "एक नया app अपने आप install हो जाता है. नाम, \"समय Pay\". लिखा है, पैसे नहीं? कोई बात नहीं. समय से pay करें."
+  },
+  {
+   "id": "S07",
+   "t": 20.5,
+   "d": 3.8,
+   "beat": "टपरीवर दहा रुपयांचा चहा",
+   "chars": [
+    "RAVI",
+    "KAKA"
+   ],
+   "loc": "L2",
+   "cam": "Medium-wide two-shot, 35mm, eye level, slow push-in. RAVI frame LEFT facing right; KAKA behind the counter frame RIGHT facing left.",
+   "start": "RAVI's BOTH HANDS EMPTY at his sides. The glass on the counter is EMPTY. KAKA holds the kettle in his RIGHT hand above the glass.",
+   "end": "Full glass in RAVI's LEFT hand at chest height, his RIGHT hand empty at his side; KAKA's hands on the counter.",
+   "image": "Medium-wide shot of the CHAI STALL LANE at night. RAVI stands on the LEFT of frame facing right toward the stall, BOTH HANDS EMPTY and relaxed at his sides. Behind the wooden counter on the RIGHT, KAKA holds the dented steel kettle in his RIGHT hand above one EMPTY small clear glass that stands on the counter right in front of RAVI. Warm string bulbs overhead, glowing coals in the clay stove, steam.",
+   "video": "KAKA tilts the kettle and pours steaming chai into the empty glass on the counter until it is full, then sets the kettle down; only after that, RAVI reaches out with his LEFT hand and picks the full glass up from the counter and holds it at chest height. Slow push-in.",
+   "refs": [
+    "RAVI sheet",
+    "KAKA sheet",
+    "L2 plate"
+   ],
+   "clip": 6,
+   "note": "तुमची तक्रार इथे सोडवली: ग्लास आधी counter वर रिकामा, मग ओतणं, मग हातात.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = KAKA character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Night at the CHAI STALL LANE (use the stall reference image as the exact place). The stall counter is on the RIGHT half of frame, KAKA stands behind it facing left. RAVI stands in the lane on the LEFT half of frame, 1 metre from the counter, facing right. On the counter right in front of RAVI stands ONE empty small clear glass. Camera: medium-wide two-shot, 35mm, eye level, 3 metres away, both full upper bodies visible. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI's BOTH HANDS EMPTY at his sides. The glass on the counter is EMPTY. KAKA holds the kettle in his RIGHT hand above the glass. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. KAKA, a 70-year-old thin Indian tea seller: bald on top with white hair at the sides, thick white moustache, deep wrinkles, bony arms, wears a white sleeveless cotton vest and a faded blue checked lungi, a red-and-white checked towel over his LEFT shoulder. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Night at the CHAI STALL LANE (use the stall reference image as the exact place). The stall counter is on the RIGHT half of frame, KAKA stands behind it facing left. RAVI stands in the lane on the LEFT half of frame, 1 metre from the counter, facing right. On the counter right in front of RAVI stands ONE empty small clear glass. Camera: medium-wide two-shot, 35mm, eye level, 3 metres away, both full upper bodies visible. START (first frame): RAVI's BOTH HANDS EMPTY at his sides. The glass on the counter is EMPTY. KAKA holds the kettle in his RIGHT hand above the glass. ACTION, in this order: 0.0-2.5 s: KAKA tilts the kettle and pours chai into the glass until it is full; steam rises. 2.5-3.5 s: KAKA sets the kettle down on the stove. 3.5-5.0 s: Only now RAVI reaches out with his LEFT hand, picks the full glass up from the counter. 5.0-6.0 s: RAVI holds the glass at chest height and nods thanks. END (last frame, hold this pose still): Full glass in RAVI's LEFT hand at chest height, his RIGHT hand empty at his side; KAKA's hands on the counter. CAMERA MOVE: slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "आप हँसते हैं. और नीचे टपरी पर, दस रुपये की चाय लेते हैं."
+  },
+  {
+   "id": "S08",
+   "t": 24.3,
+   "d": 1.0,
+   "beat": "QR scan",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L2",
+   "cam": "Medium close-up, 50mm, side angle from the stall's left post looking back at RAVI.",
+   "start": "Chai glass in RAVI's LEFT hand at chest height; his RIGHT hand holds the phone low.",
+   "end": "Phone held up facing the plate, glass still in LEFT hand.",
+   "image": "Medium close-up at the CHAI STALL at night, camera beside the stall's LEFT wooden post looking at RAVI: he holds the chai glass in his LEFT hand at chest height and raises his black phone in his RIGHT hand toward a small blank tin QR plate nailed on the post in the right foreground (soft focus). Warm bulb light on his face, lane bokeh behind.",
+   "video": "RAVI lifts the phone in his RIGHT hand and holds it steady facing the tin plate, concentrating; the glass in his LEFT hand stays still. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "L2 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same stall at night. Camera beside the stall's LEFT wooden post, looking back at RAVI, 50mm medium close-up; the blank tin QR plate on the post is soft in the right foreground. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Chai glass in RAVI's LEFT hand at chest height; his RIGHT hand holds the phone low. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same stall at night. Camera beside the stall's LEFT wooden post, looking back at RAVI, 50mm medium close-up; the blank tin QR plate on the post is soft in the right foreground. START (first frame): Chai glass in RAVI's LEFT hand at chest height; his RIGHT hand holds the phone low. ACTION, in this order: 0.0-1.5 s: He raises the phone with his RIGHT hand toward the tin plate. 1.5-4.0 s: He holds it steady, concentrating. END (last frame, hold this pose still): Phone held up facing the plate, glass still in LEFT hand. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "QR scan."
+  },
+  {
+   "id": "S09",
+   "t": 25.3,
+   "d": 7.3,
+   "beat": "PHONE: 'समय से pay' → −12 मिनट, cashback 30 sec",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L2",
+   "cam": "Over-the-shoulder insert over RAVI's RIGHT shoulder at the stall, 50mm, string-bulb bokeh behind the phone.",
+   "start": "Phone upright, green screen visible, thumb resting on the side.",
+   "end": "Phone still, thumb on the side.",
+   "image": "Over-the-shoulder shot from behind RAVI's RIGHT shoulder at the chai stall at night: his RIGHT hand holds the black smartphone upright, the screen flat pure chroma green #00FF00 with no icons or text, fully visible and large in frame; his LEFT hand holds the chai glass low at the bottom left, out of focus; warm string bulbs and kettle steam as soft bokeh behind.",
+   "video": "RAVI's thumb taps the green screen once near the bottom, then rests on the side of the phone; the phone stays almost still. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "L2 plate"
+   ],
+   "clip": 8,
+   "note": "Green screen: QR pay, −12 मिनट, cashback.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same stall. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in his RIGHT hand centre frame; the glass in his LEFT hand low left, blurred; bulbs as bokeh. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen visible, thumb resting on the side. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same stall. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in his RIGHT hand centre frame; the glass in his LEFT hand low left, blurred; bulbs as bokeh. START (first frame): Phone upright, green screen visible, thumb resting on the side. ACTION, in this order: 0.0-1.5 s: His thumb moves onto the lower part of the screen and taps once. 1.5-8.0 s: The thumb returns to the side; the phone stays still. END (last frame, hold this pose still): Phone still, thumb on the side. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "और \"समय से\" चुनते हैं. Payment successful. बदले में कटे, बारह मिनट. Cashback, तीस second."
+  },
+  {
+   "id": "S10",
+   "t": 33.0,
+   "d": 2.45,
+   "beat": "पापणी लवली: चहा थंड झाला",
+   "chars": [
+    "RAVI (hand)"
+   ],
+   "loc": "L2",
+   "cam": "Macro insert, 100mm, cold blue grade, very slow push-in.",
+   "start": "Cold still tea with a thin skin on top, no steam.",
+   "end": "Fingers tight on the glass.",
+   "image": "Extreme close-up of the small glass of chai in RAVI's LEFT hand with the red thread on his wrist: the tea is cold and completely still, a thin milky skin on top, NO steam. Behind, the lane is dark and empty, the string bulbs switched off, cold blue moonlight.",
+   "video": "His fingers slowly tighten around the cold glass; nothing else moves. Very slow push-in.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L2 plate"
+   ],
+   "clip": 4,
+   "note": "Grade बदलतो: उबदार → थंड निळा.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same lane, now dark and cold blue (bulbs off). Macro close-up of the chai glass in RAVI's LEFT hand, red thread visible on the wrist, 100mm. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Cold still tea with a thin skin on top, no steam. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same lane, now dark and cold blue (bulbs off). Macro close-up of the chai glass in RAVI's LEFT hand, red thread visible on the wrist, 100mm. START (first frame): Cold still tea with a thin skin on top, no steam. ACTION, in this order: 0.0-4.0 s: His fingers slowly tighten around the glass. Nothing else moves. END (last frame, hold this pose still): Fingers tight on the glass. CAMERA MOVE: very slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "आप पलक झपकाते हैं. चाय हाथ में ठंडी है."
+  },
+  {
+   "id": "S11",
+   "t": 35.4,
+   "d": 2.4,
+   "beat": "काका टपरी बंद करतात",
+   "chars": [
+    "RAVI",
+    "KAKA"
+   ],
+   "loc": "L2",
+   "cam": "Wide shot, 24mm, locked-off, cold blue night. RAVI frame LEFT, stall frame RIGHT.",
+   "start": "Shutter rolled up, KAKA's hands on its bottom edge.",
+   "end": "Closed shutter, empty lane, RAVI alone on the left holding the glass.",
+   "image": "Wide shot of the CHAI STALL LANE late at night in cold blue light: the string bulbs are off, the lane is empty. RAVI stands on the LEFT of frame holding the cold chai glass in his LEFT hand, looking confused toward the stall. On the RIGHT, KAKA reaches up with both hands to the rolled-up metal shutter of the stall; the clay stove is cold.",
+   "video": "KAKA pulls the metal shutter all the way down to the counter in one movement and turns to walk out of frame to the right; RAVI does not move. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "KAKA sheet",
+    "L2 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = KAKA character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same lane, cold blue night, bulbs off. Wide 24mm, eye level. RAVI on the LEFT of frame facing right, glass in LEFT hand. Stall on the RIGHT, KAKA in front of it with both hands up on the raised shutter. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Shutter rolled up, KAKA's hands on its bottom edge. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. KAKA, a 70-year-old thin Indian tea seller: bald on top with white hair at the sides, thick white moustache, deep wrinkles, bony arms, wears a white sleeveless cotton vest and a faded blue checked lungi, a red-and-white checked towel over his LEFT shoulder. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same lane, cold blue night, bulbs off. Wide 24mm, eye level. RAVI on the LEFT of frame facing right, glass in LEFT hand. Stall on the RIGHT, KAKA in front of it with both hands up on the raised shutter. START (first frame): Shutter rolled up, KAKA's hands on its bottom edge. ACTION, in this order: 0.0-2.0 s: KAKA pulls the shutter all the way down to the counter. 2.0-4.0 s: KAKA turns and walks out of frame to the right. END (last frame, hold this pose still): Closed shutter, empty lane, RAVI alone on the left holding the glass. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "टपरी वाला, दुकान बंद कर रहा है."
+  },
+  {
+   "id": "S12",
+   "t": 37.8,
+   "d": 2.0,
+   "beat": "PHONE: घड्याळ 12 मिनिटं पुढे",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L2",
+   "cam": "Close-up insert, phone in RIGHT hand, 85mm, cold blue, dark shutters behind.",
+   "start": "Phone upright, green screen.",
+   "end": "Same.",
+   "image": "Close-up of RAVI's RIGHT hand holding the black smartphone upright toward camera in the dark empty lane; the screen is flat pure chroma green #00FF00, no icons or text, fully visible; behind, closed metal shutters and cold blue street light, out of focus.",
+   "video": "The hand trembles very slightly; the phone stays facing the camera. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L2 plate"
+   ],
+   "clip": 4,
+   "note": "Green screen: घड्याळ 11:52 → 12:04.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same dark lane. Close-up of RAVI's RIGHT hand holding the phone toward camera, 85mm; closed shutters blurred behind. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same dark lane. Close-up of RAVI's RIGHT hand holding the phone toward camera, 85mm; closed shutters blurred behind. START (first frame): Phone upright, green screen. ACTION, in this order: 0.0-4.0 s: The hand trembles very slightly. END (last frame, hold this pose still): Same. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "घड़ी, बारह मिनट आगे."
+  },
+  {
+   "id": "S13",
+   "t": 39.8,
+   "d": 2.2,
+   "beat": "भीती: डोळे मोठे होतात",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L2",
+   "cam": "Extreme close-up of the eyes, 85mm, locked-off, cold phone light from below.",
+   "start": "Eyes looking down, normal.",
+   "end": "Eyes wide open, frozen.",
+   "image": "Extreme close-up of RAVI's eyes and eyebrows in cold blue phone light from below, messy fringe over the forehead, dark lane behind.",
+   "video": "His eyes widen slowly in fear, he blinks twice and his breath catches. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (face)"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Do not invent a different person or place. STAGING AND CAMERA: Same lane. Extreme close-up of RAVI's eyes and eyebrows, 85mm, lit cold blue from below by the phone. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Eyes looking down, normal. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same lane. Extreme close-up of RAVI's eyes and eyebrows, 85mm, lit cold blue from below by the phone. START (first frame): Eyes looking down, normal. ACTION, in this order: 0.0-1.5 s: His eyes widen in fear. 1.5-3.0 s: He blinks twice. 3.0-4.0 s: His breath catches, eyes frozen wide. END (last frame, hold this pose still): Eyes wide open, frozen. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "वो बारह मिनट, गए कहाँ?"
+  },
+  {
+   "id": "S14",
+   "t": 42.0,
+   "d": 6.4,
+   "beat": "PHONE: उरलेलं आयुष्य 51 वर्षं 3 महिने 9 दिवस",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L2",
+   "cam": "Over-the-shoulder insert over RIGHT shoulder, 50mm, cold blue lane.",
+   "start": "Phone upright, green screen.",
+   "end": "Same, slightly closer.",
+   "image": "Over-the-shoulder shot from behind RAVI's RIGHT shoulder in the dark empty lane: his RIGHT hand holds the black phone upright, the screen flat pure chroma green #00FF00, no icons or text, fully visible and large; cold blue light, closed shutters blurred behind.",
+   "video": "RAVI holds the phone still while breathing heavily; very slow push-in toward the screen.",
+   "refs": [
+    "RAVI sheet",
+    "L2 plate"
+   ],
+   "clip": 7,
+   "note": "Green screen: balance 51 साल.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L2 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same dark lane. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in RIGHT hand centre frame. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same dark lane. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in RIGHT hand centre frame. START (first frame): Phone upright, green screen. ACTION, in this order: 0.0-7.0 s: He holds the phone still, breathing heavily; his shoulder rises and falls. END (last frame, hold this pose still): Same, slightly closer. CAMERA MOVE: very slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "App में balance दिखता है. आपका बचा हुआ समय. इक्यावन साल, तीन महीने, नौ दिन."
+  },
+  {
+   "id": "S15",
+   "t": 48.4,
+   "d": 4.3,
+   "beat": "सकाळ: घरमालक भाडं मागतो",
+   "chars": [
+    "RAVI",
+    "LANDLORD"
+   ],
+   "loc": "L3",
+   "cam": "Medium two-shot, 35mm, eye level, locked-off. RAVI frame LEFT in his doorway facing right; LANDLORD frame RIGHT on the landing facing left.",
+   "start": "RAVI's phone in his RIGHT hand hanging at his side. LANDLORD's arms folded.",
+   "end": "LANDLORD's palm held out, RAVI still in the doorway.",
+   "image": "Medium two-shot on the OLD BUILDING LANDING in bright morning light: RAVI stands in his open turquoise doorway on the LEFT of frame, facing right, his black phone in his RIGHT hand hanging at his side; the LANDLORD stands on the landing on the RIGHT of frame facing left toward him, arms folded over his white kurta; the staircase railing behind the landlord.",
+   "video": "The LANDLORD unfolds his arms and holds out his open RIGHT palm toward RAVI, taps his foot once and raises his eyebrows impatiently; RAVI stays still. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "LANDLORD sheet",
+    "L3 plate"
+   ],
+   "clip": 5,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = LANDLORD character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L3 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Morning at the OLD BUILDING LANDING (use the landing reference). RAVI stands inside his open turquoise doorway on the LEFT of frame, facing right. LANDLORD stands on the landing on the RIGHT of frame facing left, 1.5 metres from him, the staircase railing behind the landlord. Camera: medium two-shot, 35mm, eye level, slightly low on the LANDLORD side. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI's phone in his RIGHT hand hanging at his side. LANDLORD's arms folded. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. LANDLORD, a 55-year-old heavy-set Indian man: round belly, thinning black hair combed back, thick black moustache, gold-rimmed rectangular glasses, wears a crisp white kurta and white pyjama, a gold wristwatch on his left wrist, stern face. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Morning at the OLD BUILDING LANDING (use the landing reference). RAVI stands inside his open turquoise doorway on the LEFT of frame, facing right. LANDLORD stands on the landing on the RIGHT of frame facing left, 1.5 metres from him, the staircase railing behind the landlord. Camera: medium two-shot, 35mm, eye level, slightly low on the LANDLORD side. START (first frame): RAVI's phone in his RIGHT hand hanging at his side. LANDLORD's arms folded. ACTION, in this order: 0.0-2.0 s: The LANDLORD unfolds his arms and holds his open RIGHT palm out toward RAVI. 2.0-3.5 s: He taps his foot once and raises his eyebrows. 3.5-5.0 s: Both hold still; RAVI swallows. END (last frame, hold this pose still): LANDLORD's palm held out, RAVI still in the doorway. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "अगली सुबह, मकान मालिक दरवाज़े पर. किराया, पंद्रह हज़ार."
+  },
+  {
+   "id": "S16",
+   "t": 52.7,
+   "d": 4.3,
+   "beat": "PHONE: भाडं ₹15,000 = 3 दिवस",
+   "chars": [
+    "RAVI",
+    "LANDLORD (blurred)"
+   ],
+   "loc": "L3",
+   "cam": "Over-the-shoulder insert over RAVI's RIGHT shoulder, 50mm; LANDLORD's white kurta soft on frame RIGHT.",
+   "start": "Phone upright, green screen.",
+   "end": "Same.",
+   "image": "Over-the-shoulder shot from behind RAVI's RIGHT shoulder in his doorway in morning light: his RIGHT hand holds the black phone upright, screen flat pure chroma green #00FF00, no icons or text, fully visible; the LANDLORD's white kurta and held-out palm out of focus on the RIGHT behind.",
+   "video": "RAVI holds the phone still; behind, the blurred landlord shifts his weight once. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "LANDLORD sheet",
+    "L3 plate"
+   ],
+   "clip": 5,
+   "note": "Green screen: rent screen.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = LANDLORD character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L3 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same landing. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder, phone in his RIGHT hand centre frame; LANDLORD's white kurta and palm blurred on the right behind. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. LANDLORD, a 55-year-old heavy-set Indian man: round belly, thinning black hair combed back, thick black moustache, gold-rimmed rectangular glasses, wears a crisp white kurta and white pyjama, a gold wristwatch on his left wrist, stern face. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same landing. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder, phone in his RIGHT hand centre frame; LANDLORD's white kurta and palm blurred on the right behind. START (first frame): Phone upright, green screen. ACTION, in this order: 0.0-5.0 s: RAVI holds the phone still; behind, the blurred landlord shifts his weight once. END (last frame, hold this pose still): Same. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "App कहता है, बस तीन दिन. आप सोचते हैं, तीन दिन ही तो हैं."
+  },
+  {
+   "id": "S17",
+   "t": 57.0,
+   "d": 0.8,
+   "beat": "Confirm दाबलं",
+   "chars": [
+    "RAVI (hand)"
+   ],
+   "loc": "L3",
+   "cam": "Macro insert, 100mm, locked-off.",
+   "start": "Thumb 1 cm above the screen.",
+   "end": "Thumb pressed on the screen.",
+   "image": "Extreme close-up of RAVI's RIGHT thumb just above the lower part of a black phone's flat chroma green #00FF00 screen, no icons or text, morning light.",
+   "video": "The thumb presses down once firmly on the green screen and stays there. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)"
+   ],
+   "clip": 3,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Do not invent a different person or place. STAGING AND CAMERA: Macro close-up of RAVI's RIGHT thumb above the lower part of the phone's green screen, 100mm, morning light. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Thumb 1 cm above the screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Macro close-up of RAVI's RIGHT thumb above the lower part of the phone's green screen, 100mm, morning light. START (first frame): Thumb 1 cm above the screen. ACTION, in this order: 0.0-1.5 s: The thumb presses down once firmly. 1.5-3.0 s: It stays pressed. END (last frame, hold this pose still): Thumb pressed on the screen. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Confirm."
+  },
+  {
+   "id": "S18",
+   "t": 58.1,
+   "d": 2.55,
+   "beat": "तीन दिवसांनी: पाऊस, रवि दचकून उठतो",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Medium shot, 35mm, locked-off, grey rainy daylight, window frame LEFT.",
+   "start": "RAVI lying on his back; phone face-down on the pillow next to his RIGHT hand.",
+   "end": "Sitting up, looking at the phone on the pillow.",
+   "image": "Medium shot of RAVI'S RENTED ROOM on a grey rainy day: heavy rain streaks down the grilled window on the LEFT of the back wall; RAVI lies on the iron bed on the right in the same clothes, his black phone face-down on the pillow beside his RIGHT hand; cold grey light.",
+   "video": "RAVI wakes with a start, sits up slowly, confused, rubs his head with his LEFT hand and turns to look at the phone. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "L1 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Grey rainy day in RAVI's ROOM (room reference): rain on the grilled window on the LEFT of the back wall; RAVI lies on the bed on the right. Camera: medium shot, 35mm, eye level from the foot of the bed. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI lying on his back; phone face-down on the pillow next to his RIGHT hand. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Grey rainy day in RAVI's ROOM (room reference): rain on the grilled window on the LEFT of the back wall; RAVI lies on the bed on the right. Camera: medium shot, 35mm, eye level from the foot of the bed. START (first frame): RAVI lying on his back; phone face-down on the pillow next to his RIGHT hand. ACTION, in this order: 0.0-1.5 s: He wakes with a start and sits up. 1.5-3.0 s: He rubs his head with his LEFT hand, confused. 3.0-4.0 s: He turns his head to look at the phone. END (last frame, hold this pose still): Sitting up, looking at the phone on the pillow. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "पलक झपकती है. बाहर बारिश. तारीख़, तीन दिन आगे."
+  },
+  {
+   "id": "S19",
+   "t": 60.7,
+   "d": 6.3,
+   "beat": "PHONE: 27 missed calls, सगळे आईचे + 'Hospital आ जाओ'",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L1",
+   "cam": "Close-up insert of phone in RIGHT hand, 85mm, rain on window as bokeh.",
+   "start": "Phone upright, green screen.",
+   "end": "Same, still.",
+   "image": "Close-up of RAVI's RIGHT hand holding the black phone upright toward camera on the bed on a grey rainy day; the screen is flat pure chroma green #00FF00, no icons or text, fully visible; behind, the rainy window as soft grey bokeh.",
+   "video": "The phone vibrates twice in his hand, small buzzing shakes, then stays still. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "L1 plate"
+   ],
+   "clip": 7,
+   "note": "Green screen: missed calls + माँ चा message.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L1 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same rainy room. Close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; rainy window as grey bokeh behind. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same rainy room. Close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; rainy window as grey bokeh behind. START (first frame): Phone upright, green screen. ACTION, in this order: 0.0-2.0 s: The phone buzzes twice with small shakes. 2.0-7.0 s: It stays still in his hand. END (last frame, hold this pose still): Same, still. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "सत्ताईस missed calls. सब, माँ के. \"Hospital आ जाओ.\""
+  },
+  {
+   "id": "S21",
+   "t": 67.0,
+   "d": 0.8,
+   "beat": "जिना: धावत खाली",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L3",
+   "cam": "Medium-wide, 24mm, handheld, low angle from the bottom of the stairs.",
+   "start": "RAVI at the top step, RIGHT hand on the railing with the phone gripped in it.",
+   "end": "RAVI near the bottom, close to camera.",
+   "image": "Low-angle medium-wide shot from the bottom of the narrow stone staircase looking up: RAVI at the top in the same clothes, RIGHT hand on the black iron railing, phone gripped in that hand, panic on his face, grey daylight from the small window.",
+   "video": "RAVI runs down the stairs toward the camera, his RIGHT hand sliding along the railing. Handheld camera with slight shake.",
+   "refs": [
+    "RAVI sheet",
+    "L3 plate"
+   ],
+   "clip": 3,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L3 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Grey day, the stone staircase of the landing (landing reference). Camera at the bottom of the stairs looking up, 24mm low angle. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI at the top step, RIGHT hand on the railing with the phone gripped in it. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Grey day, the stone staircase of the landing (landing reference). Camera at the bottom of the stairs looking up, 24mm low angle. START (first frame): RAVI at the top step, RIGHT hand on the railing with the phone gripped in it. ACTION, in this order: 0.0-3.0 s: He runs down the stairs toward camera, RIGHT hand sliding on the railing. END (last frame, hold this pose still): RAVI near the bottom, close to camera. CAMERA MOVE: handheld, slight shake. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "सीढ़ियाँ."
+  },
+  {
+   "id": "S22",
+   "t": 67.8,
+   "d": 1.1,
+   "beat": "रिक्षा पावसात",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L4",
+   "cam": "Side tracking shot, 35mm, camera moving with the auto from LEFT to RIGHT.",
+   "start": "Auto on the left third of frame driving right; RAVI holds the rail with his LEFT hand.",
+   "end": "Auto still centred, rain streaking.",
+   "image": "Side view of a yellow-and-black auto rickshaw driving from frame LEFT to frame RIGHT through heavy rain at dusk; RAVI sits in the back seat holding the rail with his LEFT hand, worried; wet road reflections and blurred shop lights.",
+   "video": "The auto drives straight ahead from left to right through the rain; the camera tracks alongside at the same speed. No turning.",
+   "refs": [
+    "RAVI sheet",
+    "L4 plate"
+   ],
+   "clip": 3,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L4 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Rainy street at dusk (street reference). Side view, 35mm; the auto rickshaw fills the middle of frame, RAVI visible in the back seat. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Auto on the left third of frame driving right; RAVI holds the rail with his LEFT hand. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Rainy street at dusk (street reference). Side view, 35mm; the auto rickshaw fills the middle of frame, RAVI visible in the back seat. START (first frame): Auto on the left third of frame driving right; RAVI holds the rail with his LEFT hand. ACTION, in this order: 0.0-3.0 s: The auto drives straight from left to right; the camera tracks alongside at the same speed. END (last frame, hold this pose still): Auto still centred, rain streaking. CAMERA MOVE: tracking left to right. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Auto."
+  },
+  {
+   "id": "S23",
+   "t": 68.9,
+   "d": 1.0,
+   "beat": "Hospital corridor",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L5",
+   "cam": "Medium-wide, 24mm, camera tracking backward in front of him.",
+   "start": "RAVI far down the corridor walking toward camera, phone in RIGHT hand.",
+   "end": "RAVI in medium shot, still walking.",
+   "image": "Medium-wide shot down the long GOVERNMENT HOSPITAL CORRIDOR: RAVI walks fast toward the camera in the centre, worried and searching, phone in his RIGHT hand; flickering tube lights, steel benches with a few patients on the LEFT, ward doors on the RIGHT; sickly green tint.",
+   "video": "RAVI walks fast straight toward the camera, looking at the ward doors; the camera tracks backward at his pace.",
+   "refs": [
+    "RAVI sheet",
+    "L5 plate"
+   ],
+   "clip": 3,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L5 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: HOSPITAL CORRIDOR (corridor reference). Camera in the centre of the corridor at eye level, 24mm, looking down its length; benches on the LEFT, ward doors on the RIGHT. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI far down the corridor walking toward camera, phone in RIGHT hand. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: HOSPITAL CORRIDOR (corridor reference). Camera in the centre of the corridor at eye level, 24mm, looking down its length; benches on the LEFT, ward doors on the RIGHT. START (first frame): RAVI far down the corridor walking toward camera, phone in RIGHT hand. ACTION, in this order: 0.0-3.0 s: He walks fast toward camera, looking at the ward doors; camera tracks backward at his pace. END (last frame, hold this pose still): RAVI in medium shot, still walking. CAMERA MOVE: tracking backward. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Hospital का लंबा corridor."
+  },
+  {
+   "id": "S24",
+   "t": 69.9,
+   "d": 1.3,
+   "beat": "आई झोपलेली",
+   "chars": [
+    "MAA"
+   ],
+   "loc": "L6",
+   "cam": "Medium shot, 50mm, very slow push-in, soft grey window light.",
+   "start": "MAA asleep, blanket to her chest, drip line on her LEFT forearm.",
+   "end": "Same, asleep.",
+   "image": "Medium shot of MAA asleep on her back in the iron hospital bed against the right wall, pale blue blanket to her chest, glasses folded on the side table, a drip line taped to her LEFT forearm from the steel drip stand on the left; soft grey window light behind her head.",
+   "video": "MAA breathes slowly, her chest gently rising and falling; a drop falls in the drip chamber. Very slow push-in.",
+   "refs": [
+    "MAA sheet",
+    "L6 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = MAA character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L6 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: HOSPITAL WARD (ward reference). MAA asleep on her back in the bed against the right wall; drip stand on the left of the bed. Camera at the foot-left of the bed, 50mm medium shot. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: MAA asleep, blanket to her chest, drip line on her LEFT forearm. MAA, a 55-year-old Indian mother: short, soft round face, kind smile lines, grey hair pulled into a low bun, small round red bindi, thin gold-rimmed round glasses, wears a bottle-green cotton saree with a thin maroon border, two red glass bangles on each wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: HOSPITAL WARD (ward reference). MAA asleep on her back in the bed against the right wall; drip stand on the left of the bed. Camera at the foot-left of the bed, 50mm medium shot. START (first frame): MAA asleep, blanket to her chest, drip line on her LEFT forearm. ACTION, in this order: 0.0-4.0 s: Her chest rises and falls slowly; one drop falls in the drip chamber. END (last frame, hold this pose still): Same, asleep. CAMERA MOVE: very slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "माँ सो रही हैं."
+  },
+  {
+   "id": "S25",
+   "t": 71.2,
+   "d": 3.8,
+   "beat": "डॉक्टर: ऑपरेशन ₹4,00,000",
+   "chars": [
+    "RAVI",
+    "DOCTOR"
+   ],
+   "loc": "L5",
+   "cam": "Medium two-shot, 35mm, eye level, locked-off. RAVI frame LEFT facing right; DOCTOR frame RIGHT facing left.",
+   "start": "RAVI already holds the unfolded white bill in BOTH hands at chest height. DOCTOR's hands in her coat pockets.",
+   "end": "RAVI's head bowed over the bill; DOCTOR still in place.",
+   "image": "Medium two-shot in the hospital corridor outside the ward: RAVI stands on the LEFT of frame facing right, holding an unfolded white bill sheet in both hands at chest height; the DOCTOR stands on the RIGHT facing left toward him, hands in her white coat pockets, speaking softly; green walls and tube lights blurred behind.",
+   "video": "The DOCTOR speaks softly with a small sad nod; RAVI looks down at the bill, his face falls and his hands start to tremble. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "DOCTOR sheet",
+    "L5 plate"
+   ],
+   "clip": 5,
+   "note": "बिल आधीच रविच्या हातात (वस्तू हात बदलताना video बिघडतो).",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = DOCTOR character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L5 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: HOSPITAL CORRIDOR outside the ward. RAVI on the LEFT of frame facing right; DOCTOR on the RIGHT facing left, 1 metre apart. Camera: medium two-shot, 35mm, eye level. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI already holds the unfolded white bill in BOTH hands at chest height. DOCTOR's hands in her coat pockets. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. DOCTOR, a 40-year-old Indian woman doctor: hair tied in a low bun, small black-framed glasses, tired kind face, wears a white doctor's coat over light-blue scrubs, a stethoscope around her neck. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: HOSPITAL CORRIDOR outside the ward. RAVI on the LEFT of frame facing right; DOCTOR on the RIGHT facing left, 1 metre apart. Camera: medium two-shot, 35mm, eye level. START (first frame): RAVI already holds the unfolded white bill in BOTH hands at chest height. DOCTOR's hands in her coat pockets. ACTION, in this order: 0.0-2.0 s: The DOCTOR speaks softly and nods once. 2.0-5.0 s: RAVI looks down at the bill; his face falls and his hands start to tremble. END (last frame, hold this pose still): RAVI's head bowed over the bill; DOCTOR still in place. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Doctor bill थमाते हैं. Operation, चार लाख रुपये."
+  },
+  {
+   "id": "S26",
+   "t": 75.0,
+   "d": 8.0,
+   "beat": "PHONE: bank ₹212 → समय Pay उघडतं: 4 लाख = 11 वर्षं, Confirm?",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L5",
+   "cam": "Over-the-shoulder over RAVI's RIGHT shoulder in the corridor, 50mm; thumb hovering.",
+   "start": "Phone upright, green screen, thumb on the side.",
+   "end": "Thumb hovering above the screen.",
+   "image": "Over-the-shoulder shot from behind RAVI's RIGHT shoulder in the green hospital corridor: his RIGHT hand holds the black phone upright, screen flat pure chroma green #00FF00, no icons or text, fully visible and large; the bill crumpled in his LEFT hand low in frame, blurred; tube lights bokeh behind.",
+   "video": "RAVI's thumb rises from the side of the phone and hovers just above the lower part of the screen, trembling, hesitating, never touching it. Locked-off camera.",
+   "refs": [
+    "RAVI sheet",
+    "L5 plate"
+   ],
+   "clip": 8,
+   "note": "Green screen: bank + Confirm screen (दोन UI एकाच clip मध्ये).",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L5 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same corridor. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in his RIGHT hand centre frame; the crumpled bill in his LEFT hand low left, blurred. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen, thumb on the side. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same corridor. Camera behind RAVI's RIGHT shoulder, 50mm over-the-shoulder; phone in his RIGHT hand centre frame; the crumpled bill in his LEFT hand low left, blurred. START (first frame): Phone upright, green screen, thumb on the side. ACTION, in this order: 0.0-3.0 s: His thumb rises from the side of the phone. 3.0-8.0 s: It hovers just above the screen, trembling, and never touches it. END (last frame, hold this pose still): Thumb hovering above the screen. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "और account में, वही दो सौ बारह. तभी, समय Pay अपने आप खुल जाता है. चार लाख रुपये, बराबर ग्यारह साल. Confirm करें?"
+  },
+  {
+   "id": "S28",
+   "t": 83.0,
+   "d": 1.8,
+   "beat": "रविच्या डोळ्यात पाणी",
+   "chars": [
+    "RAVI"
+   ],
+   "loc": "L5",
+   "cam": "Close-up, 85mm, slow push-in, green-tinted corridor light.",
+   "start": "Eyes wet, looking down.",
+   "end": "Tear on his cheek, looking down.",
+   "image": "Close-up of RAVI's face in the hospital corridor, looking down at the phone below frame, eyes wet, green-tinted tube light, corridor blurred behind.",
+   "video": "A single tear rolls down his cheek and his lower lip trembles. Slow push-in.",
+   "refs": [
+    "RAVI sheet (face)",
+    "L5 plate"
+   ],
+   "clip": 4,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = L5 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: Same corridor. Close-up of RAVI's face, 85mm, looking down at the phone below frame; green-tinted tube light. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Eyes wet, looking down. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: Same corridor. Close-up of RAVI's face, 85mm, looking down at the phone below frame; green-tinted tube light. START (first frame): Eyes wet, looking down. ACTION, in this order: 0.0-2.5 s: A single tear rolls down his cheek. 2.5-4.0 s: His lower lip trembles. END (last frame, hold this pose still): Tear on his cheek, looking down. CAMERA MOVE: slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "अंगूठा button पर है."
+  },
+  {
+   "id": "S29",
+   "t": 84.8,
+   "d": 11.0,
+   "beat": "PHONE: 'माँ · बचा समय 2 दिन' → 'Transfer करें?'",
+   "chars": [
+    "RAVI",
+    "MAA (blurred)"
+   ],
+   "loc": "L6",
+   "cam": "Close-up of the phone in RIGHT hand in the ward, 85mm; MAA asleep in the bed as soft blur behind.",
+   "start": "Phone upright, green screen.",
+   "end": "Same, a tear on the phone's edge.",
+   "image": "Close-up of RAVI's RIGHT hand holding the black phone upright toward camera in the hospital ward; the screen is flat pure chroma green #00FF00, no icons or text, fully visible; behind, out of focus: MAA asleep in the iron bed with the pale blue blanket and the drip stand, soft grey window light.",
+   "video": "His hand shakes slightly; one teardrop falls from above onto the edge of the phone case, not on the screen. Locked-off camera.",
+   "refs": [
+    "RAVI sheet (hands)",
+    "MAA sheet",
+    "L6 plate"
+   ],
+   "clip": 10,
+   "note": "Green screen: माँ 2 दिन + Transfer button.",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = MAA character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L6 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: HOSPITAL WARD. Close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; MAA asleep in the bed blurred behind. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: Phone upright, green screen. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. MAA, a 55-year-old Indian mother: short, soft round face, kind smile lines, grey hair pulled into a low bun, small round red bindi, thin gold-rimmed round glasses, wears a bottle-green cotton saree with a thin maroon border, two red glass bangles on each wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: HOSPITAL WARD. Close-up of RAVI's RIGHT hand holding the phone upright toward camera, 85mm; MAA asleep in the bed blurred behind. START (first frame): Phone upright, green screen. ACTION, in this order: 0.0-5.0 s: His hand shakes slightly. 5.0-7.0 s: One teardrop falls onto the edge of the phone case. 7.0-10.0 s: The phone stays still. END (last frame, hold this pose still): Same, a tear on the phone's edge. CAMERA MOVE: locked-off. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "और नीचे, एक दूसरा account दिखता है. जो आपने कभी जोड़ा ही नहीं. माँ. बचा हुआ समय, दो दिन. और उसके नीचे, एक नया button."
+  },
+  {
+   "id": "S30",
+   "t": 95.8,
+   "d": 4.5,
+   "beat": "शेवट: रवि आईकडे बघतो",
+   "chars": [
+    "RAVI",
+    "MAA"
+   ],
+   "loc": "L6",
+   "cam": "Medium two-shot, 50mm, slow push-in. RAVI frame LEFT sitting on a stool facing right; MAA asleep in bed frame RIGHT.",
+   "start": "RAVI looks down at the phone in his RIGHT hand resting on his knee.",
+   "end": "RAVI looking at MAA, both still.",
+   "image": "Medium two-shot in the HOSPITAL WARD: RAVI sits on a steel stool on the LEFT of frame, facing right, phone in his RIGHT hand on his knee, looking down at it; MAA asleep in the bed on the RIGHT of frame, face turned slightly toward him; soft grey window light behind her.",
+   "video": "RAVI slowly lifts his eyes from the phone and looks at his sleeping mother, a tear on his cheek; nothing else moves. Slow push-in.",
+   "refs": [
+    "RAVI sheet",
+    "MAA sheet",
+    "L6 plate"
+   ],
+   "clip": 6,
+   "note": "",
+   "image_full": "REFERENCE IMAGES ATTACHED: Image 1 = RAVI character sheet: copy this person's face, hair, body and clothes exactly. Image 2 = MAA character sheet: copy this person's face, hair, body and clothes exactly. Image 3 = L6 location: use this exact place, same layout, walls, objects, colours and light direction; put the characters inside it. Do not invent a different person or place. STAGING AND CAMERA: HOSPITAL WARD. RAVI sits on a steel stool on the LEFT of frame facing right, beside the bed; MAA asleep in the bed on the RIGHT, face turned slightly toward him. Camera: medium two-shot, 50mm, seated eye level. THIS IMAGE IS THE FIRST FRAME OF THE SHOT: RAVI looks down at the phone in his RIGHT hand resting on his knee. RAVI, a 24-year-old Indian man: slim build, warm wheat-brown skin, messy short black hair with a fringe falling over the forehead, thick dark eyebrows, light stubble, large tired dark-brown eyes, thin face. Wears a grey-and-white check flannel shirt, open, sleeves rolled to mid-forearm, over a plain mustard-yellow round-neck t-shirt, charcoal-grey trousers, worn black canvas sneakers. A thin red thread (kalava) is tied on his LEFT wrist. MAA, a 55-year-old Indian mother: short, soft round face, kind smile lines, grey hair pulled into a low bun, small round red bindi, thin gold-rimmed round glasses, wears a bottle-green cotton saree with a thin maroon border, two red glass bangles on each wrist. High-end stylised 3D animated feature film look, appealing expressive character design with slightly exaggerated proportions, detailed fabric and skin textures, rich cinematic lighting with soft global illumination and rim light, 16:9 widescreen frame, shallow depth of field with soft bokeh, filmic colour grade. No text, no letters, no logos anywhere.",
+   "video_full": "Animate the attached first frame exactly as it is: same characters, same place, same camera position and lens; nothing is added or removed. STAGING: HOSPITAL WARD. RAVI sits on a steel stool on the LEFT of frame facing right, beside the bed; MAA asleep in the bed on the RIGHT, face turned slightly toward him. Camera: medium two-shot, 50mm, seated eye level. START (first frame): RAVI looks down at the phone in his RIGHT hand resting on his knee. ACTION, in this order: 0.0-3.0 s: He slowly lifts his eyes from the phone and looks at his sleeping mother. 3.0-6.0 s: He holds that look, a tear on his cheek. END (last frame, hold this pose still): RAVI looking at MAA, both still. CAMERA MOVE: slow push-in. Animated like a top feature-film character animator: clear anticipation before each action, ease-in and ease-out, natural arcs, follow-through and overlapping action on hair and clothes, believable weight and balance, subtle acting in the eyes and face. Keep every character's face, hair, clothes and props exactly as in the first frame for the whole clip. Natural physics, no morphing, no extra fingers, no new objects appearing. Quiet ambience only, no music, no speech.",
+   "vo": "Transfer करें?"
+  }
+ ]
+}

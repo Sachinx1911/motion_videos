@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>समय Pay · Episode 1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Segoe UI","Nirmala UI",sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;display:none;overflow:hidden}
+.kb{position:absolute;inset:0;will-change:transform}
+.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgblur{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.35) saturate(.8)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:0;width:1920px;height:1080px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* phone */
+.phone{position:absolute;left:50%;top:50%;width:500px;height:1000px;margin:-500px 0 0 -250px;border-radius:64px;background:#0b0f0d;
+  box-shadow:0 0 0 12px #1b1d1c,0 0 0 14px #3a3d3b,0 40px 120px rgba(0,0,0,.8);overflow:hidden;color:#f3efe6}
+.phone .sb{position:absolute;top:22px;left:44px;right:44px;display:flex;justify-content:space-between;font:600 20px "Segoe UI";opacity:.85}
+.phone .notch{position:absolute;top:16px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}
+.scr{position:absolute;inset:0;padding:90px 36px 40px}
+.hi{font-family:"Nirmala UI","Segoe UI",sans-serif}
+.card{background:rgba(255,255,255,.09);border-radius:26px;padding:22px 24px;backdrop-filter:blur(6px)}
+.big{font:700 120px/1 "Segoe UI";letter-spacing:-2px}
+.gold{color:#f2b84b}.red{color:#ff5a4f}.green{color:#3ddc84}.dim{opacity:.55}
+.btn{border-radius:40px;padding:22px;text-align:center;font:700 32px "Nirmala UI","Segoe UI";background:#f2b84b;color:#1a1408}
+.lock{background:linear-gradient(160deg,#1c2a3a,#0a0d12)}
+.app{background:linear-gradient(170deg,#10261d,#071210)}
+.logo{width:150px;height:150px;border-radius:40px;background:linear-gradient(150deg,#f6c560,#d98c1f);display:flex;align-items:center;justify-content:center;font-size:96px;box-shadow:0 10px 40px rgba(242,184,75,.4)}
+.bubble{background:#1f2c34;border-radius:24px 24px 24px 6px;padding:18px 22px;font:500 30px "Nirmala UI";margin:14px 0;max-width:86%}
+.tag{position:absolute;background:#f4ecd8;color:#2a1d12;border-radius:10px;padding:18px 26px;font:700 44px "Nirmala UI","Segoe UI";box-shadow:0 14px 40px rgba(0,0,0,.5)}
+/* green-screen phone shots (gshots.js): UI warped into the keyed clip's screen quad, keyed frame on top */
+.gk{position:absolute;inset:0;width:1920px;height:1080px}
+.gph{left:0;top:0;margin:0;border-radius:0;box-shadow:none;transform-origin:0 0}
+.endt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#efe6d4;background:radial-gradient(ellipse at center,#2a1a08 0%,#000 70%)}
+</style></head>
+<body><div id="stage"></div><canvas id="grain" width="480" height="270"></canvas><div id="vig"></div><div id="blk"></div>
+<script src="timeline.js"></script><script src="gshots.js"></script><script src="scenes.js"></script>
+<script>
+const IMG=n=>`a/${n}.png`;
+const VF=(s,i)=>`a/v/${s.vid}/${String(i).padStart(4,'0')}.jpg`;  // Flow/Veo clip frames (tools/vframes.py), 24 fps
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ez=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const eo=x=>1-Math.pow(1-cl(x),3);
+const R=(lt,a,b)=>cl((lt-a)/(b-a));               // 0..1 progress between a and b seconds
+const pop=(lt,a,d=.35)=>{const p=R(lt,a,a+d);return `opacity:${p};transform:translateY(${(1-eo(p))*30}px) scale(${.96+.04*eo(p)})`};
+const GR={warm:'saturate(1.05) contrast(1.04)',night:'brightness(.85) saturate(.9) contrast(1.08)',cold:'hue-rotate(-12deg) saturate(.7) brightness(.88) contrast(1.06) sepia(.05)',split:'contrast(1.08) saturate(.95)'};
+const SB=(t='11:41')=>`<div class="notch"></div><div class="sb"><span>${t}</span><span>▂▄▆ 5%</span></div>`;
+const stage=document.getElementById('stage');
+let T=0; const S=TL.shots.map(s=>{const o=Object.assign({},s);o.t0=T;T+=s.d;o.t1=T;return o}); window.DUR=T;
+
+/* ---------- UI screens: each returns html for local time lt ---------- */
+const UI={
+ui_sms:lt=>`<div class="scr lock">${SB('11:41')}
+  <div style="text-align:center;margin-top:40px"><div class="hi" style="font:500 30px 'Nirmala UI';opacity:.8">मंगलवार, 31</div><div style="font:300 150px/1 'Segoe UI'">11:41</div></div>
+  <div class="card" style="margin-top:70px;${pop(lt,.4)}"><div style="font:600 22px 'Segoe UI';opacity:.7">🏦 BANK · now</div>
+   <div class="hi" style="font:500 28px 'Nirmala UI';margin-top:8px">A/c XX4821 · Available balance</div>
+   <div class="big red" style="margin-top:14px;transform:scale(${1+.08*Math.sin(R(lt,1.2,1.6)*Math.PI)})">₹212<span style="font-size:54px">.00</span></div></div></div>`,
+ui_install:lt=>{const p=R(lt,.3,1.4);const open=lt>1.6;
+  if(!open)return `<div class="scr lock" style="background:linear-gradient(160deg,#243024,#0b0f0c)">${SB('11:46')}
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px;margin-top:40px">${Array.from({length:12},(_,i)=>`<div style="width:86px;height:86px;border-radius:24px;background:hsl(${i*37},25%,${28+i%3*6}%);opacity:.55"></div>`).join('')}
+   <div style="${pop(lt,.1)};text-align:center"><div class="logo" style="width:86px;height:86px;border-radius:24px;font-size:52px;position:relative">⏳
+     <svg width="110" height="110" style="position:absolute;left:-12px;top:-12px"><circle cx="55" cy="55" r="50" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="${314*p} 314" transform="rotate(-90 55 55)"/></svg></div>
+     <div class="hi" style="font:600 18px 'Nirmala UI';margin-top:8px">समय Pay</div></div></div>
+   <div class="card hi" style="margin-top:60px;font:500 26px 'Nirmala UI';${pop(lt,.6)}">📲 नया app install हो रहा है… <b>${Math.round(p*100)}%</b></div></div>`;
+  const q=lt-1.6;return `<div class="scr app" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:120px">${SB('11:46')}
+   <div class="logo" style="${pop(q,0,.5)}">⏳</div><div class="hi" style="font:700 64px 'Nirmala UI';margin-top:30px;${pop(q,.25)}">समय <span class="gold">Pay</span></div>
+   <div class="hi" style="font:500 34px/1.5 'Nirmala UI';text-align:center;margin-top:50px;${pop(q,.8)}">पैसे नहीं?<br>कोई बात नहीं।</div>
+   <div class="hi gold" style="font:700 40px 'Nirmala UI';margin-top:18px;${pop(q,3.6)}">समय से Pay करें ⏳</div></div>`},
+ui_pay:lt=>{const done=lt>2.6;
+  if(!done){const pr=lt>2.1;return `<div class="scr app">${SB('11:52')}
+   <div class="hi" style="font:500 28px 'Nirmala UI';opacity:.7">Paying to</div><div style="font:700 44px 'Segoe UI';margin-top:6px">☕ Chai Tapri</div>
+   <div class="big" style="margin:40px 0;text-align:center">₹10</div>
+   <div class="card dim" style="display:flex;justify-content:space-between;font:600 28px 'Segoe UI'"><span>🏦 Bank</span><span>₹212</span></div>
+   <div class="card" style="margin-top:20px;display:flex;justify-content:space-between;font:600 30px 'Nirmala UI';outline:${lt>1?'4px solid #f2b84b':'none'}"><span>⏳ समय से</span><span class="gold">${lt>1?'✔':''}</span></div>
+   <div class="btn" style="margin-top:80px;transform:scale(${pr?.94:1})">Pay ₹10</div></div>`}
+  const q=lt-2.6;return `<div class="scr app" style="text-align:center">${SB('11:52')}
+   <div style="margin-top:70px;${pop(q,0)}"><div style="width:170px;height:170px;border-radius:50%;background:#3ddc84;margin:auto;font:700 110px/170px 'Segoe UI';color:#06210f">✓</div></div>
+   <div class="hi" style="font:600 36px 'Nirmala UI';margin-top:30px;${pop(q,.2)}">₹10 · Payment successful</div>
+   <div class="card" style="margin-top:50px;${pop(q,.7)}"><div class="hi dim" style="font:500 26px 'Nirmala UI'">बदले में कटे</div><div class="hi gold" style="font:800 78px 'Nirmala UI';white-space:nowrap">−12 मिनट</div></div>
+   <div class="hi" style="display:inline-block;margin-top:30px;padding:12px 26px;border-radius:30px;background:#1e3a2c;font:600 28px 'Nirmala UI';${pop(q,1.5)}">🎁 Cashback +30 sec</div></div>`},
+ui_clock:lt=>{const j=lt>1.4;const g=j&&lt<1.7;return `<div class="scr lock">${SB(j?'12:04':'11:52')}
+  <div style="text-align:center;margin-top:120px"><div class="hi" style="font:500 30px 'Nirmala UI';opacity:.8">${j?'बुधवार, 1':'मंगलवार, 31'}</div>
+  <div style="font:300 170px/1 'Segoe UI';${g?'transform:translateX(8px);text-shadow:-6px 0 #ff3b3b,6px 0 #3bd5ff':''}">${j?'12:04':'11:52'}</div></div>
+  <div class="hi gold" style="text-align:center;font:700 56px 'Nirmala UI';margin-top:120px;${pop(lt,2.1)}">+12 मिनट ?</div></div>`},
+ui_balance:lt=>{const s=Math.max(0,36-Math.floor(lt*1));return `<div class="scr app">${SB('12:04')}
+  <div style="display:flex;align-items:center;gap:16px"><div class="logo" style="width:60px;height:60px;border-radius:18px;font-size:34px">⏳</div><div class="hi" style="font:700 34px 'Nirmala UI'">समय <span class="gold">Pay</span></div></div>
+  <div class="hi dim" style="font:500 30px 'Nirmala UI';margin-top:70px;${pop(lt,1.9)}">आपका बचा हुआ समय</div>
+  <div class="hi" style="font:800 86px/1.15 'Nirmala UI';margin-top:16px;${pop(lt,3.4)}">51 <span style="font-size:44px">साल</span><br>3 <span style="font-size:44px">महीने</span> 9 <span style="font-size:44px">दिन</span></div>
+  <div class="gold" style="font:600 64px 'Consolas',monospace;margin-top:20px;${pop(lt,4.2)}">14:07:${String(s).padStart(2,'0')}</div>
+  <div class="card hi" style="margin-top:60px;display:flex;justify-content:space-between;font:500 28px 'Nirmala UI';${pop(lt,4.8)}"><span>☕ Chai Tapri</span><span class="red">−12 मिनट</span></div></div>`},
+ui_rent:lt=>{const conf=lt>1.8;return `<div class="scr app">${SB('10:15')}
+  <div class="card" style="${pop(lt,.1)}"><div class="hi" style="font:600 24px 'Nirmala UI';opacity:.7">🏠 मकान मालिक</div><div class="hi" style="font:600 36px 'Nirmala UI';margin-top:8px">किराया <span class="red">₹15,000</span> — आज!</div></div>
+  <div style="${pop(lt,1.8)};margin-top:70px;text-align:center"><div class="big" style="font-size:96px">₹15,000</div>
+   <div class="hi gold" style="font:800 84px 'Nirmala UI';margin-top:20px">= 3 दिन</div>
+   <div class="btn" style="margin-top:80px;box-shadow:0 0 ${30+20*Math.sin(lt*6)}px #f2b84b">Confirm ⏳</div></div></div>`},
+ui_missed:lt=>`<div class="scr lock">${SB('4:17')}
+  <div style="text-align:center;margin-top:30px"><div class="hi" style="font:500 30px 'Nirmala UI';opacity:.8">शुक्रवार, <span class="red" style="font-weight:800">3</span></div><div style="font:300 150px/1 'Segoe UI'">4:17</div>
+  <div class="hi gold" style="font:700 40px 'Nirmala UI';margin-top:10px;${pop(lt,.3)}">+3 दिन</div></div>
+  <div class="card" style="margin-top:40px;${pop(lt,1.9)}"><div class="hi" style="font:700 34px 'Nirmala UI'">📞 माँ</div><div class="hi red" style="font:800 46px 'Nirmala UI';margin-top:6px;white-space:nowrap">27 missed calls</div></div>
+  <div class="card dim hi" style="margin-top:16px;font:500 26px 'Nirmala UI';${pop(lt,3.0)}">⏳ समय Pay · −3 दिन</div></div>`,
+ui_msg:lt=>`<div class="scr" style="background:#0b141a">${SB('4:18')}
+  <div style="display:flex;align-items:center;gap:16px;border-bottom:1px solid #223;padding-bottom:18px"><div style="width:64px;height:64px;border-radius:50%;background:#5d7a4f;font:700 34px/64px 'Nirmala UI';text-align:center">माँ</div><div class="hi" style="font:700 34px 'Nirmala UI'">माँ</div></div>
+  <div style="margin-top:30px"><div class="bubble" style="${pop(lt,0)}">बेटा फ़ोन उठा</div><div class="bubble" style="${pop(lt,.3)}">कहाँ है तू? 😟</div><div class="bubble" style="${pop(lt,.6)}">तीन दिन से…</div>
+  <div class="bubble" style="background:#5a1d1d;font-size:44px;font-weight:800;${pop(lt,1.15,.25)}">Hospital आ जाओ 🏥</div></div></div>`,
+ui_bank:lt=>`<div class="scr lock">${SB('7:02')}
+  <div class="card" style="margin-top:90px;${pop(lt,.1)}"><div style="font:600 22px 'Segoe UI';opacity:.7">🏦 BANK</div><div class="hi" style="font:500 28px 'Nirmala UI';margin-top:8px">Available balance</div><div class="big red" style="margin-top:10px">₹212<span style="font-size:54px">.00</span></div></div>
+  <div class="hi" style="text-align:center;font:600 34px 'Nirmala UI';margin-top:90px;${pop(lt,1.2)}">Operation</div><div style="text-align:center;font:800 90px 'Segoe UI';${pop(lt,1.5)}">₹4,00,000</div></div>`,
+ui_confirm:lt=>{const g=lt<.5;return `<div class="scr app" style="text-align:center;${g?'filter:hue-rotate(40deg) contrast(1.4);transform:translateX('+(lt*97%9-4)+'px)':''}">${SB('7:03')}
+  <div class="hi dim" style="font:500 26px 'Nirmala UI';margin-top:10px">⏳ समय Pay · अपने आप खुला</div>
+  <div class="big" style="font-size:86px;margin-top:80px;${pop(lt,2.8)}">₹4,00,000</div>
+  <div class="hi gold" style="font:800 110px 'Nirmala UI';margin-top:30px;${pop(lt,4.3)}">= 11 साल</div>
+  <div class="hi dim" style="font:500 28px 'Nirmala UI';margin-top:20px;${pop(lt,4.8)}">51 साल → <span class="red">40 साल</span></div>
+  <div class="btn" style="margin-top:80px;${pop(lt,5.1)};box-shadow:0 0 ${30+20*Math.sin(lt*6)}px #f2b84b">Confirm करें?</div></div>`},
+ui_maa:(lt,bt=99)=>{const sl=eo(R(lt,.6,1.3));return `<div class="scr app">${SB('7:04')}
+  <div class="card" style="text-align:center;opacity:${1-.5*sl}"><div class="hi dim" style="font:500 24px 'Nirmala UI'">आप · बचा हुआ समय</div><div class="hi" style="font:800 56px 'Nirmala UI'">51 साल</div></div>
+  <div class="card" style="margin-top:30px;text-align:center;border:3px solid rgba(255,90,79,${.4+.6*Math.abs(Math.sin(lt*3))});transform:translateY(${(1-sl)*700}px)">
+   <div style="width:110px;height:110px;border-radius:50%;background:#5d7a4f;margin:6px auto;font:700 52px/110px 'Nirmala UI'">माँ</div>
+   <div class="hi dim" style="font:500 26px 'Nirmala UI'">माँ · बचा हुआ समय</div><div class="hi red" style="font:900 110px 'Nirmala UI'">2 दिन</div></div>
+  <div class="btn" style="margin-top:60px;${pop(lt,bt,.5)};box-shadow:0 0 ${36+26*Math.sin(lt*5)}px #f2b84b">⇅ Transfer करें?</div></div>`},
+};
+UI.ui_transfer=lt=>UI.ui_maa(lt+2,4);
+/* overlays on photo shots */
+const OV={
+s25:lt=>`<div class="tag" style="left:560px;top:700px;${pop(lt,1.4)}">Operation · <span style="color:#b3261e">₹4,00,000</span></div>`,
+};
+/* ---------- green-screen phone shots (gshots.js + tools/gkey.py) ---------- */
+const GS=window.GSHOT||{},GQ=window.GQ||{};
+const GF=(g,i)=>`a/g/${g}/${String(i).padStart(4,'0')}.webp`;
+(()=>{const by={};S.forEach(s=>{const o=GS[s.id];if(s.bg&&o&&GQ[o.g])(by[o.g]=by[o.g]||[]).push(s)});
+  for(const g in by){const q=GQ[g],L=by[g],tot=L.reduce((a,s)=>a+s.d,0),cd=q.n/q.fps;let acc=0;
+    L.forEach(s=>{const o=GS[s.id];s.g=g;s.grate=o.rate||cl(cd/tot,.6,1);s.goff=o.off!=null?o.off:acc;s.gk=o.k||1.035;acc+=s.d*s.grate})}})();
+function gframe(s,lt){const q=GQ[s.g],N=q.n;let f=(s.goff+lt*s.grate)*q.fps;          // 0-based frame position
+  if(f>N-1){const L=Math.min(N-1,36),e=(f-(N-1))*.5,tr=e%(2*L);f=tr<L?N-1-tr:N-1-2*L+tr}  // past the end: slow ping-pong
+  return cl(Math.round(f),0,N-1)}
+function homog(w,h,p){const[x0,y0,x1,y1,x2,y2,x3,y3]=p;const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
+  let a,b,c=x0,d,e,f=y0,g=0,h_=0;const den=dx1*dy2-dx2*dy1;
+  if(Math.abs(dx3)>1e-9||Math.abs(dy3)>1e-9){g=(dx3*dy2-dx2*dy3)/den;h_=(dx1*dy3-dx3*dy1)/den}
+  a=x1-x0+g*x1;b=x3-x0+h_*x3;d=y1-y0+g*y1;e=y3-y0+h_*y3;
+  return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${h_/h},0,0,1,0,${c},${f},0,1)`}
+/* ---------- build ---------- */
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='shot';s.el=d;
+  if(s.img){d.innerHTML=`<div class="kb"><img src="${s.vid?VF(s,1):IMG(s.img)}"><div class="ov" style="position:absolute;inset:0"></div></div>`;d.querySelector('img').style.filter=GR[s.grade]||''}
+  else if(s.g){d.innerHTML=`<div class="phone gph"></div><img class="gk" src="${GF(s.g,1)}">`}
+  else if(s.bg){d.innerHTML=`<div class="bgblur" style="background-image:url(${IMG(s.bg)})"></div><div class="phone"></div>`}
+  else if(s.id==='end'){d.innerHTML=`<div class="endt"></div>`}
+  stage.appendChild(d)});
+/* grain */
+const gc=document.getElementById('grain').getContext('2d');
+function grain(f){let x=(f*2654435761)>>>0;const im=gc.createImageData(480,270);for(let i=0;i<im.data.length;i+=4){x^=x<<13;x^=x>>>17;x^=x<<5;const v=(x>>>0)&255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}gc.putImageData(im,0,0)}
+let cur=null;
+window.seek=function(t){let wait=null;
+  const s=S.find(x=>t>=x.t0&&t<x.t1)||S[S.length-1];const lt=t-s.t0;
+  if(cur!==s){if(cur)cur.el.style.display='none';s.el.style.display='block';cur=s}
+  if(s.vid){const im=s.el.querySelector('img');const i=Math.max(1,Math.min(s.vn||192,Math.floor((lt+(s.voff||0))*24)+1));const src=VF(s,i);if(!im.src.endsWith(src)){im.src=src;wait=im.decode().catch(()=>0)}}
+  if(s.img){const[a,b,ox,oy]=s.kb;const p=ez(lt/s.d);const sc=a+(b-a)*p;
+    let sx=0,sy=0;if(s.shake){sx=Math.sin(t*37)*4;sy=Math.cos(t*29)*3}
+    const k=s.el.querySelector('.kb');k.style.transformOrigin=`${ox*100}% ${oy*100}%`;k.style.transform=`translate(${sx}px,${sy}px) scale(${sc})`;
+    if(OV[s.id])s.el.querySelector('.ov').innerHTML=OV[s.id](lt)}
+  else if(s.g){const i=gframe(s,lt),im=s.el.querySelector('.gk'),src=GF(s.g,i+1);if(!im.src.endsWith(src)){im.src=src;wait=im.decode().catch(()=>0)}
+    const p=GQ[s.g].q[i],cx=(p[0]+p[2]+p[4]+p[6])/4,cy=(p[1]+p[3]+p[5]+p[7])/4,k=s.gk,ph=s.el.querySelector('.phone');
+    ph.innerHTML=UI[s.id](lt);ph.style.transform=homog(500,1000,p.map((v,j)=>j%2?cy+(v-cy)*k:cx+(v-cx)*k))}
+  else if(s.bg){s.el.querySelector('.phone').innerHTML=UI[s.id](lt);
+    const ph=s.el.querySelector('.phone');const p=eo(R(lt,0,.35));ph.style.transform=`translateY(${(1-p)*60}px) scale(${.97+.03*p})`;ph.style.opacity=p}
+  else if(s.id==='end'){s.el.firstChild.innerHTML=`<div style="font-size:70px;${pop(lt,.4,.8)}">⏳</div>
+    <div class="hi" style="font:300 64px 'Nirmala UI';letter-spacing:14px;margin-top:20px;${pop(lt,.9,.9)}">समय PAY <span style="color:#f2b84b">|</span> EPISODE 1</div>
+    <div class="hi" style="font:400 30px 'Nirmala UI';letter-spacing:4px;opacity:${.7*R(lt,2.4,3.2)};margin-top:30px">अगला हिस्सा जल्द…</div>`}
+  // blink + fades: black flash on blink shots, fade in at start, fade out at end
+  let b=0;if(s.id==='blink')b=1;
+  if(t<.6)b=Math.max(b,1-t/.6);
+  if(s.id==='end'&&lt<.4)b=Math.max(b,1-lt/.4);
+  if(t>DUR-1.2)b=Math.max(b,(t-(DUR-1.2))/1.2);
+  document.getElementById('blk').style.opacity=b;
+  document.getElementById('grain').style.opacity=s.id==='end'?.04:.07;
+  grain(Math.round(t*12));
+  return wait;
+};
+window.SFX=[];
+Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready).then(()=>{seek(0);window.READY=true});
+</script></body></html>

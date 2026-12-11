@@ -1,0 +1,2 @@
+./reel_samay_pay/out/samay_pay_ep1_voice_1920x1080.mp4
+./reel_samay_pay/out/silent_cut/samay_pay_ep1_1920x1080.mp4

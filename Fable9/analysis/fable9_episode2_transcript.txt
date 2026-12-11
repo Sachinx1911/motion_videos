@@ -1,0 +1,23 @@
+lang=en p=1.00
+[  0.00-  5.44] You reach for the mouse, very gently, and you drag the dial down, almost to the end.
+[  5.70-  7.36] The room goes dark red again.
+[  7.64- 10.32] You swim back to the kitchen as fast as you can.
+[ 11.32- 13.68] Okay, it's not moving anymore.
+[ 14.20- 15.80] You have some time to think.
+[ 16.82- 19.30] Maybe you can move her very gently.
+[ 21.28- 23.94] Wait, wait, let's test it first.
+[ 25.68- 30.20] With time slowed that much, even the softest touch shatters everything.
+[ 30.52- 31.50] What do I do?
+[ 31.90- 32.98] What do I do?
+[ 33.26- 34.78] You swim back to the computer.
+[ 35.14- 38.62] You type, I'm in trouble, and you tell it everything.
+[ 39.22- 42.70] Claude replies, you're absolutely right to be concerned.
+[ 43.02- 44.24] Let's look at your options.
+[ 44.82- 47.74] One, you bring time back, but Megan won't survive.
+[ 48.62- 51.00] Two, you stay at this speed.
+[ 51.00- 54.38] Megan is safe for the next 55,000 years.
+[ 54.76- 55.88] What have I done?
+[ 56.50- 58.90] Then you see the message keeps going.
+[ 59.76- 65.12] Three, or I can try to hack time and bring Megan into your speed so you can move her.
+[ 65.26- 67.34] But I'm not sure what the side effects will be.
+[ 67.70- 69.30] Tell me which one, and I'll do it.

@@ -1,0 +1,21 @@
+lang=en p=1.00
+[  0.00-  4.46] Claude Fable 9 just came out. So you decide to challenge it. You type,
+[  4.64- 10.84] I want to stop time. Make it. It thinks for about 20 minutes. Then it gives you a shopping list.
+[ 11.02- 16.96] An Arduino, two wires, and a glass of tap water. It writes the code for you. You don't understand
+[ 16.96- 22.66] a line of it. You don't believe any of this, but it's so sure. And you have an old Arduino in the
+[ 22.66- 29.62] drawer, so you build it. It takes 10 minutes. Then a start button appears. Yeah, right. You click it.
+[ 29.62- 36.00] No hesitation. The water in the glass boils. Instantly. You turn to the glass. Your face
+[ 36.00- 42.04] goes heavy. You can't move. Everything turns red and very dark. Then you notice your thoughts are
+[ 42.04- 48.06] slowing down. And this one might not see. Everything comes back at once. Command stopped.
+[ 48.36- 55.78] Out of credits. Thank God. You should stop here. You ask for more control. It gives you a dial.
+[ 55.78- 63.00] And one checkbox. Exclude user. You turn the dial a little, slowly. The light goes a shade redder.
+[ 63.22- 68.62] That's all. You pick up your mug. It's heavier than before. You hold it out over the bed,
+[ 68.64- 76.54] and you let go. It falls slowly, like it's sinking through honey. This is crazy. It works. It really
+[ 76.54- 84.22] works. So you turn the dial a bit more. The room goes darker red and silent. A fly is hanging over
+[ 84.22- 91.06] your desk, its wings barely moving. You stand up. You drift up. Gravity has no time to catch
+[ 91.06- 97.00] up. Below you, your chair is still rolling back. It should have stopped by now. It rolls
+[ 97.00-101.68] across the room, into the wall. And the wall starts to break, like it was hit by a car.
+[101.92-107.46] You pushed it when you stood up. To you, a little push. To the room, a thousand kilometers
+[107.46-114.20] an hour. Through the cracks, you see the kitchen. And Megan. She's standing right where it's
+[114.20-119.58] going. You realize you don't have time to reach her. You push yourself off the ceiling.
+[119.82-122.94] It breaks under your legs. You reach for the mouse.
