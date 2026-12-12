@@ -1,26 +1,45 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
 @font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
 html,body{margin:0}
-#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;color:#0F0F0F;background:linear-gradient(180deg,#fff 0%,#fff 55%,#FFF1E2 100%)}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;color:#0F0F0F;background:linear-gradient(180deg,#fff 0%,#fff 50%,#FFE9D2 100%)}
 .c{position:absolute;left:0;right:0;text-align:center}
 </style></head><body><div id="root">
  <svg id="g" style="position:absolute;left:0;top:0" width="1080" height="1920"></svg>
- <div style="position:absolute;right:-260px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,102,.3),rgba(255,176,102,0) 65%)"></div>
- <div class="c" style="top:215px"><img src="a/logo_gold.png" style="width:170px;background:#fff;border-radius:18px;padding:10px 12px;border:4px solid #0F0F0F"></div>
- <div class="c" style="top:400px;font:900 120px/1.15 P">चावी मिळाली,<br>पण <span style="color:#FF7A00">OC</span> नाही?</div>
- <svg class="c" style="top:720px;margin:0 auto" width="1080" height="760" viewBox="-300 -120 700 560" id="k"></svg>
- <div class="c" style="top:1480px"><span style="display:inline-block;background:#DC2626;color:#fff;border-radius:999px;padding:26px 50px 18px;font:900 62px/1.2 P;box-shadow:0 12px 0 rgba(0,0,0,.15)">पाणी · लोन · रिसेल अडकतं</span></div>
- <div class="c" style="top:1650px"><span style="display:inline-block;background:#0F0F0F;color:#fff;border-radius:999px;padding:16px 36px 12px;font:800 42px/1.2 P">CC भाग 3 · Occupancy Certificate</span></div>
+ <div class="c" style="top:200px"><img src="a/logo_gold.png" style="width:160px;background:#fff;border-radius:18px;padding:10px 12px;border:4px solid #0F0F0F"></div>
+ <svg style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" id="s"></svg>
 </div>
 <script>
+const K='#0F0F0F',O='#FF7A00',SK='#E0A47A',SK2='#C98A60',SH='#2F74C8',HR='#2B1D14';
 let g='';for(let i=-24;i<44;i++){g+=`<path d="M${i*90} 2400 L${i*90+1500} 1534" stroke="#A8977F" stroke-opacity=".16" stroke-width="2"/><path d="M${i*90} 2400 L${i*90-1500} 1534" stroke="#A8977F" stroke-opacity=".16" stroke-width="2"/>`}
 document.getElementById('g').innerHTML=g;
-const K='#0F0F0F';
-document.getElementById('k').innerHTML=`<circle r="70" fill="none" stroke="${K}" stroke-width="26"/><rect x="60" y="-16" width="230" height="32" rx="10" fill="${K}"/><rect x="230" y="16" width="22" height="46" fill="${K}"/><rect x="270" y="16" width="20" height="34" fill="${K}"/>
-<path d="M-40 50 L-120 160" stroke="${K}" stroke-width="8"/><g transform="rotate(-12 -160 230)"><rect x="-250" y="150" width="190" height="150" rx="24" fill="#FF7A00" stroke="${K}" stroke-width="6"/><circle cx="-225" cy="175" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><text x="-155" y="258" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="P">OC</text></g>
-<g transform="translate(-60,330) scale(.9)"><path d="M-40 0 v-40 a40 40 0 0 1 80 0 v40" fill="none" stroke="${K}" stroke-width="16"/><rect x="-62" y="0" width="124" height="100" rx="18" fill="#FF7A00" stroke="${K}" stroke-width="6"/><circle cy="44" r="12" fill="${K}"/></g>
-<g transform="translate(230,250) rotate(-10)"><rect x="-150" y="-60" width="300" height="120" rx="18" fill="#fff" stroke="#DC2626" stroke-width="12"/><text y="30" font-size="80" font-weight="900" fill="#DC2626" text-anchor="middle" font-family="P">✗ लोन</text></g>`;
+// big OC tag on a key ring (top), shock lines, character looking up at it (bottom)
+document.getElementById('s').innerHTML=`
+<g transform="translate(560,700) rotate(-8)">
+ <circle cx="-260" cy="-150" r="60" fill="none" stroke="${K}" stroke-width="22"/>
+ <path d="M-215 -110 L-170 -60" stroke="${K}" stroke-width="10"/>
+ <rect x="-210" y="-80" width="440" height="330" rx="44" fill="${O}" stroke="${K}" stroke-width="10"/>
+ <circle cx="-160" cy="-30" r="22" fill="#fff" stroke="${K}" stroke-width="7"/>
+ <text x="20" y="150" font-size="230" font-weight="900" fill="#fff" text-anchor="middle" font-family="P" stroke="${K}" stroke-width="6" paint-order="stroke">OC</text>
+</g>
+<g transform="translate(840,470)"><path d="M0 0 l40 -50 M30 40 l60 -10 M20 80 l55 30" stroke="${K}" stroke-width="12" stroke-linecap="round"/></g>
+<g transform="translate(250,500)"><path d="M0 0 l-40 -50 M-30 40 l-60 -10" stroke="${K}" stroke-width="12" stroke-linecap="round"/></g>
+<text x="900" y="1030" font-size="150" font-weight="900" fill="#DC2626" font-family="P" transform="rotate(12 900 1030)">?</text>
+<g transform="translate(540,1330)">
+ <path d="M-330 520 q0 -300 330 -300 q330 0 330 300z" fill="${SH}" stroke="${K}" stroke-width="10"/>
+ <path d="M-60 220 l60 90 l60 -90" fill="#fff" stroke="${K}" stroke-width="8"/>
+ <rect x="-60" y="130" width="120" height="110" fill="${SK2}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-40" rx="210" ry="235" fill="${SK}" stroke="${K}" stroke-width="10"/>
+ <path d="M-210 -60 q-10 -230 210 -240 q220 10 210 240 q-40 -120 -120 -140 q-90 60 -300 -10z" fill="${HR}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="-215" cy="0" rx="34" ry="50" fill="${SK}" stroke="${K}" stroke-width="8"/><ellipse cx="215" cy="0" rx="34" ry="50" fill="${SK}" stroke="${K}" stroke-width="8"/>
+ <path d="M-140 -130 q55 -45 105 -15 M140 -130 q-55 -45 -105 -15" stroke="${K}" stroke-width="14" fill="none" stroke-linecap="round"/>
+ <ellipse cx="-80" cy="-60" rx="55" ry="62" fill="#fff" stroke="${K}" stroke-width="8"/><ellipse cx="80" cy="-60" rx="55" ry="62" fill="#fff" stroke="${K}" stroke-width="8"/>
+ <circle cx="-72" cy="-88" r="20" fill="${K}"/><circle cx="88" cy="-88" r="20" fill="${K}"/>
+ <ellipse cx="0" cy="110" rx="48" ry="62" fill="#5A1A12" stroke="${K}" stroke-width="8"/>
+ <path d="M-350 300 q-30 -160 40 -260 q40 -40 70 0 q-30 120 -20 260z" fill="${SK}" stroke="${K}" stroke-width="10"/>
+ <path d="M350 300 q30 -160 -40 -260 q-40 -40 -70 0 q30 120 20 260z" fill="${SK}" stroke="${K}" stroke-width="10"/>
+ <path d="M-20 -20 q20 30 0 50" stroke="${SK2}" stroke-width="8" fill="none"/>
+ <path d="M175 -140 q20 30 0 55 q-20 -25 0 -55z" fill="#7CC6FF" stroke="${K}" stroke-width="5"/>
+</g>`;
 </script></body></html>
