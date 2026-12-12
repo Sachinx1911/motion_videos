@@ -1,4 +1,4 @@
-# Look: "Red pen on the buyer's file" (proposed 13 Dec 2026, waiting for the user's OK)
+# Look: "Red pen on the buyer's file" (approved by the user 13 Dec 2026)
 Brief from the user: stay like the earlier SRS Dwell videos (reel_redev_da_vs_paaa, reel_site_visit_5). So the house page stays; only the hero idea is new.
 Voice: version 1, vo_t.wav 111.3 s. No photos, everything drawn in code.
 
