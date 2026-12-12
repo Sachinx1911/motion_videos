@@ -67,3 +67,8 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 - The hook number shown from frame 1 before it is spoken ("5 गोष्टी") -> even the hook number comes in on its spoken word.
 - Door-swing transition between sections ("door che transition kadun tak") -> no door transition; plain soft cross-fade.
 - A small icon for a thing the voice names as a picture ("ब्रोशरमधलं गार्डन") -> draw a full little scene (trees, lawn, path, bench, flowers), not one icon on a card.
+
+## 13 Dec 2026 · reel_nm_share (rebuild)
+- A new look ("Mangrove map": pale green map windows over half the frame, faint text, no logo plate) approved at storyboard, then rejected after the final video ("aplya adhichya video sarkha banav") -> a storyboard OK on a new look is not enough; the default is the house look (white page + dot grid, logo plate + section chip, white cards with champagne border, navy / red / green / yellow, code-drawn colourful objects). Before the full render of any new look, show 3-4 real rendered frames next to frames of an accepted reel and get the OK on those.
+- A real map is one card in the one scene that needs it (here: Atal Setu), never the background of the whole reel.
+- When Whisper gives evenly spaced times for a run of words (here "साडेसहा एकर जमिनीसाठी सातशे" 69.8-70.5 while the voice said सातशे at 72.6) the cue is wrong -> check the voice's pauses (rms per 0.1 s) and set those cues by hand; ₹716 कोटी was 2 s early in the first render.

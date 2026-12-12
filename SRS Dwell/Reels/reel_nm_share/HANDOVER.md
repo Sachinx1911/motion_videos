@@ -1,5 +1,22 @@
-# HANDOVER: reel_nm_share (MMR च्या प्रत्येक 5 घरांपैकी 1 घर नवी मुंबईत) — 12 Dec 2026
+# HANDOVER: reel_nm_share (MMR च्या प्रत्येक 5 घरांपैकी 1 घर नवी मुंबईत) — rebuilt 13 Dec 2026 (Mac)
 
+## 13 Dec 2026: visuals rebuilt in the house look
+- User watched the 12 Dec final and rejected it: "aplya adhichya video sarkha banav". Shown a 4-reel comparison sheet (out/cmp/all.jpg); user picked "DA vs PAAA" look.
+- Script, voice, facts unchanged. New look.md + site/scenes.js (white page + dot grid, logo plate, section chip, champagne cards, navy / slate / yellow / red / green, code-drawn objects). Old ones kept: look_mangrove.md, site/scenes_mangrove.js, out/old_mangrove_nm_share.mp4.
+- Map only in the Atal Setu scene: site/a/map_card.png (raw/build_map_card.py recolours a/map.png; same OSM geometry, SETU_PATH from geo.js).
+- vo_t.f32 / vo_t.wav are gitignored: rebuilt on the Mac with tools/trim.py from vo.mp3 (93.26 s, sample-aligned with the old render).
+- Cue fix: cues.js has wrong times for साडेसहा / एकर / जमिनीसाठी / सातशे (Whisper lumped them). scenes.js sets tSadeR=70.6, t716R=72.6 by hand from the voice's pauses. ₹716 कोटी was 2 s early in the old render.
+- Ending: question cards + comment box stay until 92.3 (just before "फॉलो"), then logo card + Follow flip. END 94.6.
+- Audio: audio.json bed 0.07, pop_ui / ding / paper_rustle / stamp. Render script for the Mac: out/run_mac.sh.
+- Render: out/SRS_Dwell_nm_share.mp4 (94.6 s, 1080x1920, -15.0 LUFS, 30.8 MB), final sheet out/sheet_final.jpg. Thumbnail unchanged (already DA vs PAAA style).
+- Check sheets: out/sheet_new1.jpg, sheet_new2.jpg, sheet_new3.jpg.
+
+## Open
+- User has not watched the rebuilt video yet; notes may come.
+- Length 94.6 s is above the QC 30-90 s window (voice kept at original speed on the user's word).
+- Not pushed, not posted. Publish only on the user's word.
+
+## Earlier state (12 Dec 2026, Windows)
 ## Done
 - Script (approved by recording): 7 beats, 205 words, fact table 14 rows. Main source = Knight Frank "India Real Estate H1 2026" PDF (p.67 says NM 20%, p.70-71 feature says 16% (2014) → 22% (H1 2026); voice uses 22%). Caption + ## YouTube in script.md, youtube.txt.
 - Voice: Gautam (ElevenLabs) raw/vo_gautam.mp3, original speed (user: "speed vadhau nakos"), trim.py → vo_t.wav 93.26 s (2.2 w/s). "SRS Dwell" at the end is not in the take; user: keep as is. cue_words.json via Whisper on GPU (pip nvidia DLL dirs added to PATH, see memory whisper-gpu-dll), site/cues.js via make_cues_js.py.
