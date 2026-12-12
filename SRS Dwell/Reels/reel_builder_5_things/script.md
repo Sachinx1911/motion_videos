@@ -15,6 +15,25 @@ All 5 points have been on the page before; only the "5 in one reel" packaging is
 Format is also the same as reel_site_visit_5 ("salesman never tells you these 5 things", 3 days ago). Fine as a "best of" entry reel for new followers; the user decides.
 
 ## ElevenLabs (paste as is, with audio tags)
+RECORDED = version 1 below (voice file of 13 Dec 00:39, Bunty, 120.2 s raw → 111.3 s after pause trim, no speed-up). Whisper check: every line and number spoken as written.
+
+[serious] तुमचा बिल्डर हे तुम्हाला कधीच सांगणार नाही. एक हजार स्क्वेअर फुटाच्या फ्लॅटचे पैसे भरताय ना? प्रत्यक्षात तुम्ही राहणार, फक्त सातशे स्क्वेअर फुटात.
+
+[sharp exhale] आणि हे तर काहीच नाहीये. बिल्डर घर घेणाऱ्यांपासून लपवतात, अशा पाच गोष्टी. आणि पाचवी, सगळ्यात भयानक आहे.
+
+[confident] नंबर एक, एरियाचा खेळ. सेल्स ऑफिसमध्ये तुम्हाला अनेकदा, सुपर बिल्ट अप एरिया सांगितला जातो. त्यात लॉबी, जिने, लिफ्टची जागा, अगदी क्लब हाऊस सुद्धा मोजलेलं असतं. तुमचा खरा कारपेट एरिया, पंचवीस ते पस्तीस टक्के कमी असू शकतो. नेहमी कारपेट एरियाचा रेट विचारा. RERA नुसार, विक्री कारपेट एरियावरच व्हायला हवी.
+
+नंबर दोन, होर्डिंगवरची किंमत. ती फक्त बेस प्राइस आहे. त्यात फ्लोर राईज, पार्किंग, क्लब मेंबरशिप, मेंटेनन्स डिपॉजिट, स्टॅम्प ड्युटी, GST, सगळं जोडलं, की ऐंशी लाखांचा फ्लॅट, पंच्याण्णव लाखांवर जाऊ शकतो. ऑल इन्क्लुसिव्ह कॉस्ट शीट मागा. तीही लेखी.
+
+[playful] नंबर तीन, सॅम्पल फ्लॅट म्हणजे फिल्मचा सेट. आरसे, बारीक फर्निचर, महागडी फिटिंग्स, परफेक्ट लायटिंग. छोट्या खोल्या मोठ्या दिसाव्यात, म्हणून हे सगळं अनेकदा मुद्दाम केलेलं असतं. तुम्हाला प्रत्यक्षात काय मिळणार, ते ॲग्रीमेंटमधल्या स्पेसिफिकेशन शीटमध्ये असतं. दोन्ही, ओळ न् ओळ जुळवून बघा.
+
+[confident] नंबर चार, ब्रोशरमधली पझेशनची तारीख, फक्त अंदाज असते. ब्रोशरमध्ये लिहिलंय, दोन हजार सत्तावीस. पण ॲग्रीमेंटमधली तारीख वेगळी असू शकते. आणि त्यात ग्रेस पिरियड, फोर्स मेजरचे क्लॉझही असू शकतात. सेल्स स्पीचवर नाही, ॲग्रीमेंटमधल्या, आणि महारेरा वेबसाईटवरच्या तारखेवर विश्वास ठेवा.
+
+[serious] नंबर पाच, ऑक्यूपन्सी सर्टिफिकेटच नाही. काही बिल्डर, OC नसतानाच चाव्या हातात देतात. म्हणजे तुमच्या बिल्डिंगला, राहण्याची कायदेशीर परवानगीच नाही. यामुळे पाणी, मालमत्ता कर, लोन, आणि रिसेलमध्येही अडचणी येऊ शकतात. OC पाहिल्याशिवाय, कधीच पझेशन घेऊ नका.
+
+[excited] यातली कोणती गोष्ट तुम्हाला माहीत नव्हती? कमेंटमध्ये घर लिहा, आणि नंबर सांगा. हा व्हिडिओ सेव्ह करा. घर घेणाऱ्या तुमच्या मित्राला पाठवा. कारण आता तुम्हाला माहिती आहे, जे तुमचा बिल्डर तुम्हाला कधीच सांगणार नाही.
+
+## Version 2 (house-style ending, NOT recorded)
 Version 2 (13 Dec 2026, user: "end change kar, aplya style sarkha kar, baki thode changes"): house style = "पण ॲक्च्युअली" twist, two playful loops, numbered recap, insight line, comment keyword + Follow. Hook softened to H1. Dropped to fit 90 s: RERA carpet line, the 2027 example, grace period / force majeure, "save + share" line (share stays in caption). Version 1 is in git (184811e).
 
 [excited] तुमचा बिल्डर हे तुम्हाला कधीच सांगणार नाही. एक हजार स्क्वेअर फुटाच्या फ्लॅटचे पैसे भरताय ना? प्रत्यक्षात तुम्ही राहणार, फक्त सातशे स्क्वेअर फुटात.
@@ -65,7 +84,7 @@ The script says "तुमचा बिल्डर कधीच सांगण
 Also in the hook: "प्रत्यक्षात तुम्ही राहणार फक्त सातशे" is an example (30% loading), not a rule. Optional softer form: "प्रत्यक्षात तुम्ही राहणार, कदाचित फक्त सातशे स्क्वेअर फुटात."
 
 ## Notes
-- Length (version 2): 274 spoken words, 1911 characters with tags → about 110 s at 2.5 words / s after the pause trim, no speed-up.
+- Length: version 1 recorded = 111.3 s after trim (over the 90 s QC limit). Version 2 = 274 words, not recorded.
 - On screen only (not in voice): "RERA कलम 2(k)", "RERA कलम 12", "RERA कलम 14", "RERA कलम 18", "RERA कलम 11(4)(b)", "उदाहरण" tag on 1000 → 700 and ₹80 → ₹95 लाख. Footer: "सर्वसाधारण माहिती · कायदेशीर सल्ला नाही · 13 डिसें 2026 पर्यंत".
 - Independent voice: no builder or project named; every point ends in something the buyer can check. No buy / sell advice.
 - Comment keyword "घर": nothing promised in return.

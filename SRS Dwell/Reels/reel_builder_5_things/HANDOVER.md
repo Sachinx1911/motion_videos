@@ -6,3 +6,4 @@
 - Topic t1312a in research/topics.json (picked). Folder made with studio.new_reel (ivory placeholder).
 - Next step after voice: check numbers + acronyms (RERA, OC, GST) in the Whisper words, then "look de".
 - 13 Dec, later: user asked for house-style ending + small changes → ElevenLabs block is now version 2 (twist, 2 loops, recap, insight, comment "घर" + Follow, hook H1). Waiting for the voice.
+- Voice in: vo.mp3 = VERSION 1 text (old ending "save + share", hook H0), 111.3 s trimmed. cue_words.json patched by hand where Whisper looped (17-25 s, 48 s, 73-79 s, 103-109 s; raw copy cue_words_raw.json, short-window re-check out/recheck.json). All numbers + RERA / OC / GST / महारेरा spoken right. OPEN: user asked for the v2 ending but sent the v1 voice: asked whether to go on with v1 or wait for a v2 recording. Next after that: "look de" (house look).
