@@ -487,5 +487,15 @@
   "why": "Series #4 (REDEV_SERIES_PLAN). Min 3 quotations → general body picks PMC → project report, tender papers, comparison table, DA/approvals/quality check; society appoints, fee often a tender condition on the builder; builder-suggested PMC = conflict.",
   "status": "picked",
   "reel": "reel_redev_pmc"
+ },
+ {
+  "id": "t1312a",
+  "slug": "builder_5_things",
+  "type": "Buyer checklist · user's own script (13 Dec 2026)",
+  "title": "बिल्डर सांगत नाही अशा 5 गोष्टी",
+  "hook": "1000 sq ft चे पैसे भरताय? राहणार फक्त 700 मध्ये.",
+  "why": "User's script: area (carpet vs super built-up), hoarding price vs cost sheet, sample flat, possession date, OC. All 5 points were in earlier reels (carpet_area, virat, site_visit_5, possession_delay, oc); this is the 5-in-1 version. Fact table + proposed changes in script.md.",
+  "status": "picked",
+  "reel": "reel_builder_5_things"
  }
 ]
