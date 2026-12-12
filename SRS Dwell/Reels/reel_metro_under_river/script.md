@@ -1,6 +1,6 @@
 # मेट्रो नदीखालून कशी धावते? (मुंबई Metro 3, मिठी नदी)
 13 Dec 2026. Topic from the YouTube audit of 13 Dec (Section 4.2 / 4.3: "हे कसं चालतं?" infra explainer). One question only: पाणी आत का येत नाही. Chain-reveal format on the 7 beats. About 190 words → about 75 s at Bunty pace.
-STATUS: waiting for the user's ठीक. Do not record the voice before that. Look not decided (house look Index II v3b navy + gold, new design in look.md at step 4).
+STATUS: voice RECORDED by the user 13 Dec 2026 (hook = main version, "साधारण दहा मीटर"), so the script is final. Bunty, 92.3 s raw → 83.4 s after pause trim, no speed-up. Whisper check: every number and acronym spoken as written (दहा, दीड दीड, चारशे चौऱ्याऐंशी, सहा, एक हजार त्रेचाळीस, साडेतेहतीस, सत्तावीस; BKC ×2, TBM, सीप्झ). cue_words.json was fixed by hand at 48.8 (double गॅस्केट), 55.0 (missing म्हणजे पाणी) and 64.5-73.2 (Whisper loop "ची ची"); raw copy = cue_words_raw.json. Look: "Cut-section" on the house page (look.md, user chose A).
 Full sources: `facts.md`.
 
 ## ElevenLabs (paste as is, with audio tags)

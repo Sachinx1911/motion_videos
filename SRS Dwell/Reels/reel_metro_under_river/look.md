@@ -1,5 +1,5 @@
-# Look: PROPOSED, not approved (13 Dec 2026)
-Preview of the 3 options (hook frame only): `look_options.html`. The user picks one; until then no storyboard, no scenes, no line in research/looks_log.md.
+# Look: "Cut-section" on the house page (Option A, chosen by the user 13 Dec 2026: "A. House look + Cut-section use kr")
+Final recipe = the Option A block below. Options B and C are kept only as a record; do not use them. Preview of the 3 options: `look_options.html`. theme.json = ivory (house page).
 
 ## What the research says (repo history, not taste)
 - The audit brief said "Index II v3b navy + gold", but later notes overrule it: "te blue background nako" (lesson line 22), night-teal lanes "baground changale nahiye" (line 62), and on 12-13 Dec the new "Mangrove map" look was approved at storyboard and then rejected after the final video: "aplya adhichya video sarkha banav" (line 72). Default since then = the house look.
@@ -9,7 +9,7 @@ Preview of the 3 options (hook frame only): `look_options.html`. The user picks 
 - Last 3 reels (OC "Key tag", NM share rebuild, Builder 5 things "Red pen") used: door swing, soft cross-fade, file index tabs. So this reel needs another transition and another hero language.
 - The topic is "how it works": the picture that explains it is one cut-section (river on top, ground, tunnel). All three options keep that; only the theme changes.
 
-## Option A (recommended): "Cut-section" on the house page
+## Option A (CHOSEN): "Cut-section" on the house page
 - World / background: house white page + dot grid, logo plate + section chip (दाब / रिंग / गॅस्केट). One large cut-section drawing is the stage for the whole reel; the camera moves inside it instead of changing cards.
 - Palette (by meaning): aqua #39B8D8 = water (also the Aqua Line's own colour), light stone #E9E4DA = rock, mud #B7A48A = slush, concrete grey #9AA3AD = rings, safety yellow #FFD84D = TBM machine + number pills, red #DC2626 = water pushing in, navy #1E3A8A = pressure from inside + headings, green #16A34A = sealed / dry. No orange (orange is kept for plots), no purple.
 - Hero objects: river cut-section with "10 m" ruler · OSM map card BKC → Dharavi with the 484 m stretch lit (check the real crossing first) · TBM cut-away: cutter head, chamber that fills, red and navy arrows that meet and balance · 6 segments closing into a ring, rings stacking with a counter to 1,043 · joint close-up: rubber strip, a drop arrives, strip swells green, gap shuts · 1-2-3 slots that fill in the recap · line diagram 33.5 km / 27 stations with BKC, विमानतळ, सीप्झ.
@@ -29,6 +29,5 @@ Preview of the 3 options (hook frame only): `look_options.html`. The user picks 
 - Good: dramatic, "underground" mood.
 - Risk: high. Dark / blue backgrounds were rejected twice; not recommended.
 
-## Next step after the user picks
-1. Write the final 6-line recipe here, add the line to research/looks_log.md, set theme.json.
-2. Voice first (script OK → ElevenLabs), then storyboard on the real cue times.
+## Next step
+Voice is in (vo.mp3, 13 Dec). Storyboard on the real cue times, then scenes, only after the user says "banav". Even in the house look, check 3-4 real frames against an accepted reel (reel_builder_5_things) before the full render.
