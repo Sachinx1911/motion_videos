@@ -93,4 +93,4 @@ Knight Frank च्या H1 2026 अहवालानुसार, MMR मध�
 
 #NaviMumbai #NaviMumbaiAirport #AtalSetu #RealEstateMarathi #Shorts
 ### Tags
-Navi Mumbai real estate, Navi Mumbai share MMR sales, Knight Frank H1 2026, Atal Setu, MTHL, Navi Mumbai airport, NMIA, Kharghar flat price, Panvel flat price, Ulwe, Navi Mumbai vs Mumbai, Mumbai metro line 8, unsold inventory Navi Mumbai, real estate Marathi, SRS Dwell
+navi mumbai, navi mumbai airport, navi mumbai international airport, atal setu, atal setu bridge mumbai, navi mumbai property, navi mumbai real estate, navi mumbai property prices, flat in navi mumbai, 2bhk flat in navi mumbai, kharghar flat in navi mumbai, mumbai property prices, indian real estate, real estate investment, real estate information in marathi, real estate marathi, SRS Dwell
