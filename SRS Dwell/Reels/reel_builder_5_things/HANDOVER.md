@@ -5,3 +5,4 @@
 - All 5 points repeat earlier reels (table in script.md); user was told.
 - Topic t1312a in research/topics.json (picked). Folder made with studio.new_reel (ivory placeholder).
 - Next step after voice: check numbers + acronyms (RERA, OC, GST) in the Whisper words, then "look de".
+- 13 Dec, later: user asked for house-style ending + small changes → ElevenLabs block is now version 2 (twist, 2 loops, recap, insight, comment "घर" + Follow, hook H1). Waiting for the voice.
