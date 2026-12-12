@@ -1,0 +1,11 @@
+# HANDOVER · reel_metro_under_river (13 Dec 2026)
+- Topic: "मेट्रो नदीखालून कशी धावते" = Mumbai Metro 3 (Aqua Line), BKC to Dharavi under the Mithi. From the YouTube audit of 13 Dec (infra "how it works" Shorts). One question: पाणी आत का येत नाही. Answer in 3: दाब (TBM), रिंग (6 pieces, 1,043 in one tunnel), गॅस्केट (layer that swells).
+- facts.md = fact table with links (17 rows). Depth is only "साधारण 10 मीटर" (sources 8-12.5 m; no MMRC primary paper). vidIQ title scoring not done: account had no credits.
+- script.md = FINAL (user recorded it as written). Voice: vo.mp3, Bunty, 92.3 s raw → 83.35 s trimmed, no speed-up. cue_words.json fixed by hand at 48.8, 55.0 and 64.5-73.2 (Whisper loop); raw = cue_words_raw.json. All numbers + BKC / TBM / सीप्झ spoken right.
+- Look: user chose option A of 3, "Cut-section" on the house page (look.md; preview look_options.html; line in research/looks_log.md). No storyboard HTML was made: the user asked "video zala ka" right after sending the voice, so scenes were built directly and checked on contact sheets.
+- site/: index.html, engine.js, fx.js, lib.js, cta.js copied from reel_builder_5_things; cues.js from tools/make_cues_js.py; scenes.js = 10 scenes, all times through Q(), END 86.4. No map: the OSM servers did not answer, so the setup beat is a side long-section BKC → धारावी (no left / right claim).
+- Checked: out/sheet_a.jpg (0-35 s), sheet_b.jpg (36-86 s), sheet_c.jpg (joint scene after the gap was widened). No console errors.
+- Render: started through Studio (:4546, POST /api/reel_metro_under_river/render, end 86.4). Result line is added at the bottom of this file when it finishes.
+- Thumbnail: site/thumb.html → out/SRS_Dwell_Metro_Under_River_thumbnail.jpg (navy + gold shell of builder_5_things, river cut-section). Code-made; the user may want a Flow image instead (as for builder_5_things).
+- OPEN: user watches once with sound and gives notes in Studio (Review tab) → fix → re-render. Length 86.4 s is above the 60-80 s target (voice itself is 83.4 s). Publish / push only on the user's explicit yes. All commits are local.
+- RENDERED 13 Dec: out/SRS_Dwell_metro_under_river.mp4, 1080x1920, 86.4 s, 26.7 MB, -15.5 LUFS. Copied to All videos & thumbnails with the thumbnail.
