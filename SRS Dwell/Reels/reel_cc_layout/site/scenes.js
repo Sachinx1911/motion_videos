@@ -19,7 +19,7 @@ svg [data-t]{transform-box:fill-box;transform-origin:center}
 
 function buildScenes(){
 const L=t=>Math.max(0,t-.12);
-const END=83.0;window.END=END;
+const END=82.0;window.END=END;
 const hud=()=>document.getElementById('hud');BOKEH_ON=()=>0;
 const T=(ph,after=-1)=>Q(ph,after);
 const soft=(dy=36,dx=0)=>(t,lt,o)=>({dy:(1-E.out(clamp(lt/(o.din||.4))))*dy,dx:(1-E.out(clamp(lt/(o.din||.4))))*dx});
@@ -142,7 +142,7 @@ const tV1=L(T('मुंबईत'));ROLL(tV1);
 // ================= V1 · 18.3 - 33.5 : who approves + what the plan fixes =================
 const tLp1=L(T('पण ब्रोशरमध्ये'));
 {const t1=tLp1;
- [['BMC','मुंबईत बीएमसी',230],['NMMC','एनएमएमसी',540],['CIDCO','सिडको',850]].forEach(([k,ph,x])=>P(T(ph),L(T('या प्लॅनवर')),x,300,k,'n',{w:300,st:'font-size:42px'}));
+ [['BMC','मुंबईत BMC',230],['NMMC','NMMC',540],['CIDCO','सिडको',850]].forEach(([k,ph,x])=>P(T(ph),L(T('या प्लॅनवर')),x,300,k,'n',{w:300,st:'font-size:42px'}));
  X(T('मुंबईत'),L(T('या प्लॅनवर')),540,190,1000,`<div class="hd" style="font-size:44px">नियोजन प्राधिकरण</div>`,{dy:-16});
  // the plan sheet (site plan, top view): layers appear on their words
  const tg=L(T('गार्डन कुठे')),tpk=L(T('पार्किंग किती')),tm=L(T('इमारतीभोवती')),tf=L(T('किती मजले'));
@@ -177,28 +177,28 @@ const tV2=L(T('ब्रोशर म्हणजे'));
 
 // ================= V2 · 35.7 - 56.0 : dream vs law, RERA s.14, 2/3, one family one vote, compensation =================
 const tLp2=L(T('मग बिल्डरने'));
-{const tA=L(T('तुमच्या फ्लॅटमध्ये')),tK2=L(T('कायदा',36));
+{const tA=L(T('तुमच्या फ्लॅटमध्ये')),tK2=L(T('कायदा',T('स्वप्न')));
  // split: peach brochure half (left) vs blueprint (right)
  A({t0:tV2-.05,t1:tA,x:270,y:960,w:540,cls:'noshadow',z:20,enter:'left',din:.45,float:0,exit:'left',dout:.35,html:`<div style="width:540px;height:1920px;background:${C.br};border-right:8px solid ${C.n}"></div>`,sfx:'swoosh',sfxv:.4});
  A({t0:tV2+.2,t1:tA,x:810,y:900,w:400,cls:'noshadow',z:30,enter:'up',din:.5,float:.2,exit:'right',dout:.35,draw:REV,
    html:`<div style="background:${C.bpD};border:6px solid ${C.ln};box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:26px 10px 16px">${ELEV(10,{fw:320,fh:50,d:tV2+.3})}</div>`});
  A({t0:tV2,t1:tA,x:270,y:900,w:410,cls:'noshadow',z:31,enter:'fade',din:.01,float:.2,rot:-3,exit:'left',dout:.35,html:BROCH(),fn:(t)=>({filter:`saturate(${t>tK2?.55:1})`,o:t>tK2?.7:1})});
  X(T('स्वप्न'),tA,270,430,520,`<div class="hd d" style="font-size:84px;color:${C.brp}">स्वप्न</div>`,{dy:-20,z:40});
- X(T('कायदा',36),tA,810,430,520,`<div class="hd" style="font-size:84px">कायदा</div>`,{dy:-20,z:40});
+ X(T('कायदा',T('स्वप्न')),tA,810,430,520,`<div class="hd" style="font-size:84px">कायदा</div>`,{dy:-20,z:40});
  P(T('RERA कलम'),tA,540,1420,'RERA कलम 14','n',{st:'font-size:56px'});
  X(T('इमारत मंजूर'),tA,540,1600,1000,`<span class="pl w" style="font-size:46px">इमारत = मंजूर प्लॅनप्रमाणेच</span>`,{z:46});
- punch(L(T('कायदा',36)),.05);
+ punch(L(T('कायदा',T('स्वप्न'))),.05);
  // your flat (1 signature) | building/garden/parking (2/3)
  const tFam=L(T('आणि एका कुटुंबाने'));
  const ts1=L(T('तुमच्या सहीशिवाय'))+.15;
  X(T('तुमच्या फ्लॅटमध्ये'),tFam,290,560,440,`<div class="cd" style="padding:26px 10px 16px"><div style="font:800 46px/1.3 P">तुमचा फ्लॅट</div><div style="width:150px;margin:10px auto 0">${AV(AVC[0],ts1)}</div><div class="rv" data-t="${ts1+.3}" style="font:800 36px/1.4 P;color:${C.ink}">तुमची सही ✓</div></div>`,{z:44});
  ink(290,720,ts1);
  const tB=L(T('इमारत गार्डन'));
- X(T('इमारत गार्डन'),tFam,790,560,440,`<div class="cd" style="padding:26px 10px 20px"><div style="font:800 40px/1.4 P">इमारत<br><span class="rv" data-t="${L(T('गार्डन पार्किंगमध्ये'))}">गार्डन</span> · <span class="rv" data-t="${L(T('पार्किंगमध्ये'))}">पार्किंग</span></div><div class="rv" data-t="${L(T('तीनपैकी दोन',45))}" style="font:900 120px/1.1 P;color:${C.ink}">2/3</div></div>`,{z:44});
- const s2=[L(T('तीनपैकी दोन',45))+.2,L(T('दोन खरेदीदारांच्या',45))+.1];
- [0,1,2].forEach(i=>A({t0:L(T('तीनपैकी दोन',45))-.1+i*.08,t1:tFam,x:250+i*290,y:1110,w:170,cls:'noshadow',z:32,enter:'up',din:.4,float:.3,exit:'fade',dout:.25,html:AV(AVC[i],i<2?s2[i]:null),draw:REV}));
+ X(T('इमारत गार्डन'),tFam,790,560,440,`<div class="cd" style="padding:26px 10px 20px"><div style="font:800 40px/1.4 P">इमारत<br><span class="rv" data-t="${L(T('गार्डन पार्किंगमध्ये'))}">गार्डन</span> · <span class="rv" data-t="${L(T('पार्किंगमध्ये'))}">पार्किंग</span></div><div class="rv" data-t="${L(T('तीनपैकी दोन',T('पार्किंगमध्ये')))}" style="font:900 120px/1.1 P;color:${C.ink}">2/3</div></div>`,{z:44});
+ const s2=[L(T('तीनपैकी दोन',T('पार्किंगमध्ये')))+.2,L(T('दोन खरेदीदारांच्या',T('पार्किंगमध्ये')))+.1];
+ [0,1,2].forEach(i=>A({t0:L(T('तीनपैकी दोन',T('पार्किंगमध्ये')))-.1+i*.08,t1:tFam,x:250+i*290,y:1110,w:170,cls:'noshadow',z:32,enter:'up',din:.4,float:.3,exit:'fade',dout:.25,html:AV(AVC[i],i<2?s2[i]:null),draw:REV}));
  ink(250,1190,s2[0]);ink(540,1190,s2[1]);
- METER(T('तीनपैकी दोन',45),tFam,540,1330,760,[[s2[0],1/3],[s2[1],2/3]]);
+ METER(T('तीनपैकी दोन',T('पार्किंगमध्ये')),tFam,540,1330,760,[[s2[0],1/3],[s2[1],2/3]]);
  P(T('आधी लेखी'),tFam,540,1490,'आधी, लेखी सही','g',{st:'font-size:48px'});
  // one family = one vote (blur #2)
  const tBro=L(T('आणि ब्रोशरमधलं'));
@@ -240,8 +240,8 @@ const tCTA=L(T('हा व्हिडिओ'));
    fn:(t)=>({s:Math.abs(t-L(T('डॉक्युमेंट्समध्ये')))<.12?.85:1})});
  sfx(L(T('डॉक्युमेंट्समध्ये')),'click',.6);
  X(T('महारेरा'),tTl,540,215,1000,`<div class="hd" style="font-size:56px">महारेरा वर तपासा</div>`,{dy:-20});
- [['मजले','मजले गार्डन'],['गार्डन','गार्डन पार्किंग ब्रोशरशी'],['पार्किंग','पार्किंग ब्रोशरशी']].forEach(([k,ph],i)=>{const tt=L(T(ph,62));
-   X(T(ph,62),tTl,830,700+i*240,370,`<div class="cd" style="display:flex;align-items:center;gap:20px;padding:26px 24px 20px;text-align:left"><div style="width:78px;flex:none">${TICK}</div><div style="font:800 50px/1.2 P">${k}</div></div>`,{dx:40,dy:0,sfx:'ding',sfxv:.35,z:44})});
+ [['मजले','मजले गार्डन'],['गार्डन','गार्डन पार्किंग ब्रोशरशी'],['पार्किंग','पार्किंग ब्रोशरशी']].forEach(([k,ph],i)=>{const tt=L(T(ph,T('बिल्डिंग प्लॅन')));
+   X(T(ph,T('बिल्डिंग प्लॅन')),tTl,830,700+i*240,370,`<div class="cd" style="display:flex;align-items:center;gap:20px;padding:26px 24px 20px;text-align:left"><div style="width:78px;flex:none">${TICK}</div><div style="font:800 50px/1.2 P">${k}</div></div>`,{dx:40,dy:0,sfx:'ding',sfxv:.35,z:44})});
  X(T('ब्रोशरशी जुळवा'),tTl,830,1440,400,`<span class="pl p" style="font-size:44px">ब्रोशरशी जुळवा</span>`,{z:46});
  // timeline: booking → revised plan; signature line
  X(T('सुधारित प्लॅन'),tCTA,540,560,1000,SV('0 0 1000 200',`<path data-d="${tTl}" data-dur=".6" d="M60 130 H940" stroke="${C.ln}" stroke-width="10"/>
@@ -256,14 +256,14 @@ const tCTA=L(T('हा व्हिडिओ'));
 ROLL(tCTA);
 
 // ================= CTA · 72.6 - 80.4 : send to the project group, 2/3 come together =================
-const tFo=L(T('आत्ताच',80));
+const tFo=L(T('आत्ताच',T('पहिला भाग')));
 {const t1=tFo;
- const sg=[L(T('तीनपैकी',76))+.1,L(T('दोन लगेच'))+.05,L(T('जमतात'))+.05];
+ const sg=[L(T('तीनपैकी',T('पाठवा')))+.1,L(T('दोन लगेच'))+.05,L(T('जमतात'))+.05];
  X(T('हा व्हिडिओ'),t1,540,215,1000,`<div class="hd" style="font-size:60px">तुमच्या प्रोजेक्टच्या ग्रुपवर</div>`,{dy:-20});
  X(T('प्रोजेक्टच्या ग्रुपवर'),t1,540,720,860,`<div class="cd" style="padding:26px 20px 30px"><div style="display:flex;align-items:center;gap:18px;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;font:900 36px/64px P">💬</div><div style="font:800 46px/1.3 P">प्रोजेक्ट ग्रुप</div></div>
    <div style="display:flex;justify-content:space-around;margin-top:24px">${[0,1,2].map(i=>`<div style="width:170px">${AV(AVC[i],sg[i])}</div>`).join('')}</div></div>`,{z:44});
  sg.forEach((s,i)=>ink(270+i*270,860,s));
- METER(T('तीनपैकी',76),t1,540,1120,760,[[sg[0],1/3],[sg[1],2/3],[sg[2],1]]);
+ METER(T('तीनपैकी',T('पाठवा')),t1,540,1120,760,[[sg[0],1/3],[sg[1],2/3],[sg[2],1]]);
  A({t0:L(T('पाठवा')),t1,x:540,y:1330,w:600,cls:'chipw noshadow',z:46,enter:'pop',din:.35,float:.2,html:`<span class="pl g" style="font-size:58px">पाठवा ↗</span>`,sfx:'pop',sfxv:.5,fn:(t,lt)=>({dx:Math.sin(lt*5)*6})});
  PART({type:'confetti',t0:sg[2],t1:sg[2]+.4,n:60,seed:9,x:540,y:-40,colors:[C.ink,C.y,'#fff',C.brp]});sfx(sg[2],'cheer',.25);
  P(T('CC चा पहिला'),t1,540,1520,'भाग 1: CC म्हणजे काय? · पेजवर','y',{st:'font-size:40px'});

@@ -5,7 +5,8 @@
 - Voice: Bunty, vo_orig.mp3 101.0 s (not committed) → atempo 1.165 → vo.mp3 86.7 s → trim.py → vo_t.wav 81.5 s (≈2.45 w/s). cue_words.json (cuda), site/cues.js; all phrases aligned, numbers spoken right.
 - Look "Blueprint vs Brochure" approved with storyboard/storyboard.jpg (sb.html). Logged in research/looks_log.md.
 - Scenes: site/scenes.js (all times via Q()); ROLL() = blueprint sheet unroll/roll-up transition at 5 cuts; blur only at 2/3 and "= 1 मत". END 83.0.
-- Render: out/SRS_Dwell_cc_layout.mp4 (83.0 s, 1080x1920, 27 MB, -15.1 LUFS). Clips p1 (0-42) + p2 (42-83) GPU=1 in parallel (~3 min), mix END=83, final libx264 2-pass 2400k (h264_nvenc fails: driver needs 610+). Copied to All videos via tools/all_videos.py.
+- Re-voice 12 Dec: user noted बीएमसी/एनएमएमसी spoken broken; line re-voiced with BMC/NMMC in Latin (vo_line_bmc_orig.mp3, atempo 1.165, trim) and spliced into vo_t at 17.96-25.05 (tools/splice.py, -1.03 s); cues redone; fixed-time Q() "after" values replaced by phrase anchors; END 82.0.
+- Render: out/SRS_Dwell_cc_layout.mp4 (82.0 s, 1080x1920). Clips p1 (0-42) + p2 (42-83) GPU=1 in parallel (~3 min), mix END=83, final libx264 2-pass 2400k (h264_nvenc fails: driver needs 610+). Copied to All videos via tools/all_videos.py.
 - Thumbnail: out/SRS_Dwell_CC_Layout_thumbnail.jpg (site/thumb.html): question + big 2/3 + green pill.
 
 ## Open
