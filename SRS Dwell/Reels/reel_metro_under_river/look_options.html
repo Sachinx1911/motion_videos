@@ -1,0 +1,49 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro Under River - look options</title>
+<style>
+body{margin:0;background:#EDEDED;font-family:Poppins,"Noto Sans Devanagari",system-ui,sans-serif;color:#222}
+h1{font-size:18px;margin:14px 16px 4px}p.n{margin:0 16px 10px;font-size:13px;color:#555}
+.row{display:flex;flex-wrap:wrap;gap:16px;padding:8px 16px 24px}
+.o{flex:1 1 250px;max-width:330px}.o svg{width:100%;height:auto;border-radius:14px;box-shadow:0 4px 18px #0002;display:block}
+.o h2{font-size:15px;margin:10px 0 2px}.o div{font-size:12.5px;line-height:1.45;color:#444}
+</style></head><body>
+<h1>मेट्रो नदीखालून: 3 look पर्याय (hook frame चा अंदाज, final drawing नाही)</h1>
+<p class="n">तिन्हींत तेच दृश्य: वर नदी, खाली खडक, त्यात बोगदा. फरक फक्त theme चा.</p>
+<div class="row" id="r"></div>
+<script>
+const T=[
+{k:'A',name:'A. House look + Cut-section (शिफारस)',d:'पांढरं पान + dot grid, logo plate, champagne border ची पांढरी cards. मध्ये एक रंगीत cut-section. Aqua = पाणी, राखाडी = काँक्रीट, पिवळा = TBM, हिरवा = बंद/कोरडं, लाल = पाण्याचा जोर. आधीच्या मान्य videos सारखा.',
+ bg:'#FFFFFF',grid:'#D9D4CB',sky:'#FFFFFF',water:'#39B8D8',water2:'#8FDDF0',slush:'#B7A48A',rock:'#E9E4DA',rockL:'#CFC7B8',ring:'#9AA3AD',in:'#1E3A8A',txt:'#27272A',chip:'#FFFFFF',chipB:'#A8977F',chipT:'#27272A',num:'#1E3A8A',card:1,arrow:'#DC2626',city:'#C9CED6',pill:'#FFD84D',pillT:'#27272A'},
+{k:'B',name:'B. Paper-cut थर (नवा look)',d:'पूर्ण frame भरून कागदी थरांचं चित्र: क्रीम आकाश, निळी नदी, तपकिरी मातीचे थर. उबदार, शाळेच्या model सारखं. नवा look आहे, म्हणून आधी 3-4 खरे frames दाखवून OK घ्यावा लागेल.',
+ bg:'#FBF3E4',grid:null,sky:'#FBF3E4',water:'#2F8FD6',water2:'#7CC4F2',slush:'#8A6B4F',rock:'#C99A6B',rockL:'#B07F52',ring:'#F3EEE6',in:'#3B2A1E',txt:'#3B2A1E',chip:'#FFFFFF',chipB:'#C99A6B',chipT:'#3B2A1E',num:'#3B2A1E',card:0,arrow:'#FFFFFF',city:'#E7D3B5',pill:'#F2B441',pillT:'#3B2A1E'},
+{k:'C',name:'C. Index II navy + gold (जुना reference)',d:'गडद navy पार्श्वभूमी, gold रेषा, पांढरा text. नाट्यमय दिसतं, पण गडद / निळ्या background ला तुम्ही दोनदा नको म्हटलं आहे (teal lanes, "blue background nako"), म्हणून शिफारस नाही.',
+ bg:'#0B1B3A',grid:null,sky:'#0B1B3A',water:'#1F6FA8',water2:'#2E8BC7',slush:'#22324F',rock:'#13264B',rockL:'#1B3260',ring:'#E9B949',in:'#081228',txt:'#FFFFFF',chip:'#13264B',chipB:'#E9B949',chipT:'#FFFFFF',num:'#E9B949',card:0,arrow:'#E9B949',city:'#1B3260',pill:'#E9B949',pillT:'#0B1B3A'}];
+function svg(t){
+ let dots='';if(t.grid)for(let y=14;y<640;y+=22)for(let x=14;x<360;x+=22)dots+=`<circle cx="${x}" cy="${y}" r="1.1" fill="${t.grid}"/>`;
+ const c=t.card?`<rect x="18" y="196" width="324" height="300" rx="18" fill="#fff" stroke="#A8977F" stroke-width="1.5"/><clipPath id="c${t.k}"><rect x="19" y="197" width="322" height="298" rx="17"/></clipPath>`:'';
+ const X0=t.card?19:0,W=t.card?322:360,Y=t.card?197:230,H=t.card?298:410;
+ const sc=`<g ${t.card?`clip-path="url(#c${t.k})"`:''}>
+ <rect x="${X0}" y="${Y}" width="${W}" height="${H}" fill="${t.sky}"/>
+ <g fill="${t.city}"><rect x="40" y="${Y+22}" width="26" height="50"/><rect x="72" y="${Y+6}" width="34" height="66"/><rect x="250" y="${Y+14}" width="30" height="58"/><rect x="286" y="${Y+30}" width="40" height="42"/></g>
+ <rect x="${X0}" y="${Y+72}" width="${W}" height="${H}" fill="${t.rock}"/>
+ <path d="M${X0+70} ${Y+72} h${W-140} l-22 52 h${-(W-184)} z" fill="${t.water}"/>
+ <path d="M${X0+78} ${Y+84} q20 -7 40 0 t40 0 t40 0 t40 0" stroke="${t.water2}" stroke-width="3" fill="none"/>
+ <path d="M${X0+90} ${Y+118} h${W-180} l-3 9 h${-(W-186)} z" fill="${t.slush}"/>
+ <g stroke="${t.rockL}" stroke-width="2"><path d="M${X0} ${Y+150} h60 m30 14 h80 m60 -20 h70"/><path d="M${X0+20} ${Y+250} h70 m90 18 h90"/></g>
+ <g stroke="${t.arrow}" stroke-width="3" fill="${t.arrow}"><path d="M150 ${Y+132} v22"/><path d="M144 ${Y+152} l6 9 6 -9z"/><path d="M210 ${Y+132} v22"/><path d="M204 ${Y+152} l6 9 6 -9z"/></g>
+ <circle cx="180" cy="${Y+212}" r="46" fill="${t.ring}"/><circle cx="180" cy="${Y+212}" r="37" fill="${t.in}"/>
+ <g stroke="${t.in}" stroke-width="2">${[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<path d="M${180+37*Math.cos(r)} ${Y+212+37*Math.sin(r)} L${180+46*Math.cos(r)} ${Y+212+46*Math.sin(r)}"/>`}).join('')}</g>
+ <rect x="160" y="${Y+196}" width="40" height="40" rx="8" fill="#39B8D8"/><rect x="165" y="${Y+201}" width="30" height="15" rx="3" fill="#EAF8FC"/><circle cx="168" cy="${Y+228}" r="3" fill="#FFD84D"/><circle cx="192" cy="${Y+228}" r="3" fill="#FFD84D"/>
+ <g stroke="${t.txt}" stroke-width="1.5"><path d="M262 ${Y+126} v40 M256 ${Y+126} h12 M256 ${Y+166} h12"/></g>
+ <rect x="272" y="${Y+134}" width="52" height="24" rx="12" fill="${t.pill}"/><text x="298" y="${Y+151}" text-anchor="middle" font-size="13" font-weight="700" fill="${t.pillT}">10 m</text>
+ </g>`;
+ return `<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,'Noto Sans Devanagari',sans-serif">
+ <rect width="360" height="640" fill="${t.bg}"/>${dots}
+ <rect x="16" y="18" width="104" height="30" rx="8" fill="${t.chip}" stroke="${t.chipB}"/><text x="68" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="${t.chipT}">SRS DWELL</text>
+ <text x="180" y="104" text-anchor="middle" font-size="27" font-weight="800" fill="${t.txt}">मिठी नदीखाली मेट्रो</text>
+ <text x="180" y="148" text-anchor="middle" font-size="30" font-weight="800" fill="${t.num}">पाणी आत का येत नाही?</text>
+ ${c}${sc}
+ ${[1,2,3].map((n,i)=>`<rect x="${52+i*90}" y="530" width="76" height="52" rx="12" fill="${t.card?'#fff':'none'}" stroke="${t.chipB}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${90+i*90}" y="564" text-anchor="middle" font-size="22" font-weight="800" fill="${t.num}">${n}</text>`).join('')}
+ </svg>`}
+r.innerHTML=T.map(t=>`<div class="o">${svg(t)}<h2>${t.name}</h2><div>${t.d}</div></div>`).join('');
+</script></body></html>
