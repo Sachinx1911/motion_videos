@@ -14,6 +14,6 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | rera_before_after (8 Dec 2026, board look) |
 | 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | tried for redev_da_vs_paaa, user rejected (too dark) 5 Dec 2026 |
 | 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg) |
-| 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | |
+| 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | oc (12 Dec 2026, on white bg, "Key tag") |
 
 Custom (outside the 10): **White + logo chrome + meaning colours** (user 5 Dec 2026, after rejecting maroon, gold/brown, teal-only, plain logo-only): background white; frame (logo chip, progress, ribbon, chips) in logo champagne #A8977F; objects colourful but decent by meaning: DA navy #1E3A8A, PAAA red #E03131 (user: sky blue → red; orange and pink rejected; no per-item rainbow), green #16A34A = ok/registered, red #DC2626 = stop/penalty/wrong, yellow #FACC15 = highlight/crane; text #27272A. Used by redev_da_vs_paaa, redev_pmc (7 Dec 2026).
