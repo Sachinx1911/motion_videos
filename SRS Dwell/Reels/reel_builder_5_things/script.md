@@ -122,31 +122,39 @@ Checked 13 Dec 2026. Status: verified / softer wording / wrong.
 3. सॅम्पल फ्लॅट बघून खुश झालात? थांबा. तो फिल्मचा सेट असू शकतो. आणि ही फक्त तिसरी गोष्ट आहे. अशा पाच गोष्टी, ज्या तुम्हाला कोणी सांगत नाही.
 
 ## Short caption
-फ्लॅट घेताना या 5 गोष्टी सहसा कोणी सांगत नाही 👇
-◾ 1. Area: super built-up नाही, carpet area चा rate विचारा. Carpet 25-35% कमी असू शकतो
-◾ 2. Hoarding वरची किंमत = base price. All-inclusive cost sheet लेखी मागा
-◾ 3. Sample flat ≠ तुमचा flat. Agreement मधली specification list ओळ न् ओळ जुळवा
-◾ 4. Brochure मधली possession तारीख अंदाज. Agreement आणि MahaRERA वरची तारीख बघा
+1000 sq ft चे पैसे, पण राहायला फक्त 700? 😳
+फ्लॅट घेताना बिल्डर सहसा सांगत नाही अशा 5 गोष्टी 👇
+
+◾ 1. Area: सुपर बिल्ट-अप नाही, कारपेट एरियाचा रेट विचारा. कारपेट 25-35% कमी असू शकतो
+◾ 2. होर्डिंगवरची किंमत = फक्त बेस प्राइस. ₹80 लाखांचा फ्लॅट ₹95 लाखांवर जाऊ शकतो. All-inclusive cost sheet लेखी मागा
+◾ 3. सॅम्पल फ्लॅट ≠ तुमचा फ्लॅट. Agreement मधली specification sheet ओळ न् ओळ जुळवा
+◾ 4. ब्रोशरमधली possession तारीख फक्त अंदाज. Agreement आणि MahaRERA वरची तारीख बघा
 ◾ 5. OC पाहिल्याशिवाय possession घेऊ नका
-यातली कोणती गोष्ट तुम्हाला माहीत नव्हती? कमेंटमध्ये "घर" लिहा आणि नंबर सांगा. Save करा, घर घेणाऱ्या मित्राला पाठवा.
+
+यातली कोणती गोष्ट तुम्हाला माहीत नव्हती? कमेंटमध्ये "घर" लिहा आणि नंबर सांगा 👇
+Save करा, घर घेणाऱ्या मित्राला पाठवा.
+
 * सर्वसाधारण माहिती, कायदेशीर सल्ला नाही. आकडे उदाहरणादाखल. माहिती 13 डिसें 2026 पर्यंत.
 #RealEstateMarathi #HomeBuyers #FlatBuyingTips #MahaRERA #SRSDwell
 
 ## YouTube
+Research note (13 Dec 2026): vidIQ outliers (Hindi long-form) show the pattern "number + ₹ gap + Hidden Charges/Costs" in the titles that broke out ("50 लाख का घर ₹57 लाख में कैसे पड़ा?", "High Rise Flat के 7 Hidden Charges"). India search volumes from vidIQ: "real estate" 21.5 लाख / month, "first time home buyer" 16,047, "how to buy a house" 13,056, "first time home buyer tips" 3,192. vidIQ credits ran out after that (reset 6 Jan 2027), so no volumes for "carpet area", "OC", Marathi terms; title not scored.
 ### Title
-Flat घेताना Builder सांगत नाही अशा 5 गोष्टी | Carpet Area, Cost Sheet, OC #Shorts
+₹80 लाखांचा Flat ₹95 लाखांवर? Builder सांगत नाही अशा 5 गोष्टी | Hidden Charges #Shorts
 ### Description
-1000 sq.ft च्या flat चे पैसे, पण आत फक्त 700? फ्लॅट घेताना या 5 गोष्टी सहसा कोणी सांगत नाही.
+1000 sq ft च्या flat चे पैसे, पण राहायला फक्त 700? ₹80 लाखांचा flat ₹95 लाखांवर कसा जातो? फ्लॅट घेताना बिल्डर सहसा सांगत नाही अशा 5 गोष्टी, आणि प्रत्येक वेळी तुम्ही काय तपासायचं.
 
 ◾ 1. Area चा खेळ: super built-up मध्ये lobby, जिने, lift, club house मोजलेलं असतं. Carpet area 25-35% कमी असू शकतो. नेहमी carpet area चा rate विचारा (RERA कलम 2(k))
-◾ 2. Hoarding वरची किंमत फक्त base price: floor rise, parking, club membership, maintenance deposit, stamp duty, GST जोडून ₹80 लाखांचा flat ₹95 लाखांवर जाऊ शकतो. All-inclusive cost sheet लेखी मागा
-◾ 3. Sample flat: आरसे, लहान furniture, lighting. प्रत्यक्षात काय मिळणार ते agreement मधल्या specification list मध्ये असतं (RERA कलम 12, 14)
-◾ 4. Brochure मधली possession तारीख फक्त अंदाज. Agreement मधली आणि MahaRERA website वरची तारीख बघा (RERA कलम 18)
-◾ 5. OC नसताना possession: पाणी, मालमत्ता कर, loan आणि resale मध्ये अडचणी येऊ शकतात. OC पाहिल्याशिवाय possession घेऊ नका
+◾ 2. Hidden charges: होर्डिंगवरची किंमत फक्त base price. Floor rise, parking, club membership, maintenance deposit, stamp duty, GST जोडून ₹80 लाखांचा flat ₹95 लाखांवर जाऊ शकतो. All-inclusive cost sheet लेखी मागा
+◾ 3. Sample flat: आरसे, बारीक furniture, lighting. प्रत्यक्षात काय मिळणार ते agreement मधल्या specification sheet मध्ये असतं (RERA कलम 12, 14)
+◾ 4. Possession date: brochure मधली तारीख फक्त अंदाज. Agreement मधली आणि MahaRERA website वरची तारीख बघा (RERA कलम 18)
+◾ 5. OC (Occupancy Certificate): OC नसताना possession घेतलं तर पाणी, मालमत्ता कर, loan आणि resale मध्ये अडचणी येऊ शकतात. OC पाहिल्याशिवाय possession घेऊ नका
 
-यातली कोणती गोष्ट तुम्हाला माहीत नव्हती? कमेंटमध्ये "घर" लिहा.
-अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
+यातली कोणती गोष्ट तुम्हाला माहीत नव्हती? कमेंटमध्ये "घर" लिहा आणि नंबर सांगा.
+पहिलं घर घेणाऱ्या (first time home buyer) मित्राला हा video पाठवा. अशाच रिअल इस्टेट माहितीसाठी चॅनेल subscribe करा.
 
 * ही सर्वसाधारण माहिती आहे, कायदेशीर सल्ला नाही. आकडे उदाहरणादाखल आहेत. कोणत्याही बिल्डर किंवा प्रोजेक्टशी संबंध नाही. माहिती दि. 13 डिसें 2026 पर्यंत.
+
+#Shorts #RealEstate #HomeBuyers
 ### Tags
-flat buying tips, carpet area, super built up area, cost sheet, sample flat, possession date, occupancy certificate, OC, MahaRERA, RERA Act, home buyers Maharashtra, real estate Marathi, SRS Dwell
+real estate, real estate marathi, first time home buyer, first time home buyer tips, how to buy a house, flat buying tips, hidden charges flat, carpet area, super built up area, cost sheet, sample flat, possession date, occupancy certificate, OC, MahaRERA, RERA, home buyers Maharashtra, Navi Mumbai flat, SRS Dwell
