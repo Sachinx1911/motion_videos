@@ -9,3 +9,4 @@
 - Thumbnail: site/thumb.html → out/SRS_Dwell_Metro_Under_River_thumbnail.jpg (navy + gold shell of builder_5_things, river cut-section). Code-made; the user may want a Flow image instead (as for builder_5_things).
 - OPEN: user watches once with sound and gives notes in Studio (Review tab) → fix → re-render. Length 86.4 s is above the 60-80 s target (voice itself is 83.4 s). Publish / push only on the user's explicit yes. All commits are local.
 - RENDERED 13 Dec: out/SRS_Dwell_metro_under_river.mp4, 1080x1920, 86.4 s, 26.7 MB, -15.5 LUFS. Copied to All videos & thumbnails with the thumbnail.
+- 13 Dec: thumbnail FINAL = user's Flow image (raw/thumb_flow.png, Prompt A, 1125x2000): sparkle removed (new size added to tools/wm_remove.py), fitted to 1080x1920, logo chip top-left. thumbnail_prompt.md has both prompts. All videos folder synced. Title / caption / tags given to the user from script.md. LEFT: user watches once with sound; posting only on explicit yes.
