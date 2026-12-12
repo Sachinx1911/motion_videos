@@ -14,9 +14,9 @@ All 5 points have been on the page before; only the "5 in one reel" packaging is
 | 5 No OC | reel_oc (whole reel, 12 Dec), reel_virat_flat_checklist (#3-4) |
 Format is also the same as reel_site_visit_5 ("salesman never tells you these 5 things", 3 days ago). Fine as a "best of" entry reel for new followers; the user decides.
 
-## ElevenLabs (paste as is, with audio tags)
-RECORDED = version 1 below (voice file of 13 Dec 00:39, Bunty, 120.2 s raw → 111.3 s after pause trim, no speed-up). Whisper check: every line and number spoken as written.
+Voice note: RECORDED = version 1 below (voice file of 13 Dec 00:39, Bunty, 120.2 s raw → 111.3 s after pause trim, no speed-up). Whisper check: every line and number spoken as written.
 
+## ElevenLabs (paste as is, with audio tags)
 [serious] तुमचा बिल्डर हे तुम्हाला कधीच सांगणार नाही. एक हजार स्क्वेअर फुटाच्या फ्लॅटचे पैसे भरताय ना? प्रत्यक्षात तुम्ही राहणार, फक्त सातशे स्क्वेअर फुटात.
 
 [sharp exhale] आणि हे तर काहीच नाहीये. बिल्डर घर घेणाऱ्यांपासून लपवतात, अशा पाच गोष्टी. आणि पाचवी, सगळ्यात भयानक आहे.
