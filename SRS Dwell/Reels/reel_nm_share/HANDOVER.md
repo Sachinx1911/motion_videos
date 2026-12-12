@@ -9,7 +9,7 @@
 - Ending: question cards + comment box stay until 92.3 (just before "फॉलो"), then logo card + Follow flip. END 94.6.
 - Audio: audio.json bed 0.07, pop_ui / ding / paper_rustle / stamp. Render script for the Mac: out/run_mac.sh.
 - Render: out/SRS_Dwell_nm_share.mp4 (94.6 s, 1080x1920, -15.0 LUFS, 30.8 MB), final sheet out/sheet_final.jpg. Thumbnail unchanged (already DA vs PAAA style).
-- Thumbnail (13 Dec, final): user's own Flow image (raw/thumb_flow_user.jpg, prompt in thumbnail_prompt.md) + logo at the bottom -> out/SRS_Dwell_nm_share_thumbnail.jpg. site/thumb.html is the older navy version (out/thumbnail_v1_old.jpg).
+- Thumbnail (13 Dec, final): user's own Flow image (raw/thumb_flow_user.jpg, prompt in thumbnail_prompt.md) + logo at the bottom -> out/SRS_Dwell_nm_share_thumbnail.jpg. site/thumb.html is the older navy version (raw/thumb_v1_navy_old.jpg).
 - YouTube title / description / tags redone with vidIQ (title score 74) in script.md ## YouTube + youtube.txt.
 - Check sheets: out/sheet_new1.jpg, sheet_new2.jpg, sheet_new3.jpg.
 
