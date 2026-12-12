@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(../../reel_site_visit_5/site/a/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(../../reel_site_visit_5/site/a/Poppins-ExtraBold.ttf)}
+body{margin:0;background:#2a2a2a;font-family:P,'Nirmala UI';color:#fff;padding:28px}
+h1{font-size:30px;margin:0 0 6px}p.sub{margin:0 0 20px;color:#bbb;font-size:17px;max-width:1700px}
+.g{display:grid;grid-template-columns:repeat(4,405px);gap:28px}
+.c{font-size:17px;line-height:1.35;margin-top:8px;color:#eee}.c b{color:#7FE0B8}
+svg{width:405px;height:720px;border-radius:14px;display:block}
+</style></head><body>
+<h1>नवी मुंबई: 5 पैकी 1 घर — Look "Mangrove map" storyboard</h1>
+<p class="sub">पांढरा कागद + हलका निळा समुद्र असलेला flat 2D MMR नकाशा (OSM geometry build वेळी), हळू zoom/pan. Palette #11 Mangrove Gold (नवीन): mangrove हिरवा #157A5A = नवी मुंबई, सोनेरी #E9A23B = आकडे / ₹, slate #4A5868 = मुंबई / बाकी MMR, लाल फक्त इशाऱ्यावर. Hero = घरांचे टोकन (5 चं row, 1 हिरवं), नकाशावर pins, bars. Ambient: समुद्रावर लाटांच्या रेषा, खाडीत छोट्या बोटी, आकाशात विमानाची रेघ. Transition = map zoom (नकाशात आत zoom होऊन पुढचा scene).</p>
+<div class="g" id="g"></div>
+<script>
+const K='#10233B',G='#157A5A',LG='#D5EFE4',Y='#E9A23B',LY='#FBEACB',S='#4A5868',R='#DC2626',SEA='#DDEFFA',LAND='#F6F3EC',CH='#A8977F',W='#fff';
+const F="font-family=\"P,'Nirmala UI'\"";
+const t=(x,y,s,v,f=K,w=800,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-weight="${w}" text-anchor="${a}" ${F}>${v}</text>`;
+const pill=(x,y,w,h,f,v,tc=W,s=16)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${f}"/>`+t(x,y+s*0.36,s,v,tc);
+const house=(x,y,c,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-16 0 L0 -14 L16 0 V18 H-16Z" fill="${c}"/><rect x="-5" y="6" width="10" height="12" fill="${W}" opacity=".85"/></g>`;
+// projection: lon 72.80..73.16, lat 18.88..19.24 -> map box
+const P=(lo,la,x0=0,y0=150,sz=405)=>[x0+(lo-72.80)/0.36*sz,y0+(19.24-la)/0.36*sz];
+const pt=(lo,la)=>P(lo,la).map(v=>v.toFixed(0)).join(',');
+// schematic land shapes (rough; real OSM coastline at build)
+const mumbai=[[72.80,19.24],[72.86,19.24],[72.88,19.18],[72.93,19.16],[72.97,19.20],[72.96,19.10],[72.92,19.04],[72.88,19.00],[72.86,18.96],[72.83,18.91],[72.80,18.91]];
+const nm=[[73.16,19.24],[72.99,19.24],[72.99,19.18],[73.00,19.10],[73.01,19.03],[73.00,18.98],[72.99,18.93],[73.02,18.88],[73.16,18.88]];
+const poly=(a,f,o=1)=>`<polygon points="${a.map(p=>pt(...p)).join(' ')}" fill="${f}" opacity="${o}"/>`;
+const pin=(lo,la,c,lab,dy=-14)=>{const [x,y]=P(lo,la);return `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="${W}" stroke-width="2"/>`+t(x,y+dy,13,lab,c)};
+const map=(hl=true)=>`<rect x="0" y="150" width="405" height="405" fill="${SEA}"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${20+i*60} ${190+i*55} q10 -6 20 0 t20 0" stroke="#9CCBE6" fill="none" stroke-width="2"/>`).join('')+poly(mumbai,LAND)+poly(nm,hl?LG:LAND)+(hl?poly(nm,G,.12):'');
+const frame=(inner,chip='')=>`<svg viewBox="0 0 405 720" xmlns="http://www.w3.org/2000/svg"><rect width="405" height="720" fill="${W}"/>`+inner+
+ `<rect x="18" y="20" width="96" height="30" rx="8" fill="${CH}"/>`+t(66,40,13,'SRS Dwell',W)+(chip?pill(330,35,120,26,K,chip,W,13):'')+
+ `<rect x="0" y="712" width="405" height="8" fill="#eee"/><rect x="0" y="712" width="${Math.random()*300+60}" height="8" fill="${G}"/></svg>`;
+const fr=[
+['0.0 s · Promise',`${t(202,120,22,'MMR मध्ये विकलेली घरं',K)}${t(202,300,150,'1 / 5',G)}${[0,1,2,3,4].map(i=>house(82+i*60,400,i==2?G:'#C9CED6',1.6)).join('')}${t(202,470,22,'नवी मुंबईत',G)}${pill(202,540,240,36,Y,'Knight Frank · H1 2026',K,15)}`,'<b>Frame 1</b>: मोठं "1 / 5" आधीच दिसतं; 5 घरं, मधलं हिरवं "नवी मुंबईत" शब्दावर.'],
+['7.3 s · 2014 → 2026',`${t(202,110,22,'नवी मुंबईचा वाटा',K)}<rect x="70" y="${520-16*14}" width="100" height="${16*14}" rx="10" fill="#C9CED6"/><rect x="235" y="${520-22*14}" width="100" height="${22*14}" rx="10" fill="${G}"/>${t(120,520-16*14-12,34,'16%',S)}${t(285,520-22*14-12,40,'22%',G)}${t(120,555,20,'2014',S)}${t(285,555,20,'H1 2026',G)}${t(202,620,20,'≈ 6 पैकी 1 → 5 पैकी 1',K,500)}`,'दोन bars उगवतात (count-up). 2014 राखाडी, 2026 हिरवा.'],
+['12 s · 3 कारणं + 1 इशारा',`${map()}${t(202,110,26,'12 वर्षांत का?',K)}${pill(110,610,150,40,G,'① अंतर')}${pill(295,610,150,40,G,'② विमानतळ')}${pill(110,665,150,40,G,'③ दर')}${pill(295,665,150,40,R,'⚠ इशारा')}`,'नकाशा पहिल्यांदा: मुंबई (राखाडी जमीन) आणि नवी मुंबई (हिरवी). 4 chips pop.'],
+['17-28 s · V1 अटल सेतू',(()=>{const [a,b]=P(72.857,18.998),[c,d]=P(73.012,18.946);return map()+`<path d="M${a} ${b} L${c} ${d}" stroke="${Y}" stroke-width="7" stroke-linecap="round"/>`+pin(72.857,18.998,K,'Sewri',22)+pin(73.012,18.946,G,'Chirle',22)+t(202,110,26,'MTHL = अटल सेतू',K)+pill(202,595,200,34,LY,'जाने 2024 · 21.8 km',K,15)+t(120,665,30,'~2 तास',S)+t(202,665,26,'→',K)+t(290,665,34,'< 30 मिनिटं',G)})(),'Sewri → Chirle पूल रेघ स्वतः काढली जाते (real ends). घड्याळ 2:00 → 0:30.'],
+['28.5 s · Loop 1',`${house(202,330,G,4)}${t(202,470,90,'?',Y)}<g opacity=".35">${[0,1,2].map(i=>`<rect x="${60+i*110}" y="${520-i*20}" width="70" height="${120+i*20}" fill="#C9CED6"/>`).join('')}</g>${t(202,120,24,'नुसता पूल पुरेसा नाही',K)}${t(202,690,22,'घराजवळ काम हवं',G)}`,'घर एकटं; मागे ऑफिस इमारतींची सावली (ghost) दिसते.'],
+['32.8-43 s · V2 NMIA',`${map()}${pin(73.07,18.99,K,'NMIA ✈',-14)}${t(202,110,26,'NMIA क्षमता / वर्ष',K)}${t(110,620,44,'2 कोटी',Y)}${t(290,620,44,'9 कोटी',G)}${t(110,655,16,'टप्पा 1',S,500)}${t(290,655,16,'सगळे टप्पे',S,500)}<path d="M40 210 q160 -40 330 20" stroke="#bbb" stroke-dasharray="6 6" fill="none" stroke-width="2"/>`,'Airport pin (real NMIA location), प्रवासी counter 2 → 9 कोटी. आकाशात विमानाची dashed रेघ (ambient).'],
+['43.4 s · ऑफिस',`${t(202,110,26,'ऑफिस जागा बांधकामात',K)}${[0,1,2,3,4].map(i=>`<rect x="${45+i*65}" y="${460-[120,200,160,240,180][i]}" width="50" height="${[120,200,160,240,180][i]}" rx="4" fill="${i==3?G:'#9FBFB2'}"/>`).join('')}<rect x="20" y="460" width="365" height="6" fill="${K}"/>${t(202,540,56,'1.23 कोटी',G)}${t(202,580,20,'sq ft · Grade A',S,500)}${pill(202,640,190,30,LY,'CRE Matrix · Feb 2026',K,13)}`,'ऑफिस टॉवर उगवतात (crane नाही, फक्त block rise). "सव्वा कोटी" वर counter.'],
+['49.9 s · मेट्रो',(()=>{const [a,b]=P(72.87,19.09),[c,d]=P(73.07,18.99);return map()+`<path d="M${a} ${b} C ${a+60} ${b-10}, ${c-70} ${d-40}, ${c} ${d}" stroke="${Y}" stroke-width="6" fill="none" stroke-dasharray="14 8"/>`+pin(72.87,19.09,K,'CSMIA ✈')+pin(73.07,18.99,G,'NMIA ✈',22)+t(202,110,26,'विमानतळ ↔ विमानतळ मेट्रो',K)+pill(202,620,220,34,G,'मंजूर · 27 जाने 2026')})(),'Metro Line 8 dashed रेघ (alignment फक्त सूचक; build वेळी तपासणार). "मंजूर" stamp.'],
+['54-66 s · V3 दर',`${t(202,110,26,'₹ / sq ft · H1 2026',K)}${[['अंधेरी',27400,S],['खारघर',11400,G],['पनवेल',8950,G]].map((r,i)=>`<rect x="40" y="${200+i*120}" width="${r[1]/27400*320}" height="70" rx="12" fill="${r[2]}"/>`+t(48,190+i*120,20,r[0],K,800,'start')+t(48+r[1]/27400*320+ (i?10:-10),245+i*120,24,'₹'+r[1].toLocaleString('en-IN'),i?K:W,800,i?'start':'end')).join('')}${pill(202,600,220,40,Y,'½ पेक्षा कमी',K,20)}${t(202,660,14,'Knight Frank H1 2026 · range चा मध्य',S,500)}`,'3 bars एकाच scale वर. Bracket "½ पेक्षा कमी" निम्म्याहून शब्दावर.'],
+['69 s · जमीन व्यवहार',`${map()}${(()=>{const [x,y]=P(73.07,19.03);return `<rect x="${x-24}" y="${y-18}" width="48" height="36" fill="${Y}" opacity=".85" stroke="${K}" stroke-width="2"/>`})()}${pin(73.07,19.03,K,'खारघर',-24)}${t(202,110,26,'मोठे बिल्डरही आले',K)}${pill(202,600,170,40,K,'6.54 एकर')}${t(202,665,40,'₹716 कोटी',Y)}${t(202,695,14,'सिडको लिलाव · 2024',S,500)}`,'खारघरवर जमिनीचा तुकडा highlight; किंमत tag. बिल्डरचं नाव नाही.'],
+['75 s · ⚠ इशारा',`${t(202,110,28,'⚠ एक इशारा',R)}${Array.from({length:30},(_,i)=>house(60+(i%6)*57,200+Math.floor(i/6)*55,i<28?'#E7B4B4':'#C9CED6',1.1)).join('')}${t(202,520,60,'34,837',R)}${t(202,560,20,'घरं अजून न विकलेली',K,500)}<rect x="60" y="600" width="285" height="20" rx="10" fill="#eee"/><rect x="60" y="600" width="285" height="20" rx="10" fill="${R}" opacity=".8"/>${t(202,655,22,'≈ 8 तिमाही = 2 वर्षं',K)}`,'घरांचा ढिगारा लाल-फिका; meter "8 तिमाही" भरतो. "घाई बिल्डरची" वर बिल्डर-घड्याळ.'],
+['86-93 s · CTA',`${t(202,110,24,'ताबा तारीख → महारेरा',K)}<rect x="120" y="150" width="165" height="250" rx="22" fill="${K}"/><rect x="132" y="170" width="141" height="210" rx="10" fill="${W}"/>${t(202,215,14,'MahaRERA',G)}${t(202,260,14,'Possession date',K,500)}${t(202,300,22,'✓',G)}${pill(110,480,150,50,G,'नवी मुंबई',W,18)}${pill(295,480,150,50,S,'मुंबई',W,18)}${t(202,560,20,'कमेंटमध्ये सांगा 👇',K)}${pill(202,640,180,44,Y,'फॉलो करा',K,20)}`,'फोनवर महारेरा check; poll नवी मुंबई / मुंबई; Follow.']
+];
+document.getElementById('g').innerHTML=fr.map(f=>`<div>${frame(f[1],f[0].split('·')[0].trim())}<div class="c"><b>${f[0]}</b><br>${f[2]}</div></div>`).join('');
+</script></body></html>
