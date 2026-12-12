@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;color:#fff;background:#2F74C8}
+.c{position:absolute;left:0;right:0;text-align:center}
+</style></head><body><div id="root">
+ <svg id="g" style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+ <div class="c" style="top:262px"><img src="a/logo_gold.png" style="width:190px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 20px rgba(0,0,0,.2)"></div>
+ <div class="c" style="top:470px;font:800 76px/1.35 P;text-shadow:0 6px 0 rgba(10,30,70,.25)">बिल्डर तुमच्या इमारतीचा<br>प्लॅन बदलू शकतो?</div>
+ <div class="c" style="top:780px;font:900 390px/1 P;text-shadow:0 18px 0 rgba(10,30,70,.3)">2/3</div>
+ <svg class="c" style="top:1180px" width="1080" height="300" viewBox="0 0 1080 300" id="av"></svg>
+ <div class="c" style="top:1560px"><span style="display:inline-block;background:#22C17A;color:#fff;border-radius:999px;padding:24px 50px 18px;font:900 60px/1.2 P;box-shadow:0 12px 0 rgba(10,30,70,.22)">खरेदीदारांची सही लागते</span></div>
+</div>
+<script>
+let g='';for(let x=0;x<=1080;x+=60)g+=`<path d="M${x} 0V1920" stroke="#EAF4FF" stroke-opacity="${(x/60)%5?.08:.18}" stroke-width="2"/>`;for(let y=0;y<=1920;y+=60)g+=`<path d="M0 ${y}H1080" stroke="#EAF4FF" stroke-opacity="${(y/60)%5?.08:.18}" stroke-width="2"/>`;
+document.getElementById('g').innerHTML=g;
+const C=['#FFB4A2','#A7E3C0','#FFD36E'];
+document.getElementById('av').innerHTML=C.map((c,i)=>{const x=260+i*280;return `<g transform="translate(${x},140)"><circle cy="-70" r="50" fill="${c}"/><path d="M-76 44 q0-76 76-76 q76 0 76 76z" fill="${c}"/><rect x="-66" y="62" width="132" height="90" rx="10" fill="#fff" stroke="#15264A" stroke-width="5"/>${i<2?`<path d="M-42 114 q12 -36 26 0 t26 0 t18 -14 q8 -6 14 4" stroke="#22C17A" stroke-width="8" fill="none" stroke-linecap="round"/>`:`<text y="125" font-size="56" font-weight="900" fill="#15264A" text-anchor="middle" font-family="P">?</text>`}</g>`}).join('');
+</script></body></html>
