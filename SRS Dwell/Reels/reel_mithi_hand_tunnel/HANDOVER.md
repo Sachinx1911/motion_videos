@@ -9,3 +9,7 @@
 - No push. vidIQ not used (0 credits until 6 Jan 2027).
 - 15 Dec, later: user said "story board banav" → out/storyboard_layout.html (12 frames, self-contained, built by sb/build.py; no photos in this look so there is only this one storyboard). Then the user sent the voice: vo.mp3, 88.3 s raw → 78.5 s trimmed, numbers + TBM + BKC OK, cue_words.json fixed (raw kept), site/cues.js made. Scene start times are in the storyboard headers.
 - NOW WAITING: user OK on the storyboard + "Work-face" look → then "banav" = write site/scenes.js on Q() cues (END about 81), contact sheets, render. Start that in a FRESH session (this one is already long): "HANDOVER.md vachun pudhe chalu kar".
+- 15 Dec, night: user OK'd the storyboard ("ok ahe banav video final"). site/scenes.js written (Work-face look, steps 1-4 on one stage card, all times through Q(), END 81). Checked on out/sheet_a.jpg, sheet_b.jpg, sheet_final.jpg; no console errors. audio.json bed 0.07.
+- RENDERED: out/SRS_Dwell_mithi_hand_tunnel.mp4, 1080x1920, 81.0 s, 26.8 MB, -15.2 LUFS (Studio render, 5 clips).
+- Thumbnail: site/thumb.html → out/SRS_Dwell_Mithi_Hand_Tunnel_thumbnail.jpg (navy + gold shell, code-made; user may want a Flow image as for the metro reel).
+- LEFT: user watches once with sound, notes in Studio Review → fix → re-render. Recap 66.2-69.2 s has no heading (only the rail pulses). Publish / push only on explicit yes.
