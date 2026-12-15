@@ -1,6 +1,6 @@
 # जमीन तुमची, पैसा Builder चा: Flats कोणाचे किती? (JDA)
 15 Dec 2026. Reference-matched reel (`ref/ref_jda.mp4`, see ANALYSIS.md): same story format and length, our own words, numbers and Maharashtra law. Title and hook follow the 13 Dec audit: a money conflict, not "JDA म्हणजे काय".
-STATUS: script ready, voice NOT recorded. 185 words, about 78-80 s at Bunty's pace after pause trim. No speed-up.
+STATUS: voice RECORDED by the user 15 Dec 2026 as written, so the script is final. Bunty, 90.0 s raw → 78.3 s after pause trim, no speed-up. Whisper check: all numbers, JDA, GST spoken as written (see HANDOVER.md).
 Full sources: `facts.md`.
 
 ## Read before the voice
