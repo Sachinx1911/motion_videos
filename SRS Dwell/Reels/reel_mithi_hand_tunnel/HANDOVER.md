@@ -7,3 +7,5 @@
 - site/ = engine files copied from reel_metro_under_river/site, placeholder scenes.js, empty cues.js. theme.json ivory, pipeline.json topic.
 - NEXT: (1) user OKs script + the "हाताने" change, (2) user records in ElevenLabs and drops vo.mp3 in Studio, (3) check TBM / BKC / त्रेपन्न / साडेपाच / एक पूर्णांक सहा in the Whisper words, (4) look OK, (5) "banav" → scenes. Read research/REEL_NOTES_LESSONS.md before scenes.
 - No push. vidIQ not used (0 credits until 6 Jan 2027).
+- 15 Dec, later: user said "story board banav" → out/storyboard_layout.html (12 frames, self-contained, built by sb/build.py; no photos in this look so there is only this one storyboard). Then the user sent the voice: vo.mp3, 88.3 s raw → 78.5 s trimmed, numbers + TBM + BKC OK, cue_words.json fixed (raw kept), site/cues.js made. Scene start times are in the storyboard headers.
+- NOW WAITING: user OK on the storyboard + "Work-face" look → then "banav" = write site/scenes.js on Q() cues (END about 81), contact sheets, render. Start that in a FRESH session (this one is already long): "HANDOVER.md vachun pudhe chalu kar".

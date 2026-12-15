@@ -1,6 +1,6 @@
 # नदीखालचा तिसरा बोगदा: TBM नाही, मग कसा खोदला? (Metro 3, मिठी नदी)
 15 Dec 2026. Topic from the YouTube audit of 13 Dec ("हे कसं चालतं?" infra explainer). Follows `reel_metro_under_river`, but no "भाग 2" in the title. One question only: इथे TBM का नाही, आणि मग नदीखाली कसं खोदलं. Chain-reveal format.
-STATUS: script READY, voice NOT recorded. User reads the "हाताने" note below before recording.
+STATUS: voice RECORDED by the user 15 Dec 2026 as written, so the script is final. Bunty, 88.3 s raw → 78.5 s after pause trim, no speed-up. Whisper check: एकशे त्रेपन्न, साडेपाच, सहा, एक पूर्णांक सहा, TBM ×3, BKC all spoken as written. cue_words.json fixed by hand at 49.2 (stray "का") and 66.9 (double छोटा); raw = cue_words_raw.json.
 Full sources: `facts.md`.
 
 ## Read before the voice
