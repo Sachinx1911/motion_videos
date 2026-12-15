@@ -13,3 +13,4 @@
 - RENDERED: out/SRS_Dwell_mithi_hand_tunnel.mp4, 1080x1920, 81.0 s, 26.8 MB, -15.2 LUFS (Studio render, 5 clips).
 - Thumbnail: site/thumb.html → out/SRS_Dwell_Mithi_Hand_Tunnel_thumbnail.jpg (navy + gold shell, code-made; user may want a Flow image as for the metro reel).
 - LEFT: user watches once with sound, notes in Studio Review → fix → re-render. Recap 66.2-69.2 s has no heading (only the rail pulses). Publish / push only on explicit yes.
+- 15 Dec, late: thumbnail FINAL = user's Flow image (raw/thumb_flow.png, 1530x2720, Prompt A of thumbnail_prompt.md): sparkle removed (size added to tools/wm_remove.py), fitted to 1080x1920, logo chip top-left. All videos folder synced.

@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
-POS = {(1536, 2752): (1281, 2495, 58), (1792, 2400): (1492, 2100, 62),  # Flow moved the sparkle inward (Dec 2026); old 1536x2752 spot was (1424, 2640, 40)
+POS = {(1530, 2720): (1274, 2464, 64), (1536, 2752): (1281, 2495, 58), (1792, 2400): (1492, 2100, 62),  # Flow moved the sparkle inward (Dec 2026); old 1536x2752 spot was (1424, 2640, 40)
 # 1116x2000: sparkle at (928,1812) since the Virat reel (2 Dec 2026); was (1034,1918)
 (1116, 2000): (928, 1812, 50), (1125, 2000): (937, 1812, 46), (2000, 2000): (1882, 1882, 46), (1500, 1500): (1412, 1412, 36)}
 
