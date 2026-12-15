@@ -14,7 +14,7 @@ VID, THU = os.path.join(DST, 'Videos'), os.path.join(DST, 'Thumbnails')
 SKIP = {'reel_studio_test', 'reel_new_reel'}
 
 
-ACR = {'cidco': 'CIDCO', 'nm': 'NM', 'udcpr': 'UDCPR', 'tdr': 'TDR', 'hi': 'HI', 'emi': 'EMI', 'uc': 'UC', 'rera': 'RERA', 'oc': 'OC', 'cc': 'CC', 'vs': 'vs', 'or': 'or', '300sqft': 'Flat_200_to_300_Sqft', 'index2': 'Index_II'}
+ACR = {'cidco': 'CIDCO', 'nm': 'NM', 'udcpr': 'UDCPR', 'tdr': 'TDR', 'hi': 'HI', 'emi': 'EMI', 'uc': 'UC', 'rera': 'RERA', 'jda': 'JDA', 'oc': 'OC', 'cc': 'CC', 'vs': 'vs', 'or': 'or', '300sqft': 'Flat_200_to_300_Sqft', 'index2': 'Index_II'}
 
 
 def nice(topic):

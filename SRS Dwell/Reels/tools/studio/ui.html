@@ -550,7 +550,7 @@ const NAVOF={};
 const TNAME={home:'Home',gallery:'Gallery',sounds:'Sounds',pipeline:'Overview',preview:'Review',script:'Script',delivery:'Delivery'};
 let board=[],boardAt=0;
 // display names with proper case (server sends title: reel_cidco_bid_error -> CIDCO Bid Error)
-const TITLE={},ACRO={cidco:'CIDCO',nm:'NM',udcpr:'UDCPR',tdr:'TDR',hi:'HI',emi:'EMI',uc:'UC',rera:'RERA',oc:'OC',cc:'CC',vs:'vs',or:'or',index2:'Index II'};
+const TITLE={},ACRO={cidco:'CIDCO',nm:'NM',udcpr:'UDCPR',tdr:'TDR',hi:'HI',emi:'EMI',uc:'UC',rera:'RERA',jda:'JDA',oc:'OC',cc:'CC',vs:'vs',or:'or',index2:'Index II'};
 const rname=n=>{n=String(n||'');return TITLE[n]||n.replace('reel_','').split('_').map(w=>ACRO[w]||w.charAt(0).toUpperCase()+w.slice(1)).join(' ')};
 const keepTitles=L=>(L||[]).forEach(r=>{if(r&&r.name&&r.title)TITLE[r.name]=r.title});
 const thumbOf=r=>r&&r.thumbFile?`<img class="th" loading="lazy" src="/r/${r.name}/out/${r.thumbFile}" alt="">`:'<i class="th"></i>';
