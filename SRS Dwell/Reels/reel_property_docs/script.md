@@ -1,35 +1,35 @@
 # घर घेण्याआधी हे 9 कागद (नवीन 5 + रीसेल 3 + नवी मुंबईचा 1)
-Draft 1, 16 Dec 2026. Modelled on the reference "Property documents checklist" (see reference_notes.md): ideas only, own script.
+Draft 1, 16 Dec 2026 (trimmed from 252 to 230 words). Modelled on the reference "Property documents checklist" (see reference_notes.md): ideas only, own script.
 Format: fixed 7 beats Promise → V1 → Loop1 → V2 → Loop2 → V3 → CTA. Hook number on frame 1: big "9 कागद" + "लाखो भरूनही घर अडकू शकतं".
 New angle vs earlier reels: reel_virat_flat_checklist (MahaRERA, title, permissions+OC, carpet, cost) and reel_oc / reel_cc / reel_index2 cover single papers. This one adds the resale chain, share certificate, bill dues (SC 2023), the RERA 10% rule and the Navi Mumbai सिडको lease/transfer twist (link to reel_cidco_lease).
 
 ## ElevenLabs (paste as is, with audio tags)
 ```
-[serious] घर घेण्याआधी हे नऊ कागद बघितले नाहीत, तर लाखो रुपये भरूनही घर अडकू शकतं.
+[serious] घर घेण्याआधी हे नऊ कागद बघितले नाहीत, तर लाखो भरूनही घर अडकू शकतं.
 
-नवीन फ्लॅटचे पाच, रीसेलचे तीन, आणि नवी मुंबईचा एक खास कागद. चला, एकेक पाहूया.
+नवीन फ्लॅटचे पाच, रीसेलचे तीन, आणि नवी मुंबईचा एक खास.
 
-एक, महारेरा नंबर. बिल्डरच्या जाहिरातीवर नाही, महारेराच्या साइटवर स्वतः तपासा.
+एक, महारेरा नंबर. महारेराच्या साइटवर स्वतः तपासा.
 दोन, मंजूर नकाशा आणि CC. जितका प्लॅन पास, तितकेच मजले.
-तीन, टायटल रिपोर्ट. वकिलाने तीस वर्षांचा सर्च करून दिलेला.
+तीन, टायटल रिपोर्ट. तीस वर्षांचा, वकिलाचा.
 चार, रजिस्टर्ड ॲग्रीमेंट. [firm] रेरा कायदा सांगतो, रजिस्टर्ड ॲग्रीमेंटशिवाय बिल्डर दहा टक्क्यांपेक्षा जास्त पैसे घेऊ शकत नाही.
 
 [curious] पण फ्लॅट रेडी असेल, तर पाचवा कागद कोणता? ज्याच्याशिवाय चावी घेऊच नका?
 
-पाच, OC. OC नसेल, तर पाणी, लोन आणि पुढचं रीसेल, तिन्ही अडकू शकतं.
-आता रीसेल. सहा, साखळी. बिल्डरपासून आजपर्यंतचे सगळे ॲग्रीमेंट्स आणि इंडेक्स टू. एक कडी गायब, तर टायटल कच्चं.
+पाच, OC. OC नसेल, तर पाणी, लोन, रीसेल अडकू शकतं.
+आता रीसेल. सहा, साखळी. बिल्डरपासूनचे सगळे ॲग्रीमेंट्स, इंडेक्स टूसह. एक कडी गायब, तर टायटल कच्चं.
 सात, सोसायटीचं ओरिजिनल शेअर सर्टिफिकेट, आणि नो ड्यूज लेटर.
-आठ, प्रॉपर्टी टॅक्स आणि लाईट बिलाच्या पावत्या. [sharp exhale] सुप्रीम कोर्ट म्हणतं, आधीच्या मालकाची लाईटची थकबाकी, नव्या मालकाकडून वसूल होऊ शकते.
+आठ, प्रॉपर्टी टॅक्स आणि लाईट बिलाच्या पावत्या. [sharp exhale] सुप्रीम कोर्ट म्हणतं, जुन्या मालकाचं थकलेलं लाईट बिल, नव्या मालकाकडून वसूल होऊ शकतं.
 
 [whispers] आणि नववा कागद? तो मुंबई-पुण्यात कोणी विचारतच नाही.
 
-पण ॲक्च्युअली, नवी मुंबईत बहुतेक जमीन सिडकोची आहे, लीजवर. इथे खरा पाया सातबारा नाही, सिडकोचा लीज करार आहे. नऊ, सिडको ट्रान्सफर. विकणाऱ्याचं नाव सिडकोच्या रेकॉर्डवर आहे का, ते तपासा. आणि सोसायटीने फ्रीहोल्ड करून घेतलं असेल, तर त्याचा कागद मागा.
+पण ॲक्च्युअली, नवी मुंबईत बहुतेक जमीन सिडकोची, लीजवर. इथे खरा पाया सातबारा नाही, सिडकोचा लीज करार आहे. नऊ, सिडको ट्रान्सफर. विकणाऱ्याचं नाव सिडकोच्या रेकॉर्डवर आहे का, ते तपासा. सोसायटी फ्रीहोल्ड झाली असेल, तर तो कागद मागा.
 
 म्हणजे लिस्ट अशी. एक, महारेरा. दोन, नकाशा आणि CC. तीन, टायटल. चार, रजिस्टर्ड ॲग्रीमेंट. पाच, OC. सहा, साखळी. सात, शेअर सर्टिफिकेट. आठ, पावत्या. नऊ, सिडको ट्रान्सफर.
 
 [calm] कागद अपूर्ण असलेलं घर स्वस्त नसतं, ते नंतर महाग पडतं.
 
-[excited] ही लिस्ट आत्ताच सेव्ह करा, आणि घर घेणाऱ्या मित्राला पाठवा. यातला कोणता कागद तुम्ही तपासला नव्हता? कमेंटमध्ये नंबर लिहा. आणि अशाच माहितीसाठी, आमच्या पेजला फॉलो करा!
+[excited] ही लिस्ट सेव्ह करा, घर घेणाऱ्या मित्राला पाठवा. यातला कोणता कागद तुम्ही तपासला नव्हता? कमेंटमध्ये नंबर लिहा. आणि आमच्या पेजला फॉलो करा!
 ```
 
 ## Beats (for the storyboard later)
@@ -46,7 +46,7 @@ New angle vs earlier reels: reel_virat_flat_checklist (MahaRERA, title, permissi
 | Insight + CTA | स्वस्त नसतं, महाग पडतं; save, share, comment no., follow | save icon, comment bubble with a number |
 
 ## Notes
-- About 205 words → about 80-85 s at Bunty pace (2.5 words/s).
+- About 230 words → about 90-94 s at Bunty pace (2.5 words/s). If the voice runs over 92 s, cut the recap labels first.
 - Letter acronyms Latin caps: CC, OC. One-word names in Devanagari: महारेरा, रेरा, सिडको. Index II said as "इंडेक्स टू", 7/12 as "सातबारा". All numbers in words.
 - No ₹ figure in the voice on purpose (transfer charges / freehold fee differ by plot).
 - "पण ॲक्च्युअली" twist = V3 (Navi Mumbai: not 7/12 but the सिडको lease).
