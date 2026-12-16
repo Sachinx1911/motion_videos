@@ -8,7 +8,7 @@
 - Thumbnail `out/SRS_Dwell_escrow_70_thumbnail.jpg` (`explainer/thumb.html` on frame 28.4 s: vault + "₹56 लाख / कुठे जातात? / 70% नियम" pill).
 
 ## How to re-render after notes
-Edit `explainer/index.html` (self-contained). Render via engine `core/render/render-video.mjs` renderExplainer({target, aspect:"9:16", fps:30, outMp4:"out/silent.mp4"}) — readcheck/render need `python3` with numpy on PATH (copy Python312 python.exe as python3.exe into a temp dir, set PYTHONHOME). Then mux: `ffmpeg -i out/silent.mp4 -i out/mix.wav -c:v libx264 -b:v 2400k -af loudnorm=I=-15:TP=-1.5 -c:a aac -b:a 192k out/SRS_escrow_70.mp4`.
+**Source is now `site/index.html`** (= explainer page + a small Reel Studio shim at the top; Studio lists the reel because of the stub `site/scenes.js`, and serves the engine `/core` + `/node_modules` itself). Edit `site/index.html` only; `explainer/index.html` is the old copy. Render via engine `core/render/render-video.mjs` renderExplainer({target:"site/index.html", aspect:"9:16", fps:30, outMp4:"out/silent.mp4"}) — readcheck/render need `python3` with numpy on PATH (copy Python312 python.exe as python3.exe into a temp dir, set PYTHONHOME). Then mux: `ffmpeg -i out/silent.mp4 -i out/mix.wav -c:v libx264 -b:v 2400k -af loudnorm=I=-15:TP=-1.5 -c:a aac -b:a 192k out/SRS_escrow_70.mp4`.
 
 ## Open
 - User watches the final reel with sound; listen at ~52.3 s (गोठवते, Whisper heard "उठाउते").

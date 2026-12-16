@@ -8,6 +8,7 @@ re-rendered), delivery tab (final video, thumbnail, caption), themes -> new reel
 Notes: <reel>/.review/notes.json (same file tools/review.py uses). Clips: <reel>/site/clips.json or auto from cue_words.json.
 """
 import json, os, re, sys, io, time, glob, shutil, threading, subprocess, mimetypes, wave as wavemod
+mimetypes.add_type('text/javascript', '.js'); mimetypes.add_type('text/javascript', '.mjs')  # Windows registry may say text/plain; module scripts need JS
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, parse_qs
 from concurrent.futures import ThreadPoolExecutor
@@ -681,6 +682,11 @@ class H(BaseHTTPRequestHandler):
             if seg[0] == 'all' and len(seg) == 3 and seg[1] in ('Videos', 'Thumbnails'):
                 return self.file(os.path.join(ALLV, seg[1], os.path.basename(seg[2])))
             if p == '/api/all_videos': return self.send(200, all_videos())
+            if seg and seg[0] in ('core', 'node_modules'):  # engine reels (explainer-video pages import /core/runtime/*.js and three)
+                er = os.path.normpath(os.environ.get('EXPLAINER_ROOT') or os.path.join(os.path.expanduser('~'), '.cache', 'doorlessai', 'explainer-video'))
+                full = os.path.normpath(os.path.join(er, *seg))
+                if not full.startswith(er): return self.send(403, 'no', 'text/plain')
+                return self.file(full)
             if seg[0] == 'r':
                 d = rdir(seg[1])
                 if seg[2] == 'audio':
