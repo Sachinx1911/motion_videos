@@ -55,14 +55,36 @@ Draft 2 (user 16 Dec 2026: "jashi ahe tashi kar"): same story flow as the refere
 1. [curious] जमीन विकायची की builder सोबत JDA करायची? एक चूक, आणि जमीनही जाते, flats ही नाहीत.
 2. [curious] Builder म्हणतो, जमिनीचे पैसे नको, flats देतो. ऐकायला छान. पण कागदावर काय लिहिलंय?
 
-## Instagram caption
+## Short caption
 ₹2 कोटींचा प्लॉट builder ला दिला, एक रुपया घेतला नाही, आणि त्याच प्लॉटवर 5 flats नावावर. कसं? JDA. 👇
 उदाहरण: 12 flats × ₹75 लाख = ₹9 कोटी. करारात 4 अटी: flat नंबरसकट, उशीराचं भाडं, POA फक्त बांधकामापुरता, करार registered. Registered JDA (individual) असेल तर tax completion certificate च्या वर्षी.
 माहितीसाठी, कायदेशीर/कर सल्ला नाही. सही आधी वकील + CA.
 #JDA #JointDevelopment #NaviMumbai #RealEstateMarathi #SRSDwell
 
 ## YouTube
-See `youtube.txt`.
+### Title
+₹2 कोटींचा प्लॉट दिला, पैसे घेतले नाहीत, तरी 5 Flats! JDA म्हणजे काय? #Shorts
+
+### Description
+जमीन विकायची की builder सोबत JDA (Joint Development Agreement) करायचा?
+JDA मध्ये जमीन विकत नाही. जमीन तुमची, पैसा आणि बांधकाम builder चं, आणि बिल्डिंग झाल्यावर flats वाटून.
+
+उदाहरण (काल्पनिक आकडे): ₹2 कोटींचा प्लॉट, 12 flats × ₹75 लाख = ₹9 कोटी. JDA मध्ये 12 पैकी 5 flats तुमचे = ₹3.75 कोटींची मालमत्ता.
+
+करारात 4 अटी नक्की लिहा:
+1. तुमचे flats नंबरसकट
+2. ठरलेल्या तारखेनंतर उशीर झाला तर दरमहा भाडं
+3. POA फक्त बांधकामापुरता (जमीन गहाण / विक्रीचा हक्क नाही)
+4. करार दुय्यम निबंधक कार्यालयात registered
+
+Tax: individual असाल आणि JDA registered असेल, तर capital gains tax सहीच्या वर्षी नाही, completion certificate मिळेल त्या वर्षी (Income-tax Act 2025 s.67(14), पूर्वीचा s.45(5A)). GST आणि stamp duty साठी CA चा सल्ला घ्या.
+
+ही माहिती शैक्षणिक आहे, कायदेशीर / कर सल्ला नाही. सही आधी वकील आणि CA ला draft दाखवा.
+
+#JDA #JointDevelopmentAgreement #RealEstateMarathi #NaviMumbai #SRSDwell
+
+### Tags
+JDA, joint development agreement, JDA marathi, जमीन builder करार, landowner builder agreement, plot owner builder deal, area sharing JDA, section 45(5A), capital gains JDA, power of attorney land, Navi Mumbai real estate, Maharashtra real estate, Marathi real estate, SRS Dwell
 
 ## Notes
 - Link back: CTA can add "society redevelopment चा DA आमच्या आधीच्या reel मध्ये" if time allows (kept out of voice to stay ~75 s).
