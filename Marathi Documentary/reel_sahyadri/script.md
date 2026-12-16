@@ -1,4 +1,4 @@
-# Sahyadri - script v2 (~15 min; v1 approved 16 Dec, the 6 new paragraphs WAIT for the user's ok)
+# Sahyadri - script v2 (APPROVED for voice, user 16 Dec 2026: "सर्व ठीक")
 11 Dec 2026. Source: `script_raw.md` (user's text, unchanged). Facts: `facts.md`. v2: 2,188 words = about 14.6 min at 2.5 words/s (v1 was 1,794).
 User 16 Dec 2026: all 10 changes ठीक; title stays "15 Minutes" (text ~12 min, no words added).
 

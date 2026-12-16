@@ -1,4 +1,4 @@
-# Sahyadri - look options (16 Dec 2026, PROPOSED, waiting for the user's choice)
+# Sahyadri - look (16 Dec 2026): CHOSEN by the user "सर्व ठीक, रंगवलेला सह्याद्री मिश्रण घे" = C painted Sahyadri as main + A tilted painted relief map + B only for 2 geology beats. Full storyboard next.
 
 Engine: explainer-video skill (user, 16 Dec 2026: "Sahyadri video explainer-video ne banav"), installed at `~/.cache/doorlessai/explainer-video` (EXPLAINER_ROOT). Project HTML lives in `explainer/` and imports `/core/runtime/*` from EXPLAINER_ROOT. Not the SRS Dwell engine, not board.js.
 
@@ -37,3 +37,8 @@ Sources: `SRS Dwell/Reels/research/looks_log.md` (37 rows), every `look.md` in t
 
 ## Engine notes (Windows)
 - `node core/render/readcheck.mjs ...` does nothing on Windows (its `import.meta.url === file://argv[1]` check fails); call `runReadcheck()` via `node --input-type=module -e` and map `python3` -> `python` (WindowsApps python3 has no numpy) with `syncBuiltinESMExports`. look_test.html readcheck 16:9: passed, no issues.
+
+## Storyboard v1 (16 Dec 2026, waiting for the user's ok)
+`storyboard.jpg` = 6 frames from `explainer/storyboard.html` (t = 0.5 ... 5.5, one per act), readcheck 16:9 passed.
+1 जन्म: night-red sky, stacked basalt layers, glowing fresh flow (B). 2 भूगोल: tilted painted relief map with horizon, clouds on the west face, rivers east (A; coords approximate, OSM check before render). 3 नाणेघाट: dawn pass between two cliffs, cave with inscription, stone steps, caravan silhouettes (C). 4 रायगड: dusk, fort on cliff, bhagwa, mist (C). 5 औरंगजेब: night fort, Mughal camp fires below (C). 6 कास: monsoon ridges, waterfall, flower carpet (C).
+Faces: none (silhouettes only).
