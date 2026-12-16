@@ -507,7 +507,7 @@ function expose(cam,w,h,x,y,vaultShot) {
 function wheel(t) {
   paper(true);
   const {W,safe,isPortrait:p}=st;
-  const x=p?540:518, y=p?830:545, size=p?864:1024;
+  const x=p?540:518, y=p?935:545, size=p?780:1024;
   rosette(x,y,size*.432,t);
   const idx=t<1.24?0:t<2.64?1:2;
   const beat=t-[0,1.24,2.64][idx];
@@ -759,7 +759,7 @@ function ledger(t) {
 }
 
 // ---------------- our shots v5: light fresh paper, dark ink type, buildings, IG safe zone (y 290..1590) ----------------
-const RED="#D23A2A", ICE="#0094D4", CREAM="#10263B", GOLDT="#A66F0E", GREEN="#22409A", MUTED="#5E6E7A", LIGHT="#FFFDF7", SEALGOLD="#ffce69";
+const RED="#22409A", ICE="#22409A", CREAM="#10263B", GOLDT="#A66F0E", GREEN="#22409A", MUTED="#5E6E7A", LIGHT="#FFFDF7", SEALGOLD="#ffce69";
 function say(s,x,y,size,color=CREAM,o={}){if((o.a??1)<=0)return;
   const m=/^#(..)(..)(..)/.exec(color), lum=m?(.3*parseInt(m[1],16)+.59*parseInt(m[2],16)+.11*parseInt(m[3],16))/255:0, light=lum>.62, label=o.role==="label";
   if(label)size=Math.max(40,size);
@@ -813,7 +813,7 @@ function tower(cx,base,w,h,k,o={}){
 function hook(t){ paper(false); rosette(540,820,470,t); badge();
   const k=.18+.82*eo(win(t,0,6)); tower(540,1100,400,560,k,{crane:true});
   for(let i=0;i<7;i++){const u=win(t,.5+i*.32,1.3+i*.32);if(u<=0||u>=1)continue;const r=createRng(30+i),x0=330+r()*420,x1=470+r()*140;
-    rupeeCoin(lerp(x0,x1,u),lerp(450,1100-560*k*.85,u*u),30,1-u*.3);}
+    rupeeCoin(lerp(x0,x1,u),lerp(530,1100-560*k*.85,u*u),30,1-u*.3);}
   say("₹80 लाख भरले.",540,320,112*(.92+.08*spring(t)));
   say("उदाहरण",540,412,34,MUTED,{role:"label"});
   say("त्यातले",540,1195,56,CREAM,{a:eo(win(t,2.0,2.4))});
@@ -840,13 +840,13 @@ function accounts(t){ const r=t-19.4; split(r); badge();
   if(r>3.6){say("₹24 लाख",790,1400,88*hit(r,3.6),GOLDT);say("TRANSACTION ≤30%",780,1505,40,MUTED,{role:"label",max:400});}
 }
 function lockShot(t){ const u=t-26.2; wheel(u*.9); badge();
-  if(t<30.2){say("बिल्डिंग पूर्ण होईपर्यंत",540,300,68);say("लॉक?",540,410,112,GOLDT);}
+  if(t<30.2){say("बिल्डिंग पूर्ण होईपर्यंत",540,300,66);say("लॉक?",540,450,108,GOLDT);}
   else say("पण ॲक्च्युअली…",540,330,100,RED);
   if(t<30.2)say("₹56 लाख बँकेत बंद?",540,1440,70,CREAM,{a:eo(win(t,26.6,27))});
   else{say("नाही!",540,1420,160*hit(t,30.2),RED);say("Builder काढू शकतो, पण…",540,1560,52,GREEN,{a:eo(win(t,30.6,31)),role:"label"});}
 }
 function withdraw(t){ const tl=Math.max(0,(t-32.6)*.4); pillars(tl); badge();
-  say("काम जितकं झालं,",540,300,64);say("तितकेच पैसे निघतात",540,395,64,GOLDT);
+  say("काम जितकं झालं,",540,295,60);say("तितकेच पैसे निघतात",540,400,60,GOLDT);
   // three signature seals sit top-left, clear of the headline and of the tall stacks on the right
   ["Architect","Engineer","CA"].forEach((s,i)=>{const a=[36.7,37.9,38.9][i];if(t<a)return;const x=[150,330,510][i],y=545,k=hit(t,a);
     c.save();c.translate(x,y);c.scale(k,k);c.rotate(-.06+.05*i);c.beginPath();c.arc(0,0,80,0,TAU);
@@ -860,18 +860,22 @@ function withdraw(t){ const tl=Math.max(0,(t-32.6)*.4); pillars(tl); badge();
   if(msg)say(msg[0],540,1570,42,msg[2],{a:eo(win(t,msg[1],msg[1]+.4)),role:"label"});
   if(t>=45.8){say("दुसरा project",540,1570,52,RED,{a:eo(win(t,45.8,46.2))});const k=eo(win(t,46.3,46.8));if(k>0)line(c,[[360,1540],[360+360*k,1540+60*k]],"#e0321c",10);}
 }
-function alarm(t){ paper(true); tint("#D6302714"); rosette(540,960,520,t); badge();
-  say("Builder ने",540,760,110);say("नियम मोडला",540,900,130,RED);say("तर?",540,1040,110);}
-function freeze(t){ wheel(4.95); tint("#5BA8DC22"); badge();
-  const r=createRng(5);for(let i=0;i<60;i++){const x=r()*1080,y=380+r()*900,s=6+r()*18,k=eo(win(t,50.3+r()*.8,51.2+r()*.8));if(k<=0)continue;
+function alarm(t){ paper(true); badge();
+  // warning sign drawn as a mark (red only for marks), white page, navy + SBI blue type
+  const k=hit(t,48.25);c.save();c.translate(540,560);c.scale(k,k);c.lineJoin="round";c.beginPath();c.moveTo(0,-120);c.lineTo(135,110);c.lineTo(-135,110);c.closePath();
+  c.fillStyle="#ffffff";c.shadowColor="rgba(16,38,59,.18)";c.shadowBlur=24;c.shadowOffsetY=10;c.fill();c.shadowColor="transparent";c.strokeStyle="#D23A2A";c.lineWidth=16;c.stroke();
+  c.fillStyle="#10263B";c.font="800 150px P";c.textAlign="center";c.textBaseline="middle";c.fillText("!",0,30);c.restore();
+  say("Builder ने",540,830,104);say("नियम मोडला",540,970,126,RED);say("तर?",540,1110,104);}
+function freeze(t){ wheel(4.95); badge();
+  const r=createRng(5);for(let i=0;i<60;i++){const x=r()*1080,y=560+r()*700,s=6+r()*18,k=eo(win(t,50.3+r()*.8,51.2+r()*.8));if(k<=0)continue;
     c.save();c.globalAlpha=.8*k;c.strokeStyle="#4A9BD6";c.lineWidth=2.4;c.translate(x,y);for(let j=0;j<3;j++){c.rotate(Math.PI/3);c.beginPath();c.moveTo(-s,0);c.lineTo(s,0);c.stroke();}c.restore();}
-  say("MahaRERA",540,300,72);say("खातं गोठवते",540,410,104*hit(t,51.6),ICE);
+  say("MahaRERA",540,295,68);say("खातं गोठवते",540,445,100*hit(t,51.6),ICE);
   say("विक्री बंद",540,1370,100*hit(t,52.7),RED);
   if(t>=54.3){say("दंड ≤ 5%",540,1490,92*hit(t,54.3),GOLDT);say("project किमतीच्या",540,1580,42,MUTED,{role:"label"});}
 }
 function check(t){ paper(false); badge();
-  say("स्वतः तपासा",540,300,86,GOLDT);say("महारेरा वर project नंबर टाका",540,395,48,MUTED,{role:"label",a:eo(win(t,57.2,57.7))});
-  const s=eo(win(t,56.9,57.4)); tornSheet(470+22*(1-s),1410-25*(1-s),9);
+  say("स्वतः तपासा",540,295,84,GOLDT);say("महारेरा वर project नंबर टाका",540,405,48,MUTED,{role:"label",a:eo(win(t,57.2,57.7))});
+  const s=eo(win(t,56.9,57.4)); tornSheet(500+22*(1-s),1410-25*(1-s),9);
   sayInk("Progress report (QPR) · दर 3 महिन्यांनी",540,560,40,INK,{w:700});
   const xs=[190,423,656,889];["Q1","Q2","Q3","Q4"].forEach((q,i)=>{sayInk(q,xs[i],660,48);
     c.save();c.strokeStyle="#49625355";c.lineWidth=3;c.strokeRect(xs[i]-80,710,160,130);c.restore();
