@@ -86,13 +86,13 @@ A({t0:L(tP),t1:L(tList)+.3,x:540,y:200,w:1000,cls:'chipw noshadow',enter:'down',
   html:`<div class="lab">.</div><div class="dash" style="margin-top:22px">${'<i></i>'.repeat(9)}</div>`,
   draw:(t,lt,oo)=>{let cur=LABS[0];for(const l of LABS)if(t>=l[0])cur=l;
     if(oo.cl!==cur){oo.cl=cur;oo.el.querySelector('.lab').innerHTML=cur[1];oo.el.querySelectorAll('.dash i').forEach((e,i)=>e.className=i<cur[2]?'d':i===cur[2]?'c':'')}
-    const lb=oo.el.querySelector('.lab'),p=clamp((t-cur[0])/.35);lb.style.transform=`scale(${1+Math.sin(p*Math.PI)*.12})`}});
+    const lb=oo.el.querySelector('.lab'),p=clamp((t-cur[0])/.35);lb.style.transform=`scale(${1+Math.sin(p*Math.PI)*.06})`}});
 LABS.slice(1).forEach(l=>sfx(l[0],'swoosh',.35));
 
 // ---------- S1 hook (0 - nav) ----------
 const FAN=(t0,t1,cx,cy,o={})=>{const R=[[-34,'pk'],[-22,''],[-10,'bl'],[2,'gr'],[14,'nv'],[26,'']];
   R.forEach(([rz,c],i)=>{const last=i===5;const d=last?{t:o.title||'कागद',s:'(नमुना)',b:6,seal:1,w:340,h:450,cls:c,ts:38}:{b:c==='nv'?0:6,w:340,h:450,cls:c,wm:c==='nv'?0:1};
-    A({t0:L(t0)+i*.07,t1:L(t1)+.25,x:cx,y:cy+40,w:340,cls:'noshadow',html:DOC(d),rot:0,enter:'rise',din:.5,exit:o.exit||'down',dout:.35,float:.15,z:20+i,sfx:i%2?null:'paper',sfxv:.5,
+    A({t0:L(t0)+i*.07,t1:L(t1)+.25,x:cx,y:cy+40,w:340,cls:'noshadow',html:DOC(d),rot:0,enter:'pop',din:.5,exit:o.exit||'pop',dout:.35,float:.15,z:20+i,sfx:i%2?null:'paper',sfxv:.5,
       moves:[{t:L(t0)+.45+i*.05,dur:.75,ease:'out',x:cx-70+i*28,y:cy+Math.abs(i-2.5)*10,r:rz},...(o.moves?o.moves(i,rz):[])]})})};
 CAP(0,tP,'हे 9 कागद बघितले नाहीत, तर','लाखो भरूनही घर अडकू शकतं','r',tLakh);
 H(0,tP,540,250,500,`<span class="call y" style="font-size:72px;padding:22px 44px 16px">9 कागद</span>`,{float:0,z:70,sfx:null});
@@ -102,9 +102,9 @@ H(tAdk,tP,540,1035,700,`<span class="call r" style="font-size:52px">घर अ�
 // ---------- S2 promise ----------
 TR(tP);
 CAP(tP,t1,'नवीन 5 · रीसेल 3','नवी मुंबईचा 1 खास','y',tNM);
-PAPER(tP,t1,206,580,{t:'नवीन फ्लॅट',s:'5 कागद',b:6,w:300,h:430,ts:36},{rot:-6,enter:'left',exit:'down'});
-PAPER(tRs3,t1,540,566,{t:'रीसेल',s:'3 कागद',b:6,w:300,h:430,cls:'bl',ts:36},{rot:0,enter:'rise',exit:'down'});
-H(tNM,t1,874,580,300,`<div class="dark" style="width:300px;height:430px"><div style="font:800 130px/1 P;color:${K.y}">?</div><div style="font:800 34px/1.2 P;color:#fff;margin-top:14px">नवी मुंबई</div></div>`,{rot:6,enter:'right',din:.5,exit:'down',sfx:'whoosh'});
+PAPER(tP,t1,206,580,{t:'नवीन फ्लॅट',s:'5 कागद',b:6,w:300,h:430,ts:36},{rot:-6,enter:'left',exit:'pop'});
+PAPER(tRs3,t1,540,566,{t:'रीसेल',s:'3 कागद',b:6,w:300,h:430,cls:'bl',ts:36},{rot:0,enter:'rise',exit:'pop'});
+H(tNM,t1,874,580,300,`<div class="dark" style="width:300px;height:430px"><div style="font:800 130px/1 P;color:${K.y}">?</div><div style="font:800 34px/1.2 P;color:#fff;margin-top:14px">नवी मुंबई</div></div>`,{rot:6,enter:'right',din:.5,exit:'pop',sfx:'whoosh'});
 [[tP,206,'5',''],[tRs3,540,'3',''],[tNM,874,'1','y']].forEach(([t,x,n,c])=>H(t+.25,t1,x,880,200,`<span class="call ${c}" style="font-size:52px">${n}</span>`,{z:45}));
 
 // ---------- S3 कागद 1 महारेरा ----------
@@ -182,10 +182,10 @@ CAP(tAata,t6,'आता <span class="y">रीसेल</span>','');
 H(tAata,t6,540,680,700,`<div style="display:flex;flex-direction:column;align-items:center;gap:30px">${ICO.house(330,'#F6E3E8')}<span class="call y" style="font-size:64px">रीसेल · 3 कागद</span></div>`,{enter:'zoom',sfx:'whoosh',exit:'zoom'});
 TR(t6);
 CAP(t6,tKadi,'6 · <span class="y">साखळी करार</span>','बिल्डरपासून सगळे + इंडेक्स II','w',tBp,{fs:64});
-const yrs=[[194,'2008',tBp],[540,'2015',tBp+.35],[886,'2026',tBp+.7]];
+const yrs=[[194,'2008',tBp],[540,'2015',tBp+.35],[886,'2026',tBp+.7]];const yp=[t6,t6+.25,t6+.5];
 yrs.forEach(([x,y,t],i)=>{
-  H(t,tKach+.8,x,420,240,`<span class="call y" style="font-size:40px">${y}</span>`,{z:45,texts:i===1?[[0,`<span class="call y" style="font-size:40px">${y}</span>`],[L(tKadi),`<span class="call r" style="font-size:40px">20??</span>`]]:null});
-  PAPER(t,i===1?tKadi:tKach+.8,x,720,{t:'करार',s:'+ इंडेक्स II',b:5,ph:1,w:300,h:420,ts:40,cls:i===1?'bl':''},{rot:[-2,0,2][i],enter:'drop',din:.7,exit:i===1?'down':'down',z:30+i,over:1});
+  H(yp[i],tKach+.8,x,420,240,`<span class="call y" style="font-size:40px">${y}</span>`,{z:45,texts:i===1?[[0,`<span class="call y" style="font-size:40px">${y}</span>`],[L(tKadi),`<span class="call r" style="font-size:40px">20??</span>`]]:null});
+  PAPER(t,i===1?tKadi:tKach+.8,x,720,{t:'करार',s:'+ इंडेक्स II',b:5,ph:1,w:300,h:420,ts:40,cls:i===1?'bl':''},{rot:[-2,0,2][i],enter:'drop',din:.7,exit:i===1?'down':'fade',z:30+i,over:1});
   H(tInd+i*.15,i===1?tKadi:tKach+.8,x+70,580,170,`<span class="call" style="font-size:28px;padding:12px 18px 8px">इंडेक्स II</span>`,{z:46,rot:6})});
 // chain links between papers
 [367,713].forEach((x,i)=>H(tBp+.9,tKach+.8,x,720,90,`<svg viewBox="0 0 90 40" width="90"><g fill="none" stroke-width="9"><rect class="l1" x="4" y="8" width="46" height="24" rx="12" stroke="#CBD5E1"/><rect class="l2" x="40" y="8" width="46" height="24" rx="12" stroke="#CBD5E1"/></g></svg>`,
@@ -231,11 +231,11 @@ TR(tNMi);
 CAP(tNMi,tPaya,'नवी मुंबईत जमीन','सिडकोची, लीजवर','y',tSid);
 const PLOTS=`<svg viewBox="0 0 700 340" width="700">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${10+(i%4)*172}" y="${10+Math.floor(i/4)*168}" width="160" height="156" rx="12" fill="#173D3F" stroke="#2EDB8B" stroke-width="4"/><text x="${90+(i%4)*172}" y="${100+Math.floor(i/4)*168}" text-anchor="middle" font-family="P" font-weight="800" font-size="34" fill="#9FE3BE">सेक्टर</text>`).join('')}</svg>`;
 H(tNMi,tPaya,540,660,820,`<div class="dark" style="width:820px;height:600px;border-color:#2EDB8B;gap:24px"><div style="font:800 54px/1 P;color:#fff">नवी मुंबई · जमीन</div>${PLOTS}</div>`,{enter:'up',sfx:'whoosh'});
-H(tSid,tPaya,540,420,600,`<span class="call" style="font-size:56px">मालक: सिडको</span>`,{z:50});
-STAMP(tLeas,tPaya,800,930,'लीजवर','g',{fs:56,w:360,rot:6});
+H(tSid,tPaya,540,1045,600,`<span class="call" style="font-size:56px">मालक: सिडको</span>`,{z:50});
+STAMP(tLeas,tPaya,830,380,'लीजवर','g',{fs:56,w:360,rot:6});
 TR(tPaya);
 CAP(tPaya,t9,'खरा पाया सातबारा नाही','सिडकोचा लीज करार','g',tLK);
-PAPER(tPaya,tLK,540,700,{t:'सातबारा उतारा',s:'7/12 (नमुना)',b:11,seal:1},{exit:'down'});
+PAPER(tPaya,tLK,540,700,{t:'सातबारा उतारा',s:'7/12 (नमुना)',b:11,seal:1},{exit:'left'});
 STAMP(t712+.15,tLK,560,640,'नाही ✗','r',{fs:80,w:420});
 PAPER(tLK,t9,540,700,{t:'सिडको लीज करार',s:'भाडेपट्टा करार (नमुना)',b:11,hl:5,seal:1,cls:'gr',call:{txt:'लीज करार ✓',t:tLK+.4,x:48}});
 H(tLK+.5,t9,860,330,300,`<span class="call y" style="font-size:34px">सातबारा नाही</span>`,{rot:6,z:50});
@@ -259,7 +259,7 @@ CAP(tList,tIns,'म्हणजे <span class="y">लिस्ट अशी</sp
 const NAMES=['महारेरा','नकाशा + CC','टायटल','रजिस्टर्ड करार','OC','साखळी','शेअर सर्टिफिकेट','पावत्या','सिडको ट्रान्सफर'];
 H(tList,tIns,540,250,700,`<span class="call y" style="font-size:52px">9 कागद · लिस्ट</span>`,{float:0,z:70,texts:[[0,`<span class="call y" style="font-size:52px">9 कागद · लिस्ट</span>`],[L(tR[8])+.4,`<span class="call" style="font-size:52px">9/9 कागद ✓</span>`]]});
 NAMES.forEach((n,i)=>{const x=200+(i%3)*340,y=440+Math.floor(i/3)*290,tf=L(tR[i]);
-  A({t0:L(tList)+.1+i*.06,t1:L(tIns)+.3+i*.03,x,y,w:300,cls:'noshadow',enter:'pop',din:.4,exit:'down',dout:.4,float:.2,z:30,sfx:i%3?null:'swoosh',sfxv:.4,
+  A({t0:L(tList)+.1+i*.06,t1:L(tIns)+.3+i*.03,x,y,w:300,cls:'noshadow',enter:'pop',din:.4,exit:'pop',dout:.4,float:.2,z:30,sfx:i%3?null:'swoosh',sfxv:.4,
    html:`<div class="bk dark" style="width:300px;height:250px;border-width:5px"><div style="font:800 120px/1 P;color:${K.y}">?</div></div>
     <div class="fr" style="display:none;width:300px;height:250px;border-radius:24px;background:#F7F4EA;color:${K.ink};flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 20px 40px #000a;position:relative;padding:0 14px;box-sizing:border-box">
      <div style="font:800 40px/1 P;width:70px;height:70px;border-radius:50%;background:${K.ink};color:${K.y};display:flex;align-items:center;justify-content:center;padding-top:6px;box-sizing:border-box">${i+1}</div>

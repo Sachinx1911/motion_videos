@@ -8,3 +8,16 @@
 
 - Frame plan (9 storyboard frames → beats): F1 hook fan 0.0 · F2 5|3|1 groups 4.3 · F3 महारेरा paper + P5XXXX callout 8.3 · (2 नकाशा+CC 11.5, 3 टायटल 15.4: same paper style, own frames) · F4 विक्री करार + REGISTERED + 10% line 18.0 · F5 "05 ?" card 24.7 · OC paper + "OC हो, तभी possession" style stamp 28.9 · F6 chain 2008/20??/2026 34.4 · 7 share certificate + no dues 40.2 · F7 tax + light bill, red bands, जुनी थकबाकी 43.3 · loop2 "?" card 51.4 · F8 पण ॲक्च्युअली → सातबारा out, सिडको लीज in 54.0-67 · F9 recap: cards flip to "?" backs then all 9 tick 67.4 · insight 79.4 · CTA fan + सेव्ह करा 82.7.
 - Rules: cut every ~3-6 s like the reference; no curtain transition; check text overlap every 2 s (user strict); final encode libx264, -15 LUFS, <29 MB; GPU=1 render; then thumbnail (character reaction / navy+gold+red pill style) and YouTube text (`youtube.txt` exists).
+
+## Animation v1 (16 Dec 2026, session 2)
+- site/: engine.js fx.js lib.js cta.js + fonts copied from reel_bhishi; index.html = same engine + reference theme (#glow per beat via GLOWAT, grid, stars in drawBokeh); cues.js (make_cues_js.py); scenes.js = 17 beats on Q() cues, DOC() paper builder (storyboard 2x), CALLDRAW callout on band, label+9 dashes HUD.
+- Overlap check: `python chk.py 0.25` (captions/HUD vs items, caption line count). Only 1-tick transition hits left.
+- Contact sheet out/sheet.jpg (every 2 s) shown to user; waiting for OK before final render.
+- Next: on OK → render (GPU=1, see ../reel_home_loan_charges/HANDOVER.md recipe, END=89.9, -15 LUFS, <29 MB), thumbnail, YouTube text, commit+push (never raw/reference.mp4).
+
+## Final render (16 Dec 2026)
+- User: "ठीक आहे, render kar" on contact sheet v1.
+- out/SRS_Dwell_Property_Docs.mp4: 1080x1920, 89.9 s, -15.2 LUFS, 26.7 MB (GPU=1, 4 clips parallel, 2-pass x264 2240k + mix.m4a, END=89.9 FXG=0.24 DUCK=0.4). Copied to All videos & thumbnails.
+- Thumbnail out/SRS_Dwell_Property_Docs_thumbnail.jpg (site/thumb.html): user said no character ("he charater use nako karu") → red "9 कागद" stamp + paper fan + yellow pill "तपासले का?" on reel bg.
+- YouTube text: youtube.txt (ready).
+- Open: user watches once with sound; notes → fix → re-render.
