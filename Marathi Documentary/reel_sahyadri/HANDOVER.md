@@ -37,3 +37,7 @@ Proposed (waiting for the user's yes): AI photo-real images per beat (every ~6-8
 ## DECISION (16 Dec 2026, final): user chose storyboard v1 = flat painted mix ("ha asa karuya", sent `storyboard.jpg` back)
 - Build the film from `explainer/storyboard.html` (acts 1-6 as drawn: lava section, painted relief map, Naneghat pass, Raigad dusk, night siege camp, Kaas). D, E, 3D and AI-image looks are NOT used.
 - Next: user records `vo.mp3` (ElevenLabs, script v2) -> new session -> Whisper cues -> full `explainer/index.html` (more beats per act, camera moves every 3.5-5 s), OSM-true map, render, thumbnail, YouTube text, Shorts.
+
+## Update (16 Dec 2026, latest): user wants the photo-real version of storyboard v1 (`../references/sahyadri_storyboard_v1_ai_paint.webp`, made by the user with AI from our v1 frames) and asked if code changes can do it.
+- Answer given: pure code cannot reach photo-real rock/sky/light; plan = hybrid: AI background plates (image-to-image from our v1 frames, same composition) + our engine for all Marathi text, captions, map, camera moves, parallax, lava glow, flag wave, fire flicker. AI text in the reference has errors (चकेका दिल्ल्याला, गडक ते इतिहास, देश: पर्वतराजा, दवते) -> never let AI draw text.
+- Waiting: user ok + tool (Flow / Higgsfield / Infinall) + credit check; first a 2-plate test.
