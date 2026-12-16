@@ -24,3 +24,16 @@ Engine: explainer-video skill (user, 16 Dec 2026: "Sahyadri video explainer-vide
 - Caption in B needs a dark band behind white text on paper backgrounds.
 - Maps: real geometry from OSM before render (coast, crest, forts, Naneghat, rivers). Test frame coords are approximate.
 - After the choice: full storyboard, one frame per act, in the chosen look.
+
+## Check against looks already made (16 Dec 2026, user: "apn konte konte styles kele ahet te check kar")
+Sources: `SRS Dwell/Reels/research/looks_log.md` (37 rows), every `look.md` in the repo, `New Account/` (Asli Tasveer), `SRS Dwell/look/` (YouTube).
+- Maps done before: Navi water (dark street map + HUD), NM race (night-blue news map), Mangrove map (flat 2D OSM, white) = REJECTED by the user after the final video, Gift deed route map. -> Option A must not be a flat 2D map: relief, tilt, painted terrain.
+- Cut-section done before: Metro under river (13 Dec, white page + dot grid), PAAA dollhouse section, Feasibility iso foam model. -> Option B is the closest to a repeat; use it only where it explains (lava layers, rain shadow), painted not white-page.
+- Dusk/evening done before: Gift deed (evening city parallax), PAAA (dusk lavender city). Painted mountain landscape with forts = new. -> Option C is the freshest.
+- Asli Tasveer: "Kagaz cut-out" cream paper (3 videos) -> no paper cut-out (TED-Ed style) here.
+- YouTube (SRS Dwell): navy + gold.
+- Banned everywhere: documentary case board (board.js), split-curtain transition, purple/lavender, dark maroon bg.
+- Updated recommendation: C as the main look (painted Sahyadri), A as a tilted painted relief map for geography and routes, B only for the 2 geology beats.
+
+## Engine notes (Windows)
+- `node core/render/readcheck.mjs ...` does nothing on Windows (its `import.meta.url === file://argv[1]` check fails); call `runReadcheck()` via `node --input-type=module -e` and map `python3` -> `python` (WindowsApps python3 has no numpy) with `syncBuiltinESMExports`. look_test.html readcheck 16:9: passed, no issues.
