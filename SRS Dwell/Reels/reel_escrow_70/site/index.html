@@ -26,7 +26,7 @@ const chapters = [
   {start:31.6,end:48.2,title:"तीन सह्या"},{start:48.2,end:50.2,title:"नियम मोडला तर?"},
   {start:50.2,end:56.9,title:"गोठवलं"},{start:56.9,end:66.8,title:"तपासा"},{start:66.8,end:78.5,title:"थोडक्यात"},{start:78.5,end:85.5,title:"CTA"}];
 const st = new ExplainerStage({
-  id:"escrow-70-vault", title:document.title, duration:DUR, fps:30, bg:"#FBF8F1", chapters,
+  id:"escrow-70-vault", title:document.title, duration:DUR, fps:30, bg:"#FFFFFF", chapters,
   events:[[0.1,"paper_flip"],[3.1,"whoosh"],[7,"paper_flip"],[11.3,"click"],[15.6,"stamp"],[18.5,"click"],[19.5,"whoosh"],[22.8,"whoosh"],
     [26.2,"impact"],[30.2,"click"],[32.6,"paper_flip"],[34,"data_tick"],[35.4,"data_tick"],[36.7,"stamp"],[37.9,"stamp"],[38.9,"stamp"],
     [46.4,"stamp"],[48.2,"riser"],[50.2,"impact"],[52.7,"stamp"],[54.3,"stamp"],[56.9,"paper_flip"],[62.3,"marker"],[66.8,"paper_flip"],
@@ -156,18 +156,18 @@ function paper(dark) {
   if (!sheets.has(key)) {
     const g = surface(W,H), rng = createRng(940);
     g.fillStyle = gradient(g.createRadialGradient(W*.42,H*.34,30,W*.5,H*.5,1240),
-      dark ? ["#FFFDF8","#F7F1E4","#EEE5D3"] : ["#FFFFFF","#FBF8F1","#F2ECDF"]);
+      ["#FFFFFF","#FFFFFF","#FFFFFF"]);
     g.fillRect(0,0,W,H);
     const im = g.getImageData(0,0,W,H);
     for (let y=0; y<H; y++) for (let x=0; x<W; x++) {
       const i=(x+y*W)*4;
       const grit=(rng()+rng()-1)*17 + 8*noise2D(x/8,y/3,32) + 7*noise2D(x/90,y/103,9);
-      for(let j=0;j<3;j++) im.data[i+j]+=grit*.28;
+      for(let j=0;j<3;j++) im.data[i+j]+=0;
     }
     g.putImageData(im,0,0);
     for (let i=0;i<24000;i++) {
       const x=rng()*W,y=rng()*H,dx=rng()*15-7;
-      line(g,[[x,y],[x+dx,y+rng()*5-2]], i%2?"#b8862b0c":"#0f2a3d0a",.3+rng()*1.35);
+      line(g,[[x,y],[x+dx,y+rng()*5-2]], "#ffffff00",.3+rng()*1.35);
     }
     sheets.set(key,g.canvas);
   }
@@ -267,6 +267,7 @@ function bookend(t,final) {
 }
 
 function rosette(x,y,r,t) {
+  return; // user note #9: no circle patterns behind elements
   c.save();
   c.translate(x,y); c.rotate(t*.052);
   for(let i=0;i<17;i++) {
@@ -810,7 +811,7 @@ function tower(cx,base,w,h,k,o={}){
   c.fillStyle="#7b5a3a";c.fillRect(left-40,base,w+side+80,8);}
 
 function hook(t){ paper(false); rosette(540,820,470,t); badge();
-  const k=eo(win(t,.2,6.2)); tower(540,1100,400,560,k,{crane:true});
+  const k=.18+.82*eo(win(t,0,6)); tower(540,1100,400,560,k,{crane:true});
   for(let i=0;i<7;i++){const u=win(t,.5+i*.32,1.3+i*.32);if(u<=0||u>=1)continue;const r=createRng(30+i),x0=330+r()*420,x1=470+r()*140;
     rupeeCoin(lerp(x0,x1,u),lerp(450,1100-560*k*.85,u*u),30,1-u*.3);}
   say("₹80 लाख भरले.",540,320,112*(.92+.08*spring(t)));
@@ -823,14 +824,18 @@ function hook(t){ paper(false); rosette(540,820,470,t); badge();
 function accounts(t){ const r=t-19.4; split(r); badge();
   say("महारेरा: एकाच बँकेत 3 खाती",540,290,58,CREAM,{a:eo(win(t,7,7.6))});
   const sx=540, sy=610-16*Easing.easeInOutCubic(clamp(r/4));
+  if(t>=8.4&&t<19.45){const out=1-win(t,19.2,19.45);
+    [["Collection","100% जमा","#22409A"],["Separate","70%","#2F56B4"],["Transaction","≤30%","#A66F0E"]].forEach(([n,v,col],i)=>{const a=eo(win(t,8.4+i*.5,8.8+i*.5))*out;if(a<=0)return;
+      const x=80+i*265,y=1330+(1-a)*30;c.save();c.globalAlpha=a;card(x,y,240,200,24);c.fillStyle=col;c.beginPath();c.roundRect(x,y,240,62,[24,24,0,0]);c.fill();c.restore();
+      say(n,x+120,y+32,34,LIGHT,{a,role:"label",max:220,w:700});sayInk(v,x+120,y+128,44,col,{a,max:220});});}
   if(t>=11.3){say("100%",sx,sy-24,92*hit(t,11.3),SEALGOLD);say("COLLECTION",sx,sy+62,44,LIGHT,{role:"label"});}
-  if(t>=15.2&&t<19.4){const k=eo(win(t,15.2,15.6));c.save();c.globalAlpha=k;c.translate(540,1010);c.rotate(-.05);
+  if(t>=15.2&&t<18.25){const k=eo(win(t,15.2,15.6))*(1-win(t,18.0,18.25));c.save();c.globalAlpha=k;c.translate(540,1010);c.rotate(-.05);
       c.fillStyle="#fffaf0";c.shadowColor="rgba(15,42,61,.3)";c.shadowBlur=20;c.fillRect(-250,-90,500,180);c.shadowColor="transparent";
       c.strokeStyle="#7a6a45";c.lineWidth=3;c.strokeRect(-235,-75,470,150);c.restore();
     sayInk("चेक",540,1000,64,INK,{a:k});
     if(t>15.6)line(c,[[300,915],[300+480*eo(win(t,15.6,16)),915+190*eo(win(t,15.6,16))]],"#c0301a",14);
     say("Builder चेकने काढू शकत नाही",540,1200,52,RED,{a:eo(win(t,15.8,16.3)),role:"label"});}
-  if(t>=18.4&&t<19.6)say("AUTO 70 : 30",540,1010,90*hit(t,18.4),GOLDT);
+  if(t>=18.4&&t<19.5)say("AUTO 70 : 30",540,1010,90*hit(t,18.4),GOLDT,{a:1-win(t,19.25,19.5)});
   if(r>1.0){say("₹56 लाख",276,1400,88*hit(r,1.0),GREEN);say("SEPARATE 70%",276,1505,42,MUTED,{role:"label"});}
   if(r>3.6){say("₹24 लाख",790,1400,88*hit(r,3.6),GOLDT);say("TRANSACTION ≤30%",780,1505,40,MUTED,{role:"label",max:400});}
 }
@@ -850,10 +855,10 @@ function withdraw(t){ const tl=Math.max(0,(t-32.6)*.4); pillars(tl); badge();
     sayInk(s,x,y+2,(s.length>3?27:52)*k,"#2b1606",{max:130});});
   const hw=5.36-.36*Easing.easeOutCubic(tl/4.6), sc=960/(2*hw), base=1405-370*(1-smoothstep(0,2.65,tl));
   ["25%","50%","75%","100%"].forEach((s,i)=>{const fin=.5+.65*i;if(tl<fin-.3)return;const x=540+(i-1.5)*2.5*sc,a=eo(win(tl,fin-.3,fin));
-    say("काम "+s,x,base+82,40,MUTED,{role:"label",a,max:230});say("₹"+14*(i+1)+" L",x,base+128,44,GOLDT,{a,max:230});});
+    say(s+" · ₹"+14*(i+1)+"L",x,base+86,38,GOLDT,{a,max:235,w:700});});
   const msg=t>=45.8?null:t>=42.1?["फक्त याच project ची जमीन + बांधकाम",42.1,GREEN]:t>=39.6?["→ बँक   ·   → MahaRERA पोर्टल",39.6,CREAM]:null;
-  if(msg)say(msg[0],540,1585,42,msg[2],{a:eo(win(t,msg[1],msg[1]+.4)),role:"label"});
-  if(t>=45.8){say("दुसरा project",540,1580,56,RED,{a:eo(win(t,45.8,46.2))});const k=eo(win(t,46.3,46.8));if(k>0)line(c,[[350,1545],[350+380*k,1545+70*k]],"#e0321c",11);}
+  if(msg)say(msg[0],540,1570,42,msg[2],{a:eo(win(t,msg[1],msg[1]+.4)),role:"label"});
+  if(t>=45.8){say("दुसरा project",540,1570,52,RED,{a:eo(win(t,45.8,46.2))});const k=eo(win(t,46.3,46.8));if(k>0)line(c,[[360,1540],[360+360*k,1540+60*k]],"#e0321c",10);}
 }
 function alarm(t){ paper(true); tint("#D6302714"); rosette(540,960,520,t); badge();
   say("Builder ने",540,760,110);say("नियम मोडला",540,900,130,RED);say("तर?",540,1040,110);}
