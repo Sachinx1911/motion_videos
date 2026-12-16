@@ -20,4 +20,5 @@
 - out/SRS_Dwell_Property_Docs.mp4: 1080x1920, 89.9 s, -15.2 LUFS, 26.7 MB (GPU=1, 4 clips parallel, 2-pass x264 2240k + mix.m4a, END=89.9 FXG=0.24 DUCK=0.4). Copied to All videos & thumbnails.
 - Thumbnail out/SRS_Dwell_Property_Docs_thumbnail.jpg (site/thumb.html): user said no character ("he charater use nako karu") → red "9 कागद" stamp + paper fan + yellow pill "तपासले का?" on reel bg.
 - YouTube text: youtube.txt (ready).
+- Note #1 (0.28 s glitch): fan kept, hook items visible from frame 0 (t0 -0.05, fade din .01), stack then fans; re-rendered 26.7 MB -15.2 LUFS.
 - Open: user watches once with sound; notes → fix → re-render.

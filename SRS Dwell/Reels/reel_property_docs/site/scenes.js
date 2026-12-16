@@ -77,7 +77,7 @@ const G={cr:'#3E1726',nv:'#17284D',tl:'#173D3F',am:'#362B10',gy:'#2B3441',nt:'#1
 [[0,G.cr],[tP,G.nv],[t2,G.tl],[t3,G.am],[t4,G.tl],[tL1,G.am],[t5,G.nv],[tAata,G.cr],[t7,G.nv],[t8,G.gy],[tL2,G.am],[tAct,G.tl],[t9,G.nv],[tList,G.nv],[tIns,G.cr],[tCta,G.nv]].forEach(([t,c])=>GLW(L(t),c));
 
 // chrome: logo all reel
-A({t0:0,t1:END,x:540,y:80,w:160,cls:'noshadow',enter:'fade',din:.01,float:0,z:90,html:`<div style="background:#fff;border-radius:16px;padding:8px 16px"><img src="a/logo.png" style="width:100%;display:block"></div>`});
+A({t0:-.05,t1:END,x:540,y:80,w:160,cls:'noshadow',enter:'fade',din:.01,float:0,z:90,html:`<div style="background:#fff;border-radius:16px;padding:8px 16px"><img src="a/logo.png" style="width:100%;display:block"></div>`});
 // label + 9 dashes (as reference "कागद n/9")
 const LABS=[[tP,'9 कागद · 3 गट',-1],[t1,'कागद 1/9 · महारेरा',0],[t2,'कागद 2/9 · नकाशा + CC',1],[t3,'कागद 3/9 · टायटल',2],[t4,'कागद 4/9 · रजिस्टर्ड करार',3],
  [tL1,'कागद 5/9 · ?',4],[t5,'कागद 5/9 · OC',4],[tAata,'रीसेल · 3 कागद',5],[t6,'कागद 6/9 · साखळी',5],[t7,'कागद 7/9 · शेअर सर्टिफिकेट',6],[t8,'कागद 8/9 · पावत्या',7],
@@ -92,10 +92,11 @@ LABS.slice(1).forEach(l=>sfx(l[0],'swoosh',.35));
 // ---------- S1 hook (0 - nav) ----------
 const FAN=(t0,t1,cx,cy,o={})=>{const R=[[-34,'pk'],[-22,''],[-10,'bl'],[2,'gr'],[14,'nv'],[26,'']];
   R.forEach(([rz,c],i)=>{const last=i===5;const d=last?{t:o.title||'कागद',s:'(नमुना)',b:6,seal:1,w:340,h:450,cls:c,ts:38}:{b:c==='nv'?0:6,w:340,h:450,cls:c,wm:c==='nv'?0:1};
-    A({t0:L(t0)+i*.07,t1:L(t1)+.25,x:cx,y:cy+40,w:340,cls:'noshadow',html:DOC(d),rot:0,enter:'pop',din:.5,exit:o.exit||'pop',dout:.35,float:.15,z:20+i,sfx:i%2?null:'paper',sfxv:.5,
-      moves:[{t:L(t0)+.45+i*.05,dur:.75,ease:'out',x:cx-70+i*28,y:cy+Math.abs(i-2.5)*10,r:rz},...(o.moves?o.moves(i,rz):[])]})})};
-CAP(0,tP,'हे 9 कागद बघितले नाहीत, तर','लाखो भरूनही घर अडकू शकतं','r',tLakh);
-H(0,tP,540,250,500,`<span class="call y" style="font-size:72px;padding:22px 44px 16px">9 कागद</span>`,{float:0,z:70,sfx:null});
+    const st=t0<.1; // hook: visible from frame 0 as a stack, then fans out (no pop-in glitch)
+    A({t0:st?-.05:L(t0)+i*.07,t1:L(t1)+.25,x:cx,y:cy+40,w:340,cls:'noshadow',html:DOC(d),rot:0,enter:st?'fade':'pop',din:st?.01:.5,exit:o.exit||'pop',dout:.35,float:.15,z:20+i,sfx:st?(i?null:'paper'):(i%2?null:'paper'),sfxv:.5,
+      moves:[{t:(st?.1:L(t0)+.45)+i*.05,dur:.75,ease:'out',x:cx-70+i*28,y:cy+Math.abs(i-2.5)*10,r:rz},...(o.moves?o.moves(i,rz):[])]})})};
+CAP(0,tP,'हे 9 कागद बघितले नाहीत, तर','लाखो भरूनही घर अडकू शकतं','r',tLakh,{t0:-.05,enter:'fade',din:.01});
+H(0,tP,540,250,500,`<span class="call y" style="font-size:72px;padding:22px 44px 16px">9 कागद</span>`,{float:0,z:70,sfx:null,t0:-.05,enter:'fade',din:.01});
 FAN(0,tP,560,650);
 H(tAdk,tP,540,1035,700,`<span class="call r" style="font-size:52px">घर अडकू शकतं</span>`,{rot:-3,sfx:'stamp',sfxv:.6,z:70});shake(L(tAdk)+.15,12);
 
