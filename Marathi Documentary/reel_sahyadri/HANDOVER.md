@@ -33,3 +33,7 @@ Proposed (waiting for the user's yes): AI photo-real images per beat (every ~6-8
 - `storyboard_D.jpg`: glowing topographic night map (Wendover-like base), gold routes/pins, red Mughal arrows, green UNESCO glow.
 - `storyboard_E.jpg`: ink-and-watercolour chronicle (बखर map): parchment, hachured crest, ink forts with bhagwa, sindur routes, green Mughal / saffron Maratha arrows, botanical Kaas plate.
 - Source: `explainer/storyboard_de.html` (t 0-5 = D, 6-11 = E). Waiting for the user to pick D, E or neither.
+
+## DECISION (16 Dec 2026, final): user chose storyboard v1 = flat painted mix ("ha asa karuya", sent `storyboard.jpg` back)
+- Build the film from `explainer/storyboard.html` (acts 1-6 as drawn: lava section, painted relief map, Naneghat pass, Raigad dusk, night siege camp, Kaas). D, E, 3D and AI-image looks are NOT used.
+- Next: user records `vo.mp3` (ElevenLabs, script v2) -> new session -> Whisper cues -> full `explainer/index.html` (more beats per act, camera moves every 3.5-5 s), OSM-true map, render, thumbnail, YouTube text, Shorts.

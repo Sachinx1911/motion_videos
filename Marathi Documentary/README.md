@@ -30,5 +30,5 @@ Marathi documentary videos (history, geography, culture). Voice: Marathi, Eleven
 - [x] Sahyadri: script v2 approved (user 16 Dec 2026: "सर्व ठीक"; ~14.6 min)
 - [ ] Voice recorded (`reel_sahyadri/vo.mp3`)
 - [x] Look chosen (user 16 Dec): painted Sahyadri mix (C main + A tilted map + B geology), explainer-video engine
-- [ ] Look + storyboard approved
+- [x] Look + storyboard approved (user 16 Dec 2026: storyboard v1 flat painted mix, `reel_sahyadri/storyboard.jpg`)
 - [ ] Scenes, render, thumbnail, Shorts cuts
