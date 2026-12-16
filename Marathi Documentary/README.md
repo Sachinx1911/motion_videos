@@ -29,5 +29,6 @@ Marathi documentary videos (history, geography, culture). Voice: Marathi, Eleven
 - [x] Sahyadri: script v1 approved (user, 16 Dec 2026: all 10 changes ok, title "15 Minutes" kept)
 - [ ] Sahyadri: script v2 (~14.6 min, 6 new paragraphs, facts 19-24) waiting for the user's ok
 - [ ] Voice recorded (`reel_sahyadri/vo.mp3`)
+- [ ] Look: explainer-video skill (user 16 Dec); 3 options in `reel_sahyadri/look.md` + `storyboard.jpg`, waiting for choice
 - [ ] Look + storyboard approved
 - [ ] Scenes, render, thumbnail, Shorts cuts
