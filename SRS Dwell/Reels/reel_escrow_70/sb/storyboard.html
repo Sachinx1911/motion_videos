@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:600;src:url(Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(Poppins-ExtraBold.ttf)}
+body{margin:0;background:#ddd;display:flex;gap:12px;padding:12px;font-family:P,sans-serif}
+.f{width:540px;height:960px;position:relative;overflow:hidden;background:#fff;
+ background-image:radial-gradient(#E4E7EC 1.4px,transparent 1.4px);background-size:22px 22px}
+.logo{position:absolute;top:34px;left:50%;transform:translateX(-50%);height:46px;background:#fff;padding:6px 14px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.chip{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#0F2A3D;color:#fff;font-weight:700;font-size:17px;padding:6px 16px;border-radius:20px;white-space:nowrap}
+.cap{position:absolute;left:30px;right:30px;top:770px;background:#fff;border-radius:18px;box-shadow:0 4px 14px #0F2A3D22;padding:14px 18px;text-align:center;color:#0F2A3D;font-weight:800;font-size:30px;line-height:1.3}
+.g{color:#2E9E6B}.b{color:#B8862B}.r{color:#DC2626}.i{color:#2B8FD6}
+.tag{position:absolute;top:150px;right:28px;background:#FFF4D6;color:#8A6416;font-weight:700;font-size:15px;padding:4px 12px;border-radius:12px}
+.n{position:absolute;bottom:10px;left:12px;font:600 13px P;color:#8893A0}
+svg text{font-family:P}
+</style></head><body>
+
+<!-- F1 hook -->
+<div class="f"><img class="logo" src="logo_gold.png"><div class="chip">RERA · 70% खातं</div><div class="tag">उदाहरण</div>
+<svg width="540" height="960" style="position:absolute;top:0;left:0">
+ <g transform="translate(40,250)">
+  <rect x="0" y="150" width="250" height="120" rx="14" fill="#DDF3E7" stroke="#2E9E6B" stroke-width="4"/>
+  <rect x="10" y="130" width="250" height="120" rx="14" fill="#E9F7EF" stroke="#2E9E6B" stroke-width="4"/>
+  <rect x="20" y="110" width="250" height="120" rx="14" fill="#fff" stroke="#2E9E6B" stroke-width="4"/>
+  <circle cx="145" cy="170" r="38" fill="none" stroke="#2E9E6B" stroke-width="4"/>
+  <text x="145" y="184" text-anchor="middle" font-weight="800" font-size="38" fill="#2E9E6B">₹</text>
+  <text x="145" y="60" text-anchor="middle" font-weight="800" font-size="58" fill="#0F2A3D">₹80 लाख</text>
+ </g>
+ <path d="M290 440 C350 440 400 420 420 400" stroke="#2E9E6B" stroke-width="22" fill="none" stroke-linecap="round" opacity=".85"/>
+ <g transform="translate(330,320)"><rect x="0" y="0" width="180" height="80" rx="40" fill="#B8862B"/>
+  <text x="90" y="53" text-anchor="middle" font-weight="800" font-size="34" fill="#fff">₹56 L</text></g>
+ <text x="470" y="300" text-anchor="middle" font-weight="800" font-size="80" fill="#DC2626">?</text>
+ <g transform="translate(300,560)" opacity=".9"><rect width="200" height="120" rx="10" fill="#F1F3F6" stroke="#9AA5B1" stroke-width="3"/>
+  <text x="100" y="52" text-anchor="middle" font-weight="700" font-size="20" fill="#5B6773">दुसरा project?</text>
+  <rect x="30" y="70" width="140" height="30" rx="6" fill="#CBD2D9"/></g>
+</svg>
+<div class="cap">₹80 लाख भरले. त्यातले <span class="b">₹56 लाख</span> कुठे जातात?</div><div class="n">F1 · 0-7 s · hook</div></div>
+
+<!-- F2 three accounts -->
+<div class="f"><img class="logo" src="logo_gold.png"><div class="chip">महारेरा · एकाच बँकेत 3 खाती</div>
+<svg width="540" height="960" style="position:absolute;top:0;left:0">
+ <g transform="translate(170,160)">
+  <rect x="0" y="0" width="200" height="190" rx="18" fill="#fff" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="6" y="60" width="188" height="124" rx="12" fill="#2E9E6B" opacity=".85"/>
+  <text x="100" y="40" text-anchor="middle" font-weight="800" font-size="24" fill="#0F2A3D">Collection</text>
+  <text x="100" y="140" text-anchor="middle" font-weight="800" font-size="44" fill="#fff">100%</text>
+ </g>
+ <g transform="translate(395,200)"><rect width="110" height="64" rx="8" fill="#fff" stroke="#9AA5B1" stroke-width="3"/>
+  <text x="55" y="40" text-anchor="middle" font-weight="700" font-size="20" fill="#5B6773">चेक</text>
+  <line x1="5" y1="5" x2="105" y2="59" stroke="#DC2626" stroke-width="6"/></g>
+  <path d="M270 350 V370 M250 410 C200 440 150 450 150 480 M290 410 C340 440 400 450 400 480" stroke="#2E9E6B" stroke-width="24" fill="none" stroke-linecap="round"/>
+ <path d="M290 410 C340 440 400 450 400 480" stroke="#2E9E6B" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
+ <circle cx="270" cy="395" r="26" fill="#B8862B"/><text x="270" y="402" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">AUTO</text>
+ <g transform="translate(40,480)">
+  <rect width="220" height="250" rx="18" fill="#fff" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="6" y="70" width="208" height="174" rx="12" fill="#2E9E6B" opacity=".85"/>
+  <text x="110" y="45" text-anchor="middle" font-weight="800" font-size="24" fill="#0F2A3D">Separate</text>
+  <text x="110" y="150" text-anchor="middle" font-weight="800" font-size="48" fill="#fff">70%</text>
+  <text x="110" y="200" text-anchor="middle" font-weight="800" font-size="30" fill="#fff">₹56 लाख</text>
+ </g>
+ <g transform="translate(320,540)">
+  <rect width="170" height="190" rx="18" fill="#fff" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="6" y="110" width="158" height="74" rx="12" fill="#2E9E6B" opacity=".6"/>
+  <text x="85" y="45" text-anchor="middle" font-weight="800" font-size="20" fill="#0F2A3D">Transaction</text>
+  <text x="85" y="90" text-anchor="middle" font-weight="800" font-size="32" fill="#0F2A3D">≤30%</text>
+  <text x="85" y="158" text-anchor="middle" font-weight="800" font-size="26" fill="#fff">₹24 L</text>
+ </g>
+</svg>
+<div class="cap">बँक आपोआप वाटते: <span class="g">70%</span> separate खात्यात</div><div class="n">F2 · 7-26 s · V1</div></div>
+
+<!-- F3 withdrawal with 3 signatures -->
+<div class="f"><img class="logo" src="logo_gold.png"><div class="chip">पैसे निघतात, कामाच्या प्रमाणात</div>
+<svg width="540" height="960" style="position:absolute;top:0;left:0">
+ <g transform="translate(40,300)">
+  <rect width="170" height="300" rx="18" fill="#fff" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="6" y="150" width="158" height="144" rx="12" fill="#2E9E6B" opacity=".85"/>
+  <line x1="6" y1="70" x2="164" y2="70" stroke="#2E9E6B" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="85" y="40" text-anchor="middle" font-weight="800" font-size="22" fill="#0F2A3D">Separate</text>
+  <text x="85" y="235" text-anchor="middle" font-weight="800" font-size="30" fill="#fff">50%</text>
+ </g>
+ <path d="M210 560 H300" stroke="#2E9E6B" stroke-width="18" stroke-linecap="round"/>
+ <g transform="translate(320,330)">
+  <rect x="0" y="150" width="170" height="120" fill="#CFE3F5" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="0" y="90" width="170" height="60" fill="#CFE3F5" stroke="#0F2A3D" stroke-width="4"/>
+  <rect x="0" y="30" width="170" height="60" fill="none" stroke="#9AA5B1" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="0" y="-30" width="170" height="60" fill="none" stroke="#9AA5B1" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="85" y="300" text-anchor="middle" font-weight="800" font-size="26" fill="#0F2A3D">काम 50%</text>
+ </g>
+ <g font-weight="800" font-size="15" fill="#fff" text-anchor="middle">
+  <circle cx="110" cy="200" r="44" fill="#B8862B"/><text x="110" y="206">Architect</text>
+  <circle cx="230" cy="200" r="44" fill="#B8862B"/><text x="230" y="206">Engineer</text>
+  <circle cx="350" cy="200" r="44" fill="#B8862B"/><text x="350" y="212" font-size="28">CA</text>
+ </g>
+ <g transform="translate(150,650)"><rect width="240" height="70" rx="12" fill="#F1F3F6" stroke="#9AA5B1" stroke-width="3"/>
+  <text x="120" y="45" text-anchor="middle" font-weight="700" font-size="22" fill="#5B6773">दुसरा project</text>
+  <line x1="10" y1="10" x2="230" y2="60" stroke="#DC2626" stroke-width="7"/></g>
+</svg>
+<div class="cap">प्रत्येक वेळी <span class="b">तीन सह्या</span>: architect, engineer, CA</div><div class="n">F3 · 31-48 s · V2</div></div>
+
+<!-- F4 freeze + check -->
+<div class="f"><img class="logo" src="logo_gold.png"><div class="chip">नियम मोडला तर?</div>
+<svg width="540" height="960" style="position:absolute;top:0;left:0">
+ <g transform="translate(40,190)">
+  <rect width="200" height="260" rx="18" fill="#EAF6FD" stroke="#2B8FD6" stroke-width="5"/>
+  <rect x="6" y="110" width="188" height="144" rx="12" fill="#2E9E6B" opacity=".45"/>
+  <path d="M20 20 l30 30 M50 20 l-30 30 M35 14 v42 M14 35 h42" stroke="#2B8FD6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 60 l30 30 M180 60 l-30 30 M165 54 v42 M144 75 h42" stroke="#2B8FD6" stroke-width="5" stroke-linecap="round"/>
+  <text x="100" y="200" text-anchor="middle" font-weight="800" font-size="30" fill="#2B8FD6">गोठवलं</text>
+ </g>
+ <g transform="translate(270,240)"><rect width="230" height="70" rx="35" fill="#DC2626"/>
+  <text x="115" y="46" text-anchor="middle" font-weight="800" font-size="26" fill="#fff">विक्री बंद</text></g>
+ <g transform="translate(270,340)"><rect width="230" height="70" rx="35" fill="#0F2A3D"/>
+  <text x="115" y="46" text-anchor="middle" font-weight="800" font-size="24" fill="#fff">दंड 5% पर्यंत</text></g>
+ <g transform="translate(150,480)">
+  <rect width="240" height="270" rx="30" fill="#0F2A3D"/><rect x="12" y="30" width="216" height="220" rx="14" fill="#fff"/>
+  <text x="120" y="70" text-anchor="middle" font-weight="800" font-size="20" fill="#0F2A3D">महारेरा · P5xxxx</text>
+  <rect x="28" y="95" width="184" height="44" rx="8" fill="#E9F7EF"/><text x="120" y="124" text-anchor="middle" font-weight="700" font-size="17" fill="#2E9E6B">QPR: शेवटचा कधी?</text>
+  <rect x="28" y="150" width="184" height="44" rx="8" fill="#FFF4D6"/><text x="120" y="179" text-anchor="middle" font-weight="700" font-size="17" fill="#8A6416">Form 3 · CA</text>
+ </g>
+</svg>
+<div class="cap">स्वतः तपासा: <span class="g">progress report</span> शेवटचा कधी?</div><div class="n">F4 · 50-66 s · V3</div></div>
+</body></html>
