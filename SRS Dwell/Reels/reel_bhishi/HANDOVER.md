@@ -9,9 +9,14 @@
 - site/: engine.js fx.js lib.js cta.js copied from reel_home_loan_charges; index.html = same engine + notebook theme (#grid = ruled lines scrolling, #margin); scenes.js v1: 10 scenes S1 hook … S10 CTA, all times by Q().
 - Frame check: out/sheet.jpg (no page errors).
 
+## Final render (16 Dec 2026)
+- out/SRS_Dwell_Bhishi.mp4: 1080x1920, 104.3 s, -15.1 LUFS, 26.7 MB (GPU=1, 4 clips parallel, 2-pass x264 1950k + mix.m4a). Copied to All videos & thumbnails.
+- Thumbnail: out/SRS_Dwell_Bhishi_thumbnail.jpg (site/thumb.html): shocked character + red "30%" stamp + coin stack + navy pill "भिशी व्याज?".
+- User asked "render kar" before any Studio review notes.
+
 ## Open / next
-- User to review in Reel Studio (Preview) and send notes.
-- Then: render (GPU=1, see reel_home_loan_charges/HANDOVER.md render recipe; END=104.3), thumbnail (navy+gold+red pill, character reaction rule in memory), YouTube text.
+- User to watch once with sound (QC gate). Notes → fix → re-render.
+- Done already: render (GPU=1, see reel_home_loan_charges/HANDOVER.md render recipe; END=104.3), thumbnail (navy+gold+red pill, character reaction rule in memory), YouTube text.
 - Ideas if the user wants more motion: coin rain behind S1, coins dropping into pot through S3.
 
 ## Files
