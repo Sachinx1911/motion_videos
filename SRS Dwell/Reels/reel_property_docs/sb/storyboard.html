@@ -1,176 +1,146 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:P;font-weight:600;src:url(Poppins-SemiBold.ttf)}@font-face{font-family:P;font-weight:700;src:url(Poppins-Bold.ttf)}@font-face{font-family:P;font-weight:800;src:url(Poppins-ExtraBold.ttf)}
-body{margin:0;background:#d9d9d9;display:grid;grid-template-columns:repeat(3,540px);gap:14px;padding:14px;width:max-content;font-family:P,sans-serif;color:#1F2937}
-.f{width:540px;height:960px;position:relative;overflow:hidden;background:#13243A}
+body{margin:0;background:#888;display:grid;grid-template-columns:repeat(3,540px);gap:14px;padding:14px;width:max-content;font-family:P,sans-serif;color:#1F2937}
+.f{--gl:#1B1A30;width:540px;height:960px;position:relative;overflow:hidden;
+ background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 40px),radial-gradient(ellipse 75% 45% at 50% 40%,var(--gl) 0%,#0B0B16 100%)}
+.f.teal{--gl:#0F3034}.f.amber{--gl:#2E2612}.f.crim{--gl:#33121E}.f.navy{--gl:#14243F}
 .f>*{position:absolute}
-.logo{top:30px;left:50%;transform:translateX(-50%);height:44px;background:#fff;padding:6px 14px;border-radius:12px;box-shadow:0 2px 8px #0002}
-.chip{top:96px;left:50%;transform:translateX(-50%);background:#A8977F;color:#fff;font-weight:700;font-size:18px;padding:6px 18px;border-radius:20px;white-space:nowrap}
-.tabs{top:146px;left:66px;display:flex;gap:6px}
-.tabs i{width:40px;height:16px;border-radius:6px 6px 2px 2px;background:#2B3E57;display:block}
-.tabs i.d{background:#0F9D76}.tabs i.c{background:#FFD43B;box-shadow:0 0 0 2px #1F2937}
-.num{top:176px;right:30px;font-weight:700;font-size:15px;color:#D9C7A7}
-.fno{top:8px;left:10px;font-size:13px;font-weight:700;color:#999;z-index:9}
-.cap{left:34px;right:34px;top:790px;background:#fff;border-radius:18px;box-shadow:0 4px 16px #1F293722;padding:14px 18px;text-align:center;font-weight:800;font-size:28px;line-height:1.35}
-.g{color:#0F9D76}.r{color:#E03131}.y{background:#FFE066;padding:0 6px;border-radius:6px}
-.paper{background:#fff;border-radius:10px;box-shadow:0 6px 18px #0002;padding:14px}
-.ph{font-weight:800;font-size:17px;text-align:center;border-bottom:2px solid #EEE7DA;padding-bottom:6px;margin-bottom:10px}
-.ln{height:7px;background:#E5E7EB;border-radius:4px;margin:9px 0}
-.stamp{font-weight:800;border:4px solid;border-radius:10px;padding:4px 12px;transform:rotate(-8deg);font-size:22px;background:#fff}
+.stars{left:0;top:0;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:40px 60px #fff,480px 95px #fffc,90px 300px #fff8,505px 260px #fff,30px 520px #fffa,470px 560px #fff8,120px 760px #fff,420px 820px #fffc,260px 900px #fff9,500px 700px #fff,60px 880px #fff8,300px 40px #fff9}
+.logo{top:22px;left:50%;transform:translateX(-50%);height:34px;background:#fff;padding:4px 12px;border-radius:10px}
+.lab{top:78px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:19px}
+.dash{top:112px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.dash i{display:block;width:38px;height:7px;border-radius:4px;background:#fff}
+.dash i.d{background:#2EDB8B}.dash i.c{background:#FFD23F}
+.fno{top:4px;left:8px;font-size:12px;font-weight:700;color:#fff8;z-index:9}
+.cap{left:20px;right:20px;top:612px;text-align:center;font-weight:800;font-size:36px;line-height:1.25;color:#fff;text-shadow:0 3px 10px #000a}
+.cap b{display:block;font-weight:800}
+.r{color:#FF3B5C}.g{color:#2EDB8B}.y{color:#FFD23F}
+.doc{background:#F7F4EA;border-radius:12px;box-shadow:0 14px 30px #0008;padding:14px 16px;box-sizing:border-box;overflow:hidden}
+.doc.pk{background:#F6E6EA}.doc.bl{background:#E6ECF8}.doc.gr{background:#E6F4EA}
+.doc .em{width:26px;height:26px;border:2.5px solid #2A2A35;border-radius:50%;margin:0 auto 4px;position:relative;box-sizing:border-box}
+.doc .em:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2.5px solid #2A2A35}
+.doc .t{text-align:center;font-weight:800;font-size:17px;color:#1C1B26;line-height:1.2}
+.doc .s{text-align:center;font-size:11px;color:#555;margin-bottom:6px}
+.doc hr{border:0;border-top:2px solid #2A2A35;margin:4px 0 8px}
+.doc .ln{height:6px;background:#8A8D99;border-radius:3px;margin:9px 0;width:80%}
+.doc .ln.l{background:#C3C6CF;width:95%}
+.doc .wm{position:absolute;left:10%;top:42%;transform:rotate(-28deg);font-size:46px;font-weight:800;color:#E5344B;opacity:.16;white-space:nowrap}
+.doc .seal{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border:2.5px solid #6B6FD6;border-radius:50%;opacity:.55;box-sizing:border-box}
+.stp{font-weight:800;color:#fff;border:3px solid #fff;border-radius:10px;padding:6px 16px;transform:rotate(-8deg);box-shadow:0 8px 18px #0007;white-space:nowrap}
+.stp.g{background:#1FA055}.stp.r{background:#E5344B}
 .pill{border-radius:24px;font-weight:800;padding:6px 18px;white-space:nowrap}
-.small{font-size:14px;font-weight:700;color:#6B7280}
-.f .small:not(.paper .small){color:#CBD5E1}
+.dark{background:#1B1B27;border:3px solid #FFD23F;border-radius:16px;box-shadow:0 14px 30px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+.small{font-size:14px;font-weight:700;color:#CBD5E1}
 </style></head><body>
 
-<!-- F1 hook 0.0 s -->
-<div class="f"><span class="fno">F1 · 0.0 s · Hook</span><img class="logo" src="logo.png">
-<div class="chip">घर घेण्याआधी</div>
-<div class="pill y" style="top:190px;left:50%;transform:translateX(-50%);font-size:44px;background:#FFD43B;color:#1F2937">9 कागद</div>
-<div style="top:290px;left:0;right:0;height:320px">
- <div class="paper" style="position:absolute;left:190px;top:40px;width:160px;height:210px;transform:rotate(-24deg);transform-origin:50% 120%"><div class="ln"></div><div class="ln"></div></div>
- <div class="paper" style="position:absolute;left:190px;top:40px;width:160px;height:210px;transform:rotate(-12deg);transform-origin:50% 120%"><div class="ln"></div><div class="ln"></div></div>
- <div class="paper" style="position:absolute;left:190px;top:40px;width:160px;height:210px;transform:rotate(12deg);transform-origin:50% 120%"><div class="ln"></div><div class="ln"></div></div>
- <div class="paper" style="position:absolute;left:190px;top:40px;width:160px;height:210px;transform:rotate(24deg);transform-origin:50% 120%"><div class="ln"></div><div class="ln"></div></div>
- <div class="paper" style="position:absolute;left:190px;top:30px;width:160px;height:220px"><div class="ph">कागद</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+<!-- F1 hook -->
+<div class="f"><span class="fno">F1 · 0.0 s · Hook</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="pill" style="top:96px;left:50%;transform:translateX(-50%);background:#FFD23F;font-size:34px;color:#1C1B26">9 कागद</div>
+<div style="top:190px;left:0;right:0;height:380px">
+ <div class="doc pk" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(-26deg);transform-origin:50% 130%"></div>
+ <div class="doc" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(-13deg);transform-origin:50% 130%"></div>
+ <div class="doc bl" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(13deg);transform-origin:50% 130%"></div>
+ <div class="doc gr" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(26deg);transform-origin:50% 130%"></div>
+ <div class="doc" style="position:absolute;left:180px;top:20px;width:180px;height:250px"><div class="em"></div><div class="t">कागद</div><div class="s">(नमुना)</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="wm">नमुना</div><div class="seal"></div></div>
+ <div class="stp r" style="position:absolute;left:150px;top:300px;font-size:24px">घर अडकू शकतं</div>
 </div>
-<div class="stamp r" style="top:668px;left:50%;margin-left:-110px;width:196px;text-align:center;border-color:#E03131">घर अडकू शकतं</div>
-<div class="cap">हे <span class="y">9 कागद</span> बघितले नाहीत, तर<br><span class="r">लाखो भरूनही घर अडकू शकतं</span></div></div>
+<div class="cap">हे 9 कागद बघितले नाहीत, तर<b class="r">लाखो भरूनही घर अडकू शकतं</b></div></div>
 
-<!-- F2 promise 4.3 s -->
-<div class="f"><span class="fno">F2 · 4.3 s · Promise</span><img class="logo" src="logo.png">
-<div class="chip">कागदांची फाईल</div>
-<div style="top:220px;left:50px;width:440px;height:470px">
- <div style="position:absolute;left:0;top:70px;width:440px;height:400px;background:#F3D9A4;border-radius:14px;box-shadow:0 8px 20px #0002"></div>
- <div style="position:absolute;left:14px;top:10px;display:flex;gap:6px">
-  <b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 -2px 6px #0001;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">1</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">2</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">3</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">4</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">5</b>
-  <span style="width:10px"></span>
-  <b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">6</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">7</b><b style="width:38px;height:64px;background:#fff;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">8</b>
-  <span style="width:10px"></span>
-  <b style="width:38px;height:64px;background:#FFD43B;border-radius:8px 8px 0 0;text-align:center;font-size:18px;padding-top:8px;box-sizing:border-box">9</b>
- </div>
- <div style="position:absolute;left:30px;top:130px;width:380px;display:flex;flex-direction:column;gap:22px">
-  <div class="paper" style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px">नवीन फ्लॅट <span class="pill" style="background:#E6F6F0;color:#0F9D76">5</span></div>
-  <div class="paper" style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px">रीसेल <span class="pill" style="background:#E6F6F0;color:#0F9D76">3</span></div>
-  <div class="paper" style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px">नवी मुंबई खास <span class="pill" style="background:#FFF3BF;color:#7A5600">1</span></div>
- </div>
+<!-- F2 promise -->
+<div class="f navy"><span class="fno">F2 · 4.3 s · Promise</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">9 कागद · 3 गट</div>
+<div class="dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div style="top:190px;left:30px;width:480px;height:370px">
+ <div class="doc" style="position:absolute;left:22px;top:24px;width:130px;height:180px;transform:rotate(-6deg)"></div>
+ <div class="doc pk" style="position:absolute;left:14px;top:12px;width:130px;height:180px;transform:rotate(-3deg)"></div>
+ <div class="doc" style="position:absolute;left:6px;top:0;width:130px;height:180px"><div class="em"></div><div class="t">नवीन फ्लॅट</div><hr><div class="ln"></div><div class="ln l"></div><div class="wm" style="font-size:30px">नमुना</div></div>
+ <div class="doc bl" style="position:absolute;left:182px;top:12px;width:130px;height:180px;transform:rotate(-3deg)"></div>
+ <div class="doc bl" style="position:absolute;left:174px;top:0;width:130px;height:180px"><div class="em"></div><div class="t">रीसेल</div><hr><div class="ln"></div><div class="ln l"></div><div class="wm" style="font-size:30px">नमुना</div></div>
+ <div class="dark" style="position:absolute;left:338px;top:0;width:130px;height:180px"><div style="font-size:54px;font-weight:800;color:#FFD23F">?</div><div class="small" style="color:#fff">नवी मुंबई</div></div>
+ <div class="pill" style="position:absolute;left:44px;top:232px;background:#2EDB8B;color:#0D0C1D;font-size:22px">5</div>
+ <div class="pill" style="position:absolute;left:212px;top:232px;background:#2EDB8B;color:#0D0C1D;font-size:22px">3</div>
+ <div class="pill" style="position:absolute;left:376px;top:232px;background:#FFD23F;color:#0D0C1D;font-size:22px">1</div>
 </div>
-<div class="cap">नवीन <span class="g">5</span> · रीसेल <span class="g">3</span> · नवी मुंबई <span class="y">1</span></div></div>
+<div class="cap">नवीन 5 · रीसेल 3<b class="y">नवी मुंबईचा 1 खास</b></div></div>
 
-<!-- F3 #1 MahaRERA 8.3 s -->
-<div class="f"><span class="fno">F3 · 8.3 s · V1 कागद 1</span><img class="logo" src="logo.png">
-<div class="chip">नवीन फ्लॅट</div>
-<div class="tabs"><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="num">1/9</div>
-<div style="top:215px;left:150px;width:240px;height:470px;background:#0B1626;border-radius:34px;padding:14px;box-sizing:border-box;box-shadow:0 0 0 3px #A8977F">
- <div style="background:#F8FAFC;border-radius:24px;height:100%;padding:18px 14px;box-sizing:border-box">
-  <div style="font-weight:800;font-size:18px;text-align:center">महारेरा · प्रोजेक्ट शोध</div>
-  <div style="margin-top:16px;border:2px solid #CBD5E1;border-radius:12px;padding:8px 10px;font-size:14px;color:#6B7280">🔍 प्रोजेक्टचं नाव / नंबर</div>
-  <div class="paper" style="margin-top:22px;padding:12px">
-   <div class="small">नोंदणी क्रमांक (उदाहरण)</div><div style="font-weight:800;font-size:17px;margin-top:4px">P5XXXXXXXXXX</div>
-   <div class="ln"></div><div class="ln" style="width:70%"></div>
-   <div class="pill" style="display:inline-block;margin-top:8px;background:#E6F6F0;color:#0F9D76;font-size:15px">✓ नोंदणीकृत</div>
-  </div>
- </div>
+<!-- F3 #1 -->
+<div class="f navy"><span class="fno">F3 · 8.3 s · कागद 1</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 1/9 · महारेरा</div>
+<div class="dash"><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div style="top:220px;left:70px;width:400px;background:#fff;border-radius:14px;box-shadow:0 14px 30px #0008;overflow:hidden">
+ <div style="background:#1E3A8A;color:#fff;font-weight:800;font-size:19px;padding:12px 18px">महारेरा · प्रोजेक्ट तपशील</div>
+ <div style="padding:14px 18px;display:flex;justify-content:space-between;font-size:16px;border-bottom:1px solid #E5E7EB"><span style="color:#6B7280">नोंदणी क्र. (उदाहरण)</span><b>P5XXXXXXXXXX</b></div>
+ <div style="padding:14px 18px;display:flex;justify-content:space-between;font-size:16px"><span style="color:#6B7280">स्थिती</span><b style="color:#1FA055">नोंदणीकृत ✓</b></div>
 </div>
-<div class="pill" style="top:700px;left:50%;transform:translateX(-50%);background:#FFF5F5;color:#E03131;font-size:18px">जाहिरातीवर नाही, साइटवर</div>
-<div class="cap">1 · महारेरा नंबर<br><span class="g">साइटवर स्वतः तपासा</span></div></div>
+<div class="stp g" style="top:430px;left:150px;font-size:24px">साइटवर स्वतः</div>
+<div class="cap">1 · महारेरा नंबर<b class="g">साइटवर स्वतः तपासा</b></div></div>
 
-<!-- F4 #4 registered agreement 18.0 s -->
-<div class="f"><span class="fno">F4 · 18.0 s · V1 कागद 4</span><img class="logo" src="logo.png">
-<div class="chip">नवीन फ्लॅट</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="num">4/9</div>
-<div class="paper" style="top:215px;left:120px;width:300px;height:300px;box-sizing:border-box"><div class="ph">विक्री करार</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div>
-<div class="stamp g" style="top:440px;left:230px;border-color:#0F9D76">REGISTERED</div>
-<div style="top:560px;left:50px;width:440px">
- <div class="small" style="margin-bottom:8px">बिल्डरला पैसे (फ्लॅटच्या किमतीचे %)</div>
- <div style="display:flex;height:34px;border-radius:10px;overflow:hidden">
-  <div style="width:10%;background:#0F9D76"></div>
-  <div style="flex:1;background:repeating-linear-gradient(45deg,#FFE3E3 0 10px,#FFC9C9 10px 20px)"></div>
- </div>
- <div style="display:flex;justify-content:space-between;margin-top:8px;font-weight:800;font-size:18px"><span class="g">10%</span><span class="r">नोंदणीआधी नाही ✕</span></div>
+<!-- F4 #4 -->
+<div class="f teal"><span class="fno">F4 · 18.0 s · कागद 4</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 4/9 · रजिस्टर्ड करार</div>
+<div class="dash"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="doc" style="top:150px;left:120px;width:300px;height:330px"><div class="em"></div><div class="t">विक्री करार</div><div class="s">(नमुना)</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="wm">नमुना</div><div class="seal"></div></div>
+<div class="stp g" style="top:410px;left:200px;font-size:26px">REGISTERED</div>
+<div style="top:525px;left:70px;width:400px"><div style="display:flex;height:22px;border-radius:8px;overflow:hidden"><div style="width:10%;background:#2EDB8B"></div><div style="flex:1;background:repeating-linear-gradient(45deg,#E5344B66 0 8px,#E5344B22 8px 16px)"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:4px;font-weight:800;font-size:15px"><span class="g">10%</span><span class="r">बाकी नोंदणीनंतरच</span></div></div>
+<div class="cap">4 · रजिस्टर्डशिवाय<b class="r">10% पेक्षा जास्त नाही</b></div></div>
+
+<!-- F5 loop1 -->
+<div class="f amber"><span class="fno">F5 · 24.7 s · Loop 1</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 5/9 · ?</div>
+<div class="dash"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></div>
+<div class="dark" style="top:190px;left:80px;width:190px;height:260px;transform:rotate(-4deg)"><div style="font-size:72px;font-weight:800;color:#FFD23F;line-height:1">05</div><div style="font-size:60px;font-weight:800;color:#CBD5E1">?</div></div>
+<svg style="top:210px;left:320px" width="150" height="210" viewBox="0 0 190 230"><circle cx="95" cy="60" r="44" fill="none" stroke="#E9B949" stroke-width="18"/><rect x="86" y="100" width="18" height="110" rx="6" fill="#E9B949"/><rect x="104" y="160" width="30" height="14" rx="4" fill="#E9B949"/><rect x="104" y="188" width="22" height="14" rx="4" fill="#E9B949"/></svg>
+<div class="stp r" style="top:470px;left:330px;font-size:22px">थांबा</div>
+<div class="cap">रेडी फ्लॅट? पाचवा कागद<b class="y">ज्याच्याशिवाय चावी नाही</b></div></div>
+
+<!-- F6 #6 -->
+<div class="f crim"><span class="fno">F6 · 34.4 s · कागद 6</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 6/9 · साखळी</div>
+<div class="dash"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+<div class="pill" style="top:176px;left:50%;transform:translateX(-50%);background:#FFD23F;color:#0D0C1D;font-size:17px">बिल्डर → आज</div>
+<div class="doc" style="top:250px;left:22px;width:104px;height:140px;padding:10px"><div class="t" style="font-size:14px">करार 1</div><hr><div class="ln"></div><div class="ln l"></div></div>
+<div class="doc" style="top:250px;left:150px;width:104px;height:140px;padding:10px"><div class="t" style="font-size:14px">करार 2</div><hr><div class="ln"></div><div class="ln l"></div></div>
+<div style="top:250px;left:278px;width:104px;height:140px;border:3px solid #E5344B;border-radius:12px;box-sizing:border-box;background:#E5344B22;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#FF3B5C">?</div>
+<div class="doc" style="top:250px;left:406px;width:104px;height:140px;padding:10px"><div class="t" style="font-size:14px">करार 4</div><hr><div class="ln"></div><div class="ln l"></div></div>
+<div style="top:317px;left:130px;width:16px;height:6px;background:#2EDB8B;border-radius:3px"></div>
+<div style="top:317px;left:258px;width:16px;height:6px;background:#E5344B;border-radius:3px"></div>
+<div style="top:317px;left:386px;width:16px;height:6px;background:#E5344B;border-radius:3px"></div>
+<div class="stp r" style="top:440px;left:150px;font-size:22px">एक कडी गायब</div>
+<div class="cap">6 · साखळी + इंडेक्स टू<b class="r">कडी गायब = टायटल कच्चं</b></div></div>
+
+<!-- F7 #8 -->
+<div class="f"><span class="fno">F7 · 43.3 s · कागद 8</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 8/9 · पावत्या</div>
+<div class="dash"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div>
+<div class="doc" style="top:160px;left:40px;width:210px;height:270px"><div class="em"></div><div class="t">प्रॉपर्टी टॅक्स</div><div class="s">(नमुना)</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="wm" style="font-size:38px">नमुना</div><div class="seal"></div></div>
+<div class="doc bl" style="top:160px;left:290px;width:210px;height:270px"><div class="em"></div><div class="t">लाईट बिल</div><div class="s">(नमुना)</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="wm" style="font-size:38px">नमुना</div><div class="seal"></div></div>
+<div class="stp r" style="top:400px;left:180px;font-size:22px">थकबाकी</div>
+<div class="pill" style="top:510px;left:50%;transform:translateX(-50%);background:#fff;color:#1C1B26;font-size:16px">⚖ सुप्रीम कोर्ट · 2023</div>
+<div class="cap">जुनी लाईट थकबाकी<b class="r">नव्या मालकावर येऊ शकते</b></div></div>
+
+<!-- F8 twist -->
+<div class="f teal"><span class="fno">F8 · 54.0 s · V3 twist</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="lab">कागद 9/9 · नवी मुंबई</div>
+<div class="dash"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div>
+<div class="pill" style="top:150px;left:50%;transform:translateX(-50%);background:#FFD23F;color:#0D0C1D;font-size:20px">पण ॲक्च्युअली</div>
+<div class="doc" style="top:220px;left:40px;width:180px;height:240px;opacity:.45"><div class="t">सातबारा</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div></div>
+<svg style="top:250px;left:65px" width="130" height="180"><path d="M10 10 L120 170 M120 10 L10 170" stroke="#FF3B5C" stroke-width="9" stroke-linecap="round"/></svg>
+<div class="doc" style="top:210px;left:250px;width:250px;height:270px"><div class="em"></div><div class="t">सिडको लीज करार</div><div class="s">(नमुना)</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="wm" style="font-size:40px">नमुना</div><div class="seal"></div></div>
+<div class="stp g" style="top:440px;left:290px;font-size:21px">ट्रान्सफर ✓</div>
+<div class="cap">इथे पाया सातबारा नाही<b class="g">सिडको ट्रान्सफर तपासा</b></div></div>
+
+<!-- F9 recap/CTA -->
+<div class="f navy"><span class="fno">F9 · 67.4 s recap → 82.7 s CTA</span><div class="stars"></div><img class="logo" src="logo.png">
+<div class="pill" style="top:96px;left:50%;transform:translateX(-50%);background:#2EDB8B;font-size:30px;color:#0D0C1D">9/9 कागद</div>
+<div style="top:190px;left:0;right:0;height:380px">
+ <div class="doc pk" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(-30deg);transform-origin:50% 130%"></div>
+ <div class="doc bl" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(-15deg);transform-origin:50% 130%"></div>
+ <div class="doc gr" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(15deg);transform-origin:50% 130%"></div>
+ <div class="doc bl" style="position:absolute;left:180px;top:30px;width:180px;height:240px;transform:rotate(30deg);transform-origin:50% 130%"></div>
+ <div class="doc" style="position:absolute;left:180px;top:20px;width:180px;height:250px"><div class="em"></div><div class="t">9 कागद</div><hr><div class="ln"></div><div class="ln l"></div><div class="ln"></div><div class="seal"></div></div>
+ <div class="stp g" style="position:absolute;left:170px;top:300px;font-size:24px">सेव्ह करा</div>
 </div>
-<div class="pill" style="top:700px;left:50%;transform:translateX(-50%);background:#F5F1EA;color:#7C6A4F;font-size:16px">रेरा कलम 13</div>
-<div class="cap">4 · रजिस्टर्ड ॲग्रीमेंट<br>त्याशिवाय <span class="r">10% पेक्षा जास्त नाही</span></div></div>
-
-<!-- F5 loop1 24.7 s -->
-<div class="f"><span class="fno">F5 · 24.7 s · Loop 1</span><img class="logo" src="logo.png">
-<div class="chip">रेडी फ्लॅट?</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></div>
-<div class="num">5/9</div>
-<div style="top:225px;left:70px;width:180px;height:240px;background:#F3D9A4;border-radius:14px;box-shadow:0 6px 18px #0002;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;color:#fff">?</div>
-<svg style="top:250px;left:290px" width="190" height="230" viewBox="0 0 190 230">
- <circle cx="95" cy="60" r="44" fill="none" stroke="#E9B949" stroke-width="18"/>
- <rect x="86" y="100" width="18" height="110" rx="6" fill="#E9B949"/><rect x="104" y="160" width="30" height="14" rx="4" fill="#E9B949"/><rect x="104" y="188" width="22" height="14" rx="4" fill="#E9B949"/>
-</svg>
-<div class="stamp r" style="top:520px;left:300px;border-color:#E03131;font-size:20px">थांबा</div>
-<div class="pill" style="top:620px;left:50%;transform:translateX(-50%);background:#FFF3BF;color:#7A5600;font-size:22px">पाचवा कागद कोणता?</div>
-<div class="cap">ज्याच्याशिवाय<br><span class="r">चावी घेऊच नका</span></div></div>
-
-<!-- F6 #6 chain 34.4 s -->
-<div class="f"><span class="fno">F6 · 34.4 s · V2 कागद 6</span><img class="logo" src="logo.png">
-<div class="chip">रीसेल</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
-<div class="num">6/9</div>
-<div style="top:260px;left:30px;width:480px;height:330px">
- <div class="paper" style="position:absolute;left:0;top:40px;width:96px;height:130px;box-sizing:border-box;padding:10px"><div class="small" style="text-align:center;color:#1F2937">करार</div><div class="ln"></div><div class="ln"></div></div>
- <div class="paper" style="position:absolute;left:128px;top:40px;width:96px;height:130px;box-sizing:border-box;padding:10px"><div class="small" style="text-align:center;color:#1F2937">करार</div><div class="ln"></div><div class="ln"></div></div>
- <div style="position:absolute;left:256px;top:40px;width:96px;height:130px;border:3px dashed #E03131;border-radius:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#E03131">?</div>
- <div class="paper" style="position:absolute;left:384px;top:40px;width:96px;height:130px;box-sizing:border-box;padding:10px"><div class="small" style="text-align:center;color:#1F2937">करार</div><div class="ln"></div><div class="ln"></div></div>
- <div style="position:absolute;left:100px;top:102px;width:24px;height:6px;background:#A8977F;border-radius:3px"></div>
- <div style="position:absolute;left:228px;top:102px;width:24px;height:6px;background:#A8977F;border-radius:3px"></div>
- <div style="position:absolute;left:356px;top:102px;width:24px;height:6px;background:#E03131;border-radius:3px"></div>
- <div class="small" style="position:absolute;left:0;top:186px;width:96px;text-align:center">बिल्डर</div>
- <div class="small" style="position:absolute;left:384px;top:186px;width:96px;text-align:center">आज</div>
- <div class="pill" style="position:absolute;left:50%;transform:translateX(-50%);top:250px;background:#F5F1EA;color:#7C6A4F;font-size:17px">प्रत्येकासोबत इंडेक्स टू</div>
-</div>
-<div class="cap">6 · साखळी<br><span class="r">एक कडी गायब = टायटल कच्चं</span></div></div>
-
-<!-- F7 #8 bills 43.3 s -->
-<div class="f"><span class="fno">F7 · 43.3 s · V2 कागद 8</span><img class="logo" src="logo.png">
-<div class="chip">रीसेल</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div>
-<div class="num">8/9</div>
-<div class="paper" style="top:215px;left:155px;width:230px;height:220px;box-sizing:border-box"><div class="ph">⚡ लाईट बिल</div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="pill" style="display:inline-block;margin-top:12px;background:#FFF5F5;color:#E03131;font-size:17px">थकबाकी</div></div>
-<svg style="top:470px;left:40px" width="460" height="170" viewBox="0 0 460 170">
- <circle cx="70" cy="40" r="28" fill="#CBD5E1"/><rect x="30" y="76" width="80" height="80" rx="30" fill="#CBD5E1"/>
- <circle cx="390" cy="40" r="28" fill="#0F9D76"/><rect x="350" y="76" width="80" height="80" rx="30" fill="#0F9D76"/>
- <path d="M135 80 C 200 40, 260 40, 322 80" fill="none" stroke="#E03131" stroke-width="6" stroke-linecap="round"/>
- <path d="M310 64 L326 82 L304 90" fill="none" stroke="#E03131" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<div class="small" style="top:646px;left:40px;width:140px;text-align:center">जुना मालक</div>
-<div class="small" style="top:646px;left:360px;width:140px;text-align:center">नवा मालक</div>
-<div class="pill" style="top:700px;left:50%;transform:translateX(-50%);background:#F5F1EA;color:#7C6A4F;font-size:16px">⚖ सुप्रीम कोर्ट · 2023</div>
-<div class="cap">8 · टॅक्स + लाईट पावत्या<br><span class="r">जुनी थकबाकी नव्या मालकावर</span></div></div>
-
-<!-- F8 twist 54.0 s -->
-<div class="f"><span class="fno">F8 · 54.0 s · V3 twist</span><img class="logo" src="logo.png">
-<div class="chip">नवी मुंबई</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div>
-<div class="num">9/9</div>
-<div class="pill" style="top:200px;left:50%;transform:translateX(-50%);background:#FFD43B;font-size:22px">पण ॲक्च्युअली</div>
-<div class="paper" style="top:280px;left:40px;width:170px;height:220px;box-sizing:border-box;opacity:.55"><div class="ph">सातबारा</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
-<svg style="top:300px;left:60px" width="130" height="180"><path d="M10 10 L120 170 M120 10 L10 170" stroke="#E03131" stroke-width="8" stroke-linecap="round"/></svg>
-<div class="paper" style="top:260px;left:250px;width:250px;height:260px;box-sizing:border-box"><div class="ph">सिडको · लीज करार</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:75%"></div><div class="ln"></div></div>
-<div class="paper" style="top:560px;left:60px;width:420px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:20px">विकणाऱ्याचं नाव सिडको रेकॉर्डवर? <span class="pill g" style="background:#E6F6F0">✓</span></div>
-<div class="pill" style="top:660px;left:50%;transform:translateX(-50%);background:#E6F6F0;color:#0F9D76;font-size:17px">फ्रीहोल्ड झाली? तो कागद</div>
-<div class="cap">9 · <span class="g">सिडको ट्रान्सफर</span><br>खरा पाया सातबारा नाही</div></div>
-
-<!-- F9 recap + CTA 67.4 s / 82.7 s -->
-<div class="f"><span class="fno">F9 · 67.4 s recap → 82.7 s CTA</span><img class="logo" src="logo.png">
-<div class="chip">9/9 कागद</div>
-<div class="tabs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
-<div style="top:200px;left:40px;width:460px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;font-weight:700;font-size:18px;color:#fff">
- <div>✅ 1 महारेरा</div><div>✅ 6 साखळी</div>
- <div>✅ 2 नकाशा + CC</div><div>✅ 7 शेअर सर्टिफिकेट</div>
- <div>✅ 3 टायटल</div><div>✅ 8 पावत्या</div>
- <div>✅ 4 रजिस्टर्ड करार</div><div>✅ 9 सिडको ट्रान्सफर</div>
- <div>✅ 5 OC</div><div></div>
-</div>
-<div class="paper" style="top:470px;left:60px;width:420px;box-sizing:border-box;text-align:center;font-weight:800;font-size:22px">कागद अपूर्ण = घर स्वस्त नाही,<br><span class="r">नंतर महाग</span></div>
-<div style="top:640px;left:0;right:0;display:flex;justify-content:center;gap:40px">
- <div class="pill" style="background:#FFD43B;font-size:22px">🔖 Save</div>
- <div class="pill" style="background:#F5F1EA;color:#1F2937;font-size:22px">💬 नंबर?</div>
-</div>
-<div class="cap">लिस्ट <span class="y">save</span> करा · मित्राला पाठवा<br>कोणता कागद राहिला? <span class="g">कमेंट करा</span></div></div>
+<div class="cap">कोणता कागद राहिला?<b class="y">कमेंटमध्ये नंबर लिहा</b></div></div>
 
 </body></html>
