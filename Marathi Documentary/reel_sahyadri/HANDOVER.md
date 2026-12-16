@@ -48,3 +48,8 @@ Test = 2 plates: Raigad dusk (act 4) and Naneghat (act 3).
 2. Image-to-image from our v1 frames (render `explainer/storyboard.html` at t=2.5 and 3.5, 1920x1080, text hidden) so composition stays; prompt: photo-real cinematic Sahyadri, basalt, monsoon green, golden hour, NO text, no faces. Use `../references/sahyadri_storyboard_v1_ai_paint.webp` as the look target. 16:9, highest resolution.
 3. Save plates to `reel_sahyadri/plates/`. Build `explainer/test_plates.html`: plate as background with slow push-in + 2-layer parallax (cut sky/foreground mask or split by y), flag wave overlay, sun glow, mist drift, our Marathi title/sub/caption (Tiro + Mukta). 8 s each, 16 s total.
 4. Render MP4 via render-video.mjs (libx264), readcheck, send to the user. Stop for ok.
+
+## 2-plate hybrid TEST done (16 Dec 2026)
+- Flow (Nano Banana, 0 credits): image refs = our v1 frame (no text, `storyboard.html?notext=1`) + crop of the user reference. Flow image mode refused aspect "16:9" (omit aspect_ratio; output 2720x1530 anyway); its download step failed ("tile menu did not open") -> use flow_assets + flow_download (upscaled).
+- Gemini sparkle bottom-right (0.904W, 0.832H) removed by a feathered clone patch from 260 px left (`plates/*.jpg`; originals *.png ignored).
+- `test_plates.html` (in reel_sahyadri/ so it can read plates/ and explainer/fonts/): push-in, sun glow, mist, motes, birds, warm grade, light-leak cut, Marathi chip/title/sub/caption. Render: `out/hybrid_test.mp4` 16 s (renderExplainer via node -e, 29 s). Waiting for the user ok.

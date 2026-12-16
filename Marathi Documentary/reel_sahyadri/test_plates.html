@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Sahyadri hybrid test (AI plate + code)</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createRng, noise2D, smoothstep, clamp, lerp } from "/core/runtime/motion.js";
+
+for (const [fam, file, w] of [["Mukta","Mukta-ExtraBold.ttf",800],["Mukta","Mukta-SemiBold.ttf",600],["Tiro Marathi","TiroDevanagariMarathi-Regular.ttf",400]]) {
+  const f = new FontFace(fam, `url(explainer/fonts/${file})`, { weight: String(w) }); await f.load(); document.fonts.add(f);
+}
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const [imgN, imgR] = await Promise.all([load("plates/naneghat.jpg"), load("plates/raigad.jpg")]);
+const MUK = '"Mukta", "Nirmala UI", sans-serif', TIRO = '"Tiro Marathi", "Nirmala UI", serif';
+
+const DUR = 16;
+const stage = new ExplainerStage({ id:"sahyadri-hybrid-test", title:"Sahyadri hybrid test", duration:DUR, fps:30, bg:"#000",
+  events:[{t:0.2,sfx:"whoosh",gain:0.5},{t:0.9,sfx:"chime",gain:0.4},{t:7.8,sfx:"whoosh",gain:0.6},{t:8.9,sfx:"chime",gain:0.4}] });
+const W = stage.W, H = stage.H, ctx = stage.ctx;
+const ease = (x) => x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const fadeIn = (t,a,d=0.6) => smoothstep(a, a+d, t);
+
+// plate with slow camera: scale + focus point in plate fractions
+function plate(img, t, dur, s0, s1, f0, f1) {
+  const u = ease(clamp(t/dur,0,1)), s = lerp(s0,s1,u), fx = lerp(f0[0],f1[0],u), fy = lerp(f0[1],f1[1],u);
+  const cover = Math.max(W/img.width, H/img.height) * s, dw = img.width*cover, dh = img.height*cover;
+  const x = clamp(W/2 - fx*dw, W-dw, 0), y = clamp(H/2 - fy*dh, H-dh, 0);
+  ctx.drawImage(img, x, y, dw, dh);
+  return { x, y, dw, dh };
+}
+function sunGlow(px, py, t, r=260, a=0.35) {
+  const pulse = 0.85 + 0.15*Math.sin(t*1.7);
+  const g = ctx.createRadialGradient(px,py,0,px,py,r*pulse); g.addColorStop(0,`rgba(255,214,150,${a})`); g.addColorStop(1,"rgba(255,180,90,0)");
+  ctx.globalCompositeOperation = "screen"; ctx.fillStyle = g; ctx.fillRect(px-r,py-r,r*2,r*2); ctx.globalCompositeOperation = "source-over";
+}
+function mist(t, y0, a, seed) {
+  for (let i=0;i<7;i++){ const x = ((i*330 + t*28*(1+i%3*0.4)) % (W+700)) - 350, y = y0 + 40*noise2D(i,seed,seed);
+    const g = ctx.createRadialGradient(x,y,0,x,y,320); g.addColorStop(0,`rgba(255,236,214,${a})`); g.addColorStop(1,"rgba(255,236,214,0)");
+    ctx.fillStyle = g; ctx.save(); ctx.translate(x,y); ctx.scale(1,0.28); ctx.translate(-x,-y); ctx.fillRect(x-320,y-320,640,640); ctx.restore(); }
+}
+function motes(t, seed, n=60) {
+  const r = createRng(seed); ctx.fillStyle = "rgba(255,226,170,0.55)";
+  for (let i=0;i<n;i++){ const bx=r()*W, by=r()*H, sp=8+r()*18; const x=(bx + t*sp + 30*Math.sin(t*0.7+i)) % W, y=(by - t*sp*0.4 + H) % H;
+    ctx.globalAlpha = 0.25+0.5*Math.abs(Math.sin(t*0.9+i)); ctx.beginPath(); ctx.arc(x,y,1.2+r()*1.8,0,Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function birds(t, t0) {
+  ctx.strokeStyle = "rgba(30,20,15,0.75)"; ctx.lineWidth = 2.4;
+  for (let i=0;i<5;i++){ const k=t-t0-i*0.25, x = W*0.98 - k*95 - i*40, y = H*0.30 + i*16 + 10*Math.sin(k*2+i), fl = 9*Math.sin(k*9+i);
+    ctx.beginPath(); ctx.moveTo(x-14,y-fl); ctx.quadraticCurveTo(x-6,y-4,x,y); ctx.quadraticCurveTo(x+6,y-4,x+14,y-fl); ctx.stroke(); }
+}
+function grade(warm) { ctx.fillStyle = warm; ctx.globalCompositeOperation = "soft-light"; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation = "source-over";
+  const v = ctx.createRadialGradient(W/2,H/2,H*0.45,W/2,H/2,H*1.05); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,0.55)"); ctx.fillStyle=v; ctx.fillRect(0,0,W,H); }
+function title(main, sub, x, y, t, t0, align="center") {
+  const a = fadeIn(t,t0,0.7), lift = (1-a)*24;
+  stage.drawText(main, x, y+lift, { size:132, family:TIRO, color:"#FFF3DF", align, baseline:"middle", alpha:a, strokeColor:"rgba(25,15,8,0.55)", strokeWidth:6, role:"title" });
+  const b = fadeIn(t,t0+0.45,0.6);
+  if (b>0) { const lw = 300*b; ctx.fillStyle=`rgba(232,145,43,${0.95*b})`; const lx = align==="center"? x-lw/2 : align==="right"? x-lw : x; ctx.fillRect(lx, y+82, lw, 5); }
+  stage.drawText(sub, x, y+132+(1-b)*14, { size:46, weight:600, family:MUK, color:"#FFF3DF", align, baseline:"middle", alpha:b, strokeColor:"rgba(25,15,8,0.5)", strokeWidth:3 });
+}
+function chip(s, t, t0) { const a=fadeIn(t,t0,0.5);
+  stage.drawText(s, stage.safe.left+24, stage.safe.top+24, { size:32, weight:600, family:MUK, color:"#FFF3DF", align:"left", baseline:"top", alpha:a, strokeColor:"rgba(20,14,10,0.6)", strokeWidth:4 }); }
+function caption(s, t, t0, t1) { const a = Math.min(fadeIn(t,t0,0.35), 1-smoothstep(t1-0.35,t1,t)); if (a<=0) return;
+  const y = stage.safe.bottom-44, g = ctx.createLinearGradient(0,y-110,0,H); g.addColorStop(0,"rgba(10,8,6,0)"); g.addColorStop(0.55,`rgba(10,8,6,${0.6*a})`);
+  ctx.fillStyle=g; ctx.fillRect(0,y-110,W,H-y+110);
+  stage.drawText(s, W/2, y, { size:50, weight:800, family:MUK, color:"#FFFFFF", align:"center", baseline:"middle", alpha:a, strokeColor:"#14100C", strokeWidth:4, maxWidth:stage.safe.w-120, role:"caption" }); }
+
+stage.start((t) => {
+  ctx.save();
+  // ---- shot 1: Naneghat (0-8 s): push up the stairs toward the dawn sun ----
+  if (t < 8.6) {
+    const lt = t;
+    const r = plate(imgN, lt, 8.6, 1.0, 1.16, [0.5,0.55], [0.5,0.48]);
+    sunGlow(r.x + r.dw*0.5, r.y + r.dh*0.47, lt, 300, 0.38);
+    mist(lt, H*0.62, 0.10, 3); motes(lt, 11);
+    grade("rgba(255,170,90,0.20)");
+    chip("भाग 3 · प्राचीन वाटा", lt, 0.3);
+    title("नाणेघाट", "सुमारे 2,000 वर्षांपूर्वीची व्यापारी वाट", W/2, 150, lt, 0.8);
+    caption("कोकणातील बंदरांपासून जुन्नरपर्यंत,", lt, 2.2, 4.9);
+    caption("या वाटेने व्यापार चालायचा.", lt, 5.0, 7.8);
+  }
+  // ---- shot 2: Raigad (8-16 s): drift from the sunset toward the fort ----
+  if (t > 7.4) {
+    const lt = t - 7.4, a = smoothstep(7.4, 8.6, t);
+    ctx.globalAlpha = a;
+    const r = plate(imgR, lt, 8.6, 1.14, 1.04, [0.62,0.5], [0.42,0.52]);
+    ctx.globalAlpha = 1;
+    if (a > 0.99) {
+      sunGlow(r.x + r.dw*0.75, r.y + r.dh*0.745, lt, 340, 0.42);
+      mist(lt, H*0.80, 0.09, 7); birds(t, 9.2);
+      grade("rgba(255,150,70,0.22)");
+      chip("भाग 4 · स्वराज्य", t, 8.7);
+      title("रायगड", "6 जून 1674 · राज्याभिषेक", W*0.70, 170, t, 9.1);
+      caption("एका डोंगरावरील किल्ला", t, 10.4, 12.9);
+      caption("स्वराज्याची राजधानी बनला.", t, 13.0, 15.8);
+    }
+    // light-leak on the cut
+    const leak = Math.max(0, 1 - Math.abs(t-8.0)/0.6);
+    if (leak > 0) { const g = ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,`rgba(255,190,110,${0.55*leak})`); g.addColorStop(1,"rgba(255,120,60,0)");
+      ctx.globalCompositeOperation="screen"; ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation="source-over"; }
+  }
+  // fade in/out
+  const f = Math.min(smoothstep(0,0.5,t), 1-smoothstep(DUR-0.6,DUR,t));
+  if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1-f})`; ctx.fillRect(0,0,W,H); }
+  ctx.restore();
+});
+</script>
+</body>
+</html>

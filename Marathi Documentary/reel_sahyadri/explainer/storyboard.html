@@ -19,8 +19,9 @@ const C = { basalt:"#2B2E2F", basalt2:"#43484A", green:"#3F7D4E", green2:"#6FA35
 
 const stage = new ExplainerStage({ id:"sahyadri-storyboard", title:"Sahyadri storyboard", duration:6, fps:30, bg:C.ink });
 const ctx = stage.ctx, W = stage.W, H = stage.H;
-const T = (s,x,y,o={}) => stage.drawText(s,x,y,{ align:"center", baseline:"middle", ...o });
-function cap(s){ // caption on a soft dark band (works on light and dark frames)
+const NOTEXT = new URLSearchParams(location.search).get("notext")==="1";
+const T = (s,x,y,o={}) => NOTEXT ? null : stage.drawText(s,x,y,{ align:"center", baseline:"middle", ...o });
+function cap(s){ if(NOTEXT) return; // caption on a soft dark band (works on light and dark frames)
   const y = stage.safe.bottom-40; const g = ctx.createLinearGradient(0,y-80,0,H); g.addColorStop(0,"rgba(20,18,16,0)"); g.addColorStop(0.45,"rgba(20,18,16,0.55)");
   ctx.fillStyle=g; ctx.fillRect(0,y-80,W,H-y+80);
   T(s, W/2, y, { size:50, weight:800, family:MUK, color:"#FFFFFF", strokeColor:C.ink, strokeWidth:4, maxWidth:stage.safe.w-80, role:"caption" });
