@@ -21,3 +21,8 @@
 - Storyboard v1 (flat painted, `explainer/storyboard.html`) REJECTED by the user ("dusara story board de ha nako ase").
 - User picked "खरा 3D डोंगर"; built `explainer/storyboard3d.html` (Three.js terrain: Konkan/escarpment/Desh, basalt terraces, 3D fort, clouds, lava, caravan, camp, Kaas flowers). User then said "nako ase thode vegale de" -> also not accepted.
 - Sent `look_choices.jpg` (8 engine styles, numbered 1-8, 3 frames each) and asked the user to pick by number (or AI photo-real images). NEXT: build the storyboard in the picked style, in a NEW session.
+
+## Reference from the user (16 Dec 2026, late) - `../references/sahyadri_ai_storyboard_ref.webp`
+User's own AI-made storyboard: photo-real cinematic AI images, gold serif titles on dark chapter cards, 8 chapters with times:
+1 Birth 0:00-2:00 (eruption, Deccan Traps, mountains) · 2 Geography, rain, rivers 2:00-4:00 (Maharashtra map, Konkan Kada, rivers) · 3 Ancient civilisations + trade 4:00-6:10 (Buddhist caves, Satavahana inscription, Naneghat) · 4 Kingdoms and forts 6:10-7:40 · 5 Shivaji Maharaj + Swarajya 7:40-10:15 (portrait, Torna, Sinhagad, Raigad coronation) · 6 Aurangzeb, Marathas, British 10:15-11:55 (Maratha cavalry, Aurangzeb, Tarabai, Bhor Ghat railway) · 7 Biodiversity 11:55-13:25 (Kaas, leopard, waterfall/UNESCO) · 8 Legacy 13:25-14:35.
+Proposed (waiting for the user's yes): AI photo-real images per beat (every ~6-8 s, about 110-140 images) with slow camera moves (Ken Burns/parallax) + our engine only for Marathi titles, chapter cards, maps (real OSM) and captions. Open questions for the user: show Shivaji Maharaj's face (respectful, traditional likeness) or not; image tool (Flow / Higgsfield / Infinall) + credits check before starting; the top banner = thumbnail reference.
