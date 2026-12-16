@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;background:linear-gradient(#6FB8E8 0%,#BFE0F2 55%,#F6E7C1 100%)}
+svg{position:absolute;left:0;top:0}
+.logo{position:absolute;left:60px;top:200px;width:220px;background:#fff;border:4px solid #A8977F;border-radius:26px;padding:14px 18px}
+.logo img{width:100%;display:block}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+ <circle cx="900" cy="300" r="120" fill="#FFD84D" opacity=".3"/><circle cx="900" cy="300" r="80" fill="#FFD84D"/>
+ <g fill="#A9C9E3"><rect x="0" y="900" width="170" height="500"/><rect x="880" y="860" width="200" height="540"/></g>
+ <g fill="#F1E3C4"><rect x="160" y="1000" width="140" height="400"/><rect x="760" y="980" width="130" height="420"/></g>
+ <rect y="1400" width="1080" height="50" fill="#EFE9DD"/><rect y="1450" width="1080" height="470" fill="#4B5563"/>
+ <!-- tower: 12 flats, 5 green -->
+ <g transform="translate(560 0)">
+  <rect x="0" y="560" width="400" height="840" rx="14" fill="#EDE6DA" stroke="#A8977F" stroke-width="8"/>
+  <g id="t"></g>
+ </g>
+ <!-- big JDA tag -->
+ <g transform="translate(640 470) rotate(-4)"><rect x="-300" y="-130" width="600" height="230" rx="40" fill="#1E3A8A"/><text x="0" y="55" text-anchor="middle" font-size="200" font-weight="900" fill="#fff">JDA</text></g>
+ <!-- shocked owner, big, looking up-right at the tag -->
+ <g transform="translate(300 1180) scale(5.2)">
+  <rect x="-15" y="58" width="12" height="52" rx="5" fill="#2B3A55"/><rect x="3" y="58" width="12" height="52" rx="5" fill="#2B3A55"/>
+  <rect x="-24" y="0" width="48" height="66" rx="16" fill="#3B9EDB"/><path d="M-8 0 L0 14 L8 0Z" fill="#fff"/>
+  <rect x="18" y="-18" width="10" height="34" rx="5" fill="#3B9EDB" transform="rotate(-30 22 0)"/><circle cx="34" cy="-26" r="6" fill="#B9774E"/>
+  <circle cx="0" cy="-22" r="22" fill="#B9774E"/><path d="M-22 -26 Q-20 -48 0 -46 Q22 -48 22 -26 Q12 -36 -22 -26Z" fill="#1F1A17"/>
+  <circle cx="-7" cy="-24" r="4.5" fill="#fff"/><circle cx="9" cy="-24" r="4.5" fill="#fff"/><circle cx="-5.5" cy="-25.5" r="2.2" fill="#1F1A17"/><circle cx="10.5" cy="-25.5" r="2.2" fill="#1F1A17"/>
+  <path d="M-12 -33 q5 -4 9 -1 M4 -34 q5 -3 10 1" stroke="#1F1A17" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="2" cy="-9" rx="4.5" ry="6" fill="#5A1E1E"/>
+ </g>
+ <!-- one line -->
+ <g transform="translate(540 1640)"><rect x="-470" y="-90" width="940" height="160" rx="24" fill="#FFF6E0"/><text x="0" y="22" text-anchor="middle" font-size="84" font-weight="900" fill="#27272A"><tspan fill="#DC2626">₹0</tspan> घेतले, <tspan fill="#16A34A">5 flats!</tspan></text></g>
+</svg>
+<div class="logo"><img src="a/logo_gold.png"></div>
+<script>
+const OWN=['101','102','201','202','301'];let s='';
+for(let r=0;r<6;r++)for(let c=0;c<2;c++){const id=`${6-r}0${c+1}`,o=OWN.includes(id),x=24+c*188,y=584+r*134;
+ s+=`<rect x="${x}" y="${y}" width="164" height="112" rx="12" fill="${o?'#16A34A':'#F6C9A8'}" stroke="${o?'#0F7A35':'#E8743B'}" stroke-width="5"/><text x="${x+82}" y="${y+72}" text-anchor="middle" font-size="44" font-weight="800" fill="${o?'#fff':'#9A4A1E'}">${id}</text>`}
+document.getElementById('t').innerHTML=s;
+</script></body></html>

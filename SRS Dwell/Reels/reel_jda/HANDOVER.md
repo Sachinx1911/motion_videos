@@ -19,3 +19,8 @@ Read this first. Then `look.md` (Recipe v2), `script.md` (Beats table), `referen
 
 ## Files
 script.md, youtube.txt, reference_notes.md, look.md, storyboard.jpg, sb/, cue_words.json, vo.mp3, vo_orig.mp3 (untracked), vo_t.wav (ignored).
+
+## Update 16 Dec 2026 (same session, user: "ithech banav")
+- Built `site/scenes.js` (14 scenes + outro, reference-style street story), thumbnail `site/thumb.html` → `out/SRS_Dwell_JDA_thumbnail.jpg`.
+- Final render: `out/SRS_Dwell_JDA.mp4` 1080x1920, 90.0 s, -14.8 LUFS (GPU=1, `out/run.sh`; audio.py needs `vo_t.f32`, made from vo_t.wav in run.sh).
+- Waiting for: user watch + review notes. Palette #12 Sky Brick + looks_log line added.

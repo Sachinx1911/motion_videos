@@ -16,5 +16,6 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg) |
 | 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | oc (12 Dec 2026, on white bg, "Key tag") |
 | 11 | Mangrove Gold | #FFFFFF white (map sea #DDEFFA) | #157A5A mangrove green | #E9A23B gold | #10233B navy | Navi Mumbai, maps, share/data | nm_share (12 Dec 2026, "Mangrove map") |
+| 12 | Sky Brick | #8EC9EE sky / #F3E8D2 paper | #3B9EDB owner blue | #E8743B brick orange (builder) | #16A34A green (owner flats / OK) | land deals, owner vs builder stories | jda (16 Dec 2026, reference-style street story) |
 
 Custom (outside the 10): **White + logo chrome + meaning colours** (user 5 Dec 2026, after rejecting maroon, gold/brown, teal-only, plain logo-only): background white; frame (logo chip, progress, ribbon, chips) in logo champagne #A8977F; objects colourful but decent by meaning: DA navy #1E3A8A, PAAA red #E03131 (user: sky blue → red; orange and pink rejected; no per-item rainbow), green #16A34A = ok/registered, red #DC2626 = stop/penalty/wrong, yellow #FACC15 = highlight/crane; text #27272A. Used by redev_da_vs_paaa, redev_pmc (7 Dec 2026).
