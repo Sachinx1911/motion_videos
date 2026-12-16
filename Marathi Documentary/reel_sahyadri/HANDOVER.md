@@ -41,3 +41,10 @@ Proposed (waiting for the user's yes): AI photo-real images per beat (every ~6-8
 ## Update (16 Dec 2026, latest): user wants the photo-real version of storyboard v1 (`../references/sahyadri_storyboard_v1_ai_paint.webp`, made by the user with AI from our v1 frames) and asked if code changes can do it.
 - Answer given: pure code cannot reach photo-real rock/sky/light; plan = hybrid: AI background plates (image-to-image from our v1 frames, same composition) + our engine for all Marathi text, captions, map, camera moves, parallax, lava glow, flag wave, fire flicker. AI text in the reference has errors (चकेका दिल्ल्याला, गडक ते इतिहास, देश: पर्वतराजा, दवते) -> never let AI draw text.
 - Waiting: user ok + tool (Flow / Higgsfield / Infinall) + credit check; first a 2-plate test.
+
+## APPROVED (16 Dec 2026): "ho, mishran kar, adhi 2 chitranchi test dakhav"
+Test = 2 plates: Raigad dusk (act 4) and Naneghat (act 3).
+1. Check image tools + credits (Flow mcp__flow__*, Higgsfield, Infinall per memory); tell the user the cost, wait for yes.
+2. Image-to-image from our v1 frames (render `explainer/storyboard.html` at t=2.5 and 3.5, 1920x1080, text hidden) so composition stays; prompt: photo-real cinematic Sahyadri, basalt, monsoon green, golden hour, NO text, no faces. Use `../references/sahyadri_storyboard_v1_ai_paint.webp` as the look target. 16:9, highest resolution.
+3. Save plates to `reel_sahyadri/plates/`. Build `explainer/test_plates.html`: plate as background with slow push-in + 2-layer parallax (cut sky/foreground mask or split by y), flag wave overlay, sun glow, mist drift, our Marathi title/sub/caption (Tiro + Mukta). 8 s each, 16 s total.
+4. Render MP4 via render-video.mjs (libx264), readcheck, send to the user. Stop for ok.
