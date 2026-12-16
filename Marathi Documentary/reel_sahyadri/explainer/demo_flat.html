@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Sahyadri flat demo (6 acts, moving)</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { lerp, noise2D, createRng, smoothstep, clamp } from "/core/runtime/motion.js";
+
+for (const [fam, file, w] of [["Mukta","Mukta-ExtraBold.ttf",800],["Mukta","Mukta-SemiBold.ttf",600],["Tiro Marathi","TiroDevanagariMarathi-Regular.ttf",400]]) {
+  const f = new FontFace(fam, `url(fonts/${file})`, { weight: String(w) }); await f.load(); document.fonts.add(f);
+}
+const MUK = '"Mukta", "Nirmala UI", sans-serif', TIRO = '"Tiro Marathi", "Nirmala UI", serif';
+const C = { basalt:"#2B2E2F", basalt2:"#43484A", green:"#3F7D4E", green2:"#6FA35C", laterite:"#B5562F",
+  saffron:"#E8912B", sea:"#2F7C8C", sea2:"#5FA7B0", paper:"#F3EAD8", desh:"#DCC59A", ink:"#1E2224", cream:"#FFF3DF" };
+
+const D = 6, N = 6; // seconds per act
+const stage = new ExplainerStage({ id:"sahyadri-flat-demo", title:"Sahyadri flat demo", duration:D*N, fps:30, bg:C.ink,
+  events:[0,1,2,3,4,5].flatMap(i=>[{t:i*D+0.05,sfx:"whoosh",gain:0.45},{t:i*D+0.4,sfx:"chime",gain:0.3}]) });
+let lt = 0, gt = 0; // local (per act) and global time
+const fin = (a, d=0.6) => smoothstep(a, a+d, lt);
+const Q = []; // text drawn after the camera move, so text never zooms
+const ctx = stage.ctx, W = stage.W, H = stage.H;
+const NOTEXT = new URLSearchParams(location.search).get("notext")==="1";
+const T = (s,x,y,o={}) => { if (NOTEXT) return; const at = o.at ?? (o.size>=80 ? 0.3 : o.size>=44 ? 0.75 : 1.5); Q.push(()=>{ const a=fin(at); if(a<=0) return;
+  stage.drawText(s,x,y+(1-a)*(o.size>=80?26:12),{ align:"center", baseline:"middle", ...o, alpha:a }); }); };
+function cap(s){ if(NOTEXT) return; // caption on a soft dark band (works on light and dark frames)
+  const y = stage.safe.bottom-40;
+  Q.push(()=>{ const a=fin(1.1,0.4); if(a<=0) return; const g = ctx.createLinearGradient(0,y-80,0,H); g.addColorStop(0,"rgba(20,18,16,0)"); g.addColorStop(0.45,`rgba(20,18,16,${0.55*a})`);
+    ctx.fillStyle=g; ctx.fillRect(0,y-80,W,H-y+80); });
+  T(s, W/2, y, { size:50, weight:800, family:MUK, color:"#FFFFFF", strokeColor:C.ink, strokeWidth:4, maxWidth:stage.safe.w-80, role:"caption", at:1.1 });
+}
+function chip(act, name){ T(`${act} · ${name}`, stage.safe.left+20, stage.safe.top+20, { at:0.1, align:"left", baseline:"top", size:34, weight:600, family:MUK, color:C.cream, strokeColor:"rgba(20,18,16,0.6)", strokeWidth:4 }); }
+function sky(stops){ const g=ctx.createLinearGradient(0,0,0,H); stops.forEach(([o,c])=>g.addColorStop(o,c)); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+function ridge(y0, amp, freq, seed, col, x0=0, x1=W){
+  ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x0,H);
+  for(let x=x0;x<=x1;x+=6){ const n=noise2D(x*freq,seed,seed)*0.7+noise2D(x*freq*3,seed+9,seed)*0.3; ctx.lineTo(x, y0-amp*n); }
+  ctx.lineTo(x1,H); ctx.fill();
+}
+function grain(seed, a=0.05){ const r=createRng(seed*100+Math.floor(gt*12)); for(let i=0;i<7000;i++){ ctx.fillStyle=`rgba(255,240,220,${r()*a})`; ctx.fillRect(r()*W,r()*H,2,2); } }
+function mist(y, n, a){ for(let i=0;i<n;i++){ ctx.fillStyle=`rgba(255,240,222,${a})`; ctx.beginPath(); ctx.ellipse(((W*(i+0.5)/n + 60*noise2D(i,y,4) + lt*(14+6*(i%3)) + W*0.3) % (W*1.3)) - W*0.15, y+12*noise2D(i,2,5), W/n*0.9, 26, 0, 0, Math.PI*2); ctx.fill(); } }
+function fort(x, y, w, col="#2E2A27"){ // walls + bastions + gate
+  ctx.fillStyle=col; ctx.fillRect(x,y-60,w,60);
+  for(let bx=x+20; bx<x+w; bx+=w/3.2){ ctx.beginPath(); ctx.ellipse(bx,y-30,36,50,0,Math.PI,0); ctx.lineTo(bx+36,y); ctx.lineTo(bx-36,y); ctx.fill(); }
+  ctx.fillStyle="#1C1A19"; for(let cx=x; cx<x+w; cx+=24) ctx.fillRect(cx,y-74,13,15);
+}
+function flag(x,y,h,col=C.saffron){ ctx.strokeStyle="#1C1A19"; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-h); ctx.stroke();
+  const w1=10*Math.sin(gt*5.5), w2=8*Math.sin(gt*5.5+1.8);
+  ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x+3,y-h+5); ctx.quadraticCurveTo(x+70,y-h+w1,x+140,y-h+30+w2); ctx.lineTo(x+90,y-h+45+w1*0.5); ctx.lineTo(x+140,y-h+65+w2); ctx.quadraticCurveTo(x+70,y-h+58+w1,x+3,y-h+75); ctx.fill(); }
+
+// ---- Act 1: birth (B, painted section) ----
+function act1(){
+  sky([[0,"#1A1312"],[0.5,"#4A2318"],[0.8,"#8A3A1C"]]);
+  // glow on horizon
+  const g=ctx.createRadialGradient(W*0.62,H*0.55,20,W*0.62,H*0.55,700); g.addColorStop(0,"rgba(255,140,40,0.55)"); g.addColorStop(1,"rgba(255,140,40,0)"); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // stacked lava layers (cut face), top layer still glowing
+  const x0=180, x1=1740, base=900, n=8;
+  for(let L=0;L<n;L++){ const la=fin(0.15+L*0.28,0.4); if(la<=0) continue; const dy=(1-la)*-70, yT=base-(L+1)*62+dy, yB=base-L*62+dy;
+    ctx.globalAlpha=la; ctx.fillStyle = L===n-1 ? "#3A1E14" : (L%2? C.basalt : C.basalt2);
+    ctx.beginPath(); ctx.moveTo(x0,yB); for(let x=x0;x<=x1;x+=10) ctx.lineTo(x, yT+8*noise2D(x*0.01,L,7)); ctx.lineTo(x1,yB); ctx.fill(); ctx.globalAlpha=1; }
+  const ca=fin(2.4,0.5)*(0.7+0.3*Math.sin(gt*4)); ctx.globalAlpha=ca;
+  // glowing cracks + fresh flow on top
+  ctx.strokeStyle="#FF9A3C"; ctx.lineWidth=5; ctx.shadowColor="#FF7A1A"; ctx.shadowBlur=24;
+  for(let i=0;i<7;i++){ const sx=x0+120+i*220; ctx.beginPath(); ctx.moveTo(sx, base-8*62); for(let k=1;k<6;k++) ctx.lineTo(sx+k*26+18*noise2D(i,k,3), base-8*62+k*11); ctx.stroke(); }
+  ctx.fillStyle="#FF8A2A"; ctx.beginPath(); ctx.moveTo(x0,base-8*62); const fx=lerp(x0+40, x1*0.62, fin(2.4,2.5)); for(let x=x0;x<=fx;x+=10) ctx.lineTo(x, base-8*62-14-10*noise2D(x*0.02+gt*0.3,1,9)); ctx.lineTo(fx+40, base-8*62); ctx.fill();
+  ctx.shadowBlur=0; ctx.globalAlpha=1;
+  ctx.fillStyle=C.laterite; ctx.fillRect(x0,base,x1-x0,22);
+  // layer ruler
+  ctx.strokeStyle=C.cream; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x1+40,base); ctx.lineTo(x1+40,base-8*62*fin(0.2,2.3)); ctx.stroke();
+  T("थरावर थर", x1-30, base-8*62-60, { at:2.5, size:40, weight:800, family:MUK, color:C.cream, align:"right" });
+  T("6.6 कोटी वर्षांपूर्वी", W/2, 170, { size:96, family:TIRO, color:"#FFD9A8", strokeColor:"rgba(0,0,0,0.5)", strokeWidth:5 });
+  chip("भाग 1","जन्म"); grain(1); cap("इथे डोंगर नव्हते… इथे होता उकळता लाव्हारस.");
+}
+
+// ---- Act 2: geography (A, tilted painted relief map) ----
+const k=230, MX=(lon)=>W/2-80+(lon-73.7)*k, MY=(lat)=>H/2+(18.4-lat)*k;
+const coast=[[72.71,21.4],[72.71,19.97],[72.82,18.95],[72.87,18.64],[72.96,18.33],[73.02,18.04],[73.10,17.80],[73.30,16.99],[73.33,16.38],[73.63,15.86],[73.7,15.2]];
+const crest=[[73.85,21.4],[73.6,20.6],[73.5,20.0],[73.71,19.60],[73.68,19.29],[73.54,19.07],[73.40,18.75],[73.62,18.28],[73.66,17.92],[73.75,17.40],[73.80,16.80],[73.90,16.30],[74.0,15.96],[74.1,15.2]];
+const rivers=[["गोदावरी",[[73.53,19.93],[73.79,20.0],[74.6,19.8],[75.38,19.48],[76.6,19.0]]],
+  ["भीमा",[[73.54,19.07],[73.9,18.85],[74.3,18.6],[74.9,18.1],[75.33,17.68],[76.6,17.1]]],
+  ["कृष्णा",[[73.66,17.92],[73.89,17.95],[74.18,17.28],[74.57,16.85],[75.3,16.6],[76.6,16.3]]]];
+// pseudo perspective: rows near the top are narrower and compressed
+const VX=W/2, P=(x,y)=>{ const v=y/H; const s=lerp(0.78,1.5,v); return [VX+(x-VX)*s, 280+Math.pow(v,1.35)*(H-280)]; };
+function act2(){
+  sky([[0,"#9FB8C0"],[0.27,"#E9D9BC"],[1,"#E9D9BC"]]); ridge(300,60,0.004,41,"#B9A88C"); ridge(300,30,0.006,43,"#A99677");
+  const off = document.createElement("canvas"); off.width=W; off.height=H; const o=off.getContext("2d");
+  o.fillStyle=C.desh; o.fillRect(0,0,W,H);
+  const path=(pts)=>{ o.beginPath(); pts.forEach(([a,b],i)=> i?o.lineTo(MX(a),MY(b)):o.moveTo(MX(a),MY(b))); };
+  o.fillStyle=C.sea; path(coast); o.lineTo(0,H); o.lineTo(0,0); o.closePath(); o.fill();
+  o.fillStyle=C.green2; path(coast); [...crest].reverse().forEach(([a,b])=>o.lineTo(MX(a),MY(b))); o.closePath(); o.fill();
+  for(const [,pts] of rivers){ let len=0; for(let i=1;i<pts.length;i++) len+=Math.hypot(MX(pts[i][0])-MX(pts[i-1][0]), MY(pts[i][1])-MY(pts[i-1][1]));
+    o.strokeStyle=C.sea; o.lineWidth=7; o.lineJoin=o.lineCap="round"; o.setLineDash([len,len]); o.lineDashOffset=len*(1-fin(2.2,2.2)); path(pts); o.stroke(); o.setLineDash([]); }
+  for(let i=0;i<H;i+=3){ const [x0,y0]=P(0,i), [x1]=P(W,i), [,y1]=P(0,i+3); ctx.drawImage(off,0,i,W,3,x0,y0,x1-x0,Math.max(1,y1-y0)+0.6); }
+  // relief: ridge drawn in projected space, west face dark (cliff), east face lit
+  const grow=fin(0.4,1.8)*(crest.length-1);
+  for(let i=0;i<Math.min(crest.length-1, Math.ceil(grow));i++){ const [a1,b1]=crest[i],[a2,b2]=crest[i+1];
+    for(let s=0;s<1;s+=0.12){ if(i+s>grow) break; const [x,y]=P(MX(lerp(a1,a2,s)), MY(lerp(b1,b2,s))); const sc=y/H; const h=(60+34*noise2D(x*0.03,y*0.03,3))*sc*1.9;
+      ctx.fillStyle="#8FA56A"; ctx.beginPath(); ctx.moveTo(x-6*sc,y-h); ctx.lineTo(x+70*sc,y+10*sc); ctx.lineTo(x-4*sc,y+10*sc); ctx.fill();
+      ctx.fillStyle=C.basalt; ctx.beginPath(); ctx.moveTo(x-6*sc,y-h); ctx.lineTo(x-4*sc,y+10*sc); ctx.lineTo(x-34*sc,y+10*sc); ctx.fill(); } }
+  // monsoon clouds over the west face
+  for(const [lx,ly] of [[20.4,73.2],[19.0,73.05],[17.7,73.2]]){ const [x0c,y]=P(MX(ly),MY(lx)), x=x0c-40+lt*16; ctx.fillStyle=`rgba(240,244,246,${0.92*fin(1.0,0.8)})`;
+    for(const [ox,oy,r] of [[0,0,44],[46,-14,54],[96,4,40],[-40,10,34]]){ ctx.beginPath(); ctx.arc(x+ox,y-70+oy,r,0,Math.PI*2); ctx.fill(); } }
+  const L=(s,lon,lat,o)=>{ const [x,y]=P(MX(lon),MY(lat)); T(s,x,y,{ size:36, weight:800, family:MUK, color:C.ink, strokeColor:C.paper, strokeWidth:5, ...o }); };
+  L("अरबी समुद्र",72.45,17.3,{ family:TIRO, weight:400, size:52, color:C.cream, strokeWidth:0 });
+  L("कोकण",73.2,17.35,{ size:40 });
+  L("देश · पर्जन्यछाया",75.3,18.45,{ color:C.laterite, size:42 });
+  L("कळसूबाई · 1646 मी",74.45,19.95,{ size:34 });
+  for(const [n,lon,lat] of [["गोदावरी",75.9,19.55],["भीमा",75.9,17.75],["कृष्णा",75.6,16.95]]) L(n,lon,lat,{ color:C.sea, family:TIRO, weight:400, size:36 });
+  chip("भाग 2","भूगोल"); cap("पश्चिमेला अरबी समुद्र, मध्ये कोकण, आणि पूर्वेला सह्याद्रीची भिंत.");
+}
+
+// ---- Act 3: ancient routes (C, Naneghat at dawn) ----
+function act3(){
+  sky([[0,"#3D5A66"],[0.5,"#C9A27A"],[0.72,"#F2CE92"]]);
+  ctx.fillStyle="rgba(255,240,200,0.9)"; ctx.beginPath(); ctx.arc(W*0.5,H*0.62-lt*9,60,0,Math.PI*2); ctx.fill();
+  ridge(700,80,0.004,12,"#8D7464"); mist(720,6,0.22);
+  // two cliffs framing the pass
+  ctx.fillStyle="#3B3735"; ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,140); ctx.lineTo(520,170); ctx.lineTo(700,620); ctx.lineTo(760,H); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W,H); ctx.lineTo(W,120); ctx.lineTo(1380,190); ctx.lineTo(1200,640); ctx.lineTo(1140,H); ctx.fill();
+  ctx.strokeStyle="rgba(232,145,43,0.25)"; ctx.lineWidth=3; for(let i=0;i<6;i++){ ctx.beginPath(); ctx.moveTo(0,240+i*110); ctx.lineTo(560+i*30,250+i*110); ctx.stroke(); ctx.beginPath(); ctx.moveTo(W,230+i*110); ctx.lineTo(1340-i*30,250+i*110); ctx.stroke(); }
+  // cave mouth with inscription panel
+  ctx.fillStyle="#1D1B1A"; ctx.beginPath(); ctx.ellipse(300,520,120,70,0,Math.PI,0); ctx.lineTo(420,560); ctx.lineTo(180,560); ctx.fill();
+  ctx.fillStyle="rgba(232,200,150,0.35)"; for(let r=0;r<4;r++) for(let c=0;c<9;c++) ctx.fillRect(210+c*22, 470+r*16, 14, 4);
+  // stone steps rising through the pass + caravan silhouettes
+  for(let i=0;i<14;i++){ const y=H-40-i*30, w=420-i*18; ctx.fillStyle=i%2?"#6A5E55":"#5C524B"; ctx.fillRect(W/2-w/2,y,w,30); }
+  const walker=(x,y,s,ox)=>{ ctx.fillStyle="#211C19"; ctx.beginPath(); ctx.arc(x,y-62*s,9*s,0,Math.PI*2); ctx.fill(); ctx.fillRect(x-8*s,y-54*s,16*s,34*s); ctx.fillRect(x-7*s,y-20*s,5*s,20*s); ctx.fillRect(x+2*s,y-20*s,5*s,20*s);
+    if(ox){ ctx.beginPath(); ctx.ellipse(x+48*s,y-32*s,34*s,16*s,0,0,Math.PI*2); ctx.fill(); ctx.fillRect(x+22*s,y-20*s,6*s,20*s); ctx.fillRect(x+66*s,y-20*s,6*s,20*s); ctx.beginPath(); ctx.arc(x+84*s,y-40*s,9*s,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#8A5A2E"; ctx.fillRect(x+30*s,y-58*s,36*s,14*s); } };
+  const up=lt*16, bob=(i)=>3*Math.abs(Math.sin(gt*5+i));
+  ctx.save(); ctx.translate(0,-up);
+  walker(W/2-120,H-70-bob(0),1.5,true); walker(W/2+40,H-160,1.2,false); walker(W/2-40,H-250,1.0,true); walker(W/2+60,H-330-bob(3),0.8,false); ctx.restore();
+  T("नाणेघाट", W/2, 150, { size:120, family:TIRO, color:C.cream, strokeColor:"rgba(30,20,10,0.5)", strokeWidth:5 });
+  T("सुमारे 2,000 वर्षांपूर्वीची व्यापारी वाट", W/2, 250, { size:44, weight:600, family:MUK, color:C.cream, strokeColor:"rgba(30,20,10,0.5)", strokeWidth:3 });
+  chip("भाग 3","प्राचीन वाटा"); grain(3,0.04); cap("कोकणातील बंदरांपासून जुन्नरपर्यंत, या वाटेने व्यापार चालायचा.");
+}
+
+// ---- Act 4: Swarajya (C, Raigad at dusk) ----
+function act4(){
+  sky([[0,"#2C4A5A"],[0.55,"#E39A4C"],[0.75,"#F6C97A"]]);
+  ctx.fillStyle="rgba(255,236,190,0.9)"; ctx.beginPath(); ctx.arc(1420,585+lt*9,70,0,Math.PI*2); ctx.fill();
+  ridge(660,110,0.004,2,"#9B7A63"); ridge(740,120,0.005,4,"#6E5A4E"); mist(770,7,0.16); ridge(840,90,0.006,6,"#4A4240");
+  ctx.fillStyle=C.basalt; ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,440); ctx.lineTo(620,430); ctx.lineTo(660,540); ctx.lineTo(700,720); ctx.lineTo(760,920); ctx.lineTo(820,H); ctx.fill();
+  ctx.strokeStyle="rgba(232,145,43,0.35)"; ctx.lineWidth=3; for(let i=0;i<7;i++){ ctx.beginPath(); ctx.moveTo(620+i*7,440+i*75); ctx.lineTo(0,450+i*85); ctx.stroke(); }
+  fort(40,440,580); flag(330,370,190);
+  // lit windows of the palace
+  for(const [j,wx] of [150,190,470,510].entries()){ ctx.fillStyle=`rgba(255,196,107,${fin(1.5,1.5)*(0.75+0.25*noise2D(j,gt*2,4))})`; ctx.fillRect(wx,400,14,20); }
+  ctx.strokeStyle="rgba(30,22,18,0.8)"; ctx.lineWidth=3; for(let i=0;i<5;i++){ const bx=W+60-lt*120-i*46, by=420+i*14+8*Math.sin(gt*2+i), f=8*Math.sin(gt*9+i);
+    ctx.beginPath(); ctx.moveTo(bx-12,by-f); ctx.quadraticCurveTo(bx-5,by-3,bx,by); ctx.quadraticCurveTo(bx+5,by-3,bx+12,by-f); ctx.stroke(); }
+  T("रायगड", 1380, 210, { size:140, family:TIRO, color:C.cream, strokeColor:"rgba(30,20,10,0.5)", strokeWidth:6 });
+  T("6 जून 1674 · राज्याभिषेक", 1380, 320, { size:46, weight:600, family:MUK, color:C.cream });
+  chip("भाग 4","स्वराज्य"); grain(4,0.04); cap("एका डोंगरावरील किल्ला स्वराज्याची राजधानी बनला.");
+}
+
+// ---- Act 5: Mughal siege (C night) ----
+function act5(){
+  sky([[0,"#0F1A22"],[0.6,"#22323A"],[0.85,"#3A3430"]]);
+  const r=createRng(5); for(let i=0;i<140;i++){ const b=r(); ctx.fillStyle=`rgba(255,250,235,${(0.3+b*0.6)*(0.6+0.4*Math.sin(gt*3+i))})`; ctx.fillRect(r()*W, r()*H*0.45, 2, 2); }
+  ctx.fillStyle="rgba(240,235,215,0.95)"; ctx.beginPath(); ctx.arc(1600,170,46,0,Math.PI*2); ctx.fill();
+  ridge(620,90,0.004,21,"#2A3236");
+  // fort hill centre
+  ctx.fillStyle="#1A1D1F"; ctx.beginPath(); ctx.moveTo(560,H); ctx.lineTo(760,420); ctx.lineTo(1160,410); ctx.lineTo(1360,H); ctx.fill();
+  fort(780,420,360,"#15181A"); flag(960,360,90);
+  ctx.fillStyle="#FFB55A"; for(const wx of [830,900,1030,1100]) ctx.fillRect(wx,385,10,14);
+  // Mughal camp: tents + fires in the plain
+  for(let i=0;i<46;i++){ const x=60+r()*1800, y=860+r()*150; if(x>560 && x<1360 && y<950) continue; const s=0.6+r()*0.7;
+    ctx.fillStyle="#2C2522"; ctx.beginPath(); ctx.moveTo(x-30*s,y); ctx.lineTo(x,y-34*s); ctx.lineTo(x+30*s,y); ctx.fill();
+    if(r()<0.45){ const fl=fin(0.3+i*0.04,0.4)*(0.7+0.3*noise2D(i,gt*4,9)); const g=ctx.createRadialGradient(x+36*s,y-6,2,x+36*s,y-6,40*s*(0.9+0.15*fl)); g.addColorStop(0,`rgba(255,170,60,${0.95*fl})`); g.addColorStop(1,"rgba(255,120,30,0)"); ctx.fillStyle=g; ctx.fillRect(x-10,y-50,100*s,60); } }
+  T("औरंगजेब · 1681-1707", W/2, 150, { size:84, family:TIRO, color:C.cream, strokeColor:"rgba(0,0,0,0.5)", strokeWidth:5 });
+  T("एकेका किल्ल्याला महिनोन्महिने वेढा", W/2, 245, { size:44, weight:600, family:MUK, color:"#E9D7BC" });
+  chip("भाग 5","मुघल ते ब्रिटिश"); grain(5,0.03); cap("पंचवीसहून अधिक वर्षे तो दख्खनमध्येच अडकून राहिला.");
+}
+
+// ---- Act 6: living Sahyadri (C, Kaas plateau in monsoon) ----
+function act6(){
+  sky([[0,"#A9BFC2"],[0.45,"#DDE5DA"],[0.6,"#DDE5DA"]]);
+  ridge(520,90,0.004,31,"#7E9C86"); mist(540,6,0.35); ridge(620,70,0.005,33,"#5E8A5E");
+  // waterfall on the far cliff
+  ridge(600,150,0.003,35,"#46524A");
+  ctx.fillStyle="rgba(240,248,250,0.9)"; ctx.beginPath(); ctx.moveTo(1500,520); ctx.lineTo(1518,520); ctx.lineTo(1536,650); ctx.lineTo(1492,650); ctx.fill();
+  ctx.strokeStyle="rgba(170,200,210,0.8)"; ctx.lineWidth=2; ctx.setLineDash([14,18]); ctx.lineDashOffset=-gt*90; for(const dx of [4,10,16]){ ctx.beginPath(); ctx.moveTo(1500+dx,520); ctx.lineTo(1496+dx*2.4,650); ctx.stroke(); } ctx.setLineDash([]);
+  mist(640,8,0.25);
+  // plateau with flower carpet
+  ctx.fillStyle="#6E9E4E"; ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,690); for(let x=0;x<=W;x+=12) ctx.lineTo(x,690+14*noise2D(x*0.01,4,7)); ctx.lineTo(W,H); ctx.fill();
+  const r=createRng(6), cols=["#E8912B","#F2C94C","#D35C9A","#F5F0E6","#4F7BD6","#E8912B","#F2C94C"];
+  for(let i=0;i<5200;i++){ const y=700+Math.pow(r(),0.7)*380, x0f=r()*W, s0=1.5+Math.pow((y-700)/380,1.5)*11, c=cols[Math.floor(r()*cols.length)], d=r();
+    const g=clamp((lt-0.3-d*2.6-(1-(y-700)/380)*0.6)/0.5,0,1); if(g<=0) continue; const x=x0f+2.5*Math.sin(gt*1.6+x0f*0.01+y*0.02);
+    ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,s0*g,0,Math.PI*2); ctx.fill(); }
+  T("कास पठार", W/2, 150, { size:120, family:TIRO, color:C.ink, strokeColor:"rgba(255,255,255,0.6)", strokeWidth:5 });
+  T("ऑगस्ट-सप्टेंबर · फुलांचे पठार", W/2, 250, { size:44, weight:600, family:MUK, color:C.basalt });
+  chip("भाग 6","जिवंत सह्याद्री"); cap("पावसाळा संपत आला की हेच पठार फुलांच्या गालिच्यासारखे बहरते.");
+}
+
+const ACTS=[act1,act2,act3,act4,act5,act6];
+const CAM=[[1.0,1.07,0.5,0.62],[1.0,1.08,0.45,0.42],[1.0,1.1,0.5,0.6],[1.08,1.0,0.25,0.4],[1.0,1.08,0.5,0.5],[1.0,1.06,0.5,0.75]];
+stage.start((t)=>{ gt=t; const a=Math.min(N-1,Math.floor(t/D)); lt=t-a*D; Q.length=0;
+  const [s0,s1,fx,fy]=CAM[a], u=smoothstep(0,D,lt), sc=lerp(s0,s1,u);
+  ctx.save(); ctx.lineJoin=ctx.lineCap="round"; ctx.translate(fx*W,fy*H); ctx.scale(sc,sc); ctx.translate(-fx*W,-fy*H);
+  ACTS[a](); ctx.restore();
+  ctx.save(); for(const f of Q) f(); ctx.restore();
+  const dip=Math.max(1-smoothstep(0,0.35,lt), smoothstep(D-0.3,D,lt)*(a<N-1?1:0), smoothstep(D*N-0.8,D*N,t));
+  if(dip>0){ ctx.fillStyle=`rgba(12,10,9,${dip})`; ctx.fillRect(0,0,W,H); } });
+</script>
+</body>
+</html>
