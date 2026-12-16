@@ -1,6 +1,6 @@
-# Sahyadri - script v1 (cleaned, NOT yet approved for voice)
+# Sahyadri - script v1 (APPROVED for voice, user 16 Dec 2026)
 11 Dec 2026. Source: `script_raw.md` (user's text, unchanged). Facts: `facts.md`. 1,794 words = about 12 min at 2.5 words/s.
-Do not record the voice until the user says ठीक.
+User 16 Dec 2026: all 10 changes ठीक; title stays "15 Minutes" (text ~12 min, no words added).
 
 ## Changes from the raw script (everything else is word for word the user's text)
 1. Removed 7 leftover citation lines and the 2 title lines.

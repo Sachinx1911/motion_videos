@@ -26,7 +26,7 @@ Marathi documentary videos (history, geography, culture). Voice: Marathi, Eleven
 - [x] Project name, format, language (user, 11 Dec 2026: "Marathi Documentary"; 16:9 long + 9:16 shorts; Marathi, ElevenLabs)
 - [ ] Reference video link/file from the user -> `references/ANALYSIS.md`
 - [x] Sahyadri: fact table (`reel_sahyadri/facts.md`, 11 Dec 2026)
-- [ ] Sahyadri: cleaned ElevenLabs script written (`reel_sahyadri/script.md` v1, 11 Dec 2026); waiting for the user's approval
+- [x] Sahyadri: script v1 approved (user, 16 Dec 2026: all 10 changes ok, title "15 Minutes" kept)
 - [ ] Voice recorded (`reel_sahyadri/vo.mp3`)
 - [ ] Look + storyboard approved
 - [ ] Scenes, render, thumbnail, Shorts cuts
