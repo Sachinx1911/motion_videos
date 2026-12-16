@@ -28,7 +28,7 @@ const fbm = (x,z,s)=> noise2D(x,z,s)*0.6 + noise2D(x*2.1,z*2.1,s+7)*0.28 + noise
 const edge = (z)=> -6 + 5*noise2D(0.5, z*0.035, 21);
 const FORT = { x:6, z:12 }, PASS_Z = -22;
 function height(x,z){
-  if (x < -48) return -2;
+  if (x < -48) return -2 + Math.min(0,(x+48)*0.0);
   const e = edge(z);
   let h;
   if (x < e) {                      // Konkan: low hills + spurs running west
@@ -43,7 +43,7 @@ function height(x,z){
   }
   // fort mesa near the edge
   const df = Math.hypot(x-FORT.x, z-FORT.z);
-  h = Math.max(h, 17 - Math.pow(Math.max(0,df-4.5),1.3)*1.6);
+  const fr = 4.5 + 1.3*noise2D(Math.atan2(z-FORT.z,x-FORT.x)*1.5, 3, 17); h = Math.max(h, 17 - Math.pow(Math.max(0,df-fr),1.2)*1.4);
   // Naneghat-like notch through the escarpment
   const dz = Math.abs(z-PASS_Z);
   if (x > e-12 && x < e+14) h = Math.min(h, 3.5 + dz*1.4 + Math.max(0,x-e)*0.35);
@@ -51,7 +51,7 @@ function height(x,z){
   if (h > 1) { const s=1.6, q=Math.floor(h/s)*s, f=(h-q)/s; h = q + s*Math.pow(f,3.5); }
   return h;
 }
-const SX=180, SZ=150, NX=360, NZ=300;
+const SX=320, SZ=280, NX=480, NZ=420;
 const geo = new THREE.PlaneGeometry(SX, SZ, NX, NZ); geo.rotateX(-Math.PI/2);
 const pos = geo.attributes.position;
 for (let i=0;i<pos.count;i++){ pos.setY(i, height(pos.getX(i), pos.getZ(i))); }
@@ -62,7 +62,7 @@ const cBasalt=new THREE.Color("#3b3936"), cGreen=new THREE.Color("#4f7d3e"), cGr
 for (let i=0;i<pos.count;i++){
   const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i), slope=1-nrm.getY(i);
   if (y < -0.5) tmp.copy(cSand);
-  else if (slope > 0.32) tmp.copy(cBasalt).lerp(cLat, clamp(noise2D(x*0.2,z*0.2,8)*0.5+0.15,0,0.35));
+  else if (slope > 0.32) tmp.copy(cBasalt).lerp(cLat, clamp(noise2D(x*0.2,z*0.2,8)*0.3+0.05,0,0.18));
   else { tmp.copy(cGreen).lerp(cGreen2, clamp(noise2D(x*0.08,z*0.08,2)*0.5+0.5,0,1));
          const east = clamp((x-edge(z)-25)/50,0,1); tmp.lerp(cDry, east*0.75); }
   colors.set([tmp.r,tmp.g,tmp.b], i*3);
@@ -72,6 +72,8 @@ const terrainMat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness
 const terrain = new THREE.Mesh(geo, terrainMat); terrain.castShadow = terrain.receiveShadow = true; scene.add(terrain);
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({ color:"#2f7c8c", roughness:0.25, metalness:0.1 }));
 sea.rotation.x=-Math.PI/2; sea.position.y=-0.6; sea.receiveShadow=true; scene.add(sea);
+const beyond = new THREE.Mesh(new THREE.PlaneGeometry(1400,1400), new THREE.MeshStandardMaterial({ color:"#b9a676", roughness:1 })); beyond.rotation.x=-Math.PI/2; beyond.position.set(560,3.5,0); scene.add(beyond);
+const beyondN = beyond.clone(); beyondN.position.set(0,3.5,-840); scene.add(beyondN); const beyondS = beyond.clone(); beyondS.position.set(0,3.5,840); scene.add(beyondS);
 
 // ---------- props ----------
 const G = (name)=>{ const g=new THREE.Group(); g.name=name; scene.add(g); return g; };
@@ -91,12 +93,12 @@ const fort = G("fort"); { const top=height(FORT.x,FORT.z), R=4.2;
 // monsoon clouds stacked on the west face
 const clouds = G("clouds"); { const r=createRng(9); const cm=new THREE.MeshStandardMaterial({ color:"#f4f6f7", roughness:1, transparent:true, opacity:0.93 });
   for (let c=0;c<9;c++){ const z=-60+c*14+r()*6, x=edge(z)-6-r()*6, y=13+r()*4;
-    for (let k=0;k<7;k++){ const s=new THREE.Mesh(new THREE.SphereGeometry(2+r()*2.2,16,12), cm); s.position.set(x+(r()-0.5)*8, y+(r()-0.3)*2.5, z+(r()-0.5)*8); s.castShadow=true; clouds.add(s); } } }
+    for (let k=0;k<7;k++){ const s=new THREE.Mesh(new THREE.SphereGeometry(1.6+r()*1.8,16,12), cm); s.scale.y=0.55; s.position.set(x+(r()-0.5)*9, y+(r()-0.3)*1.5, z+(r()-0.5)*9); s.castShadow=true; clouds.add(s); } } }
 // lava flows (act 1)
-const lava = G("lava"); { const lm=new THREE.MeshStandardMaterial({ color:"#ff7a1a", emissive:"#ff5a00", emissiveIntensity:2.2, roughness:0.6 });
+const lava = G("lava"); { const lm=new THREE.MeshStandardMaterial({ color:"#ff4a00", emissive:"#ff3c00", emissiveIntensity:1.1, roughness:0.6 });
   const r=createRng(4); for (let f=0;f<7;f++){ let x=edge(0)+8+r()*30, z=-50+f*15+r()*5; const pts=[];
     for (let s=0;s<40;s++){ x += 0.9 + (r()-0.5)*0.8; z += (r()-0.5)*1.6; pts.push(new THREE.Vector3(x, height(x,z)+0.12, z)); }
-    const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.45+r()*0.4, 6), lm); lava.add(tube); }
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.9+r()*0.6, 6), lm); tube.scale.y=0.35; tube.position.y=height(pts[0].x,pts[0].z)*0.65; lava.add(tube); }
   const pl=new THREE.PointLight("#ff6a1a", 600, 120, 1.6); pl.position.set(edge(0)+25, 30, -5); lava.add(pl); }
 // caravan on the pass (act 3)
 const caravan = G("caravan"); { const bm=new THREE.MeshStandardMaterial({ color:"#3a2c24", roughness:0.9 }), load=new THREE.MeshStandardMaterial({ color:"#a8693a", roughness:0.9 });
@@ -105,16 +107,16 @@ const caravan = G("caravan"); { const bm=new THREE.MeshStandardMaterial({ color:
     const ld=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.25,0.5), load); ld.position.set(x,y+0.8,z); ld.castShadow=true; caravan.add(ld);
     const man=new THREE.Mesh(new THREE.CapsuleGeometry(0.13,0.5,4,8), bm); man.position.set(x-0.8,y+0.45,z+0.4); man.castShadow=true; caravan.add(man); } }
 // Mughal camp (act 5)
-const camp = G("camp"); { const r=createRng(12), tm=new THREE.MeshStandardMaterial({ color:"#cbb89a", roughness:0.9 }), fm=new THREE.MeshStandardMaterial({ color:"#ffb04a", emissive:"#ff8a1a", emissiveIntensity:3 });
+const camp = G("camp"); { const r=createRng(12), tm=new THREE.MeshStandardMaterial({ color:"#7d6c58", roughness:0.9 }), fm=new THREE.MeshStandardMaterial({ color:"#ffb04a", emissive:"#ff8a1a", emissiveIntensity:3 });
   for (let i=0;i<160;i++){ const x=FORT.x+14+r()*40, z=FORT.z-25+r()*55, y=height(x,z); if (y>12.5) continue;
     const t=new THREE.Mesh(new THREE.ConeGeometry(0.55,0.9,6), tm); t.position.set(x,y+0.45,z); t.castShadow=true; camp.add(t);
     if (r()<0.3){ const f=new THREE.Mesh(new THREE.SphereGeometry(0.18,8,6), fm); f.position.set(x+0.8,y+0.2,z); camp.add(f); } }
   for (let i=0;i<5;i++){ const pl=new THREE.PointLight("#ff8a2a", 90, 26, 1.8); pl.position.set(FORT.x+18+i*7, height(FORT.x+18+i*7,FORT.z)+2, FORT.z-10+i*6); camp.add(pl); } }
 // Kaas flowers (act 6) on the plateau near x=40,z=40
 const KAAS = { x:40, z:30 };
-const flowers = G("flowers"); { const r=createRng(6), N=9000, inst=new THREE.InstancedMesh(new THREE.SphereGeometry(0.09,6,5), new THREE.MeshStandardMaterial({ roughness:0.7 }), N);
+const flowers = G("flowers"); { const r=createRng(6), N=45000, inst=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05,0.05,0.01,6), new THREE.MeshStandardMaterial({ roughness:0.7 }), N);
   const pal=["#e8912b","#f2c94c","#d35c9a","#f5f0e6","#4f7bd6","#f2c94c","#e05a5a"].map(c=>new THREE.Color(c)), m=new THREE.Matrix4();
-  for (let i=0;i<N;i++){ const x=KAAS.x-14+r()*30, z=KAAS.z-10+r()*26; m.makeTranslation(x, height(x,z)+0.1, z); inst.setMatrixAt(i,m); inst.setColorAt(i, pal[Math.floor(r()*pal.length)]); }
+  for (let i=0;i<N;i++){ const x=KAAS.x-16+r()*34, z=KAAS.z-10+r()*28; m.makeTranslation(x, height(x,z)+0.04, z); inst.setMatrixAt(i,m); inst.setColorAt(i, pal[Math.floor(r()*pal.length)]); }
   flowers.add(inst); }
 
 // ---------- per-act lighting + camera ----------
@@ -122,8 +124,8 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const ACTS = [
   { name:"जन्म", bg:["#120c0b","#5a2412"], fog:["#3a1a10",0.008], sun:["#ff9a5a",0.6,[40,50,-30]], hemi:["#5a3a30","#1a0e0a",0.35], terrain:"#555", show:["lava"],
     cam:[V(-30,38,62),V(20,6,-5)], title:["6.6 कोटी वर्षांपूर्वी", "#FFD9A8"], sub:"दख्खनचा लाव्हा: थरावर थर", cap:"इथे डोंगर नव्हते… इथे होता उकळता लाव्हारस." },
-  { name:"भूगोल", bg:["#8fb3c4","#e9dcc0"], fog:["#d9d6c8",0.006], sun:["#fff1d9",2.6,[-30,60,40]], hemi:["#e8f0f4","#7a6a50",0.9], terrain:"#fff", show:["clouds","fort"],
-    cam:[V(-95,62,95),V(0,6,-10)], labels:[["अरबी समुद्र",-70,0,30,TIRO],["कोकण",-28,3,45],["सह्याद्रीचा कडा",-6,16,-45],["देश",45,14,-10,TIRO]], cap:"पश्चिमेला अरबी समुद्र, मध्ये कोकण, आणि पूर्वेला सह्याद्रीची भिंत." },
+  { name:"भूगोल", bg:["#8fb3c4","#dcd8ca"], fog:["#dcd8ca",0.007], sun:["#fff1d9",2.6,[-30,60,40]], hemi:["#e8f0f4","#7a6a50",0.9], terrain:"#fff", show:["clouds","fort"],
+    cam:[V(-112,92,66),V(-10,2,-12)], labels:[["अरबी समुद्र",-72,0,-34,TIRO],["कोकण",-30,4,12],["सह्याद्रीचा कडा",-4,18,-30],["देश",40,15,-20,TIRO]], cap:"पश्चिमेला अरबी समुद्र, मध्ये कोकण, आणि पूर्वेला सह्याद्रीची भिंत." },
   { name:"प्राचीन वाटा", bg:["#5d7480","#f2ce92"], fog:["#e8c9a0",0.012], sun:["#ffd59a",2.2,[-60,18,-30]], hemi:["#f6e3c8","#6a5240",0.7], terrain:"#fff", show:["caravan"],
     cam:[V(edge(PASS_Z)-26,9,PASS_Z+3),V(edge(PASS_Z)+12,6,PASS_Z)], title:["नाणेघाट","#FFF3DF"], sub:"सुमारे 2,000 वर्षांपूर्वीची व्यापारी वाट", cap:"कोकणातील बंदरांपासून जुन्नरपर्यंत, या वाटेने व्यापार चालायचा." },
   { name:"स्वराज्य", bg:["#2c4a5a","#f0a85a"], fog:["#d9905a",0.010], sun:["#ffb070",2.4,[60,10,30]], hemi:["#f3c69a","#3a2c28",0.6], terrain:"#fff", show:["fort"], windows:1.6,
@@ -131,7 +133,7 @@ const ACTS = [
   { name:"मुघल ते ब्रिटिश", bg:["#0b141b","#26343d"], fog:["#101a20",0.012], sun:["#9fb8d8",0.8,[-40,50,-60]], hemi:["#3a4a5a","#0a0c0e",0.35], terrain:"#9aa", show:["fort","camp"], windows:2.2,
     cam:[V(FORT.x+52,24,FORT.z+30),V(FORT.x+6,12,FORT.z)], title:["औरंगजेब · 1681-1707","#FFF3DF"], sub:"एकेका किल्ल्याला महिनोन्महिने वेढा", cap:"पंचवीसहून अधिक वर्षे तो दख्खनमध्येच अडकून राहिला." },
   { name:"जिवंत सह्याद्री", bg:["#a9bfc2","#e2e8dd"], fog:["#dfe6e0",0.016], sun:["#fffaf0",1.6,[-20,60,30]], hemi:["#f0f4f4","#5a6a50",1.1], terrain:"#fff", show:["flowers"],
-    cam:[V(KAAS.x-6,height(KAAS.x-6,KAAS.z+16)+3.2,KAAS.z+16),V(KAAS.x+4,height(KAAS.x+4,KAAS.z)+0.5,KAAS.z-6)], title:["कास पठार","#1E2224"], sub:"ऑगस्ट-सप्टेंबर · फुलांचे पठार", subCol:"#2B2E2F", cap:"पावसाळा संपत आला की हेच पठार फुलांच्या गालिच्यासारखे बहरते." },
+    cam:[V(KAAS.x-6,height(KAAS.x-6,KAAS.z+16)+1.6,KAAS.z+16),V(KAAS.x+4,height(KAAS.x+4,KAAS.z)+0.5,KAAS.z-6)], title:["कास पठार","#1E2224"], sub:"ऑगस्ट-सप्टेंबर · फुलांचे पठार", subCol:"#2B2E2F", cap:"पावसाळा संपत आला की हेच पठार फुलांच्या गालिच्यासारखे बहरते." },
 ];
 const T = (s,x,y,o={}) => stage.drawText(s,x,y,{ align:"center", baseline:"middle", ...o });
 function cap(s){ const y=stage.safe.bottom-40, g=ctx.createLinearGradient(0,y-90,0,H); g.addColorStop(0,"rgba(16,14,12,0)"); g.addColorStop(0.5,"rgba(16,14,12,0.6)");

@@ -16,3 +16,8 @@
 - `readcheck.mjs` CLI does nothing on Windows; run `runReadcheck()` via `node --input-type=module -e` with `python3` -> `python` shim (see look.md).
 - Stills: scratch script used `startStaticServer` + `launchHeadlessBrowser`, `window.seekTo(t)`, page `?aspect=16:9&capture=1`.
 - Fonts: `explainer/fonts/` (Mukta 800/600, Tiro Devanagari Marathi) loaded with FontFace before the stage starts.
+
+## Update 16 Dec 2026 (late)
+- Storyboard v1 (flat painted, `explainer/storyboard.html`) REJECTED by the user ("dusara story board de ha nako ase").
+- User picked "खरा 3D डोंगर"; built `explainer/storyboard3d.html` (Three.js terrain: Konkan/escarpment/Desh, basalt terraces, 3D fort, clouds, lava, caravan, camp, Kaas flowers). User then said "nako ase thode vegale de" -> also not accepted.
+- Sent `look_choices.jpg` (8 engine styles, numbered 1-8, 3 frames each) and asked the user to pick by number (or AI photo-real images). NEXT: build the storyboard in the picked style, in a NEW session.
