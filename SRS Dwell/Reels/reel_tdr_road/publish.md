@@ -42,6 +42,6 @@ Pinned comment (YouTube and Instagram):
 ```
 
 ## Before posting
-- [ ] User watched the final with sound
+- [x] User watched the final with sound ("ठीक आहे, video बघितला", 16 Dec 2026)
 - [x] Numbers on screen tagged "उदाहरण", sources line in the outro
 - [ ] Post only on the user's word (no auto-posting)

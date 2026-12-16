@@ -8,4 +8,4 @@ TDR explained as one owner's road-widening story, same viral flow + look as `ree
 - Final: `out/SRS_Dwell_TDR_Road.mp4` 1080x1920, 79.4 s, -15.3 LUFS (`out/run.sh`, GPU=1). Thumbnail `site/thumb.html` → `out/SRS_Dwell_TDR_Road_thumbnail.jpg` + `_cover_4x5.jpg`. `all_videos.py` run. `publish.md`.
 
 ## Open
-- User watch with sound + review notes. Posting only on user's word.
+- 16 Dec 2026: user watched the final ("ठीक आहे"). Reel done; posting only on user's word.
