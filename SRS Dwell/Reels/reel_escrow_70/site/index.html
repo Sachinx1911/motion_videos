@@ -8,15 +8,15 @@ window.seek=function(t){if(window.seekTo)window.seekTo(t)};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>70% खातं: तुमचे पैसे कुठे जातात?</title>
 <style>@font-face{font-family:P;font-weight:700;src:url(Poppins-Bold.ttf)}@font-face{font-family:P;font-weight:800;src:url(Poppins-ExtraBold.ttf)}</style>
-<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./eng/three.module.min.js"}}</script>
 </head>
 <body>
 <img hidden id="logo" src="logo_gold.png" alt="">
 <script type="module">
 import * as THREE from "three";
-import { ExplainerStage } from "/core/runtime/stage.js";
-import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
-import { TAU, clamp, lerp, createRng, noise2D, smoothstep, spring, Easing } from "/core/runtime/motion.js";
+import { ExplainerStage } from "./eng/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "./eng/physical-world.js";
+import { TAU, clamp, lerp, createRng, noise2D, smoothstep, spring, Easing } from "./eng/motion.js";
 
 // SRS Dwell · reel_escrow_70 · look v4 "Vault money" — built on engine style wealth-compounding (paper stock,
 // brass seal + split ribbons, vault, coin stacks), our own banknote plate, ₹ coins, Marathi type. Voice 85.5 s.
