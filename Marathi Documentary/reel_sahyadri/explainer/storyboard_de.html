@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Sahyadri storyboards D (glowing topo) + E (ink chronicle)</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { noise2D, createRng, lerp, clamp } from "/core/runtime/motion.js";
+for (const [fam, file, w] of [["Mukta","Mukta-ExtraBold.ttf",800],["Mukta","Mukta-SemiBold.ttf",600],["Tiro Marathi","TiroDevanagariMarathi-Regular.ttf",400]]) {
+  const f = new FontFace(fam, `url(fonts/${file})`, { weight: String(w) }); await f.load(); document.fonts.add(f);
+}
+const MUK = '"Mukta", "Nirmala UI", sans-serif', TIRO = '"Tiro Marathi", "Nirmala UI", serif';
+const stage = new ExplainerStage({ id:"sahyadri-storyboard-de", title:"Sahyadri storyboards D+E", duration:12, fps:30, bg:"#0B1620" });
+const W=stage.W, H=stage.H, ctx=stage.ctx, PI2=Math.PI*2;
+const T=(s,x,y,o={})=>stage.drawText(s,x,y,{ align:"center", baseline:"middle", ...o });
+
+// ---------- shared geography (approximate; OSM check before final render) ----------
+const coast=[[72.71,21.5],[72.71,19.97],[72.82,18.95],[72.87,18.64],[72.96,18.33],[73.02,18.04],[73.10,17.80],[73.30,16.99],[73.33,16.38],[73.63,15.86],[73.7,15.0]];
+const crest=[[73.85,21.5],[73.6,20.6],[73.5,20.0],[73.71,19.60],[73.68,19.29],[73.54,19.07],[73.40,18.75],[73.62,18.28],[73.66,17.92],[73.75,17.40],[73.80,16.80],[73.90,16.30],[74.0,15.96],[74.1,15.0]];
+const interp=(line,lat)=>{ for(let i=0;i<line.length-1;i++){ const [a1,b1]=line[i],[a2,b2]=line[i+1]; if(lat<=b1&&lat>=b2){ const t=(b1-lat)/(b1-b2); return lerp(a1,a2,t);} } return line[line.length-1][0]; };
+const rivers=[["गोदावरी",[[73.53,19.93],[73.79,20.0],[74.6,19.8],[75.38,19.48],[77.2,19.0]]],["भीमा",[[73.54,19.07],[73.9,18.85],[74.3,18.6],[74.9,18.1],[75.33,17.68],[77.2,17.0]]],["कृष्णा",[[73.66,17.92],[73.89,17.95],[74.18,17.28],[74.57,16.85],[75.3,16.6],[77.2,16.3]]]];
+const P={ naneghat:[73.68,19.29], kalyan:[73.13,19.24], sopara:[72.80,19.41], junnar:[73.88,19.20], torna:[73.62,18.28], rajgad:[73.68,18.25], sinhagad:[73.76,18.37], pratapgad:[73.58,17.93], raigad:[73.44,18.23], kalsubai:[73.71,19.60], kaas:[73.82,17.72], aurangabad:[75.34,19.88], ahmednagar:[74.74,19.09], pune:[73.86,18.52], mumbai:[72.88,19.08], khandala:[73.38,18.76] };
+let view={ lon0:72.2, lat0:20.9, k:190, ox:420, oy:40 };
+const X=(lon)=>view.ox+(lon-view.lon0)*view.k, Y=(lat)=>view.oy+(view.lat0-lat)*view.k;
+const elev=(lon,lat)=>{ const c=interp(crest,lat), s=interp(coast,lat); if(lon<s) return -1;
+  if(lon<c){ const t=(lon-s)/(c-s); return Math.pow(t,1.8)*0.95 + 0.03*noise2D(lon*4,lat*4,3)*t; }
+  return 0.95 - (lon-c)*0.26 + 0.05*noise2D(lon*1.5,lat*1.5,5) + 0.015*noise2D(lon*5,lat*5,7); };
+function setView(v){ view={...view,...v}; }
+
+// ---------- D: glowing topographic night map ----------
+const topoCache=new Map();
+function topo(key, tint){
+  if(!topoCache.has(key)){ const gw=480, gh=270, c=document.createElement("canvas"); c.width=gw; c.height=gh; const o=c.getContext("2d"), img=o.createImageData(gw,gh);
+    for(let j=0;j<gh;j++) for(let i=0;i<gw;i++){ const x=i*W/gw, y=j*H/gh, lon=view.lon0+(x-view.ox)/view.k, lat=view.lat0-(y-view.oy)/view.k, e=elev(lon,lat), p=(j*gw+i)*4;
+      if(e<0){ img.data.set([8,22,32,255],p); continue; }
+      const band=Math.floor(e*14)/14, frac=e*14-Math.floor(e*14), edge=frac<0.08?1:0, b=40+band*120;
+      img.data.set([b*0.35+edge*60, b*0.62+edge*110, b*0.62+edge*120, 255],p); }
+    o.putImageData(img,0,0); topoCache.set(key,c); }
+  ctx.imageSmoothingEnabled=true; ctx.drawImage(topoCache.get(key),0,0,W,H);
+  if(tint){ ctx.fillStyle=tint; ctx.fillRect(0,0,W,H); }
+  const g=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.95); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,6,12,0.75)"); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+}
+const GOLD="#F2B84B";
+function glowLine(pts, col=GOLD, w=6, dash=null){ ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap=ctx.lineJoin="round"; ctx.shadowColor=col; ctx.shadowBlur=22; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach(([a,b],i)=> i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b))); ctx.stroke(); ctx.restore(); }
+function pin([lon,lat], label, side=1, col=GOLD){ const x=X(lon), y=Y(lat); ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=26; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,11,0,PI2); ctx.fill(); ctx.restore();
+  ctx.strokeStyle="rgba(242,184,75,0.5)"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(x,y,22,0,PI2); ctx.stroke();
+  if(label){ const lx=x+side*36; T(label, lx, y, { size:38, weight:800, family:MUK, color:"#FFFFFF", align: side>0?"left":"right" });
+    ctx.fillStyle=col; const w=ctx.measureText ? 0 : 0; ctx.fillRect(side>0?lx:lx-8, y+26, side>0?8:8, 4); } }
+function dTitle(s, sub){ T(s, stage.safe.right-40, stage.safe.top+70, { size:84, weight:800, family:MUK, color:"#FFFFFF", align:"right" });
+  ctx.fillStyle=GOLD; ctx.fillRect(stage.safe.right-40-360, stage.safe.top+122, 360, 6);
+  if(sub) T(sub, stage.safe.right-40, stage.safe.top+160, { size:40, weight:600, family:MUK, color:GOLD, align:"right" }); }
+function dCap(s){ T(s, W/2, stage.safe.bottom-40, { size:48, weight:800, family:MUK, color:"#FFFFFF", strokeColor:"#06121A", strokeWidth:5, maxWidth:stage.safe.w-80, role:"caption" }); }
+function dChip(n,name){ T(`${n} · ${name}`, stage.safe.left+20, stage.safe.top+20, { align:"left", baseline:"top", size:32, weight:600, family:MUK, color:"#9FC6CF" }); }
+function rainArrows(){ for(const [lat,len] of [[20.2,1],[19.2,1.1],[18.2,1.05],[17.2,0.95]]){ const x0=X(71.1), x1=X(interp(crest,lat)-0.15), y=Y(lat);
+  ctx.save(); ctx.strokeStyle="rgba(140,210,230,0.9)"; ctx.lineWidth=8; ctx.shadowColor="#8CD2E6"; ctx.shadowBlur=18; ctx.beginPath(); ctx.moveTo(x0,y+30); ctx.quadraticCurveTo((x0+x1)/2,y-10,x1,y); ctx.stroke();
+  ctx.fillStyle="rgba(140,210,230,0.95)"; ctx.beginPath(); ctx.moveTo(x1+16,y); ctx.lineTo(x1-12,y-14); ctx.lineTo(x1-10,y+16); ctx.fill(); ctx.restore(); } }
+const D=[
+ ()=>{ setView({lon0:72.2,lat0:20.9,k:190,ox:420,oy:40}); topo("d1","rgba(60,10,0,0.35)");
+   // Deccan lava province glow
+   ctx.save(); ctx.globalCompositeOperation="lighter"; const r=createRng(2); for(let i=0;i<70;i++){ const lon=73.6+r()*3.6, lat=16.0+r()*4.8, rad=30+r()*70; const g=ctx.createRadialGradient(X(lon),Y(lat),0,X(lon),Y(lat),rad); g.addColorStop(0,"rgba(255,110,20,0.35)"); g.addColorStop(1,"rgba(255,80,0,0)"); ctx.fillStyle=g; ctx.fillRect(X(lon)-rad,Y(lat)-rad,rad*2,rad*2); } ctx.restore();
+   dTitle("6.6 कोटी वर्षांपूर्वी","दख्खनचा लाव्हा"); dChip("भाग 1","जन्म"); dCap("इथे डोंगर नव्हते… इथे होता उकळता लाव्हारस."); },
+ ()=>{ setView({lon0:72.2,lat0:20.9,k:190,ox:420,oy:40}); topo("d2"); rainArrows();
+   for(const [n,pts] of rivers){ glowLine(pts,"#6FD3E6",5); } glowLine(crest,"rgba(242,184,75,0.85)",4,[2,14]);
+   pin(P.kalsubai,"कळसूबाई · 1646 मी",1); T("अरबी समुद्र", X(71.5), Y(18.6), { size:50, family:TIRO, color:"#6FA9B8" });
+   T("कोकण", X(73.15), Y(16.9), { size:38, weight:800, family:MUK, color:"#BFE3EA" }); T("देश · पर्जन्यछाया", X(75.6), Y(18.6), { size:42, weight:800, family:MUK, color:GOLD });
+   dChip("भाग 2","भूगोल"); dCap("वारे कड्यावर आदळतात: पश्चिमेला धो-धो पाऊस, पूर्वेला पर्जन्यछाया."); },
+ ()=>{ setView({lon0:72.5,lat0:19.85,k:620,ox:180,oy:60}); topo("d3");
+   glowLine([P.sopara,P.kalyan,[73.45,19.27],P.naneghat,P.junnar],GOLD,7);
+   pin(P.sopara,"सोपारा",-1); pin(P.kalyan,"कल्याण",-1); pin(P.naneghat,"नाणेघाट",1); pin(P.junnar,"जुन्नर",1);
+   dTitle("नाणेघाट","सुमारे 2,000 वर्षांपूर्वीची व्यापारी वाट"); dChip("भाग 3","प्राचीन वाटा"); dCap("कोकणातील बंदरांपासून जुन्नरपर्यंत, या वाटेने व्यापार चालायचा."); },
+ ()=>{ setView({lon0:72.85,lat0:18.75,k:820,ox:60,oy:40}); topo("d4");
+   for(const [k,n,s] of [["sinhagad","सिंहगड",1],["torna","तोरणा",-1],["rajgad","राजगड",1],["pratapgad","प्रतापगड",1],["raigad","रायगड",-1]]) pin(P[k],n,s);
+   const [rx,ry]=[X(P.raigad[0]),Y(P.raigad[1])]; ctx.save(); ctx.shadowColor="#FFD27A"; ctx.shadowBlur=40; ctx.strokeStyle="#FFD27A"; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(rx,ry,48,0,PI2); ctx.stroke(); ctx.restore();
+   dTitle("स्वराज्याचे किल्ले","6 जून 1674 · रायगड राज्याभिषेक"); dChip("भाग 4","स्वराज्य"); dCap("एका डोंगरावरील किल्ला स्वराज्याची राजधानी बनला."); },
+ ()=>{ setView({lon0:72.4,lat0:20.4,k:300,ox:200,oy:40}); topo("d5","rgba(20,0,0,0.25)");
+   const red="#E5484D"; for(const [from,to] of [[P.aurangabad,P.sinhagad],[P.ahmednagar,P.raigad],[P.ahmednagar,P.pratapgad]]){ const mid=[(from[0]+to[0])/2,(from[1]+to[1])/2+0.25]; glowLine([from,mid,to],red,7); }
+   pin(P.aurangabad,"औरंगाबाद",1,red); pin(P.ahmednagar,"अहमदनगर",1,red); for(const k of ["sinhagad","raigad","pratapgad"]) pin(P[k],null);
+   glowLine([P.mumbai,P.khandala,P.pune],"#9FC6CF",5,[14,12]); T("बोरघाट रेल्वे · 1863", X(73.0), Y(18.45), { size:34, weight:600, family:MUK, color:"#9FC6CF", align:"right" });
+   dTitle("1681-1707","औरंगजेब दख्खनमध्ये"); dChip("भाग 5","मुघल ते ब्रिटिश"); dCap("पंचवीसहून अधिक वर्षे तो दख्खनमध्येच अडकून राहिला."); },
+ ()=>{ setView({lon0:72.2,lat0:20.9,k:190,ox:420,oy:40}); topo("d6","rgba(0,30,10,0.25)");
+   ctx.save(); ctx.globalCompositeOperation="lighter"; for(let i=0;i<crest.length-1;i++){ const [a,b]=crest[i]; const g=ctx.createRadialGradient(X(a),Y(b),0,X(a),Y(b),90); g.addColorStop(0,"rgba(80,220,120,0.35)"); g.addColorStop(1,"rgba(80,220,120,0)"); ctx.fillStyle=g; ctx.fillRect(X(a)-90,Y(b)-90,180,180); } ctx.restore();
+   pin(P.kaas,"कास पठार",1,"#7BE08E");
+   dTitle("2012 · युनेस्को","पश्चिम घाट: जागतिक वारसा"); dChip("भाग 6","जिवंत सह्याद्री"); dCap("पावसाळा संपत आला की कास पठार फुलांच्या गालिच्यासारखे बहरते."); },
+];
+
+// ---------- E: ink-and-watercolour chronicle (बखर) ----------
+const PAPER="#EFE2C4", INK="#2A1F17", SINDUR="#C2412D", SAFF="#E08A2B", MUGHAL="#2F6B4F";
+function paper(seed){ ctx.fillStyle=PAPER; ctx.fillRect(0,0,W,H); const r=createRng(seed);
+  for(let i=0;i<60;i++){ const x=r()*W,y=r()*H,rad=40+r()*160; const g=ctx.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,"rgba(150,110,60,0.07)"); g.addColorStop(1,"rgba(150,110,60,0)"); ctx.fillStyle=g; ctx.fillRect(x-rad,y-rad,rad*2,rad*2); }
+  const v=ctx.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(90,55,20,0.35)"); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(42,31,23,0.75)"; ctx.lineWidth=3; ctx.strokeRect(36,36,W-72,H-72); ctx.lineWidth=1.5; ctx.strokeRect(48,48,W-96,H-96);
+  for(const [cx,cy] of [[48,48],[W-48,48],[48,H-48],[W-48,H-48]]){ ctx.fillStyle=SINDUR; ctx.beginPath(); ctx.arc(cx,cy,9,0,PI2); ctx.fill(); } }
+const wash=(col,a)=>{ ctx.globalAlpha=a; ctx.fillStyle=col; ctx.fill(); ctx.globalAlpha=1; };
+function inkPath(pts,w=3,col=INK,dash=null){ ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap=ctx.lineJoin="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath();
+  pts.forEach(([a,b],i)=>{ const j=noise2D(a*20,b*20,4)*2; i?ctx.lineTo(X(a)+j,Y(b)+j):ctx.moveTo(X(a),Y(b)); }); ctx.stroke(); ctx.restore(); }
+function inkMap(){
+  ctx.beginPath(); coast.forEach(([a,b],i)=> i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b))); ctx.lineTo(0,H); ctx.lineTo(0,0); ctx.closePath(); wash("#5F94A0",0.35);
+  for(let i=1;i<7;i++){ ctx.save(); ctx.translate(-i*14,0); inkPath(coast,1.2,"rgba(42,31,23,0.35)"); ctx.restore(); }
+  inkPath(coast,3);
+  ctx.beginPath(); coast.forEach(([a,b],i)=> i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b))); [...crest].reverse().forEach(([a,b])=>ctx.lineTo(X(a),Y(b))); ctx.closePath(); wash("#6E9A4E",0.28);
+  // hachured mountains along the crest
+  for(let i=0;i<crest.length-1;i++){ const [a1,b1]=crest[i],[a2,b2]=crest[i+1];
+    for(let s=0;s<1;s+=0.16){ const x=X(lerp(a1,a2,s)), y=Y(lerp(b1,b2,s)), h=30+12*noise2D(x*0.05,y*0.05,2);
+      ctx.fillStyle="rgba(120,90,60,0.35)"; ctx.beginPath(); ctx.moveTo(x-26,y+10); ctx.lineTo(x,y-h); ctx.lineTo(x+30,y+10); ctx.fill();
+      ctx.strokeStyle=INK; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x-26,y+10); ctx.lineTo(x,y-h); ctx.lineTo(x+30,y+10); ctx.stroke();
+      ctx.lineWidth=1.4; for(let k=1;k<5;k++){ ctx.beginPath(); ctx.moveTo(x-26+k*5,y+10-k*1.5); ctx.lineTo(x-2+k*1,y-h+k*7); ctx.stroke(); } } }
+  for(const [,pts] of rivers) inkPath(pts,3,"#3E6F86");
+}
+function compass(x,y){ ctx.save(); ctx.translate(x,y); ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,46,0,PI2); ctx.stroke();
+  for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.fillStyle=i%2?INK:SINDUR; ctx.beginPath(); ctx.moveTo(0,-62); ctx.lineTo(9,0); ctx.lineTo(-9,0); ctx.fill(); } ctx.restore();
+  T("उ", x, y-82, { size:30, family:TIRO, color:INK }); }
+function fortIcon([lon,lat], label, side=1, big=false){ const x=X(lon), y=Y(lat), s=big?1.6:1;
+  ctx.fillStyle="#D9C29A"; ctx.strokeStyle=INK; ctx.lineWidth=2.5; ctx.beginPath(); ctx.rect(x-18*s,y-14*s,36*s,20*s); ctx.fill(); ctx.stroke();
+  for(const dx of [-18,18]){ ctx.beginPath(); ctx.rect(x+dx*s-6*s,y-22*s,12*s,28*s); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(x,y-14*s); ctx.lineTo(x,y-40*s); ctx.stroke(); ctx.fillStyle=SAFF; ctx.beginPath(); ctx.moveTo(x,y-40*s); ctx.lineTo(x+20*s,y-34*s); ctx.lineTo(x,y-28*s); ctx.fill();
+  if(label) T(label, x+side*(30*s+8), y-6, { size:big?44:36, family:TIRO, color:INK, align: side>0?"left":"right" }); }
+function eTitle(s, sub){ T(s, W/2, 122, { size:88, family:TIRO, color:INK }); if(sub) T(sub, W/2, 196, { size:40, family:TIRO, color:SINDUR }); }
+function eCap(s){ ctx.fillStyle="rgba(42,31,23,0.82)"; const y=stage.safe.bottom-40; ctx.fillRect(140,y-40,W-280,80);
+  T(s, W/2, y, { size:46, weight:600, family:MUK, color:"#F6EBD3", maxWidth:W-320, role:"caption" }); }
+function eChip(n,name){ T(`${n} · ${name}`, 84, 84, { align:"left", baseline:"top", size:30, family:TIRO, color:SINDUR }); }
+function arrow(from,to,col,w=8,bend=0.3){ const [x1,y1]=[X(from[0]),Y(from[1])],[x2,y2]=[X(to[0]),Y(to[1])], mx=(x1+x2)/2-(y2-y1)*bend, my=(y1+y2)/2+(x2-x1)*bend;
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap="round"; ctx.globalAlpha=0.85; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo(mx,my,x2,y2); ctx.stroke();
+  const ang=Math.atan2(y2-my,x2-mx); ctx.fillStyle=col; ctx.translate(x2,y2); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(10,0); ctx.lineTo(-26,-16); ctx.lineTo(-26,16); ctx.fill(); ctx.restore(); }
+const E=[
+ ()=>{ paper(1); // ink cross-section of lava layers
+   const x0=260,x1=1660,base=860; for(let L=0;L<9;L++){ const yT=base-(L+1)*58, yB=base-L*58; ctx.beginPath(); ctx.moveTo(x0,yB); for(let x=x0;x<=x1;x+=12) ctx.lineTo(x,yT+6*noise2D(x*0.01,L,3)); ctx.lineTo(x1,yB); ctx.closePath();
+     wash(L===8?"#D2552A":(L%2?"#4E4A46":"#6B655E"), L===8?0.75:0.45); ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.stroke();
+     ctx.lineWidth=1; ctx.strokeStyle="rgba(42,31,23,0.35)"; for(let x=x0+10;x<x1;x+=26){ ctx.beginPath(); ctx.moveTo(x,yB-6); ctx.lineTo(x+14,yT+10); ctx.stroke(); } }
+   for(let i=0;i<5;i++){ const x=520+i*240; ctx.strokeStyle=SINDUR; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x,base); for(let k=1;k<9;k++) ctx.lineTo(x+10*noise2D(i,k,6), base-k*58); ctx.stroke(); }
+   T("लाव्हारसाचे थर", x1-10, base-9*58-36, { size:38, family:TIRO, color:SINDUR, align:"right" });
+   eTitle("सह्याद्रीचा जन्म","सहा कोटी साठ लाख वर्षांपूर्वी"); eChip("भाग 1","जन्म"); eCap("इथे डोंगर नव्हते… इथे होता उकळता लाव्हारस."); },
+ ()=>{ paper(2); setView({lon0:72.2,lat0:21.0,k:185,ox:470,oy:60}); inkMap(); compass(1660,330);
+   T("अरबी समुद्र", X(71.6), Y(18.2), { size:54, family:TIRO, color:"#2F5E6E" }); T("कोकण", X(73.15), Y(16.75), { size:36, family:TIRO, color:INK });
+   T("देश", X(75.3), Y(18.9), { size:54, family:TIRO, color:"#8A5A2E" }); for(const [n,pts] of rivers){ const [a,b]=pts[3]; T(n, X(a)+12, Y(b)-26, { size:34, family:TIRO, color:"#2F5E6E" }); }
+   fortIcon(P.kalsubai,"कळसूबाई",1); eTitle("सह्याद्रीची भिंत","कोकण · घाटमाथा · देश"); eChip("भाग 2","भूगोल"); eCap("पश्चिमेला अरबी समुद्र, मध्ये कोकण, आणि पूर्वेला सह्याद्रीची भिंत."); },
+ ()=>{ paper(3); setView({lon0:72.35,lat0:19.95,k:560,ox:160,oy:110}); inkMap();
+   inkPath([P.sopara,P.kalyan,[73.45,19.27],P.naneghat,P.junnar],5,SINDUR,[16,12]);
+   for(const [k,n,s] of [["sopara","सोपारा",-1],["kalyan","कल्याण",-1],["junnar","जुन्नर",1]]){ const [x,y]=[X(P[k][0]),Y(P[k][1])]; ctx.fillStyle=SINDUR; ctx.beginPath(); ctx.arc(x,y,10,0,PI2); ctx.fill(); T(n,x+s*24,y,{ size:40, family:TIRO, color:INK, align:s>0?"left":"right" }); }
+   const [nx,ny]=[X(P.naneghat[0]),Y(P.naneghat[1])]; ctx.strokeStyle=SINDUR; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(nx,ny,40,0,PI2); ctx.stroke(); T("नाणेघाट", nx+52, ny-46, { size:46, family:TIRO, color:SINDUR, align:"left" });
+   // little ink oxen on the route
+   for(const t of [0.25,0.55]){ const x=lerp(X(P.kalyan[0]),nx,t), y=lerp(Y(P.kalyan[1]),ny,t)-24; ctx.fillStyle=INK; ctx.beginPath(); ctx.ellipse(x,y,20,9,0,0,PI2); ctx.fill(); ctx.fillRect(x-14,y,3,14); ctx.fillRect(x+11,y,3,14); ctx.beginPath(); ctx.arc(x+22,y-6,6,0,PI2); ctx.fill(); }
+   eTitle("नाणेघाट","सुमारे 2,000 वर्षांपूर्वीची व्यापारी वाट"); eChip("भाग 3","प्राचीन वाटा"); eCap("कोकणातील बंदरांपासून जुन्नरपर्यंत, या वाटेने व्यापार चालायचा."); },
+ ()=>{ paper(4); setView({lon0:72.9,lat0:18.8,k:760,ox:120,oy:150}); inkMap();
+   fortIcon(P.sinhagad,"सिंहगड",1); fortIcon(P.torna,null); T("तोरणा", X(P.torna[0])-6, Y(P.torna[1])-62, { size:36, family:TIRO, color:INK }); fortIcon(P.rajgad,"राजगड",1); fortIcon(P.pratapgad,"प्रतापगड",1); fortIcon(P.raigad,"रायगड",-1,true);
+   const [rx,ry]=[X(P.raigad[0]),Y(P.raigad[1])]; ctx.strokeStyle=SAFF; ctx.lineWidth=5; ctx.setLineDash([4,10]); ctx.beginPath(); ctx.arc(rx,ry-20,80,0,PI2); ctx.stroke(); ctx.setLineDash([]);
+   eTitle("स्वराज्य","6 जून 1674 · रायगडावर राज्याभिषेक"); eChip("भाग 4","स्वराज्य"); eCap("एका डोंगरावरील किल्ला स्वराज्याची राजधानी बनला."); },
+ ()=>{ paper(5); setView({lon0:72.4,lat0:20.45,k:300,ox:330,oy:110}); inkMap();
+   for(const [f,t] of [[P.aurangabad,P.sinhagad],[P.ahmednagar,P.raigad],[P.ahmednagar,P.pratapgad]]) arrow(f,t,MUGHAL,9,0.18);
+   arrow(P.rajgad,[74.6,18.0],SAFF,6,-0.3); arrow(P.pratapgad,[74.4,17.2],SAFF,6,0.3);
+   for(const k of ["sinhagad","raigad","pratapgad","rajgad"]) fortIcon(P[k],null);
+   for(const [k,n] of [["aurangabad","औरंगाबाद"],["ahmednagar","अहमदनगर"]]){ const [x,y]=[X(P[k][0]),Y(P[k][1])]; ctx.fillStyle=MUGHAL; ctx.beginPath(); ctx.arc(x,y,12,0,PI2); ctx.fill(); T(n,x+22,y,{ size:38, family:TIRO, color:MUGHAL, align:"left" }); }
+   T("मुघल", X(75.6), Y(19.0), { size:44, family:TIRO, color:MUGHAL }); T("मराठे", X(74.55), Y(17.85), { size:44, family:TIRO, color:SAFF });
+   eTitle("औरंगजेब · 1681-1707","एकेका किल्ल्याला महिनोन्महिने वेढा"); eChip("भाग 5","मुघल ते ब्रिटिश"); eCap("पंचवीसहून अधिक वर्षे तो दख्खनमध्येच अडकून राहिला."); },
+ ()=>{ paper(6); // botanical plate: Kaas flowers in ink + watercolour
+   const r=createRng(8), cols=["#D9A21E","#B8478A","#4F6FC2","#E08A2B","#F4EFE6"];
+   for(let p=0;p<7;p++){ const x=300+p*220, y=820-(p%2)*40, h=260+r()*120;
+     ctx.strokeStyle="#4E6B3A"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+20*noise2D(p,1,3),y-h/2,x+10,y-h); ctx.stroke();
+     for(let l=0;l<3;l++){ const ly=y-h*(0.25+l*0.2), d=l%2?1:-1; ctx.beginPath(); ctx.ellipse(x+d*34,ly,34,12,d*0.5,0,PI2); wash("#6E9A4E",0.5); ctx.strokeStyle=INK; ctx.lineWidth=1.6; ctx.stroke(); }
+     const c=cols[p%cols.length]; for(let k=0;k<7;k++){ const a=k/7*PI2; ctx.beginPath(); ctx.ellipse(x+10+Math.cos(a)*22,y-h+Math.sin(a)*22,18,9,a,0,PI2); wash(c,0.8); ctx.strokeStyle=INK; ctx.lineWidth=1.6; ctx.stroke(); }
+     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x+10,y-h,7,0,PI2); ctx.fill(); }
+   ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(160,830); ctx.lineTo(W-160,830); ctx.stroke();
+   eTitle("कास पठार","ऑगस्ट-सप्टेंबर · फुलांचे पठार"); eChip("भाग 6","जिवंत सह्याद्री"); eCap("पावसाळा संपत आला की हेच पठार फुलांच्या गालिच्यासारखे बहरते."); },
+];
+stage.start((t)=>{ const i=Math.min(11,Math.floor(t)); ctx.save(); ctx.lineJoin=ctx.lineCap="round"; (i<6?D[i]:E[i-6])(); ctx.restore(); });
+</script>
+</body>
+</html>

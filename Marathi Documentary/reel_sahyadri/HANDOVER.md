@@ -28,3 +28,8 @@ User's own AI-made storyboard: photo-real cinematic AI images, gold serif titles
 Proposed (waiting for the user's yes): AI photo-real images per beat (every ~6-8 s, about 110-140 images) with slow camera moves (Ken Burns/parallax) + our engine only for Marathi titles, chapter cards, maps (real OSM) and captions. Open questions for the user: show Shivaji Maharaj's face (respectful, traditional likeness) or not; image tool (Flow / Higgsfield / Infinall) + credits check before starting; the top banner = thumbnail reference.
 
 - User answer to the AI-image proposal: "nako" (16 Dec 2026). Look still OPEN after 3 rejections (flat painted, 3D terrain, AI photo-real). Next: ask the user for a YouTube link / video they like, do not build a 4th guess.
+
+## Storyboards D + E (16 Dec 2026, user: "ajun 2 story board de")
+- `storyboard_D.jpg`: glowing topographic night map (Wendover-like base), gold routes/pins, red Mughal arrows, green UNESCO glow.
+- `storyboard_E.jpg`: ink-and-watercolour chronicle (बखर map): parchment, hachured crest, ink forts with bhagwa, sindur routes, green Mughal / saffron Maratha arrows, botanical Kaas plate.
+- Source: `explainer/storyboard_de.html` (t 0-5 = D, 6-11 = E). Waiting for the user to pick D, E or neither.
