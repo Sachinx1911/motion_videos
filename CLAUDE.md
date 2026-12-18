@@ -11,6 +11,10 @@
 
 - When docs disagree (user, 18 Dec 2026: "jase ahe tyanusar kam kar"): the newest dated user rule wins; then WORKFLOW_MARATHI_REELS over MASTER_PROMPT (its own line 0 says so); then what the last user-approved reels did (reel_jda, reel_tdr_road: Street story layout, caption ~y 1610, voice never sped up). Studio QC length 30-90 s. Safe area: keep the right-side rule (nothing right of x 860 between y 880-1700) and check site/index_safe.html before rendering.
 
+## Session type (user, 18 Dec 2026: new Claude account, "jase dusrya account madhe kam karat hoto tase kar")
+- Best: a LOCAL session on the Mac (Claude desktop app > Code, folder = this repo). Then python3, mlx-whisper, Studio (`.claude/launch.json` reel-studio-mac), Flow image MCP and renders run on the Mac as before.
+- If the session is a CLOUD session linked to the Mac (device_bash = Linux VM, not macOS): no mlx-whisper, no Mac processes, Terminal cannot be typed into, GitHub push from the VM is blocked. Then: render in Claude's own sandbox (playwright + chrome) and copy results back; word timings with `tools/align.py` (say that Whisper did not run); Studio = user double-clicks `Reel Studio.command` (repo root), then open http://localhost:4546; push = git bundle of origin/main..main → sandbox clone (`--filter=blob:none --depth=80`) → `git push` with the GitHub connector (or the user double-clicks `Git Push.command`). Tell the user once which mode you are in.
+
 ## Token rules (the cost is the context re-read on every call)
 - Start of every session: `git pull` first (Mac and Windows both work in this repo; a missed pull cost a reel_jda conflict on 18 Dec 2026). Commit after each step; push only on the user's word.
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
