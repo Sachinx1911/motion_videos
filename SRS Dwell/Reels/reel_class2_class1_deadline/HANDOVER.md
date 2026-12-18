@@ -28,5 +28,5 @@ Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 
 
 - Render v2 18 Dec: out/SRS_Dwell_Varg2_Varg1.mp4, 63.5 s, -15.2 LUFS (CPU render in Claude sandbox, veryfast).
 
-## Next step
-User's review notes on the render → fix in scenes.js → re-render (Studio Render, or tools/render.py + audio.py). Then thumbnail.
+## Status
+POSTED by the user 18 Dec 2026 (pipeline.json "posted"). Reel done. Only follow-up: if the deadline is extended again, a pinned comment / story update.

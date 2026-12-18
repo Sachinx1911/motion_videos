@@ -89,4 +89,4 @@ Thumbnail: the 9:16 cover. Category: Education. Audience: not made for kids.
 - [ ] सिडको line confirmed against reel_cidco_lease facts
 - [x] Numbers on screen tagged "उदाहरण", sources line in the outro
 - [ ] Deadline re-checked on posting day
-- [ ] Post only on the user's word (no auto-posting)
+- [x] Posted by the user on 18 Dec 2026 (user: "hi reel mi post keli ahe")
