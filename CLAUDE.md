@@ -12,6 +12,7 @@
 ## Token rules (the cost is the context re-read on every call)
 - Start of every session: `git pull` first (Mac and Windows both work in this repo; a missed pull cost a reel_jda conflict on 18 Dec 2026). Commit after each step; push only on the user's word.
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
+- One reel / video = one NEW session (user, 18 Dec 2026: "pratek reel ani video sathi vegal session"). A planning session (git, topics) may pick a topic and create the folder + HANDOVER.md, then stops and tells the user the exact line to open the new session with. Never script / animate a second reel in the same session.
 - If `reel_<name>/HANDOVER.md` exists, read it first instead of re-exploring.
 - After about 15 review notes, after each final render, or when the session feels long: write/update `reel_<name>/HANDOVER.md` (what is done, open notes, files touched, last render path, exact next step, user decisions) and tell the user to start a fresh session with "HANDOVER.md vachun pudhe chalu kar".
 - Read a file once; re-read only the lines that changed (use offset/limit or grep).
