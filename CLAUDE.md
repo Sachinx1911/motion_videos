@@ -8,6 +8,7 @@
 - One reel = `reel_<name>/`: `script.md`, `look.md`, `theme.json`, `site/scenes.js`, `vo.mp3`, `out/`. Engine in `engine/`, Python tools in `tools/` (render.py, sheet.py, review.py, studio.py). Reel Studio: `python "SRS Dwell/Reels/tools/studio.py" --port 4546` (launch.json updated).
 
 ## Token rules (the cost is the context re-read on every call)
+- Start of every session: `git pull` first (Mac and Windows both work in this repo; a missed pull cost a reel_jda conflict on 18 Dec 2026). Commit after each step; push only on the user's word.
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
 - If `reel_<name>/HANDOVER.md` exists, read it first instead of re-exploring.
 - After about 15 review notes, after each final render, or when the session feels long: write/update `reel_<name>/HANDOVER.md` (what is done, open notes, files touched, last render path, exact next step, user decisions) and tell the user to start a fresh session with "HANDOVER.md vachun pudhe chalu kar".
