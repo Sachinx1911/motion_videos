@@ -265,8 +265,8 @@ def pipeline(d, probe=True):
         {'id': 'script', 'name': 'Script', 'who': 'Claude → your approval', 'done': ex('script.md') and bool(pj.get('script_ok') or ex('vo.mp3')), 'has': ex('script.md'),
          'info': ('script.md ready · ' + ('approved ✓' if (pj.get('script_ok') or ex('vo.mp3')) else 'waiting for your approval')) if ex('script.md') else 'no script yet',
          'ask': f"{nm}: ya topic var script de — Promise → Value 1 → Loop 1 → Value 2 → Loop 2 → Value 3 → CTA, fact table sobat, alt hooks ani caption sobat" + (f" (topic: {pj.get('topic')})" if pj.get('topic') else '')},
-        {'id': 'voice', 'name': 'Voice', 'who': 'You (ElevenLabs)', 'done': ex('vo.mp3') and ex('vo_t.wav') and ex('cue_words.json'), 'has': ex('vo.mp3'), 'job': job,
-         'info': ('vo.mp3 ✓ · ' + ('pauses cut ✓ · ' if ex('vo_t.wav') else 'trim pending · ') + ('word timings ✓' if ex('cue_words.json') else 'word timings pending')) if ex('vo.mp3') else 'Export the mp3 from ElevenLabs and drop it here',
+        {'id': 'voice', 'name': 'Voice', 'who': 'You (ElevenLabs)' if not ex('vo.mp3') else 'Claude (pause trim + timings)', 'done': ex('vo.mp3') and ex('cue_words.json') and (ex('vo_t.wav') or bool(v)), 'has': ex('vo.mp3'), 'job': job,   # vo_t.wav is only a cache (render remakes it); a rendered reel has its voice done
+         'info': ('vo.mp3 ✓ · ' + ('pauses cut ✓ · ' if (ex('vo_t.wav') or v) else 'trim pending · ') + ('word timings ✓' if ex('cue_words.json') else 'word timings pending')) if ex('vo.mp3') else 'Export the mp3 from ElevenLabs and drop it here',
          'ask': f"{nm}: voice file takli ahe (vo.mp3) — cue words tapas ani pudhe ja"},
         {'id': 'look', 'name': 'Look', 'who': 'Chat with Claude', 'done': bool(theme) or built, 'info': next((t['name'] for t in THEMES if t['id'] == theme), 'set' if built else 'no look picked'), 'ask': ''},
         {'id': 'images', 'name': 'Images', 'who': 'Claude prompts → you add images', 'done': (pr is not None and not need) or (pr is None and (theme in ('documentary', 'gold') or built)), 'prompts': pr,
@@ -280,7 +280,7 @@ def pipeline(d, probe=True):
         {'id': 'qc', 'name': 'QC check', 'who': 'Automatic', 'checks': qc, 'done': all(c['ok'] for c in qc),
          'info': f"{sum(c['ok'] for c in qc)} / {len(qc)} checks pass" ,
          'ask': f"{nm}: QC madhe lal aslele mudde fix kar: " + ', '.join(c['name'] for c in qc if not c['ok'])},
-        {'id': 'publish', 'name': 'Publish', 'who': 'You (only when you say)', 'done': bool(pj.get('posted')), 'info': ('posted ✓ ' + str(pj.get('posted'))) if pj.get('posted') else 'git push and Instagram, only after your yes',
+        {'id': 'publish', 'name': 'Publish', 'who': 'You (only when you say)', 'done': bool(posted_on(d, pj)), 'info': ('posted ✓ ' + str(posted_on(d, pj))) if posted_on(d, pj) else 'git push and Instagram, only after your yes',
          'ask': f"{nm}: git push kar"},
     ]
     seen = False
@@ -469,6 +469,13 @@ def render(reel, end, cl, only):
 PHASE = {'topic': 'idea', 'script': 'idea', 'voice': 'make', 'look': 'make', 'images': 'make', 'scenes': 'build', 'render': 'finish', 'delivery': 'finish', 'qc': 'finish', 'publish': 'ready'}
 
 
+def posted_on(d, pj):
+    """date the reel went live: the Studio 'Mark as posted' flag, else the Gallery's YouTube 'Mark posted' (research/youtube_posted.json, key = reel name without reel_)"""
+    if pj.get('posted'): return pj['posted']
+    k = os.path.basename(d)[5:].lower()
+    return next((v for kk, v in yt_load().items() if kk.lower() == k), None)
+
+
 def board():
     """every Studio reel with its current stage: the Home page and its 'Needs you' list"""
     out = []
@@ -479,10 +486,10 @@ def board():
         st = pp['stages']; now = next((x for x in st if x['state'] == 'now'), None); pj = pj_load(d)
         opn = len([n for n in notes_load(d) if n.get('status') != 'fixed'])
         test = r['name'] in ('reel_new_reel', 'reel_studio_test') or r['name'].startswith('reel_theme_')  # Studio's own template / test reels
-        out.append(dict(r, test=test, topic=pp.get('topic'), done=sum(x['state'] == 'done' for x in st), total=len(st), notes=opn, posted=pj.get('posted'),
+        out.append(dict(r, test=test, topic=pp.get('topic'), done=sum(x['state'] == 'done' for x in st), total=len(st), notes=opn, posted=posted_on(d, pj),
                         stage=now and {'id': now['id'], 'name': now['name'], 'who': now['who'], 'info': now['info']},
-                        phase='posted' if (pj.get('posted') or not now) else PHASE.get(now['id'], 'build'),
-                        you=bool(now) and not pj.get('posted') and now['who'].startswith('You')))
+                        phase='posted' if (posted_on(d, pj) or not now) else PHASE.get(now['id'], 'build'),
+                        you=bool(now) and not posted_on(d, pj) and now['who'].startswith('You')))
     return out
 
 
