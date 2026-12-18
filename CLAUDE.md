@@ -9,6 +9,8 @@
 
 - Language (user rule): reply to the user in Marathi (Devanagari), short and clear, address him as "सर"; English digits (1, 2, 3), no em dash. Code, commits and files stay in English.
 
+- When docs disagree (user, 18 Dec 2026: "jase ahe tyanusar kam kar"): the newest dated user rule wins; then WORKFLOW_MARATHI_REELS over MASTER_PROMPT (its own line 0 says so); then what the last user-approved reels did (reel_jda, reel_tdr_road: Street story layout, caption ~y 1610, voice never sped up). Studio QC length 30-90 s. Safe area: keep the right-side rule (nothing right of x 860 between y 880-1700) and check site/index_safe.html before rendering.
+
 ## Token rules (the cost is the context re-read on every call)
 - Start of every session: `git pull` first (Mac and Windows both work in this repo; a missed pull cost a reel_jda conflict on 18 Dec 2026). Commit after each step; push only on the user's word.
 - One reel = one session. HARD RULE (user, 5 Dec 2026, after one session burned $89 on 4 reels): if this session already worked on a different reel, do NOT start the new reel here. Write HANDOVER.md for the current reel and tell the user to open a new session for the next one. Same if the context is clearly large (long session, many renders/images): stop and say so before continuing.
