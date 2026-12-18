@@ -15,10 +15,14 @@ Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 
 
 - Step 4 Look (18 Dec 2026): "सरकारी दफ्तर" rejected; user picked A "Street story" (JDA/TDR family) from 3 options (sb/look_options.jpg). look.md + storyboard 9 frames (sb/storyboard.html → storyboard.jpg); times estimated from word share of 59.8 s, re-time on cue_words. Reuse engine/helpers from reel_jda / reel_tdr_road site/ (grep, do not cat).
 
-## Next step
-User OK on look/storyboard ("बनव"), plus cue_words.json from Studio → then Step 6 animation.
-Word timings: Whisper could not run in Claude's sandbox (model download blocked). Run the Voice step in Reel Studio on the Mac (mlx-whisper) → cue_words.json → check every number word (एकतीस, दोन हजार सव्वीस, दहा, साठ, सहा, दहा कोटी, एक कोटी, चाळीस, अडीच लाख, पंधरा लाख, साडेबारा) and सिडको / वर्ग दोन. Then Step 4 Look.
-Before the voice was made (still open): confirm the CIDCO line vs reel_cidco_lease facts.
+- Step 6 Animation (18 Dec 2026): cue_words.json from tools/align.py (energy alignment to script.txt; Whisper not available in Claude's sandbox) → site/cues.js (make_cues_js.py). site/ = engine/fx/lib/cta/index + fonts copied from reel_tdr_road; scenes.js new (SOC 40-window society, CAL, CLK, PCARD, BOARD signpost). 10 scenes + outro, END = 63.44.
+- First render (Claude's sandbox, CPU, preset veryfast): out/SRS_Dwell_Varg2_Varg1.mp4, 1080x1920, 63.5 s, -15.2 LUFS (audio.py FXG=0.2 DUCK=0.4, audio.json bed 0.07, out/sfx.json).
 
-## Old next step (done)
-Step 2 Script: research → facts.md fact table (dated official sources: GR / gazette / revenue dept) → script.md (ElevenLabs block, 7 beats, alt hooks, caption). User says "script de".
+## Open
+- Numbers in the voice NOT checked by Whisper yet: user to watch once with sound (or run Studio Voice step) – एकतीस, दोन हजार सव्वीस, दहा/साठ/सहा, दहा/एक/सहा कोटी, चाळीस, अडीच, पंधरा, साडेबारा.
+- CIDCO line vs reel_cidco_lease facts: still to confirm.
+- Small: "उदाहरण" tag in scene 6 sits close to the ₹6 कोटी card.
+- Thumbnail + caption (Step 9), QC (Step 10). Posting only on the user's word; must post before 31 Dec 2026.
+
+## Next step
+User's review notes on the render → fix in scenes.js → re-render (Studio Render, or tools/render.py + audio.py). Then thumbnail.
