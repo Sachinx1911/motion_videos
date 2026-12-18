@@ -87,7 +87,7 @@ const SOC=(o={})=>{const x0=330,w=420,fh=62,y0=1180,n=8;let s=`<g><rect x="${x0-
  if(o.lock!=null)s+=`<g data-pop="${o.lock}"><rect x="${x0+w/2-34}" y="${y0-58}" width="68" height="54" rx="10" fill="${C.ink}"/><path d="M${x0+w/2-20} ${y0-58} v-18 a20 20 0 0 1 40 0 v18" fill="none" stroke="${C.ink}" stroke-width="10"/><circle cx="${x0+w/2}" cy="${y0-34}" r="8" fill="#fff"/></g>`;
  return s+'</g>'};
 // signpost on the left: post only (the board is a TAG item so its text can change)
-const POST=(x=150)=>`<rect x="${x-7}" y="960" width="14" height="230" fill="#6B4F35"/>`;
+const POST=(x=210)=>`<rect x="${x-7}" y="960" width="14" height="230" fill="#6B4F35"/>`;
 // tear-off calendar "31 DEC"
 const CAL=(x,y,s=1,o={})=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-110" y="-120" width="220" height="240" rx="16" fill="#fff" stroke="${C.ink}" stroke-width="6"/><rect x="-110" y="-120" width="220" height="70" rx="16" fill="${C.red}"/><rect x="-110" y="-70" width="220" height="20" fill="${C.red}"/>
  <circle cx="-55" cy="-120" r="12" fill="${C.ink}"/><circle cx="55" cy="-120" r="12" fill="${C.ink}"/><text x="0" y="-70" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">DEC</text>
@@ -123,7 +123,7 @@ const X=(t0,t1,x,y,w,html,o={})=>A(Object.assign({t0:L(t0),t1,x,y,w,cls:'chipw n
 const CAP=(t0,t1,list)=>A({t0:L(t0),t1,x:540,y:1640,w:1060,cls:'chipw noshadow',z:60,enter:'up',din:.4,exit:'fade',dout:.15,float:0,
   html:`<span class="cap">${list[0][1]}</span>`,texts:list.map(([tt,h])=>[L(tt),`<span class="cap">${h}</span>`])});
 const TAG=(t0,t1,x,y,txt,bg,fg='#fff',o={})=>X(t0,t1,x,y,o.w||900,`<span class="tg" style="background:${bg};color:${fg};${o.st||''}">${txt}</span>`,o);
-const BOARD=(t0,t1,txt,bg,o={})=>TAG(t0,t1,150,900,txt,bg,'#fff',Object.assign({w:300,st:'font-size:36px;padding:12px 22px 6px;border-radius:10px'},o));
+const BOARD=(t0,t1,txt,bg,o={})=>TAG(t0,t1,210,900,txt,bg,'#fff',Object.assign({w:300,st:'font-size:36px;padding:12px 22px 6px;border-radius:10px'},o));
 const EX=(t0,t1,x,y)=>TAG(t0,t1,x,y,'उदाहरण','#fff',C.sl,{w:300,st:`border:3px solid ${C.th};font-size:32px;padding:8px 18px 4px`,sfx:null});
 
 // ---------- cue times (script words, make_cues_js.py) ----------
@@ -146,7 +146,7 @@ A({parent:hud(),t0:-.5,t1:L(tF),x:170,y:250,w:200,cls:'noshadow',z:600,enter:'fa
   texts:[[0,pc('वर्ग 2 → वर्ग 1')],[L(tAnek),pc('सरकारी जमीन')],[L(tV1),pc('पूर्ण मालकी')],[L(tE2),pc('अधिमूल्य')],[L(tSamja),pc('हिशोब')],[L(tPanArj),pc('लक्षात ठेवा')],[L(tTum),pc('तुमचा सातबारा')]]});}
 
 // ================= 1 · HOOK: 31 DEC, +₹12.5 लाख per flat =================
-SCN(0,tAnek,OUT({mid:SOC()}),`<g data-pop="${L(tEk31)}">${CAL(900,820,.9,{ring:L(tEk31)+.5})}</g>`,{sfx:null});
+SCN(0,tAnek,OUT({mid:SOC()}),`<g data-pop="${L(tEk31)}">${CAL(855,690,.85,{ring:L(tEk31)+.5})}</g>`,{sfx:null});
 TAG(tSade,tAnek,540,470,'+₹12.5 लाख',C.red,'#fff',{w:620,st:'font-size:84px',sfx:'swoosh',sfxv:.3});
 TAG(tFlat,tAnek,540,600,'प्रत्येक flat मागे','#fff',C.ink,{w:520,st:`border:4px solid ${C.red};font-size:42px`});
 EX(0,tAnek,170,420);
@@ -158,20 +158,20 @@ BOARD(tSark,tSat,'सरकारी जमीन',C.nv);
 CAP(tAnek,tSat,[[tAnek,'अनेक <span class="k">जुन्या</span> society'],[tSark,'<span class="b">सरकारी</span> जमिनीवर']]);
 
 // ================= 2b · 7/12 paper, highlighter on भोगवटादार वर्ग-2 =================
-SCN(tSat,tJam,PAPER(),`<g data-t="${L(tSat)}">${PCARD(540,900,820,900,-1.5,`
-  <text x="0" y="-360" text-anchor="middle" font-size="46" font-weight="900" fill="${C.ink}">गाव नमुना सात (७/१२)</text><line x1="-370" y1="-320" x2="370" y2="-320" stroke="#C9B48A" stroke-width="4"/>
-  ${[0,1,2].map(i=>`<text x="-340" y="${-250+i*80}" font-size="34" font-weight="700" fill="${C.sl}">${['गट क्र.','क्षेत्र','धारक'][i]}</text><text x="20" y="${-250+i*80}" font-size="34" font-weight="700" fill="${C.sl}">${['१२३/अ','0.45 हे.','… सहकारी गृह. संस्था'][i]}</text><line x1="-370" y1="${-225+i*80}" x2="370" y2="${-225+i*80}" stroke="#E8DCC0" stroke-width="3"/>`).join('')}
-  <rect x="-360" y="10" width="720" height="110" rx="10" fill="#FFFDF3" data-ct="${L(tBhog)}" data-c1="#FDE68A"/>
-  <text x="0" y="86" text-anchor="middle" font-size="62" font-weight="900" fill="${C.nv}">भोगवटादार वर्ग-2</text>
-  ${[0,1,2].map(i=>`<rect x="-340" y="${190+i*60}" width="${[560,420,500][i]}" height="18" rx="9" fill="#E8DCC0"/>`).join('')}
-  <text x="230" y="400" text-anchor="middle" font-size="64" font-weight="900" fill="#C9B48A" opacity=".45" transform="rotate(-14 230 380)">नमुना</text>`)}</g>`,{sfx:'paper_rustle',sfxv:.25});
+SCN(tSat,tJam,PAPER(),`<g data-t="${L(tSat)}">${PCARD(540,900,620,900,-1.5,`
+  <text x="0" y="-360" text-anchor="middle" font-size="46" font-weight="900" fill="${C.ink}">गाव नमुना सात (७/१२)</text><line x1="-290" y1="-320" x2="290" y2="-320" stroke="#C9B48A" stroke-width="4"/>
+  ${[0,1,2].map(i=>`<text x="-280" y="${-250+i*80}" font-size="34" font-weight="700" fill="${C.sl}">${['गट क्र.','क्षेत्र','धारक'][i]}</text><text x="-20" y="${-250+i*80}" font-size="34" font-weight="700" fill="${C.sl}">${['१२३/अ','0.45 हे.','… सहकारी गृह. संस्था'][i]}</text><line x1="-290" y1="${-225+i*80}" x2="290" y2="${-225+i*80}" stroke="#E8DCC0" stroke-width="3"/>`).join('')}
+  <rect x="-300" y="10" width="600" height="110" rx="10" fill="#FFFDF3" data-ct="${L(tBhog)}" data-c1="#FDE68A"/>
+  <text x="0" y="86" text-anchor="middle" font-size="56" font-weight="900" fill="${C.nv}">भोगवटादार वर्ग-2</text>
+  ${[0,1,2].map(i=>`<rect x="-280" y="${190+i*60}" width="${[480,360,420][i]}" height="18" rx="9" fill="#E8DCC0"/>`).join('')}
+  <text x="180" y="400" text-anchor="middle" font-size="64" font-weight="900" fill="#C9B48A" opacity=".45" transform="rotate(-14 180 380)">नमुना</text>`)}</g>`,{sfx:'paper_rustle',sfxv:.25});
 TAG(tLih,tJam,540,1450,'सातबारा / प्रॉपर्टी कार्ड','#fff',C.ink,{w:640,st:`border:4px solid ${C.th};font-size:40px`,sfx:null});
 CAP(tSat,tJam,[[tSat,'<span class="b">सातबारा</span> / प्रॉपर्टी कार्ड'],[tBhog,'<span class="b">भोगवटादार वर्ग-2</span>']]);
 
 // ================= 3 · not fully yours: lock, sale / redevelopment need permission =================
 SCN(tJam,tV1,OUT({mid:SOC({lock:L(tJam)+.2})}),'');
 TAG(tVik,tV1,280,470,'विक्री ✗','#fff',C.red,{w:360,st:`border:4px solid ${C.red};font-size:48px`});
-TAG(tPun,tV1,780,470,'पुनर्विकास ✗','#fff',C.red,{w:440,st:`border:4px solid ${C.red};font-size:48px`});
+TAG(tPun,tV1,740,470,'पुनर्विकास ✗','#fff',C.red,{w:420,st:`border:4px solid ${C.red};font-size:48px`});
 TAG(tParv,tV1,540,600,'सरकारी परवानगी',C.nv,'#fff',{w:560,st:'font-size:46px'});
 CAP(tJam,tV1,[[tJam,'जमीन <span class="r">पूर्ण तुमची नाही</span>'],[tVik,'<span class="r">विकायला</span>'],[tPun,'<span class="r">पुनर्विकासाला</span>'],[tParv,'सरकारची <span class="b">परवानगी</span>']]);
 
@@ -181,32 +181,32 @@ BOARD(tV1,tV1+.4,'वर्ग-2',C.nv,{din:.2,sfx:null});
 BOARD(tV1+.35,tE2,'वर्ग-1 ✓',C.grn);
 TAG(tMal,tE2,600,470,'पूर्ण मालकी',C.grn,'#fff',{w:480,st:'font-size:56px'});
 TAG(tAdhi,tE2,600,590,'अधिमूल्य ₹','#FDE68A','#7A5600',{w:420,st:'font-size:46px'});
-TAG(tTar,tE2,900,820,'तारखेचा?','#fff',C.red,{w:300,st:`border:4px solid ${C.red};font-size:42px`});
+TAG(tTar,tE2,760,700,'तारखेचा?','#fff',C.red,{w:300,st:`border:4px solid ${C.red};font-size:42px`});
 CAP(tV1,tE2,[[tV1,'<span class="g">वर्ग-1</span> केला की'],[tMal,'<span class="g">पूर्ण मालकी</span>'],[tAdhi,'पण <span class="k">अधिमूल्य</span> भरावं लागतं'],[tKhel,'खेळ आहे, <span class="r">तारखेचा</span>']]);
 
 // ================= 5 · 10% before 31 Dec 2026 vs 60% after = 6x (paper) =================
 SCN(tE2,tSamja+.5,PAPER(),`<g data-pop="${L(tE2)}">${CAL(540,560,.8,{yr:1})}</g>
- <line x1="540" y1="700" x2="540" y2="1440" stroke="#C9B48A" stroke-width="6" stroke-dasharray="20 14"/>
+ <line x1="520" y1="700" x2="520" y2="1440" stroke="#C9B48A" stroke-width="6" stroke-dasharray="20 14"/>
  <g data-t="${L(tArj)}"><text x="290" y="760" text-anchor="middle" font-size="46" font-weight="900" fill="${C.grn}">अर्ज आधी</text></g>
- <g data-t="${L(tNantar)}"><text x="790" y="760" text-anchor="middle" font-size="46" font-weight="900" fill="${C.red}">नंतर</text></g>
+ <g data-t="${L(tNantar)}"><text x="750" y="760" text-anchor="middle" font-size="46" font-weight="900" fill="${C.red}">नंतर</text></g>
  <rect data-gy="${L(tDaha)}" x="200" y="1310" width="180" height="130" rx="8" fill="${C.grn}"/>
  <g data-pop="${L(tDaha)+.3}"><text x="290" y="1280" text-anchor="middle" font-size="96" font-weight="900" fill="${C.grn}">10%</text></g>
- <rect data-gy="${L(tSath)}" x="700" y="880" width="180" height="560" rx="8" fill="${C.red}"/>
- <g data-pop="${L(tSath)+.4}"><text x="790" y="860" text-anchor="middle" font-size="96" font-weight="900" fill="${C.red}">60%</text></g>
+ <rect data-gy="${L(tSath)}" x="660" y="880" width="180" height="560" rx="8" fill="${C.red}"/>
+ <g data-pop="${L(tSath)+.4}"><text x="750" y="860" text-anchor="middle" font-size="96" font-weight="900" fill="${C.red}">60%</text></g>
  <line x1="120" y1="1440" x2="960" y2="1440" stroke="${C.ink}" stroke-width="8"/>
- <g data-pop="${L(tSaha)}"><rect x="420" y="1010" width="240" height="140" rx="16" fill="#fff" stroke="${C.ink}" stroke-width="6"/><text x="540" y="1110" text-anchor="middle" font-size="90" font-weight="900" fill="${C.ink}">×6</text></g>`,{sfx:'paper_rustle',sfxv:.25});
+ <g data-pop="${L(tSaha)}"><rect x="400" y="1010" width="240" height="140" rx="16" fill="#fff" stroke="${C.ink}" stroke-width="6"/><text x="520" y="1110" text-anchor="middle" font-size="90" font-weight="900" fill="${C.ink}">×6</text></g>`,{sfx:'paper_rustle',sfxv:.25});
 TAG(tSadh,tSamja+.5,540,1510,'साधारण society · ready reckoner च्या','#fff',C.sl,{w:900,st:`border:3px solid ${C.th};font-size:34px`,sfx:null,z:45});
 CAP(tE2,tSamja+.5,[[tE2,'<span class="r">31 डिसेंबर 2026</span> पर्यंत अर्ज'],[tDaha,'फक्त <span class="g">10%</span>'],[tNantar,'त्यानंतर <span class="r">60%</span>'],[tSaha,'म्हणजे <span class="r">सहा पट</span>']]);
 
 // ================= 6 · example: ₹10 cr land, 40 flats =================
 SCN(tSamja+.5,tPanArj,OUT({mid:SOC({lit:L(tChal)})}),'');
-TAG(tDahaK,tPanArj,540,440,'जमिनीची सरकारी किंमत ₹10 कोटी','#fff',C.ink,{w:900,st:`border:4px solid ${C.th};font-size:40px`});
-X(tAaj,tPanArj,190,640,320,`<div style="background:#FFFDF3;border:5px solid ${C.grn};border-radius:18px;padding:18px 10px 8px;font:900 46px/1.3 P;color:${C.grn}">आज<br>₹1 कोटी</div>`);
-X(tNan2,tPanArj,890,640,320,`<div style="background:#FFFDF3;border:5px solid ${C.red};border-radius:18px;padding:18px 10px 8px;font:900 46px/1.3 P;color:${C.red}">नंतर<br>₹6 कोटी</div>`);
+TAG(tDahaK,tPanArj,540,430,'जमिनीची सरकारी किंमत ₹10 कोटी','#fff',C.ink,{w:900,st:`border:4px solid ${C.th};font-size:40px`});
+X(tAaj,tPanArj,270,560,300,`<div style="background:#FFFDF3;border:5px solid ${C.grn};border-radius:18px;padding:18px 10px 8px;font:900 46px/1.3 P;color:${C.grn}">आज<br>₹1 कोटी</div>`);
+X(tNan2,tPanArj,800,560,300,`<div style="background:#FFFDF3;border:5px solid ${C.red};border-radius:18px;padding:18px 10px 8px;font:900 46px/1.3 P;color:${C.red}">नंतर<br>₹6 कोटी</div>`);
 TAG(tChal,tPanArj,540,1380,'40 flats','#fff',C.ink,{w:300,st:`border:4px solid ${C.ink};font-size:40px`,z:45});
-X(tAdich,tPanArj,250,1510,440,`<div style="background:#FFFDF3;border:5px solid ${C.grn};border-radius:18px;padding:14px 10px 6px;font:900 50px/1.3 P;color:${C.grn}">₹2.5 लाख<span style="font-size:30px;color:${C.sl}"> / flat</span></div>`,{z:45});
-X(tPan,tPanArj,830,1510,440,`<div style="background:#FFFDF3;border:5px solid ${C.red};border-radius:18px;padding:14px 10px 6px;font:900 50px/1.3 P;color:${C.red}">₹15 लाख<span style="font-size:30px;color:${C.sl}"> / flat</span></div>`,{z:45});
-EX(tSamja+.5,tPanArj,900,540);
+X(tAdich,tPanArj,300,1500,360,`<div style="background:#FFFDF3;border:5px solid ${C.grn};border-radius:18px;padding:14px 10px 6px;font:900 44px/1.3 P;color:${C.grn}">₹2.5 लाख<span style="font-size:30px;color:${C.sl}"> / flat</span></div>`,{z:45});
+X(tPan,tPanArj,665,1500,360,`<div style="background:#FFFDF3;border:5px solid ${C.red};border-radius:18px;padding:14px 10px 6px;font:900 44px/1.3 P;color:${C.red}">₹15 लाख<span style="font-size:30px;color:${C.sl}"> / flat</span></div>`,{z:45});
+EX(tSamja+.5,tPanArj,860,340);
 CAP(tSamja+.5,tPanArj,[[tSamja+.5,'समजा…'],[tDahaK,'जमीन <span class="b">₹10 कोटी</span>'],[tEkK,'आज <span class="g">₹1 कोटी</span>'],[tSahaK,'नंतर <span class="r">₹6 कोटी</span>'],[tAdich,'<span class="g">₹2.5 लाख</span> की…'],[tPan,'<span class="g">₹2.5 लाख</span> की <span class="r">₹15 लाख</span>?']]);
 
 // ================= 7 · loop 2: applied = done? no =================
@@ -222,7 +222,7 @@ SCN(tRak,tTum,OUT({mid:POST()}),`<g data-pop="${L(tRak)}">${PCARD(480,820,420,44
   <text x="0" y="40" text-anchor="middle" font-size="52" font-weight="900" fill="${C.nv}">₹ अधिमूल्य</text><text x="0" y="130" text-anchor="middle" font-size="44" font-weight="900" fill="${C.red}">मुदतीत भरा</text>`)}</g>
  <g data-pop="${L(tMud)}">${CLK(850,760,.9)}</g>`);
 BOARD(tNahitar,tTum,'परत वर्ग-2',C.red,{w:320});
-TAG(tCid,tTum,540,1080,'सिडको lease जमीन ≠ हा नियम','#E0F2FE','#0369A1',{w:820,st:'border:4px solid #0369A1;font-size:44px',z:45});
+TAG(tCid,tTum,540,1080,'सिडको lease जमीन ≠ हा नियम','#E0F2FE','#0369A1',{w:640,st:'border:4px solid #0369A1;font-size:36px',z:45});
 CAP(tRak,tTum,[[tRak,'<span class="b">रकमेची नोटीस</span> आली की'],[tMud,'<span class="g">मुदतीत</span> पैसे भरा'],[tNahitar,'नाहीतर <span class="r">परत वर्ग-2</span>'],[tCid,'<span class="b">सिडको</span> lease जमीन वेगळी'],[tNiyam,'हा नियम <span class="r">लागू नाही</span>']]);
 
 // ================= 9 · CTA: your 7/12? send to the secretary =================
