@@ -13,7 +13,10 @@ Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 
 - Check on the day of writing whether the deadline was extended again.
 - Navi Mumbai angle: CIDCO land is leasehold under CIDCO (not revenue Class 2) - say clearly who this applies to, so Navi Mumbai viewers are not misled.
 
+- Step 4 Look (18 Dec 2026, PROPOSED): look.md "सरकारी दफ्तर" (COLOR_COMBOS #16 Daftar Ink), looks_log line; storyboard 9 frames sb/storyboard.html → storyboard.jpg (times estimated from word share of 59.8 s; re-time on cue_words).
+
 ## Next step
+User OK on look/storyboard ("बनव"), plus cue_words.json from Studio → then Step 6 animation.
 Word timings: Whisper could not run in Claude's sandbox (model download blocked). Run the Voice step in Reel Studio on the Mac (mlx-whisper) → cue_words.json → check every number word (एकतीस, दोन हजार सव्वीस, दहा, साठ, सहा, दहा कोटी, एक कोटी, चाळीस, अडीच लाख, पंधरा लाख, साडेबारा) and सिडको / वर्ग दोन. Then Step 4 Look.
 Before the voice was made (still open): confirm the CIDCO line vs reel_cidco_lease facts.
 
