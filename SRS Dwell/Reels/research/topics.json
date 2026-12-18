@@ -497,5 +497,41 @@
   "why": "User's script: area (carpet vs super built-up), hoarding price vs cost sheet, sample flat, possession date, OC. All 5 points were in earlier reels (carpet_area, virat, site_visit_5, possession_delay, oc); this is the 5-in-1 version. Fact table + proposed changes in script.md.",
   "status": "picked",
   "reel": "reel_builder_5_things"
+ },
+ {
+  "id": "t1812a",
+  "slug": "class2_class1_deadline",
+  "type": "जमीन · मुदत 31 Dec 2026 (news)",
+  "title": "वर्ग 2 जमीन वर्ग 1 करायची शेवटची तारीख 31 डिसेंबर",
+  "hook": "13 दिवसांत हे केलं नाही, तर तुमच्या society ला चौपट premium भरावं लागेल.",
+  "why": "सवलतीच्या दरात Class 2 → Class 1 conversion ची मुदत 31 Dec 2026 (Land Revenue Amendment Rules 2026, 30 Apr 2026). Societies, redevelopment साठी महत्त्वाचं. Premium दर (2025 मध्ये RR च्या 15% vs नंतर 60%) 2026 नियमात तपासणे; मुदत पुन्हा वाढली का ते post च्या दिवशी तपासणे. Time-bound: 31 Dec आधी post.",
+  "status": "new"
+ },
+ {
+  "id": "t1812b",
+  "slug": "maharera_4_month_extension",
+  "type": "हक्क · MahaRERA order Aug 2026 (news)",
+  "title": "Builder ला 4 महिने जास्त मिळाले, तुमचं व्याज बुडालं का?",
+  "hook": "Possession ची तारीख गेली? थांबा, builder ला सरकारने 4 महिने फुकट दिलेत.",
+  "why": "West Asia युद्ध force majeure: 28 Feb 2026 किंवा नंतर completion date असलेल्या सर्व registered projects ना 4 महिने मुदतवाढ (MahaRERA, Aug 2026; 1 Aug 2026 नंतर नोंदलेले projects वगळून). कलम 18 चं delay interest कधीपासून मोजायचं ते तपासणे. reel_possession_delay चा भाग 2.",
+  "status": "new"
+ },
+ {
+  "id": "t1812c",
+  "slug": "small_society_agm_election",
+  "type": "Society · नवा नियम 20 Nov 2026 (news)",
+  "title": "50 पेक्षा कमी सभासद? Committee ची निवडणूक आता AGM मध्येच",
+  "hook": "छोट्या society ची निवडणूक: अधिकारी, खर्च, महिनाभर वाट? आता नाही.",
+  "why": "Rule 76-G (Election to Committee Rules 2014) मध्ये बदल: 50 किंवा कमी सभासद असलेल्या societies AGM मध्ये निवडणूक घेऊ शकतात (20 Nov 2026 निर्णय). अधिसूचना निघाली का ते तपासणे. Short 45-60 s.",
+  "status": "new"
+ },
+ {
+  "id": "t1812d",
+  "slug": "cidco_lottery_won_next",
+  "type": "CIDCO · Non-EWS draw 27 Nov 2026 (news)",
+  "title": "CIDCO lottery लागली! पुढच्या 60 दिवसांत काय करायचं?",
+  "hook": "Lottery लागली म्हणजे घर तुमचं? नाही, एक चूक आणि EMD गेला.",
+  "why": "December 2025 योजनेचा Non-EWS draw 27 Nov 2026. विजेत्यांसाठी: LOI, कागदपत्रं पडताळणी, हप्त्यांचं वेळापत्रक, loan, घर सोडलं तर EMD. cidcohomes.com वरच्या अधिकृत अटी तपासणे.",
+  "status": "new"
  }
 ]
