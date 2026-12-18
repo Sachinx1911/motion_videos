@@ -474,6 +474,8 @@ function dvHTML(r,v,th,cap,back,yt){lastCap=cap||'';lastYT=yt||{};const k=Date.n
 async function drawSounds(){const p=$('#panel');if(!sfxLib){p.innerHTML='<div style="color:var(--mu)">Loading sounds…</div>';sfxLib=await api('/api/sfx')}if(tab!=='sounds')return;const used={};sfxs.forEach(f=>used[f.type]=(used[f.type]||0)+1);
  p.innerHTML=pageHead('Sounds',`<span>${sfxLib.length}</span> sound effects`,'Click to listen. Recorded sounds live in the sfx/ folder; a green count = used in this reel. Ask Claude by name, e.g. "put pop_ui at 12.5 s".')+`<div class="sfxg">`+sfxLib.map(x=>`<div class="sx" data-sfx="${x.name}" tabindex="0"><span class="pb2"><svg class="ic f" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><div>${x.name}<small>${esc(x.mr)} · ${x.dur} s${x.rec?' · <em style="color:var(--ac);font-style:normal">recorded</em>':''}</small></div>${used[x.name]?`<b>×${used[x.name]}</b>`:''}</div>`).join('')+`</div>`}
 $('#panel').onclick=async e=>{const q=k=>e.target.closest('['+k+']');let d;
+ if(d=q('data-ask')){navigator.clipboard.writeText(d.dataset.ask);toast('Copied: paste it in Claude chat');return}
+ if(d=q('data-render-now')){$('#renderBtn').click();return}
  if(d=q('data-posted')){e.stopPropagation();if(!confirm(rname(d.dataset.posted)+' : mark this reel as posted?'))return;await api(`/api/${d.dataset.posted}/pipeline`,{method:'POST',body:JSON.stringify({posted:new Date().toISOString().slice(0,10)})});toast('Marked as posted');refreshBoard();if(tab==='pipeline')drawPipeline(true);return}
  if(d=q('data-open')){openReel(d.dataset.open,'pipeline');return}
  if(d=q('data-gi')){galDetail(+d.dataset.gi);return}
@@ -491,6 +493,13 @@ $('#safeBtn').onclick=()=>{const s=$('#safe');s.style.display=s.style.display===
 // ---------- pipeline (topic -> script -> voice -> look -> images -> animation -> render -> delivery) ----------
 let pipe=null,topics=[];
 // Overview: where the reel is (progress + one strip of steps) and the three places where you do real work here: voice, images, QC
+// what the user does for the next step: a plain line + one button (Mark posted / Render / copy the message for Claude)
+function nextHelp(n){const row=(t,b)=>`<div class="nh" style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><small style="opacity:.8">${t}</small>${b||''}</div>`;
+ if(n.id==='publish')return row('Reel Instagram / YouTube var takli ki ha button daba.',`<button class="btn" data-posted="${reel}">✓ Mark as posted</button>`);
+ if(n.id==='render')return row('Video ajun render zala nahi: Render daba (varchya kopryatla button pan chalto).',`<button class="btn" data-render-now="1">▶ Render now</button>`);
+ if(n.id==='voice'&&!n.has)return row('ElevenLabs madhun voice mp3 banva ani khali Voice box madhe drop kara.');
+ if(n.ask)return row('Ha step Claude karto: message copy kara ani Claude chat madhe paste kara.',`<button class="btn" data-ask="${esc(n.ask).replace(/"/g,'&quot;')}">📋 Copy message for Claude</button>`);
+ return ''}
 async function drawPipeline(quiet){const r0=reel,pp=await api(`/api/${r0}/pipeline`);if(r0!==reel||tab!=='pipeline')return;pipe=pp;const P=$('#panel'),sc=P.scrollTop,S2=pp.stages,now=(S2.find(x=>x.id==='publish')||{}).state==='done'?null:S2.find(x=>x.state==='now'),nd=S2.filter(x=>x.state==='done').length,tot=S2.length,C=2*Math.PI*36;
  const st=id=>S2.find(x=>x.id===id)||{},V=st('voice'),I=st('images'),Q=st('qc'),pub=st('publish');
  const panel=(x,title,meta,inner)=>`<div class="panel wk${now&&now.id===x.id?' now':''}"><div class="wkh"><h3>${title}</h3>${meta?`<small>${meta}</small>`:''}${now&&now.id===x.id?'<span class="chip">Next step</span>':x.state==='done'?'<span class="chip ok">✓ done</span>':''}</div>${inner}</div>`;
@@ -499,7 +508,7 @@ async function drawPipeline(quiet){const r0=reel,pp=await api(`/api/${r0}/pipeli
  const imgs=I.prompts&&I.prompts.length?panel(I,'Images',esc(I.info||''),`<div class="prg">`+I.prompts.map((q,i)=>`<div class="pr1${q.have?' ok':''}" data-drop="image" data-id="${q.id}"><div class="pi">${q.img?`<img loading="lazy" src="${q.img}?v=${mt}">`:'<span>drop image<br>here</span>'}</div><div class="pt"><b>${q.id}</b>${q.size?` <small>${esc(q.size)}</small>`:''}${q.have?' <em>✓</em>':''}<p>${esc(q.prompt)}</p><button class="btn" data-pcopy="${i}">Copy prompt</button><label class="btn"><input type="file" accept="image/*" hidden data-file="image" data-id="${q.id}">Choose image</label></div></div>`).join('')+`</div>`):'';
  const qc=Q.checks&&Q.checks.length?panel(Q,'QC check',`${Q.checks.filter(c=>c.ok).length} / ${Q.checks.length} pass`,`<div class="qcl">`+Q.checks.map(c=>`<div class="${c.ok?'ok':'no'}"><b>${c.ok?'✓':'✗'}</b>${esc(c.name)}<small>${esc(c.info||'')}</small></div>`).join('')+`</div>`):'';
  P.innerHTML=pageHead('Overview',`<span>${esc(rname(reel))}</span>`,pp.topic?esc(pp.topic):'')+
-  `<div class="panel hero"><div class="ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-nd/tot)}"/></svg><b>${nd}/${tot}</b></div><div>${now?`<div class="eyebrow"><i></i>Next step · ${esc(now.who)}</div><h2>${esc(now.name)}</h2><p>${esc(now.info)}</p>${now.id==='publish'?`<button class="btn" data-posted="${reel}" style="margin-top:10px">✓ Mark as posted</button>`:''}`:`<div class="eyebrow"><i></i>Done</div><h2>${pub.state==='done'?'Posted':'All steps done'}</h2><p>${esc(pub.info||'')}</p>`}</div></div>`+
+  `<div class="panel hero"><div class="ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-nd/tot)}"/></svg><b>${nd}/${tot}</b></div><div>${now?`<div class="eyebrow"><i></i>Next step · ${esc(now.who)}</div><h2>${esc(now.name)}</h2><p>${esc(now.info)}</p>${nextHelp(now)}`:`<div class="eyebrow"><i></i>Done</div><h2>${pub.state==='done'?'Posted':'All steps done'}</h2><p>${esc(pub.info||'')}</p>`}</div></div>`+
   `<div class="steps">${S2.map(x=>`<span class="${x.state}" title="${esc(x.who)} · ${esc(x.info)}">${x.state==='done'?'✓':x.state==='now'?'●':'○'} ${esc(x.name)}</span>`).join('')}</div>`+voice+imgs+qc;
  if(!quiet)refreshBoard();
  P.scrollTop=sc;if(pp.job&&pp.job.state==='run')setTimeout(()=>{if(tab==='pipeline')drawPipeline(true)},1500)}
