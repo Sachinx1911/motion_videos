@@ -13,7 +13,7 @@ Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 
 - Check on the day of writing whether the deadline was extended again.
 - Navi Mumbai angle: CIDCO land is leasehold under CIDCO (not revenue Class 2) - say clearly who this applies to, so Navi Mumbai viewers are not misled.
 
-- Step 4 Look (18 Dec 2026, PROPOSED): look.md "सरकारी दफ्तर" (COLOR_COMBOS #16 Daftar Ink), looks_log line; storyboard 9 frames sb/storyboard.html → storyboard.jpg (times estimated from word share of 59.8 s; re-time on cue_words).
+- Step 4 Look (18 Dec 2026): "सरकारी दफ्तर" rejected; user picked A "Street story" (JDA/TDR family) from 3 options (sb/look_options.jpg). look.md + storyboard 9 frames (sb/storyboard.html → storyboard.jpg); times estimated from word share of 59.8 s, re-time on cue_words. Reuse engine/helpers from reel_jda / reel_tdr_road site/ (grep, do not cat).
 
 ## Next step
 User OK on look/storyboard ("बनव"), plus cue_words.json from Studio → then Step 6 animation.
