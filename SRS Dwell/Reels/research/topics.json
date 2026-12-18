@@ -505,7 +505,8 @@
   "title": "वर्ग 2 जमीन वर्ग 1 करायची शेवटची तारीख 31 डिसेंबर",
   "hook": "13 दिवसांत हे केलं नाही, तर तुमच्या society ला चौपट premium भरावं लागेल.",
   "why": "सवलतीच्या दरात Class 2 → Class 1 conversion ची मुदत 31 Dec 2026 (Land Revenue Amendment Rules 2026, 30 Apr 2026). Societies, redevelopment साठी महत्त्वाचं. Premium दर (2025 मध्ये RR च्या 15% vs नंतर 60%) 2026 नियमात तपासणे; मुदत पुन्हा वाढली का ते post च्या दिवशी तपासणे. Time-bound: 31 Dec आधी post.",
-  "status": "new"
+  "status": "picked",
+  "reel": "reel_class2_class1_deadline"
  },
  {
   "id": "t1812b",

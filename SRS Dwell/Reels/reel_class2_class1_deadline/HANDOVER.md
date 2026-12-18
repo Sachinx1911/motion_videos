@@ -1,0 +1,15 @@
+# HANDOVER reel_class2_class1_deadline (18 Dec 2026)
+Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 करायची शेवटची तारीख 31 डिसेंबर". Account: SRS Dwell. TIME-BOUND: post before 31 Dec 2026.
+
+## Done
+- Step 1 Topic: picked; folder created (raw/, site/a/, out/).
+
+## Leads to verify (not yet fact-checked)
+- Concession deadline 31 Dec 2026: Maharashtra Land Revenue (Conversion of Occupancy Class-II and Leasehold lands into Occupancy Class-I lands) (Amendment) Rules, 2026, notified 30 Apr 2026 (teamleaseregtech.com update 7 May 2026); also punekarnews 20 Mar 2026.
+- Premium: under the earlier order, residential land 15% of ready reckoner until the deadline, 60% after (thebridgechronicle, for the 2025 deadline). Check the 2026 rates and categories (housing societies, self-redevelopment).
+- FPJ circular: pay the demand within 3 months or the plot reverts to Class 2; society must start redevelopment within 2 years of the benefit. Check date and wording.
+- Check on the day of writing whether the deadline was extended again.
+- Navi Mumbai angle: CIDCO land is leasehold under CIDCO (not revenue Class 2) - say clearly who this applies to, so Navi Mumbai viewers are not misled.
+
+## Next step
+Step 2 Script: research → facts.md fact table (dated official sources: GR / gazette / revenue dept) → script.md (ElevenLabs block, 7 beats, alt hooks, caption). User says "script de".
