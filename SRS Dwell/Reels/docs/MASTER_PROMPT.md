@@ -177,6 +177,6 @@ curl -L -o %USERPROFILE%\.u2net\isnet.onnx https://github.com/danielgatis/rembg/
 - `reel_redevelopment/` - "Redevelopment चे 7 नवे नियम" (GR 30.09.2026), SRS Dwell, 77 s.
 - `reel_udcpr_intro/` - "UDCPR म्हणजे काय?" series भाग 1, SRS Dwell, ~86 s.
 - `research/udcpr/` - full UDCPR-2020 (576 pages) summaries A-F with regulation numbers + `TOPICS.md` (67 reel topics). Next: one reel per topic as I choose.
-- Older MPSC projects: `reel_seasons/`, `promo_book/`, `reel_maharashtra_sthapana_scenes.js`.
+- Older MPSC projects: `reel_seasons/`, `old_mpsc/promo_book/`, `old_mpsc/reel_maharashtra_sthapana_scenes.js`.
 
 PROMPT END

@@ -10,8 +10,8 @@
 > **For the next Claude:** Read this whole file before replying to the user. Section 1 (working rules) matters more than the code.
 > The zip contains working source for three finished projects:
 > - Seasons reel: `reel_seasons/`
-> - Book promo: `promo_book/`
-> - Maharashtra formation reel: `reel_maharashtra_sthapana_scenes.js`
+> - Book promo: `old_mpsc/promo_book/`
+> - Maharashtra formation reel: `old_mpsc/reel_maharashtra_sthapana_scenes.js`
 >
 > It also contains the shared engine (`engine/`) and the Python tools (`tools/`).
 
@@ -176,8 +176,8 @@
   - `MINI` (small orbit inset) and `MAPIT` (satellite India map with SVG overlays)
   - overlay animations: `draw`, `pop`, `fill`, `ring`, `rise`, `fall`
   - `WIND` (glowing arrows with moving dots), plus the transitions listed in 1.6
-- `promo_book/lib.js` has `BOOK` (CSS 3D book from the cover photo, with spine and back), `GL` (glass card), `PILL`, `SWEEP`, `BARS`, `RINGT`, bokeh and icon SVGs.
-- `reel_maharashtra_sthapana_scenes.js` shows maps of Maharashtra districts splitting (union shapes fading into child districts).
+- `old_mpsc/promo_book/lib.js` has `BOOK` (CSS 3D book from the cover photo, with spine and back), `GL` (glass card), `PILL`, `SWEEP`, `BARS`, `RINGT`, bokeh and icon SVGs.
+- `old_mpsc/reel_maharashtra_sthapana_scenes.js` shows maps of Maharashtra districts splitting (union shapes fading into child districts).
 
 ---
 
