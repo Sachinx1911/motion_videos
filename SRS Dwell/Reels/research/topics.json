@@ -536,15 +536,6 @@
   "status": "new"
  },
  {
-  "id": "t1812e",
-  "slug": "repo_hike_emi_tenure",
-  "type": "पैसे · RBI 4 Dec 2026 (news)",
-  "title": "Repo 6% झाला: EMI तेवढाच ठेवला तर कर्ज 2 वर्ष जास्त?",
-  "hook": "Bank म्हणते EMI वाढणार नाही. पण ₹50 लाखांच्या कर्जावर ₹10 लाख जास्त व्याज.",
-  "why": "RBI ने 4 Dec 2026 ला repo 5.5% वरून 6% केला (Oct + Dec मिळून 75 bps). EMI बदलत नाही, कालावधी वाढतो: EMI वाढवायची की tenure, prepayment, bank ला पत्र. reel_repo_rate चा भाग 2. गणित स्वतः calculator ने तपासणे.",
-  "status": "new"
- },
- {
   "id": "t1812f",
   "slug": "nmmc_penalty_5pc",
   "type": "नवी मुंबई · NMMC Dec 2026 (news)",
