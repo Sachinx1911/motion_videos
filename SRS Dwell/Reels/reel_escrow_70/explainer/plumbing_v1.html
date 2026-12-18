@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>70% खातं: तुमचे पैसे कुठे जातात?</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+@font-face{font-family:P;font-weight:600;src:url(Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(Poppins-ExtraBold.ttf)}
+</style>
+</head>
+<body>
+<img hidden id="logo" src="logo_gold.png" alt="">
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { TAU, clamp, lerp, spring, noise2D } from "/core/runtime/motion.js";
+
+// SRS Dwell · reel_escrow_70 · "Money plumbing" (COLOR_COMBOS #13 Banknote Brass)
+// Times = trimmed voice vo_t.wav (85.5 s), cue_words.json.
+const DUR = 85.5;
+const chapters = [
+  {start:0,end:7,title:"Hook"},{start:7,end:26.2,title:"3 खाती"},{start:26.2,end:31.6,title:"लॉक?"},
+  {start:31.6,end:48.2,title:"तीन सह्या"},{start:48.2,end:50.2,title:"नियम मोडला तर?"},
+  {start:50.2,end:66.8,title:"गोठवलं + तपासा"},{start:66.8,end:78.5,title:"थोडक्यात"},{start:78.5,end:85.5,title:"CTA"}];
+const st = new ExplainerStage({ id:"escrow-70", title:document.title, duration:DUR, fps:30, bg:"#FFFFFF", chapters,
+  events:[[0.1,"whoosh"],[2.2,"pop"],[11.3,"click"],[15.6,"stamp"],[18.5,"click"],[19.5,"whoosh"],[26.6,"click"],[30.2,"pop"],
+    [36.7,"stamp"],[37.9,"stamp"],[38.9,"stamp"],[48.2,"riser"],[50.2,"sub_drop"],[52.7,"stamp"],[54.3,"stamp"],
+    [56.9,"click"],[67.5,"pop"],[69.6,"pop"],[72.6,"pop"],[78.5,"chime"]].map(([t,sfx])=>({t,sfx})) });
+const c = st.ctx;
+const GREEN="#2E9E6B", GREEN_L="#E9F7EF", BRASS="#B8862B", NAVY="#0F2A3D", RED="#DC2626", ICE="#2B8FD6";
+const FONT="P, sans-serif";
+const logo=document.querySelector("#logo");
+await logo.decode();
+await Promise.all(["700","800"].map(w=>document.fonts.load(`${w} 60px P`,"₹80 लाख खातं")));
+
+const win=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const eo=x=>1-(1-clamp(x,0,1))**3;
+const pop=(t,a)=>t<a?0:clamp(spring(t-a,{stiffness:170,damping:13}),0,1.15);
+
+// ---------------- 3D world ----------------
+const world=createPhysicalWorld("gallery-daylight",{fov:34,floorColor:"#F3F1EC",fogDensity:0.006});
+const {scene,camera}=world;
+const M={
+  glass:PhysicalMaterials.glass("#EAF6FF",0.30),
+  ice:PhysicalMaterials.glass("#BFE6FF",0.62),
+  liquid:new THREE.MeshPhysicalMaterial({color:GREEN,roughness:.18,metalness:0,clearcoat:.8,transmission:.15,transparent:true,opacity:.92}),
+  brass:PhysicalMaterials.brushedMetal(BRASS,.85,.28),
+  slab:PhysicalMaterials.matteCeramic("#FFFFFF"),
+  window:new THREE.MeshStandardMaterial({color:"#8FBCE6",roughness:.3,metalness:.1}),
+  note:PhysicalMaterials.paper("#DDF3E7"),
+  ghost:new THREE.MeshStandardMaterial({color:"#C9D0D8",roughness:.9,transparent:true,opacity:.55}),
+  pipe:new THREE.MeshPhysicalMaterial({color:GREEN,roughness:.25,clearcoat:.6}),
+};
+function add(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
+function tank(x,y,z,r,h){
+  const g=new THREE.Group(); g.position.set(x,y,z); scene.add(g);
+  const liq=new THREE.CylinderGeometry(r*.93,r*.93,1,64); liq.translate(0,.5,0);
+  const liquid=add(g,liq,M.liquid,0,.08,0); liquid.scale.y=.001;
+  const glass=add(g,new THREE.CylinderGeometry(r,r,h,64,1,true),M.glass,0,h/2+.06,0); glass.castShadow=false;
+  add(g,new THREE.CylinderGeometry(r*1.08,r*1.12,.16,64),M.brass,0,.08,0);
+  add(g,new THREE.TorusGeometry(r*1.01,.05,16,64),M.brass,0,h+.06,0).rotation.x=Math.PI/2;
+  return {g,liquid,glass,r,h,set(level){liquid.scale.y=Math.max(.001,(h-.1)*clamp(level,0,1));}};
+}
+const COL=tank(0,3.0,-1.2,.62,1.55), SEP=tank(-1.2,0,0,.82,2.3), TRA=tank(1.35,0,0,.55,1.5);
+// collection stand
+const stand=add(scene,new THREE.CylinderGeometry(.12,.16,3.0,24),M.brass,0,1.5,-1.2);
+// pipes
+function pipe(points,rad=.09){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const geo=new THREE.TubeGeometry(curve,120,rad,16,false);
+  const m=add(scene,geo,M.pipe); m.userData.full=geo.index.count; geo.setDrawRange(0,0);
+  return {m,curve,grow(k){geo.setDrawRange(0,Math.floor(m.userData.full*clamp(k,0,1)/6)*6);}};
+}
+const P_IN=pipe([[0,6.2,-1.2],[0,5.5,-1.2],[0,4.7,-1.2]],.1);
+const P_SEP=pipe([[0,3.05,-1.2],[-.4,2.7,-.9],[-1.0,2.6,-.4],[-1.2,2.45,0]],.11);
+const P_TRA=pipe([[0,3.05,-1.2],[.5,2.6,-.9],[1.1,1.9,-.4],[1.35,1.62,0]],.06);
+const valve=add(scene,new THREE.SphereGeometry(.2,32,16),M.brass,0,2.95,-1.2);
+// beads that flow inside the pipes
+const beadGeo=new THREE.SphereGeometry(.07,16,8), beadMat=new THREE.MeshStandardMaterial({color:"#BDF2D5",emissive:"#58C48E",emissiveIntensity:.5});
+const beads=[...Array(18)].map(()=>{const b=new THREE.Mesh(beadGeo,beadMat);b.visible=false;scene.add(b);return b;});
+// padlock on separate tank
+const lock=new THREE.Group(); lock.position.set(-1.2,1.15,.95); scene.add(lock);
+add(lock,new THREE.BoxGeometry(.62,.5,.22),M.brass);
+const shackle=add(lock,new THREE.TorusGeometry(.2,.055,16,48,Math.PI),M.brass,0,.25,0);
+// building beside separate tank (floors rise in step with the tank draining)
+const bld=new THREE.Group(); bld.position.set(-3.7,0,-.2); scene.add(bld);
+const FLOORS=8, floors=[];
+for(let i=0;i<FLOORS;i++){const f=new THREE.Group();f.position.y=i*.42;bld.add(f);
+  add(f,new THREE.BoxGeometry(1.5,.08,1.1),M.slab,0,.04,0);
+  add(f,new THREE.BoxGeometry(1.42,.3,1.02),M.window,0,.23,0);
+  for(const x of[-.72,.72])for(const z of[-.52,.52])add(f,new THREE.BoxGeometry(.07,.34,.07),M.slab,x,.25,z);
+  f.visible=false;floors.push(f);}
+// ghost "other project"
+const ghost=new THREE.Group(); ghost.position.set(3.4,0,-1.5); scene.add(ghost);
+for(let i=0;i<5;i++)add(ghost,new THREE.BoxGeometry(1.1,.4,.9),M.ghost,0,.2+i*.42,0);
+// banknote stack (hook)
+const notes=new THREE.Group(); notes.position.set(0,0,3.2); notes.scale.setScalar(1.5); scene.add(notes);
+const noteMeshes=[...Array(10)].map((_,i)=>{const n=add(notes,new THREE.BoxGeometry(1.0,.05,.5),M.note,0,.03+i*.065,0);
+  add(n,new THREE.BoxGeometry(.16,.052,.51),M.brass,0,0,0);return n;});
+// ice crystals
+const crystals=[...Array(14)].map((_,i)=>{const m=add(scene,new THREE.OctahedronGeometry(.12+.05*(i%3)),new THREE.MeshPhysicalMaterial({color:"#E8F6FF",roughness:.1,transmission:.5,transparent:true,opacity:.9}),
+  -1.2+.95*Math.cos(i*2.4),.3+ (i*.17)%2.1,.95*Math.sin(i*2.4)*.6+.3);m.visible=false;return m;});
+
+// camera keyframes [t, pos, look]
+const CAM=[
+ [0,[0,3.6,14.6],[0,1.1,3.2]],[6.2,[0,3.4,14.0],[0,1.1,3.2]],[7.4,[0,3.0,14.6],[0,1.9,0]],[25.5,[.2,3.0,14.0],[0,1.9,0]],
+ [26.8,[-1.0,2.2,8.6],[-1.2,1.4,0]],[31.2,[-1.0,2.2,8.2],[-1.2,1.4,0]],[32.6,[-2.45,2.8,13.4],[-2.45,1.9,0]],[47.6,[-2.3,2.9,12.8],[-2.45,1.9,0]],
+ [50.2,[-1.1,2.3,9.4],[-1.2,1.5,0]],[56.4,[-1.1,2.3,9.0],[-1.2,1.5,0]],[57.4,[-1.6,2.2,9.5],[-1.4,1.4,0]],[66.6,[-1.6,2.2,9.5],[-1.4,1.4,0]],
+ [67.4,[-.6,3.5,13.5],[-.8,2.1,0]],[74.4,[-.6,3.5,13.5],[-.8,2.1,0]],[75.4,[-3.0,2.8,10.4],[-3.5,1.9,-.2]],[85.5,[-2.8,3.0,11.0],[-3.5,1.9,-.2]]];
+const _p=new THREE.Vector3(),_l=new THREE.Vector3();
+function placeCamera(t){
+  let i=CAM.findLastIndex(k=>t>=k[0]); if(i<0)i=0; const a=CAM[i], b=CAM[Math.min(i+1,CAM.length-1)];
+  const k=b[0]>a[0]?win(t,a[0],b[0]):0, s=k*k*(3-2*k);
+  _p.set(...a[1]).lerp(new THREE.Vector3(...b[1]),s); _l.set(...a[2]).lerp(new THREE.Vector3(...b[2]),s);
+  _p.x+=.05*noise2D(t*.3,1,3); _p.y+=.04*noise2D(2,t*.3,5);
+  camera.position.copy(_p); camera.lookAt(_l);
+}
+const proj=v=>{const p=new THREE.Vector3(...v).project(camera);return{x:(p.x*.5+.5)*st.W,y:(-p.y*.5+.5)*st.H};};
+
+// ---------------- 2D helpers (all text via st.drawText for readcheck) ----------------
+function T(txt,x,y,size,color=NAVY,o={}){return st.drawText(txt,x,y,{size,weight:o.w||800,family:FONT,color,align:o.align||"center",baseline:"middle",maxWidth:o.max||st.safe.w-20,alpha:o.a??1,role:o.role||"body"});}
+function rrect(x,y,w,h,r,fill,stroke=null,sw=0,shadow=true){c.save();if(shadow){c.shadowColor="rgba(15,42,61,.16)";c.shadowBlur=24;c.shadowOffsetY=8;}
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();c.shadowColor="transparent";if(stroke){c.lineWidth=sw;c.strokeStyle=stroke;c.stroke();}c.restore();}
+function pill(txt,x,y,size,bg,fg="#fff",a=1,sc=1){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc,sc);
+  c.font=`800 ${size}px ${FONT}`;const w=c.measureText(txt).width+size*1.3,h=size*1.75;rrect(-w/2,-h/2,w,h,h/2,bg);c.restore();
+  c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc,sc);T(txt,0,2,size,fg);c.restore();}
+function frame(t,chip){
+  // logo plate + section chip (house frame)
+  const lw=190,lh=lw*logo.naturalHeight/logo.naturalWidth;
+  rrect(st.W/2-lw/2-22,96,lw+44,lh+24,22,"#fff");
+  c.drawImage(logo,st.W/2-lw/2,108,lw,lh);
+  if(chip)pill(chip,st.W/2,96+lh+24+54,34,NAVY,"#fff",1);
+}
+function caption(t,parts,y=1610){ // parts: [[text,color],...] one line, or two lines split by "\n"
+  const lines=[[]];for(const p of parts){if(p[0]==="\n")lines.push([]);else lines.at(-1).push(p);}
+  const size=54, lh=74, h=lines.length*lh+56, w=st.safe.w;
+  rrect(st.W/2-w/2,y-h/2,w,h,30,"#fff");
+  lines.forEach((ln,i)=>{c.font=`800 ${size}px ${FONT}`;const tw=ln.reduce((s,p)=>s+c.measureText(p[0]).width,0);
+    let x=st.W/2-tw/2;const yy=y-h/2+28+lh*i+lh/2;
+    for(const [s,col] of ln){T(s,x,yy,size,col||NAVY,{align:"left"});x+=c.measureText(s).width;}});
+}
+function crossOut(x,y,w,h,k){if(k<=0)return;c.save();c.strokeStyle=RED;c.lineWidth=12;c.lineCap="round";c.beginPath();c.moveTo(x,y);c.lineTo(x+w*k,y+h*k);c.stroke();c.restore();}
+function seal(x,y,r,label,k){if(k<=0)return;c.save();c.translate(x,y);c.scale(k,k);c.rotate(-.12);
+  c.shadowColor="rgba(0,0,0,.2)";c.shadowBlur=18;c.beginPath();c.arc(0,0,r,0,TAU);c.fillStyle=BRASS;c.fill();c.shadowColor="transparent";
+  c.lineWidth=5;c.strokeStyle="#F6E2B0";c.setLineDash([6,7]);c.beginPath();c.arc(0,0,r-14,0,TAU);c.stroke();c.setLineDash([]);
+  T(label,0,3,label.length>3?r*.36:r*.62,"#fff");c.restore();}
+
+// ---------------- scene state per time ----------------
+function update(t){
+  // tanks
+  COL.set(t<12.7?0:t<26.2?.2+.7*eo(win(t,12.7,15.2))-.0*win(t,19.5,22):.9);
+  let sep=0.02;
+  if(t>=19.5)sep=.85*eo(win(t,19.5,22));
+  if(t>=33)sep=.85-.42*eo(win(t,33,35.2));        // drains as floors rise
+  if(t>=42)sep=.43;
+  if(t>=67)sep=.43+.4*eo(win(t,67,69.6));
+  SEP.set(sep);
+  TRA.set(t<22.8?0:.36*eo(win(t,22.8,25.4)));
+  P_IN.grow(eo(win(t,11.3,12.7))); P_SEP.grow(eo(win(t,19.2,20.4))); P_TRA.grow(eo(win(t,22.5,23.4)));
+  valve.scale.setScalar(.2+.8*eo(win(t,18.3,19.0))); valve.rotation.y=t*2;
+  // beads flowing
+  const flows=[[P_IN,12.2,DUR],[P_SEP,20,DUR],[P_TRA,23.2,DUR]];
+  beads.forEach((b,i)=>{const [p,a]=flows[i%3];const on=t>a&&!(t>50.2&&t<66.8);b.visible=on;
+    if(on){const u=((t-a)*.45+i*.17)%1;b.position.copy(p.curve.getPoint(u));}});
+  // padlock
+  const lk=t<26.6||t>31.6?0:pop(t,26.6); lock.visible=lk>0.001; lock.scale.setScalar(lk);
+  const open=eo(win(t,30.2,30.7)); shackle.position.y=.25+.35*open; shackle.rotation.z=.6*open;
+  lock.position.y=1.15-(t>30.7?4*(t-30.7)**2:0);
+  // building
+  let fl=0; if(t>=32.9)fl=Math.round(1+3*eo(win(t,32.9,35.2))); if(t>=74.6)fl=4+Math.round(4*eo(win(t,74.6,77.4)));
+  if(t<32)fl=0; floors.forEach((f,i)=>{f.visible=i<fl;});
+  bld.visible=t>=31.6;
+  ghost.visible=(t>45.8&&t<48.2);
+  // notes
+  notes.visible=t<7.4;
+  noteMeshes.forEach((n,i)=>{const k=i>=3?eo(win(t,2.0,3.4)):0;n.position.x=(i>=3?-.75:.75)*eo(win(t,2.0,3.4));n.position.y=.03+(i>=3?i-3:i)*.065*(eo(win(t,2.0,3.4)))+i*.065*(1-eo(win(t,2.0,3.4)));});
+  for(const o of [COL.g,SEP.g,TRA.g,valve])o.visible=t>=7.2; if(t<7.2)lock.visible=false;
+  stand.visible=t>=7.2;
+  // frozen
+  const fz=t>=50.2&&t<66.8; SEP.glass.material=fz?M.ice:M.glass;
+  crystals.forEach((m,i)=>{const k=fz?pop(t,50.6+i*.08):0;m.visible=k>0;m.scale.setScalar(k);m.rotation.y=t*.4+i;});
+}
+
+// ---------------- 2D overlay per beat ----------------
+function overlay(t){
+  if(t<7){ // HOOK
+    frame(t,"RERA · 70% खातं");
+    const a=eo(win(t,.05,.5)); T("₹80 लाख",st.W/2,560,170,NAVY,{a,role:"headline"});
+    pill("उदाहरण",st.W-210,420,30,"#FFF4D6","#8A6416",a);
+    const n=proj([-1.13,.75,3.2]); pill("₹56 लाख",n.x,n.y-120,64,BRASS,"#fff",1,pop(t,2.2));
+    if(t>3.0)T("?",n.x+250,n.y-150,120,RED,{a:eo(win(t,3,3.4))});
+    if(t>2.6){const m=proj([1.13,.35,3.2]);pill("₹24 लाख",m.x,m.y-90,44,"#fff",NAVY,1,pop(t,2.6));}
+    if(t>4.2){pill("दुसरा project?",st.W-250,1020,40,"#F1F3F6","#5B6773",eo(win(t,4.2,4.7)));}
+    caption(t,[["₹80 लाख भरले. त्यातले "],["₹56 लाख",BRASS],["\n"],["नक्की कुठे जातात?"]]);
+  } else if(t<26.2){ // V1 three accounts
+    frame(t,"महारेरा · एकाच बँकेत 3 खाती");
+    const cl=proj([0,4.85,-1.2]); if(t>11.3)pill("Collection · 100%",Math.min(cl.x+250,st.W-230),cl.y+150,36,NAVY,"#fff",1,pop(t,11.3));
+    if(t>15.2){const k=pop(t,15.2);c.save();c.translate(st.W-230,760);c.scale(k,k);rrect(-120,-60,240,120,16,"#fff","#9AA5B1",4);
+      T("चेक",0,0,44,"#5B6773");crossOut(-110,-50,220,100,eo(win(t,15.6,16.1)));c.restore();}
+    if(t>18.4){const v=proj([0,2.95,-1.2]);pill("AUTO",v.x+110,v.y+10,30,BRASS,"#fff",1,pop(t,18.4));}
+    const s=proj([-1.2,2.45,0]); if(t>19.5)pill("70% · ₹56 लाख",s.x,s.y+(st.H*.06),44,GREEN,"#fff",1,pop(t,20.4));
+    const r=proj([1.35,1.6,0]); if(t>22.8)pill("≤30% · ₹24 लाख",Math.min(r.x,st.W-230),r.y+(st.H*.07),36,"#fff",NAVY,1,pop(t,24.1));
+    const cap = t<18.4?[["तुमचा प्रत्येक रुपया "],["Collection",GREEN],["\n"],["खात्यात. चेकने काढता येत नाही."]]
+              : t<22.5?[["बँक आपोआप "],["70%",GREEN],[" = ₹56 लाख"],["\n"],["Separate खात्यात"]]
+              : [["उरलेले जास्तीत जास्त "],["₹24 लाख",BRASS],["\n"],["Transaction खात्यात"]];
+    caption(t,cap);
+  } else if(t<31.6){ // LOOP 1
+    frame(t,"प्रश्न");
+    if(t<30.2)T("बिल्डिंग पूर्ण होईपर्यंत लॉक?",st.W/2,520,70,NAVY,{a:eo(win(t,26.3,26.8))});
+    else T("पण ॲक्च्युअली… नाही!",st.W/2,520,84,RED,{a:1,role:"headline"});
+    caption(t,[["₹56 लाख ",BRASS],["बँकेत बंद राहतात?"]]);
+  } else if(t<48.2){ // V2 withdrawal
+    frame(t,"पैसे निघतात, कामाच्या प्रमाणात");
+    if(t>33){const b=proj([-3.7,2.0,-.2]);pill("काम झालं तितकंच",b.x,b.y-80,34,"#fff",NAVY,1,pop(t,33.2));}
+    const sy=560;seal(st.W/2-300,sy,105,"Architect",pop(t,36.9));seal(st.W/2,sy,105,"Engineer",pop(t,37.9));seal(st.W/2+300,sy,105,"CA",pop(t,38.9));
+    if(t>39.2){pill("→ बँक",st.W/2-170,sy+175,36,"#fff",NAVY,1,pop(t,40.1));pill("→ महारेरा पोर्टल",st.W/2+150,sy+175,36,"#fff",NAVY,1,pop(t,41.0));}
+    if(t>45.8){const g=proj([3.4,2.2,-1.5]);const k=pop(t,45.9);c.save();c.globalAlpha=Math.min(1,k);
+      pill("दुसरा project",Math.min(g.x,st.W-250),g.y,40,"#F1F3F6","#5B6773");crossOut(Math.min(g.x,st.W-250)-170,g.y-40,340,80,eo(win(t,46.3,46.9)));c.restore();}
+    const cap = t<35.2?[["बांधकाम जितकं झालं,"],["\n"],["तितकेच पैसे ",GREEN],["निघतात"]]
+              : t<42.1?[["प्रत्येक वेळी "],["तीन सह्या",BRASS]]
+              : [["फक्त याच project ची "],["\n"],["जमीन + बांधकाम",GREEN]];
+    caption(t,cap);
+  } else if(t<50.2){ // LOOP 2
+    const k=.5+.5*Math.sin(t*12);c.save();c.fillStyle=`rgba(220,38,38,${.06+.06*k})`;c.fillRect(0,0,st.W,st.H);c.restore();
+    frame(t,"⚠");
+    T("Builder ने नियम मोडला तर?",st.W/2,560,72,RED,{role:"headline"});
+  } else if(t<66.8){ // V3 freeze + check
+    if(t<56.9){
+      frame(t,"नियम मोडला तर");
+      const s=proj([-1.2,1.2,0]); pill("गोठवलं ❄",s.x,s.y,52,ICE,"#fff",1,pop(t,51.7));
+      pill("विक्री बंद",st.W/2+200,560,46,RED,"#fff",1,pop(t,52.7));
+      pill("दंड: project किमतीच्या 5% पर्यंत",st.W/2,700,40,NAVY,"#fff",1,pop(t,54.3));
+      caption(t,[["महारेरा "],["खातं गोठवते",ICE]]);
+    } else {
+      frame(t,"स्वतः तपासा");
+      const k=eo(win(t,56.9,57.6)), px=st.W/2, py=880+(1-k)*300;
+      c.save();c.globalAlpha=k;rrect(px-300,py-420,600,840,60,NAVY);rrect(px-270,py-370,540,750,30,"#fff",null,0,false);c.restore();
+      if(k>0){T("महारेरा · P5xxxxxxxx",px,py-300,36,NAVY,{a:k});
+        rrect(px-230,py-220,460,110,18,GREEN_L,null,0,false);T("Progress report (QPR)",px,py-188,30,GREEN,{a:k});
+        T(t>62.3?"शेवटचा: ?":"दर 3 महिन्यांनी",px,py-142,34,t>62.3?RED:NAVY,{a:k});
+        if(t>63.5){const q=pop(t,63.8);rrect(px-230,py-60,460,170,18,"#FFF8E6",null,0,false);
+          T("चेक: Payee",px,py-15,30,"#8A6416",{a:Math.min(1,q)});T("Project च्या नावाचं खातं ✓",px,py+50,32,NAVY,{a:Math.min(1,q)});}}
+      caption(t,t<63.5?[["शेवटचा "],["progress report",GREEN],[" कधी?"]]:[["चेक देताना "],["खात्याचं नाव",BRASS],[" बघा"]]);
+    }
+  } else if(t<78.5){ // RECAP + insight
+    frame(t,"थोडक्यात");
+    const items=[[67.5,"1","सगळा पैसा Collection खात्यात",GREEN],[69.6,"2","70% फक्त याच project साठी",GREEN],[72.6,"3","काढायला तीन सह्या",BRASS]];
+    if(t<74.6)items.forEach(([a,n,s,col],i)=>{const k=pop(t,a);if(k<=0)return;const y=560+i*170;c.save();c.globalAlpha=Math.min(1,k);
+      rrect(st.safe.left+10,y-65,st.safe.w-20,130,26,"#fff");c.beginPath();c.arc(st.safe.left+90,y,44,0,TAU);c.fillStyle=col;c.fill();c.restore();
+      T(n,st.safe.left+90,y+3,48,"#fff",{a:Math.min(1,k)});T(s,st.safe.left+160,y+2,44,NAVY,{align:"left",a:Math.min(1,k),max:st.safe.w-190});});
+    else caption(t,[["पैसे builder च्या खिशात नाहीत,"],["\n"],["तुमच्याच "],["बिल्डिंगच्या विटांमध्ये",GREEN]]);
+  } else { // CTA
+    frame(t,"तुम्ही सांगा");
+    T("तुमच्या project चा",st.W/2,520,64,NAVY);T("शेवटचा progress report",st.W/2,610,70,GREEN);T("कधी पाहिलात?",st.W/2,700,64,NAVY);
+    if(t>81.6)pill("💬 कमेंटमध्ये सांगा",st.W/2,840,46,"#fff",NAVY,1,pop(t,81.6));
+    if(t>82.9){const k=pop(t,83.0);pill("फॉलो करा · SRS Dwell",st.W/2,1600,54,BRASS,"#fff",1,k);}
+  }
+}
+
+const shim={get w(){return st.W},get h(){return st.H},get ctx(){return st.ctx}};
+st.start(t=>{
+  update(t); placeCamera(t);
+  world.renderToStage(shim,{bgTop:"#FFFFFF",bgBottom:"#F1EFEA"});
+  // faint dot grid on top of the sky area (house page)
+  c.save();c.fillStyle="rgba(15,42,61,.06)";for(let y=40;y<st.H*.42;y+=44)for(let x=22;x<st.W;x+=44){c.beginPath();c.arc(x,y,2.4,0,TAU);c.fill();}c.restore();
+  st.useCamera({t,zoom:1},()=>overlay(t));
+});
+</script>
+</body>
+</html>

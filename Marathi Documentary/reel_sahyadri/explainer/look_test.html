@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Sahyadri look test (3 options)</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, noise2D, createRng } from "/core/runtime/motion.js";
+
+// Fonts: Mukta (captions, labels), Tiro Devanagari Marathi (titles)
+for (const [fam, file, w] of [["Mukta","Mukta-ExtraBold.ttf",800],["Mukta","Mukta-SemiBold.ttf",600],["Tiro Marathi","TiroDevanagariMarathi-Regular.ttf",400]]) {
+  const f = new FontFace(fam, `url(fonts/${file})`, { weight: String(w) });
+  await f.load(); document.fonts.add(f);
+}
+const MUK = '"Mukta", "Nirmala UI", sans-serif', TIRO = '"Tiro Marathi", "Nirmala UI", serif';
+// Our palette (not a channel's): basalt, monsoon green, laterite, saffron, sea teal, paper
+const C = { basalt:"#2B2E2F", basalt2:"#43484A", green:"#3F7D4E", green2:"#6FA35C", laterite:"#B5562F",
+  saffron:"#E8912B", sea:"#2F7C8C", sea2:"#5FA7B0", paper:"#F3EAD8", desh:"#DCC59A", ink:"#1E2224", white:"#FFFFFF" };
+
+const stage = new ExplainerStage({ id:"sahyadri-look-test", title:"Sahyadri look test", duration:3, fps:30, bg:C.paper });
+const ctx = stage.ctx;
+const T = (s,x,y,o={}) => stage.drawText(s,x,y,{ align:"center", baseline:"middle", ...o });
+const cap = (s) => T(s, stage.W/2, stage.safe.bottom-40, { size:50, weight:800, family:MUK, color:C.white, strokeColor:C.ink, strokeWidth:4, maxWidth:stage.safe.w-80, role:"caption" });
+
+function paper(base, seed) {
+  ctx.fillStyle = base; ctx.fillRect(0,0,stage.W,stage.H);
+  const r = createRng(seed);
+  for (let i=0;i<9000;i++){ ctx.fillStyle=`rgba(80,60,30,${0.025+r()*0.04})`; ctx.fillRect(r()*stage.W, r()*stage.H, 2, 2); }
+}
+
+// ---------- A: illustrated relief atlas ----------
+const k=190, X=(lon)=>560+(lon-72.2)*k, Y=(lat)=>30+(21.0-lat)*k;
+const coast=[[72.71,21.2],[72.71,19.97],[72.82,18.95],[72.87,18.64],[72.96,18.33],[73.02,18.04],[73.10,17.80],[73.30,16.99],[73.33,16.38],[73.63,15.86],[73.7,15.4]];
+const crest=[[73.85,21.2],[73.6,20.6],[73.5,20.0],[73.71,19.60],[73.68,19.29],[73.54,19.07],[73.40,18.75],[73.62,18.28],[73.66,17.92],[73.75,17.40],[73.80,16.80],[73.90,16.30],[74.0,15.96],[74.1,15.4]];
+const rivers=[["गोदावरी",[[73.53,19.93],[73.79,20.0],[74.6,19.8],[75.38,19.48],[76.4,19.1]]],
+  ["भीमा",[[73.54,19.07],[73.9,18.85],[74.3,18.6],[74.9,18.1],[75.33,17.68],[76.4,17.2]]],
+  ["कृष्णा",[[73.66,17.92],[73.89,17.95],[74.18,17.28],[74.57,16.85],[75.3,16.6],[76.4,16.4]]]];
+const forts=[["कळसूबाई",73.71,19.60,1,0],["नाणेघाट",73.68,19.29,-1,0],["सिंहगड",73.76,18.37,1,-16],["तोरणा",73.62,18.28,1,22],["रायगड",73.44,18.23,-1,0],["प्रतापगड",73.58,17.93,-1,0]];
+function path(pts){ ctx.beginPath(); pts.forEach(([a,b],i)=> i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b))); }
+function optionA(t){
+  paper(C.desh, 7);
+  // sea
+  ctx.fillStyle=C.sea; path(coast); ctx.lineTo(0,Y(15.4)); ctx.lineTo(0,0); ctx.lineTo(X(72.71),0); ctx.closePath(); ctx.fill();
+  for(let i=1;i<6;i++){ ctx.strokeStyle=`rgba(255,255,255,${0.16-i*0.025})`; ctx.lineWidth=2; ctx.save(); ctx.translate(-i*16,0); path(coast); ctx.stroke(); ctx.restore(); }
+  // konkan strip
+  ctx.fillStyle=C.green2; path(coast); [...crest].reverse().forEach(([a,b])=>ctx.lineTo(X(a),Y(b))); ctx.closePath(); ctx.fill();
+  // ridge glyphs
+  for(let i=0;i<crest.length-1;i++){ const [a1,b1]=crest[i],[a2,b2]=crest[i+1];
+    for(let s=0;s<1;s+=0.09){ const x=X(lerp(a1,a2,s)), y=Y(lerp(b1,b2,s)); const h=40+18*noise2D(x*0.05,y*0.05,3);
+      ctx.fillStyle=C.green; ctx.beginPath(); ctx.moveTo(x-34,y+14); ctx.lineTo(x+2,y-h); ctx.lineTo(x+40,y+14); ctx.fill();
+      ctx.fillStyle=C.basalt2; ctx.beginPath(); ctx.moveTo(x-34,y+14); ctx.lineTo(x+2,y-h); ctx.lineTo(x-6,y+14); ctx.fill(); } }
+  // rivers
+  for(const [n,pts] of rivers){ ctx.strokeStyle=C.sea; ctx.lineWidth=6; ctx.lineCap="round"; ctx.lineJoin="round"; path(pts); ctx.stroke();
+    const [a,b]=pts[3]; T(n, X(a)+10, Y(b)-28, { size:34, weight:600, family:TIRO, color:C.sea, strokeColor:C.paper, strokeWidth:6 }); }
+  // forts
+  for(const [n,a,b,side,dy] of forts){ const x=X(a),y=Y(b);
+    ctx.fillStyle=C.saffron; ctx.strokeStyle=C.ink; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(x,y,11,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    T(n, x+side*28+(dy>0?14:0), y+dy, { size:34, weight:800, family:MUK, color:C.ink, align: side>0?"left":"right", strokeColor:C.paper, strokeWidth:5 }); }
+  T("अरबी समुद्र", X(72.2)-40, Y(17.6), { size:56, family:TIRO, color:"rgba(255,255,255,0.85)" });
+  T("कोकण", X(73.15), Y(16.9), { size:40, weight:800, family:MUK, color:C.ink, strokeColor:C.green2, strokeWidth:4 });
+  T("देश", X(75.2), Y(18.9), { size:52, family:TIRO, color:C.laterite });
+  T("सह्याद्री", 1560, 150, { size:120, family:TIRO, color:C.saffron, strokeColor:C.ink, strokeWidth:10 });
+  T("महाराष्ट्राचा कणा", 1560, 250, { size:46, weight:600, family:MUK, color:C.ink });
+  cap("पश्चिमेला अरबी समुद्र, मध्ये कोकण, आणि पूर्वेला सह्याद्रीची भिंत.");
+}
+
+// ---------- B: cut-section diorama ----------
+function optionB(t){
+  paper(C.paper, 11);
+  const x0=260, x1=1500, base=880, dx=230, dy=-120;
+  const h=(u)=> u<0.08?60 : u<0.30?lerp(60,110,(u-0.08)/0.22)+8*noise2D(u*30,1,5) : u<0.36?lerp(110,560,(u-0.30)/0.06) : lerp(560,420,(u-0.36)/0.64)+10*noise2D(u*20,2,5);
+  const N=160, px=(u)=>lerp(x0,x1,u);
+  // top surface (extruded back)
+  for(let i=0;i<N;i++){ const u=i/N, v=(i+1)/N; const shade = (h(v)-h(u))>3? "#5E6B52" : (u<0.30? C.green2 : u<0.36? C.basalt2 : (i%2? "#8FA56A":"#97AC72"));
+    ctx.fillStyle=shade; ctx.beginPath(); ctx.moveTo(px(u),base-h(u)); ctx.lineTo(px(v),base-h(v)); ctx.lineTo(px(v)+dx,base-h(v)+dy); ctx.lineTo(px(u)+dx,base-h(u)+dy); ctx.closePath(); ctx.fill(); }
+  // sea on the left top
+  ctx.fillStyle=C.sea; ctx.beginPath(); ctx.moveTo(px(0),base-60); ctx.lineTo(px(0.08),base-60); ctx.lineTo(px(0.08)+dx,base-60+dy); ctx.lineTo(px(0)+dx,base-60+dy); ctx.fill();
+  // front face: lava layers
+  const layers=9;
+  for(let L=0;L<layers;L++){ const top=(u)=> base - Math.min(h(u), (L+1)*(560/layers)), bot=(u)=> base - Math.min(h(u), L*(560/layers));
+    ctx.fillStyle= L%2? C.basalt : C.basalt2; ctx.beginPath();
+    for(let i=0;i<=N;i++){ const u=i/N; i?ctx.lineTo(px(u),top(u)):ctx.moveTo(px(u),top(u)); }
+    for(let i=N;i>=0;i--){ const u=i/N; ctx.lineTo(px(u),bot(u)); } ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle=C.laterite; ctx.fillRect(x0,base,x1-x0,26);
+  // right side face
+  ctx.fillStyle="#24282A"; ctx.beginPath(); ctx.moveTo(x1,base+26); ctx.lineTo(x1,base-h(1)); ctx.lineTo(x1+dx,base-h(1)+dy); ctx.lineTo(x1+dx,base+26+dy); ctx.fill();
+  // monsoon cloud + rain on the west face
+  const cx=px(0.25), cy=230;
+  ctx.fillStyle="#E9EEF0"; for(const [ox,oy,r] of [[0,0,70],[70,-20,85],[150,5,65],[-70,15,55]]){ ctx.beginPath(); ctx.arc(cx+ox,cy+oy,r,0,Math.PI*2); ctx.fill(); }
+  ctx.fillStyle="#C6D0D4"; ctx.fillRect(cx-120,cy+20,330,40);
+  ctx.strokeStyle=C.sea2; ctx.lineWidth=4; for(let i=0;i<22;i++){ const rx=cx-110+i*15, ry=cy+75+(i%3)*22; ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx-16,ry+60); ctx.stroke(); }
+  // wind arrow from sea
+  ctx.strokeStyle=C.saffron; ctx.lineWidth=12; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(px(0.0),640); ctx.quadraticCurveTo(px(0.18),620,px(0.27),520); ctx.stroke();
+  ctx.fillStyle=C.saffron; ctx.beginPath(); ctx.moveTo(px(0.27)+18,505); ctx.lineTo(px(0.27)-30,505); ctx.lineTo(px(0.29),470); ctx.fill();
+  const lab=(s,x,y,col=C.ink,sz=38)=>T(s,x,y,{ size:sz, weight:800, family:MUK, color:col, strokeColor: col===C.white? C.basalt : C.paper, strokeWidth:4 });
+  lab("अरबी समुद्र", px(0.04)+60, base-150, C.sea);
+  lab("कोकण", px(0.19), base-180);
+  lab("सह्याद्रीचा कडा", px(0.36)+120, base-610);
+  lab("देश · पर्जन्यछाया", px(0.72), base-520, C.laterite);
+  lab("लाव्हारसाचे थर", px(0.6), base-180, C.white, 40);
+  T("एक कडा, दोन जग", stage.W/2+250, 120, { size:96, family:TIRO, color:C.ink });
+  cap("एका बाजूला धो-धो पाऊस, दुसऱ्या बाजूला पर्जन्यछाया.");
+}
+
+// ---------- C: painted dusk, fort on the cliff ----------
+function ridge(y0, amp, freq, seed, col){
+  ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(0,stage.H);
+  for(let x=0;x<=stage.W;x+=8){ const n=noise2D(x*freq,seed,seed)*0.7+noise2D(x*freq*3,seed+9,seed)*0.3; ctx.lineTo(x, y0 - amp*n); }
+  ctx.lineTo(stage.W,stage.H); ctx.fill();
+}
+function optionC(t){
+  const g=ctx.createLinearGradient(0,0,0,stage.H); g.addColorStop(0,"#2C4A5A"); g.addColorStop(0.55,"#E39A4C"); g.addColorStop(0.75,"#F6C97A");
+  ctx.fillStyle=g; ctx.fillRect(0,0,stage.W,stage.H);
+  ctx.fillStyle="rgba(255,236,190,0.9)"; ctx.beginPath(); ctx.arc(1420,560,70,0,Math.PI*2); ctx.fill();
+  ridge(640,110,0.004,2,"#9B7A63"); ridge(720,120,0.005,4,"#6E5A4E"); ridge(820,90,0.006,6,"#4A4240");
+  // cliff with fort (left)
+  ctx.fillStyle=C.basalt; ctx.beginPath(); ctx.moveTo(0,stage.H); ctx.lineTo(0,430); ctx.lineTo(560,420);
+  ctx.lineTo(600,520); ctx.lineTo(640,700); ctx.lineTo(700,900); ctx.lineTo(760,stage.H); ctx.fill();
+  ctx.strokeStyle="rgba(232,145,43,0.35)"; ctx.lineWidth=3; for(let i=0;i<7;i++){ ctx.beginPath(); ctx.moveTo(560+i*6,430+i*70); ctx.lineTo(0,440+i*80); ctx.stroke(); }
+  // walls + bastions
+  ctx.fillStyle="#3A3633"; ctx.fillRect(40,360,520,70);
+  for(const bx of [60,220,380,540]){ ctx.beginPath(); ctx.ellipse(bx,395,46,62,0,Math.PI,0); ctx.lineTo(bx+46,430); ctx.lineTo(bx-46,430); ctx.fill(); }
+  ctx.fillStyle="#2A2725"; for(let x=40;x<560;x+=26) ctx.fillRect(x,346,14,16);
+  ctx.fillStyle="#1C1A19"; ctx.beginPath(); ctx.moveTo(280,430); ctx.lineTo(280,388); ctx.arc(300,388,20,Math.PI,0); ctx.lineTo(320,430); ctx.fill();
+  // bhagwa flag
+  ctx.strokeStyle="#1C1A19"; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(380,330); ctx.lineTo(380,170); ctx.stroke();
+  ctx.fillStyle=C.saffron; ctx.beginPath(); ctx.moveTo(383,175); ctx.quadraticCurveTo(450,170,520,200); ctx.lineTo(470,215); ctx.lineTo(520,235); ctx.quadraticCurveTo(450,228,383,245); ctx.fill();
+  // mist
+  for(let i=0;i<4;i++){ ctx.fillStyle=`rgba(255,240,220,${0.10+i*0.03})`; ctx.fillRect(0,780+i*40,stage.W,30); }
+  T("रायगड", 1380, 210, { size:140, family:TIRO, color:"#FFF3DF", strokeColor:"rgba(30,20,10,0.5)", strokeWidth:6 });
+  T("6 जून 1674 · राज्याभिषेक", 1380, 320, { size:46, weight:600, family:MUK, color:"#FFF3DF" });
+  cap("एका डोंगरावरील किल्ला स्वराज्याची राजधानी बनला.");
+}
+
+stage.start((t)=>{ if(t<1) optionA(t); else if(t<2) optionB(t); else optionC(t); });
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>70% खातं: तुमचे पैसे कुठे जातात?</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+@font-face{font-family:P;font-weight:600;src:url(Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(Poppins-ExtraBold.ttf)}
+</style>
+</head>
+<body>
+<img hidden id="logo" src="logo_gold.png" alt="">
+<script type="module">
+// SRS Dwell · reel_escrow_70 · look v3 "Account cards" (user 16 Dec 2026: "Military TO&E Cards ya type madhe banav")
+// Engine style military-toe-cards adapted: the "unit" = your ₹80 lakh, the "teams" = three bank accounts,
+// slots = ₹8 lakh notes, empty dashed slot = what is not allowed / not filed. Times = trimmed voice (85.5 s).
+import { OrthographicCamera, Matrix4, Vector3, Euler } from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, spring, createRng, TAU } from "/core/runtime/motion.js";
+
+const DUR = 85.5;
+const chapters = [
+  {start:0,end:7,title:"Hook"},{start:7,end:26.2,title:"3 खाती"},{start:26.2,end:31.6,title:"लॉक?"},
+  {start:31.6,end:48.2,title:"तीन सह्या"},{start:48.2,end:50.2,title:"नियम मोडला तर?"},
+  {start:50.2,end:66.8,title:"गोठवलं + तपासा"},{start:66.8,end:78.5,title:"थोडक्यात"},{start:78.5,end:85.5,title:"CTA"}];
+const st = new ExplainerStage({ id:"escrow-70-cards", title:document.title, duration:DUR, fps:30, bg:"#0B3531", chapters,
+  events:[[0.1,"paper_flip"],[2.2,"marker"],[7,"paper_flip"],[11.3,"click"],[15.6,"stamp"],[19.6,"stamp"],[22.9,"stamp"],[26.2,"paper_flip"],
+    [26.6,"click"],[30.2,"stamp"],[31.6,"paper_flip"],[33.2,"stamp"],[36.7,"stamp"],[37.9,"stamp"],[38.9,"stamp"],[46.4,"stamp"],
+    [48.2,"riser"],[50.2,"paper_flip"],[51.7,"stamp"],[52.7,"stamp"],[54.3,"stamp"],[56.9,"paper_flip"],[62.3,"marker"],
+    [66.8,"paper_flip"],[67.5,"click"],[69.6,"click"],[72.6,"click"],[77.3,"marker"],[78.5,"chime"]].map(([t,sfx])=>({t,sfx})) });
+const c = st.ctx, W = st.W, H = st.H, S = st.safe;
+const ink="#101913", pine="#0B3531", paper="#F8EBC7", olive="#697345", gold="#F6A435", red="#C33922", ice="#2F7FB5";
+const F="P, sans-serif";
+const logo=document.querySelector("#logo"); await logo.decode();
+await Promise.all(["600","700","800"].map(w=>document.fonts.load(`${w} 40px P`,"₹80 लाख खातं")));
+const win=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-(1-clamp(x,0,1))**3;
+const pop=(t,a)=>t<a?0:clamp(spring(t-a,{stiffness:190,damping:14}),0,1.1);
+
+// ---------------- primitives (same vocabulary as the style demo) ----------------
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
+function path(d,fill,stroke,width=1){const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p);}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p);}}
+function gradient(x,y,X,Y,...s){const g=c.createLinearGradient(x,y,X,Y);s.forEach((col,i)=>g.addColorStop(i/(s.length-1),col));return g;}
+function light(x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+"00");rect(x-r,y-r,r*2,r*2,g);}
+function text(s,x,y,size,maxW,col=ink,align="left",w=800,role="label"){return st.drawText(s,x,y,{size,maxWidth:maxW,color:col,align,family:F,baseline:"middle",weight:w,role});}
+function hand(s,x,y,size,col="#FFFFFF",rot=-.06){c.save();c.translate(x,y);c.rotate(rot);text(s,0,0,size,S.w,col,"center",700);c.restore();}
+const grain=(()=>{const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d"),r=createRng(7),im=g.createImageData(256,256);
+  for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=14;}g.putImageData(im,0,0);return c.createPattern(cv,"repeat");})();
+function stock(x,y,w,h){rect(x,y,w,h,gradient(x,y,x+w*.64,y+h,"#fffdf1","#fcf1d5","#dccea7"));c.fillStyle=grain;c.fillRect(x,y,w,h);}
+
+// card with offset backing sheets, projected through an orthographic camera (style recipe)
+const camera=new OrthographicCamera(-1,1,1,-1,.1,4096); camera.position.z=2048; camera.updateMatrixWorld();
+function card(x,y,w,h,t,azimuth,draw,depth=1){
+  const k=spring(Math.max(0,t),{stiffness:170,damping:20});
+  const rot=new Matrix4().makeRotationFromEuler(new Euler(.54*(1-k)+.035,-.16*(1-k),azimuth));
+  const pr=(a,b,d)=>new Vector3(a,b,d).applyMatrix4(rot).project(camera);
+  const u=pr(1,0,0), v=pr(0,1,0);
+  c.save(); c.globalAlpha*=smoothstep(-.16,.16,t);
+  for(let i=depth;i>=0;i--){const off=pr(0,0,i*27);c.save();
+    c.translate(x+off.x+i*6,y+off.y+i*9+32*(1-k)); c.transform(u.x,u.y,v.x,v.y,0,0); c.rotate(-i*.013); c.translate(-w/2,-h/2);
+    c.save();c.shadowColor="#000b09a8";c.shadowBlur=i===depth?29:10;c.shadowOffsetX=i===depth?9:2;c.shadowOffsetY=i===depth?21:6;
+    rect(0,0,w,h,i?"#a89362":"#fffbdf");c.restore();
+    if(!i){stock(0,0,w,h);draw();rect(2,0,w-4,3,"#fff6c84d");rect(2,h-5,w-4,4,"#432e1033");c.strokeStyle="#282d1752";c.lineWidth=2;c.strokeRect(1,1,w-2,h-2);}
+    c.restore();}
+  c.restore();
+}
+function band(x,y,w,h,active){rect(x,y,w,h,gradient(x,y,x+w,y+h,...(active?["#ffbd4c",gold,"#e98b20"]:["#11423a",pine,"#062821"])));}
+function blank(x,y,w,h,em=0,q="?"){const l=x-w/2,tp=y-h/2;c.save();rect(l,tp,w,h,"#ac794516");c.beginPath();c.rect(l,tp,w,h);c.clip();
+  for(let i=0;i<w+h;i+=17)path(`M${l+i} ${tp}l${-h} ${h}`,null,"#905e321a",3);c.restore();
+  c.save();c.setLineDash([14,10]);c.lineWidth=4;c.strokeStyle=em>0?"#a0351e":"#745735a6";c.strokeRect(l,tp,w,h);c.restore();
+  if(q)text(q,x,y,Math.min(110,h*.7)*(1+em*.13),w*.8,"#933219","center");}
+// ₹8 lakh note sprite (olive bodywork + cream ₹ + paper band)
+function note(x,y,s=1,hi=0){c.save();c.translate(x,y);c.scale(s,s);
+  c.shadowColor="#0006";c.shadowBlur=6;c.shadowOffsetY=3;rect(-44,-26,88,52,gradient(-44,-26,44,26,"#8a9558",olive,"#4f5732"));c.shadowColor="transparent";
+  c.strokeStyle="#2b311a";c.lineWidth=2;c.strokeRect(-44,-26,88,52);rect(-8,-26,16,52,"#e8d9a8");
+  c.beginPath();c.arc(-24,0,13,0,TAU);c.strokeStyle=paper;c.lineWidth=2.5;c.stroke();text("₹",-24,1,18,30,paper,"center");
+  text("8L",22,1,20,36,paper,"center",800);
+  if(hi>0){c.globalAlpha=hi;c.strokeStyle=gold;c.lineWidth=6;c.strokeRect(-49,-31,98,62);}c.restore();}
+function notes(x,y,n,filled,cols=5,gap=104,s=1,hi=0,hiCount=0){ // grid of slots, filled first `filled`
+  for(let i=0;i<n;i++){const px=x+(i%cols)*gap,py=y+Math.floor(i/cols)*70;
+    if(i<filled)note(px,py,s,i<hiCount?hi:0);else blank(px,py,88*s,52*s,0,"");}}
+function person(x,y,s,kind,ok=0){c.save();c.translate(x,y);c.scale(s,s);
+  path("M-46 70Q-46 18 0 18Q46 18 46 70Z",kind==="CA"?"#2b3a4a":olive,"#14180c",3);
+  c.beginPath();c.arc(0,-8,26,0,TAU);c.fillStyle="#c48752";c.fill();c.strokeStyle="#14180c";c.lineWidth=3;c.stroke();
+  if(kind==="Engineer"){path("M-30 -14Q-30 -44 0 -44Q30 -44 30 -14Z",gold,"#14180c",3);rect(-34,-16,68,7,gold);}
+  if(kind==="Architect"){rect(-28,-40,56,10,"#101913");path("M30 30l26 -30 8 6 -26 30Z","#cfe3f5","#14180c",2);}
+  if(kind==="CA"){path("M-6 20l6 32 6 -32Z",red);c.strokeStyle="#101913";c.lineWidth=3;c.strokeRect(-20,-14,15,10);c.strokeRect(5,-14,15,10);}
+  if(ok>0){c.globalAlpha=ok;c.beginPath();c.arc(36,-30,18,0,TAU);c.fillStyle="#2f7d3a";c.fill();path("M27 -30l7 7 12 -14",null,"#fff",4);}
+  c.restore();}
+function floorIcon(x,y,w,on){if(on){rect(x-w/2,y-18,w,36,gradient(x-w/2,y-18,x+w/2,y+18,"#d9cfae","#bfb38c"));
+  for(let i=0;i<4;i++)rect(x-w/2+12+i*(w-24)/4,y-10,(w-24)/4-10,20,"#5c7d8f");c.strokeStyle="#2b311a";c.lineWidth=2;c.strokeRect(x-w/2,y-18,w,36);}
+  else blank(x,y,w,36,0,"");}
+function stamp(s,x,y,size,col,k,rot=-.18){if(k<=0)return;c.save();c.translate(x,y);c.rotate(rot);const sc=1+1.2*(1-Math.min(1,k));c.scale(sc,sc);c.globalAlpha*=Math.min(1,k);
+  c.font=`800 ${size}px ${F}`;const w=c.measureText(s).width+size*.8;c.strokeStyle=col;c.lineWidth=size*.09;c.strokeRect(-w/2,-size*.75,w,size*1.5);
+  text(s,0,2,size,w,col,"center");c.restore();}
+function arrowHand(x1,y1,x2,y2,k,col="#fff"){if(k<=0)return;const mx=(x1+x2)/2+40,my=Math.min(y1,y2)-60;c.save();c.strokeStyle=col;c.lineWidth=6;c.lineCap="round";
+  c.setLineDash([900*k,2000]);c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(mx,my,x2,y2);c.stroke();c.setLineDash([]);
+  if(k>.95){const a=Math.atan2(y2-my,x2-mx);path(`M${x2} ${y2}l${-22*Math.cos(a-.5)} ${-22*Math.sin(a-.5)}M${x2} ${y2}l${-22*Math.cos(a+.5)} ${-22*Math.sin(a+.5)}`,null,col,6);}c.restore();}
+
+// ---------------- backdrop: pine dusk, amber backlight, city silhouette (instead of forest) ----------------
+const skyline=(()=>{const r=createRng(731),b=[];let x=-20;while(x<W+40){const w=40+r()*90,h=120+r()*360;b.push([x,w,h]);x+=w+6+r()*14;}return b;})();
+function backdrop(t,mode=""){
+  const hz=H*.62;
+  rect(0,0,W,H,gradient(0,0,W*.4,H,"#fff3b9","#ffaf47","#103832","#071d19","#01130f"));
+  light(W*.18,hz*.62,W*.6,mode==="red"?"#ff4a20eb":"#ff9020eb"); light(W*.18,hz*.7,W*.3,"#ffe38ad9");
+  for(const[x,w,h]of skyline){rect(x,hz-h,w,h,"#0b2a25d9");for(let yy=hz-h+18;yy<hz-12;yy+=34)for(let xx=x+10;xx<x+w-14;xx+=22)rect(xx,yy,8,14,(xx*7+yy)%5===0?"#ffcf6a55":"#07201c");}
+  rect(0,0,W,hz,gradient(0,H*.3,0,hz,"#001b1900","#03282266","#062b21aa"));
+  rect(0,hz,W,H-hz,gradient(0,hz,0,H,"#c48941","#5f4e30","#13251e","#031210"));
+  if(mode==="ice")rect(0,0,W,H,"#3b8fd033");
+  if(mode==="red")rect(0,0,W,H,"#c3392222");
+  rect(0,0,W,H,gradient(0,0,0,H,"#00000000","#00000000","#000000aa"));
+}
+function frame(chip){const lw=160,lh=lw*logo.naturalHeight/logo.naturalWidth,y0=S.top-44;
+  rect(W/2-lw/2-16,y0,lw+32,lh+18,"#fffbdf");c.drawImage(logo,W/2-lw/2,y0+9,lw,lh);
+  if(chip){c.font=`800 30px ${F}`;const w=c.measureText(chip).width+44;band(W/2-w/2,y0+lh+34,w,52,false);text(chip,W/2,y0+lh+61,30,w,paper,"center");}}
+function caption(parts,y=1640){const lines=[[]];for(const p of parts){if(p[0]==="\n")lines.push([]);else lines.at(-1).push(p);}
+  let size=56;c.font=`800 ${size}px ${F}`;const mw=Math.max(...lines.map(ln=>ln.reduce((s,p)=>s+c.measureText(p[0]).width,0)));if(mw>S.w-60)size=Math.floor(size*(S.w-60)/mw);
+  const lh=74,h=lines.length*lh+40;stockBar(W/2,y,S.w,h);
+  lines.forEach((ln,i)=>{c.font=`800 ${size}px ${F}`;const tw=ln.reduce((s,p)=>s+c.measureText(p[0]).width,0);let x=W/2-tw/2;const yy=y-h/2+20+lh*i+lh/2;
+    for(const[s,col]of ln){text(s,x,yy,size,S.w*2,col||ink,"left");c.font=`800 ${size}px ${F}`;x+=c.measureText(s).width;}});}
+function stockBar(cx,cy,w,h){c.save();c.shadowColor="#000a";c.shadowBlur=20;c.shadowOffsetY=10;rect(cx-w/2+8,cy-h/2+10,w,h,"#a89362");rect(cx-w/2,cy-h/2,w,h,"#fffbdf");c.restore();stock(cx-w/2,cy-h/2,w,h);}
+
+// ---------------- shots ----------------
+function hook(t){
+  backdrop(t); frame("RERA · 70% खातं");
+  text("₹80 लाख भरले.",S.left+20,S.top+250,92,S.w-40,ink,"left");
+  text("₹56 लाख",S.left+20,S.top+360,110,S.w-40,red,"left");
+  text("कुठे जातात?",S.left+20,S.top+470,92,S.w-40,ink,"left");
+  text("उदाहरण",S.right-20,S.top+170,30,200,"#5a3d10","right",700);
+  card(W/2,1080,S.w-20,400,t-.4,-.03,()=>{const w=S.w-20;band(0,0,w,82,t>2.2&&t<4.2);text("तुमचे पैसे · 10 × ₹8 लाख",30,41,40,w-60,t>2.2&&t<4.2?ink:paper);
+    notes(130,170,10,10,5,(w-200)/4,1.15,eo(win(t,2.2,2.8)),7);text("= ₹80 लाख",w/2,330,46,w-60,ink,"center");},1);
+  hand("₹56 लाख ?",W-230,800,56,"#fff",-.08); arrowHand(W-260,830,W/2-60,980,eo(win(t,2.4,3.1)));
+  if(t>4.2){blank(W/2,1400,420,90,eo(win(t,4.2,4.8)),"");text("दुसरा project?",W/2,1400,44,400,"#933219","center");}
+  caption([["₹80 लाख भरले. त्यातले "],["₹56 लाख",red],["\n"],["नक्की कुठे जातात?"]]);
+}
+function roster(t){ // TO&E tree: parent + three account cards down the left margin
+  backdrop(t); frame("महारेरा · एकाच बँकेत 3 खाती");
+  const top=S.top+170, x0=S.left+34, cw=S.w-90, cx=x0+40+cw/2;
+  card(W/2,top+60,S.w-40,110,t-7.1,0,()=>{band(0,0,S.w-40,110,false);text("तुमचे ₹80 लाख",30,55,50,S.w-100,paper);},1);
+  const rows=[{y:top+330,name:"COLLECTION",sub:"100% · ₹80 लाख",n:10,fill:t>=11.3?10:0,on:t>=11.3&&t<18.4,at:11.3},
+              {y:top+680,name:"SEPARATE",sub:"70% · ₹56 लाख",n:7,fill:t<19.6?0:Math.min(7,Math.floor((t-19.6)/.12)+1),on:t>=19.5&&t<22.6,at:8.6},
+              {y:top+1000,name:"TRANSACTION",sub:"≤30% · ₹24 लाख",n:3,fill:t<22.9?0:Math.min(3,Math.floor((t-22.9)/.15)+1),on:t>=22.7,at:9.0}];
+  // connectors
+  c.save();c.strokeStyle=paper;c.lineWidth=5;c.beginPath();c.moveTo(x0,top+115);c.lineTo(x0,rows[2].y);c.stroke();
+  for(const r of rows){c.strokeStyle=r.on?gold:paper;c.lineWidth=r.on?9:5;c.beginPath();c.moveTo(x0,r.y);c.lineTo(x0+44,r.y);c.stroke();}c.restore();
+  rows.forEach((r,i)=>{const h=i===0?300:i===1?280:220;
+    card(cx,r.y,cw,h,t-r.at,0,()=>{band(0,0,cw,74,r.on);text(r.name,26,37,40,cw*.55,r.on?ink:paper);text(r.sub,cw-26,37,34,cw*.45,r.on?ink:gold,"right",700);
+      const g=(cw-(i===0?420:140))/4; notes(76,140,r.n,r.fill,5,g,1,0,0);
+      if(i===0&&t>15.2){const k=Math.min(1,pop(t,15.2));c.save();c.globalAlpha=k;rect(cw-250,150,220,90,"#efe3bf");c.strokeStyle=ink;c.strokeRect(cw-250,150,220,90);
+        text("चेक",cw-140,195,36,200,ink,"center",700);c.restore();if(t>15.6)path(`M${cw-255} ${145}L${cw-25} ${245}`,null,red,9);}
+    },1);});
+  if(t>18.4){hand("AUTO 70 : 30",x0+330,rows[1].y-185,42,"#fff",-.05);}
+  const cap=t<15.2?[["तुमचा प्रत्येक रुपया "],["Collection",red],[" मध्ये"]]
+         :t<18.4?[["इथून builder "],["चेकने",red],[" काढू शकत नाही"]]
+         :t<22.5?[["बँक आपोआप "],["70%",red],[" Separate मध्ये"]]:[["उरलेले "],["≤ ₹24 लाख",red],[" Transaction मध्ये"]];
+  caption(cap);
+}
+function sepCard(t,start,draw,head="SEPARATE · 70% · ₹56 लाख",on=true){
+  card(W/2,980,S.w-20,760,t-start,-.02,()=>{const w=S.w-20;band(0,0,w,88,on);text(head,30,44,40,w-60,on?ink:paper);draw(w);},1);}
+function lockShot(t){
+  backdrop(t); frame("प्रश्न");
+  text("बिल्डिंग पूर्ण",S.left+20,S.top+250,80,S.w,ink);text("होईपर्यंत लॉक?",S.left+20,S.top+350,80,S.w,ink);
+  sepCard(t,26.3,(w)=>{notes(140,200,7,7,4,(w-280)/3,1.25);
+    const k=t<30.2?Math.min(1,pop(t,26.6)):1-eo(win(t,30.2,30.6));
+    if(k>0){c.save();c.globalAlpha=k;const lx=w/2,ly=470;rect(lx-90,ly-40,180,150,gradient(lx-90,ly,lx+90,ly+150,"#ffcd6a",gold,"#c27616"));
+      c.lineWidth=22;c.strokeStyle="#c27616";c.beginPath();c.arc(lx,ly-40-(t>30.2?60*win(t,30.2,30.6):0),62,Math.PI,0);c.stroke();c.restore();}
+    stamp("नाही!",w/2,470,120,red,pop(t,30.25));});
+  caption([["₹56 लाख",red],[" बँकेत बंद राहतात?"]]);
+}
+function signShot(t){
+  backdrop(t); frame("पैसे निघतात, कामाच्या प्रमाणात");
+  const lvl=t<33.2?0:Math.min(3,Math.floor(1+3*win(t,33.2,35.2)));
+  sepCard(t,31.7,(w)=>{
+    ["Architect","Engineer","CA"].forEach((k,i)=>{const a=[36.7,37.9,38.9][i];const x=w*(.2+.3*i);
+      if(t>=a-.2){person(x,190,1,k,eo(win(t,a,a+.3)));text(k,x,295,30,w*.28,ink,"center",700);}else blank(x,210,120,150,0,"");});
+    rect(30,340,w-60,3,"#70704480");
+    text("नोटा",w*.25,385,30,200,ink,"center",700);text("मजले",w*.75,385,30,200,ink,"center",700);
+    notes(w*.25-104,450,7,7-lvl,2,104,1);
+    for(let i=0;i<5;i++)floorIcon(w*.75,690-i*48,w*.36,i<lvl);
+    if(lvl>0){c.save();c.translate(w*.5,560);c.rotate(-.1);rect(-70,-28,140,56,gold);text(`−${lvl} = +${lvl}`,0,1,30,130,ink,"center");c.restore();}
+  });
+  if(t>39.2){hand("→ बँक",W*.3,1450,44,"#fff");if(t>41)hand("→ महारेरा पोर्टल",W*.66,1450,44,"#fff",.04);}
+  if(t>45.8){card(W-230,520,330,150,t-45.9,.05,()=>{band(0,0,330,50,false);text("दुसरा project",16,25,28,300,paper);blank(165,100,260,62,1,"");},1);
+    stamp("✗",W-230,540,90,red,pop(t,46.4),0);}
+  caption(t<35.2?[["बांधकाम जितकं झालं, "],["तितकेच",red]]:t<42.1?[["प्रत्येक वेळी "],["तीन सह्या",red]]:[["फक्त याच project ची "],["\n"],["जमीन + बांधकाम",red]]);
+}
+function alarm(t){backdrop(t,"red");frame("⚠");
+  text("Builder ने",S.left+20,S.top+300,96,S.w,ink);text("नियम मोडला",S.left+20,S.top+420,96,S.w,red);text("तर?",S.left+20,S.top+540,96,S.w,ink);}
+function frozen(t){backdrop(t,"ice");frame("नियम मोडला तर");
+  sepCard(t,50.3,(w)=>{notes(140,200,7,7,4,(w-280)/3,1.25);rect(0,88,w,672,"#9fd8ff40");
+    stamp("खातं गोठवलं",w/2,330,74,ice,pop(t,51.7),-.12);stamp("विक्री बंद",w/2-90,500,64,red,pop(t,52.7),.08);
+    if(t>54.3){c.save();c.translate(w-200,620);c.rotate(-.06);const k=Math.min(1,pop(t,54.3));c.globalAlpha=k;rect(-170,-52,340,104,gold);
+      text("दंड ≤ 5%",0,-12,44,320,ink,"center");text("project किमतीच्या",0,30,24,320,ink,"center",700);c.restore();}},"SEPARATE · 70%",false);
+  caption([["महारेरा "],["खातं गोठवते",ice]]);
+}
+function check(t){backdrop(t);frame("स्वतः तपासा");
+  card(W/2,900,S.w-20,680,t-57,.02,()=>{const w=S.w-20;band(0,0,w,88,false);text("महारेरा · project page",30,44,40,w-60,paper);
+    text("Progress report (QPR) · दर 3 महिन्यांनी",30,140,32,w-60,ink,"left",700);
+    ["Q1","Q2","Q3","Q4"].forEach((q,i)=>{const x=110+i*((w-220)/3),y=290;text(q,x,y-75,34,120,ink,"center");
+      if(i<3){rect(x-70,y-45,140,90,"#e5dcc0");c.strokeStyle="#2b311a";c.lineWidth=2;c.strokeRect(x-70,y-45,140,90);path(`M${x-22} ${y}l14 16 30 -34`,null,"#2f7d3a",8);}
+      else blank(x,y,140,90,t>62.3?eo(win(t,62.3,62.8)):0,"?");});
+    if(t>62.3)hand("शेवटचा कधी?",w-210,400,44,red,-.04);
+    rect(30,450,w-60,3,"#70704480");
+    if(t>63.5){const k=Math.min(1,pop(t,63.6));c.save();c.globalAlpha=k;rect(40,480,w-80,150,"#efe3bf");c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(40,480,w-80,150);
+      text("चेक · Pay to:",70,520,30,300,ink,"left",700);text("<Builder> Collection A/c – <Project>",70,580,30,w-150,"#3d4a2a","left",700);c.restore();
+      stamp("✓ नाव तपासा",w/2,662,40,"#2f7d3a",pop(t,64.4),-.04);}},1);
+  caption(t<63.5?[["शेवटचा "],["progress report",red],[" कधी?"]]:[["चेक देताना "],["खात्याचं नाव",red],[" बघा"]]);
+}
+function summary(t){backdrop(t);frame("थोडक्यात");
+  if(t<74.6){const rows=[[67.5,"1","सगळा पैसा","Collection मध्ये"],[69.6,"2","70% फक्त","याच project साठी"],[72.6,"3","काढायला","तीन सह्या"]];
+    rows.forEach(([a,n,l1,l2],i)=>{const y=S.top+300+i*330;card(W/2,y,S.w-20,280,t-a,0,()=>{const w=S.w-20;band(0,0,110,280,true);text(n,55,140,90,90,ink,"center");
+      text(l1,150,95,44,w-170,ink,"left",700);text(l2,150,165,52,w-170,red,"left",800);
+      if(i===0)notes(w-260,240,3,3,3,80,.7);if(i===1)notes(w-260,240,3,3,3,80,.7,1,3);if(i===2){person(w-240,215,.45,"Architect",1);person(w-160,215,.45,"Engineer",1);person(w-80,215,.45,"CA",1);}},1);});}
+  else{card(W/2,960,S.w-20,620,t-74.6,-.02,()=>{const w=S.w-20;band(0,0,w,80,true);text("तुमचे पैसे",30,40,40,w,ink);
+      text("builder च्या खिशात नाहीत,",w/2,180,50,w-60,ink,"center",700);text("तुमच्याच बिल्डिंगच्या",w/2,280,58,w-60,ink,"center");
+      text("विटांमध्ये",w/2,390,96,w-60,red,"center");const u=eo(win(t,77.3,78.2));if(u>0)rect(w/2-220,460,440*u,10,gold);
+      for(let i=0;i<3;i++)floorIcon(w/2,590-i*42,w*.6,true);},1);}
+}
+function cta(t){backdrop(t);frame("तुम्ही सांगा");
+  text("तुमच्या project चा",S.left+20,S.top+260,70,S.w,ink);text("शेवटचा progress report",S.left+20,S.top+370,70,S.w,red);text("कधी पाहिलात?",S.left+20,S.top+480,70,S.w,ink);
+  if(t>81.6)hand("कमेंटमध्ये सांगा 👇",W/2,1150,60,"#fff",-.05);
+  if(t>82.9){const k=Math.min(1,pop(t,83));c.save();c.globalAlpha=k;band(W/2-280,1560,560,110,true);c.restore();text("फॉलो करा · SRS Dwell",W/2,1615,50,540,ink,"center");}}
+
+st.start(t=>{
+  if(t<7)hook(t); else if(t<26.2)roster(t); else if(t<31.6)lockShot(t); else if(t<48.2)signShot(t);
+  else if(t<50.2)alarm(t); else if(t<56.9)frozen(t); else if(t<66.8)check(t); else if(t<78.5)summary(t); else cta(t);
+});
+</script>
+</body>
+</html>

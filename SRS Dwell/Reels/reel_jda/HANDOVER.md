@@ -1,22 +1,27 @@
-# reel_jda — HANDOVER (15 Dec 2026)
-Title: जमीन तुमची, पैसा Builder चा: Flats कोणाचे किती? (JDA). Reference-matched reel ("ya video sarkha"), ref = `ref/ref_jda.mp4`.
+# HANDOVER reel_jda (16 Dec 2026)
+Read this first. Then `look.md` (Recipe v2), `script.md` (Beats table), `reference_notes.md` (reference timing table).
 
 ## Done
-- ANALYSIS.md (reference: 19 shots, look, motion, sound, what not to copy), look.md ("Paper-cut शहर", PROPOSED, 20-shot plan), facts.md (sources + number check), script.md (final), image_prompts.md (4 backgrounds 9:16, 8 cut-outs 3:4 green).
-- Voice IN: user recorded the script as written (Bunty). `vo.mp3` 90.0 s → `vo_t.wav` 78.3 s after pause trim, no speed-up. Script is final; do not change words.
-- Whisper check (15 Dec): दीड कोटी ×3, बारा, पन्नास लाख, सहा कोटी, पाच ×3, सात, अडीच कोटी, दोन मजले, तीन गोष्टी, JDA, GST, capital gains tax: all spoken as written. Whisper wrote digits "12", "15" (it is पन्नास: re-checked in mr), "5": fixed by hand in `cue_words.json`; raw = `cue_words_raw.json`.
-- Small differences in the voice (fine): "आणि" before "आज त्याच जागेवर" not heard; "थांबला, तर?" the "तर" not heard.
-- Cue anchors (s): hook 0.0 · पाच फ्लॅट 7.3 · सौदा का 9.2 · दीड कोटी घ्या 11.1 · बारा 15.1 · पन्नास लाख 16.6 · सहा कोटी 17.9 · फक्त दीड कोटी 20.3 · वेगळा करार 22.3 · Joint Development Agreement 23.4 · JDA 25.7 · जमीन याची 26.7 · पैसा आणि बांधकाम 27.7 · बारापैकी 29.7 · पाच 30.6 · सात 31.9 · प्रमाण 33.2 · बिल्डर तयार का 34.6 · पण ॲक्च्युअली 38.7 · दोन मजले 41.7 · प्लॉटही अडकला 43.3 · तीन गोष्टी 46.5 · एक 47.4 · दोन 50.2 · भाडं 52.6 · तीन 53.1 · रजिस्टर 54.0 · कर्ज नाही 56.3 · आता हिशोब 57.0 · अडीच कोटी 59.5 · फुकट नाही 60.5 · स्टॅम्प ड्युटी 61.9 · GST 64.3 · कम्प्लीशन सर्टिफिकेट 65.3 · कॅपिटल गेन्स 68.8 · जमीन विकली नाही 70.9 · किती कमावणार 74.2 · रोख की फ्लॅट 76.2 · कमेंट 77.3 · end 78.1.
-- Studio-ready (ivory theme files, placeholder scenes.js). Local commits only, no push.
+- Reference study: `reference_notes.md`, `raw/reference_transcript.txt`, `out/ref_sheet.jpg` (ignored), `raw/reference.mp4` (19 MB, not committed).
+- Script v2 approved (user said "jashi ahe tashi kar" → reference story flow, our words, Navi Mumbai numbers: ₹2 Cr plot, 12 flats × ₹75 L = ₹9 Cr, owner 5 / builder 7, 4 conditions, ₹3.75 Cr, tax in completion-certificate year).
+- Voice: `vo_orig.mp3` (ElevenLabs Gautam, 108.9 s) → pause trim (`../tools/trim.py`) → atempo 1.09 → `vo.mp3` / `vo_t.wav` 89.8 s. `cue_words.json` from `../tools/cues.py` (GPU); stretch 66.7-73.2 s re-transcribed by hand (Whisper looped ",000"). Words checked: all numbers + JDA/POA right.
+- Look: user wants the animation like the reference ("jase ahe tase, thoda changes"). `look.md` Recipe v2 + `storyboard.jpg` (4 frames from `sb/storyboard.html`: SVG owner / builder / city / cars / tower defs reusable).
 
-## Open (user's turn)
-1. Look OK? It is the reference look, not the house page. Before the full render show 3-4 real frames beside reference frames (lesson 13 Dec).
-2. Images: 12 Flow images (Studio Overview has the prompts) into `raw/`, or say "code ने बनव" to draw everything in SVG.
-3. Cars: only on shot changes (our no-ambient rule) or moving all the time like the reference?
-4. "banav" to start.
+## Open
+- Listen check for user at 0:02 "एक रुपया घेऊ नका" (Whisper heard "रहो"); re-voice that line only if it sounds wrong.
+- Storyboard v2 shown to user; build scenes in reference style unless user says otherwise.
+- Add palette #12 "Sky Brick" row to `research/COLOR_COMBOS.md` and a line to `research/looks_log.md` when the build starts.
 
-## Next step (new session: "HANDOVER.md vachun pudhe chalu kar")
-1. Read look.md shot plan + research/REEL_NOTES_LESSONS.md.
-2. Storyboard: 2 HTMLs (layout first, then with images).
-3. Key the cut-outs (`tools/keygreen.py`), write `site/scenes.js` on the cue anchors above (element t0 = cue - 0.12 s), `audio.json {"bed": 0.07}`, sfx from `sfx/` (no impact_bass). Voice is -19.9 LUFS: mix must land at -17..-13.
-4. Frame check with the user, then render, thumbnail (template reel_flat_price_why/site/thumb.html), sync All videos.
+## Next step
+1. Copy engine files from `../reel_metro_under_river/site/` (engine.js, lib.js, fx.js, cta.js, index.html, a/) into `reel_jda/site/`; theme.json; `python ../tools/make_cues_js.py` (check usage first) for cues.js.
+2. Write `site/scenes.js` on voice cues following script.md Beats (~20 scenes, ~4 s each like the reference). Reuse SVG defs from `sb/storyboard.html`. Cue times: grep `cue_words.json` (hook 0-9 s, offer 9.4-25 s, JDA 25.3-34 s, why builder 34.4-39 s, risk 39.5-46 s, 4 conditions 46-60.8 s, payoff 60.8-71.6 s, tax 71.7-79.5 s, close 80-89.8 s).
+3. One contact sheet (`../tools/sheet.py`), fix, render GPU=1, thumbnail, YouTube text (youtube.txt ready, update if needed).
+
+## Files
+script.md, youtube.txt, reference_notes.md, look.md, storyboard.jpg, sb/, cue_words.json, vo.mp3, vo_orig.mp3 (untracked), vo_t.wav (ignored).
+
+## Update 16 Dec 2026 (same session, user: "ithech banav")
+- Built `site/scenes.js` (14 scenes + outro, reference-style street story), thumbnail `site/thumb.html` → `out/SRS_Dwell_JDA_thumbnail.jpg`.
+- Final render: `out/SRS_Dwell_JDA.mp4` 1080x1920, 90.0 s, -14.8 LUFS (GPU=1, `out/run.sh`; audio.py needs `vo_t.f32`, made from vo_t.wav in run.sh).
+- Waiting for: user watch + review notes. Palette #12 Sky Brick + looks_log line added.
+- 16 Dec 2026: user watched the final video with sound: "ठीक आहे". Reel done; not posted (posting only on user's word).
