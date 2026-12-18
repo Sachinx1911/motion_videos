@@ -22,6 +22,8 @@ Topic picked by user (card t1812a): "वर्ग 2 जमीन वर्ग 1 
 - Numbers in the voice NOT checked by Whisper yet: user to watch once with sound (or run Studio Voice step) – एकतीस, दोन हजार सव्वीस, दहा/साठ/सहा, दहा/एक/सहा कोटी, चाळीस, अडीच, पंधरा, साडेबारा.
 - CIDCO line vs reel_cidco_lease facts: still to confirm.
 - Small: "उदाहरण" tag in scene 6 sits close to the ₹6 कोटी card.
+- SAFE AREA (MASTER_PROMPT rule, not checked before the first render): between y 880-1700 nothing right of x 860 → scene 1 calendar (x 900, y ~700-940), scene 6 "नंतर ₹6 कोटी" card (x 890) and "₹15 लाख / flat" card (x 830, w 440, y 1510) cross it; key text should stay above y 1480 (caption at 1640 follows the newer JDA/TDR layout; ask the user which rule wins). Check with site/index_safe.html before the next render.
+- No research.md saved (sources are in script.md fact table + publish.md).
 - Step 9 done 18 Dec: publish.md (Instagram caption, YouTube title/description/tags, Facebook, WhatsApp, pinned comment), site/thumb.html → out/*_thumbnail.jpg + *_cover_4x5.jpg. QC (Step 10) open. Posting only on the user's word; must post before 31 Dec 2026.
 
 ## Next step
