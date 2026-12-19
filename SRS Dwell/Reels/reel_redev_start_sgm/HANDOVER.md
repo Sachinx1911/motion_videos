@@ -6,7 +6,7 @@
 - Key fact: requisition = at least 1/5 of members (GR para 4), not 1/4.
 
 - vo.mp3 in (Bunty, 74.4 s raw → vo_t.wav 67.3 s after trim, ~2.45 words/s, no atempo). cue_words.json + transcript.txt done; PMC heard right.
-- look.md draft "Sabha hall" with new palette COLOR_COMBOS #16 Marigold Teal (added).
+- look.md draft "Sabha hall" with new palette COLOR_COMBOS #17 Marigold Teal (added).
 
 - Look approved 19 Dec 2026 ("Look thik, banav"). theme.json, site/ (engine/fx/lib/cta/index copied from reel_redev_pmc, index.html bg = white + warm floor), site/cues.js (make_cues_js.py), site/scenes.js written: 8 sections (hook, promise, result, loop1, value1 अर्ज, loop2, value2 SGM 100-seat hall, CTA), SEAL ink-wipe transitions + whip-pan. END 69.4 s. Contact sheet out/sheet.jpg checked; sizes enlarged after.
 - No "भाग N" in video: part numbers of older redev reels are inconsistent (DA 2/3, PMC 4, feasibility 5, tender 6/7).
@@ -19,4 +19,4 @@
 
 ## Files
 - reel_redev_start_sgm/: script.md, look.md, theme.json, HANDOVER.md, youtube.txt, vo.mp3, cue_words.json, transcript.txt, site/*, out/ final mp4 + thumbnail
-- research/COLOR_COMBOS.md (row 16), research/looks_log.md (1 line)
+- research/COLOR_COMBOS.md (row 17), research/looks_log.md (1 line)

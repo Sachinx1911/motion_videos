@@ -1,0 +1,16 @@
+# HANDOVER · reel_mithi_hand_tunnel (15 Dec 2026)
+- Topic: third tunnel under the Mithi (Metro 3, BKC south end, 153 m, NATM). Follow-up of reel_metro_under_river, no "भाग 2" in the title. One question: TBM का नाही, मग कसा खोदला.
+- KEY FINDING: "हाताने खोदला" is not supported by any source. Real method: no TBM; pipe umbrella + grout, small excavators, 1.6 m per round, shotcrete + mesh + lattice arch + bolts, instruments. Title / hook changed to "TBM शिवाय"; the voice says "मोठं मशीन नाही, हातानेही नाही". User must see this before recording.
+- facts.md = 21 rows with links. Main new source: Pandey & Mishra 2023 (Res. J. Engineering Sci. 12(2)), read in full on academia.edu. Not in the voice: depth (5 to 25 m by source), finish date / duration (not found), controlled blasting (plan statement only).
+- script.md = READY, 181 words (about 73-79 s). ElevenLabs block, beats, alt hooks, retention pass, caption, ## YouTube. Voice NOT recorded.
+- look.md = "Work-face" on the house page, PROPOSED only (line in research/looks_log.md marked PROPOSED). User has not approved.
+- site/ = engine files copied from reel_metro_under_river/site, placeholder scenes.js, empty cues.js. theme.json ivory, pipeline.json topic.
+- NEXT: (1) user OKs script + the "हाताने" change, (2) user records in ElevenLabs and drops vo.mp3 in Studio, (3) check TBM / BKC / त्रेपन्न / साडेपाच / एक पूर्णांक सहा in the Whisper words, (4) look OK, (5) "banav" → scenes. Read research/REEL_NOTES_LESSONS.md before scenes.
+- No push. vidIQ not used (0 credits until 6 Jan 2027).
+- 15 Dec, later: user said "story board banav" → out/storyboard_layout.html (12 frames, self-contained, built by sb/build.py; no photos in this look so there is only this one storyboard). Then the user sent the voice: vo.mp3, 88.3 s raw → 78.5 s trimmed, numbers + TBM + BKC OK, cue_words.json fixed (raw kept), site/cues.js made. Scene start times are in the storyboard headers.
+- NOW WAITING: user OK on the storyboard + "Work-face" look → then "banav" = write site/scenes.js on Q() cues (END about 81), contact sheets, render. Start that in a FRESH session (this one is already long): "HANDOVER.md vachun pudhe chalu kar".
+- 15 Dec, night: user OK'd the storyboard ("ok ahe banav video final"). site/scenes.js written (Work-face look, steps 1-4 on one stage card, all times through Q(), END 81). Checked on out/sheet_a.jpg, sheet_b.jpg, sheet_final.jpg; no console errors. audio.json bed 0.07.
+- RENDERED: out/SRS_Dwell_mithi_hand_tunnel.mp4, 1080x1920, 81.0 s, 26.8 MB, -15.2 LUFS (Studio render, 5 clips).
+- Thumbnail: site/thumb.html → out/SRS_Dwell_Mithi_Hand_Tunnel_thumbnail.jpg (navy + gold shell, code-made; user may want a Flow image as for the metro reel).
+- LEFT: user watches once with sound, notes in Studio Review → fix → re-render. Recap 66.2-69.2 s has no heading (only the rail pulses). Publish / push only on explicit yes.
+- 15 Dec, late: thumbnail FINAL = user's Flow image (raw/thumb_flow.png, 1530x2720, Prompt A of thumbnail_prompt.md): sparkle removed (size added to tools/wm_remove.py), fitted to 1080x1920, logo chip top-left. All videos folder synced.

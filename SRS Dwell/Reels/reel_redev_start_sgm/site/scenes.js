@@ -1,5 +1,5 @@
 const CURSOR=`<svg viewBox="0 0 120 140" width="100%"><path d="M45 10c8 0 12 6 12 13v40l6-2c6-1 11 3 11 3l5-1c6-1 10 3 11 4l5-1c7 0 12 5 12 12v22c0 18-12 32-32 32H62c-12 0-20-6-26-14L12 85c-4-6-2-13 4-15 5-2 10 0 13 4l6 8V23c0-7 4-13 10-13z" fill="#fff" stroke="#222" stroke-width="5"/></svg>`;
-// Redevelopment ची सुरुवात (redev series #3: requisition + first SGM) - "Sabha hall" look, COLOR_COMBOS #16 Marigold Teal (user OK 19 Dec 2026).
+// Redevelopment ची सुरुवात (redev series #3: requisition + first SGM) - "Sabha hall" look, COLOR_COMBOS #17 Marigold Teal (user OK 19 Dec 2026).
 // Meaning colours: mg marigold = step / action, tl teal = society / committee / secretary, bl blue = members present, gr green = yes / valid,
 // gy grey = absent / not counted, red only for रद्द / नाही / builder ✗. Champagne #A8977F only for chrome (logo chip, section chip, progress).
 const C={mg:'#F59F00',mgD:'#C77C00',mgL:'#FFF1D6',tl:'#0C8599',tlD:'#0B6B7A',tlL:'#E1F4F6',bl:'#2F6FDB',blL:'#E3ECFB',gr:'#2F9E44',grL:'#E3F5E6',

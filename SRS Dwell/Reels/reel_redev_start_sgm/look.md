@@ -1,5 +1,5 @@
 # Look: "Sabha hall" (white + marigold/teal) — redev series #3 (requisition + first SGM)
-19 Dec 2026 · draft, user OK pending. Palette: COLOR_COMBOS #16 Marigold Teal (new; #1-15 all used).
+19 Dec 2026 · draft, user OK pending. Palette: COLOR_COMBOS #17 Marigold Teal (new; #1-15 all used).
 
 - **Background:** white #FFFFFF with a faint warm floor tint #FFF9EF at the bottom, soft top light; no border. Frame (logo chip, progress bar, section chip "टप्पा 1/2") in logo champagne #A8977F.
 - **Colour by meaning:** marigold #F59F00 = action / step / highlight (pen, timeline dots) · teal #0C8599 = society / committee / secretary · blue #2F6FDB = members present · green #2F9E44 = होकार / valid · grey #ADB5BD = absent / not counted · red #E03131 only for रद्द / नाही / builder ✗ · text navy #13294B.
