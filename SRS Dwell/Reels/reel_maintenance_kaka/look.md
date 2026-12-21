@@ -84,3 +84,6 @@ Change: our own set and characters (different building, our own faces/clothes), 
 - End card: reference rhythm (dark plum card, Follow / Save / Share pills pop in one by one) with our brand: ivory card + logo_gold.png (standing rule), the standard engine/cta.js comment box ("हो") just before it.
 - Sound: soft pluck/ukulele bed about 15-18 dB under the voice (audio.json {"bed": ...} tuned to that), sfx/pop_ui.wav on prop entrances, sfx/paper_rustle.wav on papers, sfx/chime_magic.wav on the "?" and on the payoff (coins); no whoosh, no bass hit. Target -14 LUFS like the reference.
 - Voice: never sped up (only pause trim).
+
+## Colour change (user, 21 Dec 2026: "color combination change kar")
+The reference sunset palette (Part A section 2) is replaced by COLOR_COMBOS #9 Ocean Mint: sky #BFE3F7 → #E6F4FD, building frame #0077B6 (parapet #005F92), top wall #F4F8FC with #E6EEF6 stripes, office #DDF4EF, slabs #9FB3C8, road #5E6B7A, outline navy #0B2545, coral sofa #FF7F6B, treasurer saree #2F5DA8 + coral pallu. Caption keywords: red #E03131 (only warning / arrears), blue #0077B6, green #12927F. Step badge + "संदर्भ" border = mint #2EC4B6. End card navy #0B2545. Layout, animation and sound stay as Part A / B. Old palette kept at /tmp only (git history has it: commit a79e748).
