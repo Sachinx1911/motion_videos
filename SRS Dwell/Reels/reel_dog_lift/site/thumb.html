@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:#000}
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,sans-serif;background:#F7CD81}
+#set{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 300px;transform:scale(1.22)}
+.k{position:absolute}
+</style></head><body><div id="t"><div id="set"></div></div>
+<script>const WT=[];</script><script src="scenes.js"></script>
+<script>
+const t=document.getElementById('t');
+document.getElementById('set').innerHTML=SET_SVG();
+const add=(x,y,w,html,z=5)=>{const d=document.createElement('div');d.className='k';d.style.cssText=`left:${x-w/2}px;top:${y}px;width:${w}px;z-index:${z}`;d.innerHTML=html;t.appendChild(d);return d};
+// angry secretary pointing at the dog, worried Sneha + Moti (on the zoomed set)
+add(330,1570-300*330/220,300,SEC('a','point'));
+add(700,1570-480*330/380,480,PAIR('w','leash','s'));
+// notice on the lift glass
+add(170,1150,230,`<div style="background:#fff;border:5px solid ${OL};border-radius:12px;overflow:hidden;text-align:center;box-shadow:6px 6px 0 rgba(43,35,64,.3)"><div style="background:${C.red};color:#fff;${FONT(800,34)};padding:8px 0 2px">नोटीस</div><div style="padding:10px 8px 12px;color:${OL};${FONT(800,30)};line-height:1.2">पाळीव प्राण्यांना<br>लिफ्ट बंद</div></div>`,6);
+// title card (grid-safe middle band)
+add(540,300,980,`<div style="background:#FAFAF0;border:6px solid ${OL};border-radius:30px;box-shadow:10px 10px 0 ${OL};padding:26px 36px 18px;text-align:center">
+ <div style="${FONT(800,88)};line-height:1.12;color:${C.red}">"कुत्रा लिफ्टमध्ये नाही!"</div>
+ <div style="${FONT(800,60)};line-height:1.25;color:${OL};margin-top:8px">सोसायटी असं करू शकते का?</div></div>`,10);
+add(540,1640,900,`<div style="text-align:center"><span style="display:inline-block;background:${OL};border:5px solid ${C.orange};border-radius:999px;padding:16px 44px 8px;${FONT(800,52)};color:#fff;white-space:nowrap"><span style="color:${C.orange}">3 पावलं</span> · AWBI नियम</span></div>`,10);
+window.READY=true;
+</script></body></html>
