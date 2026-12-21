@@ -14,7 +14,7 @@ Set idea (decided at look step): "Monsoon evening": rain-blue dusk sky, cutaway 
 
 [confident] पहिला मुद्दा. सहकार कायदा, कलम एकशे चौपन्न बी, आठ. ऑडिट झालेली balance sheet, नफा तोटा पत्रक, मीटिंगची इतिवृत्तं, आणि सभासदांचं रजिस्टर. हे सगळं, ऑफिसच्या वेळेत, कोणताही सभासद मोफत बघू शकतो.
 
-[confident] दुसरा मुद्दा. प्रत हवी? लेखी अर्ज करा, आणि ठरलेली फी भरा. सध्या पानामागे पाच रुपये. फी भरल्यापासून पंचेचाळीस दिवसांत, प्रत देणं बंधनकारक आहे.
+[confident] दुसरा मुद्दा. प्रत हवी? लेखी अर्ज करा, आणि सहकार आयुक्तांनी ठरवलेली फी भरा. फी भरल्यापासून पंचेचाळीस दिवसांत, प्रत देणं बंधनकारक आहे.
 
 [confident] तिसरा मुद्दा. तरीही नकार? उपनिबंधकांकडे तक्रार करा. चौकशीत जबाबदार ठरलेला committee सदस्य, समितीतून बाहेर जातो, आणि पाच वर्षं पुन्हा निवडून येऊ शकत नाही.
 
@@ -24,10 +24,10 @@ Set idea (decided at look step): "Monsoon evening": rain-blue dusk sky, cutaway 
 
 [confident] Committee साठी एक सल्ला. हिशोब लपवला की संशय वाढतो, दाखवला की विश्वास. [curious] तुमच्या सोसायटीत हिशोब मिळतो का? Comment मध्ये लिहा, हो की नाही? आणि हा video तुमच्या society group ला पाठवा.
 
-Decision (user, 21 Dec 2026): keep the ₹5 per page line.
+Decision (user, 21 Dec 2026, final): no ₹5 in the voice (fallback line used); ₹5 per page stays in the caption and YouTube description only.
 
 ## Length
-Words: about 175. At the kaka-reel pace (Bunty, about 2.6 words/s after the pause trim, never sped up) ≈ 68 s + about 6 s end card ≈ 74 s. Inside the Studio QC window (30-90 s).
+Words: about 174. At the kaka-reel pace (Bunty, about 2.6 words/s after the pause trim, never sped up) ≈ 68 s + about 6 s end card ≈ 74 s. Inside the Studio QC window (30-90 s).
 
 ## End card
 माहितीसाठी, कायदेशीर सल्ला नाही · MCS Act कलम 154B-8 · 154B-23(1)(iii) · 146(p-2) / 147(p-2)
@@ -40,7 +40,7 @@ Words: about 175. At the kaka-reel pace (Bunty, about 2.6 words/s after the paus
 | Twist + question [Promise] | आठवडाभरात फाइल्स काकांच्या हातात. काय केलं? | calendar flips 7 days, files in काका's hands; big "?" tile |
 | Rejected ways [Loop 1] | Group वर भांडण? मेंटेनन्स थांबवला? नाही | phone with group chat + red ✕; maintenance bill + red ✕; then one white "लेखी अर्ज" paper |
 | Point 1 [V1] | 154B-8: balance sheet, नफा तोटा, इतिवृत्तं, रजिस्टर; ऑफिसच्या वेळेत मोफत | badge 1; 4 file cards pop on their words; "मोफत" green stamp; clock "ऑफिस वेळ"; pill "संदर्भ: कलम 154B-8(1)" |
-| Point 2 [V2] | लेखी अर्ज + फी (₹5 / पान); 45 दिवसांत प्रत | badge 2; अर्ज paper + ₹5 tag; 45-day ring fills; pill "संदर्भ: कलम 154B-8(2)" |
+| Point 2 [V2] | लेखी अर्ज + सहकार आयुक्तांनी ठरवलेली फी; 45 दिवसांत प्रत | badge 2; अर्ज paper + "फी" receipt tag (no amount on screen); 45-day ring fills; pill "संदर्भ: कलम 154B-8(2)" |
 | Point 3 [Loop 2 → V3] | उपनिबंधक तक्रार; जबाबदार सदस्य समितीबाहेर, 5 वर्षं | badge 3; registrar office card; "समिती सदस्य" card + red "अपात्र · 5 वर्षं" stamp; pill "संदर्भ: कलम 154B-23" |
 | Payoff | कलम वाचताच कपाट उघडलं | padlock drops, cupboard doors open, files glow; chime |
 | The limit (honest add) | दुसऱ्यांचे खाजगी व्यवहार नाही | other members' ledger page greyed with a lock; own page + the 4 files bright |
@@ -50,8 +50,8 @@ Words: about 175. At the kaka-reel pace (Bunty, about 2.6 words/s after the paus
 | Claim in voice | Source | Status |
 |---|---|---|
 | Any member may inspect, free, in office hours (or a time the society fixes): the Act, rules, bye-laws, last audited balance sheet, profit and loss account, committee list, register of members, minutes of general and committee meetings, and the parts of the books with his own transactions | MCS Act s.154B-8(1), inserted by Maharashtra Act (LA Bill XVII of 2019, Gazette 20 Jun 2019), read in the Bill PDF (Bombay HC library) and the PRS Act PDF | ✓ (official text) |
-| Copies: on written request + fee "decided by the Registrar", within 45 days from paying the fee (30 days from the request if the society got Govt share capital, loan or land) | s.154B-8(2), same PDFs | ✓ (voice says 45 days only; 30-day Govt-aided case in caption/description) |
-| Fee now ₹5 per page | Commissioner for Co-operation and Registrar circular, 17 Sep 2026, ₹5 per page for these documents (Free Press Journal Marathi, 20 Sep 2026). Circular text and number not found online; an advocate asked for a stay (₹2 or actual cost); no stay reported by 21 Dec 2026 | ⚠ news only. User decided 21 Dec 2026: keep it in the voice |
+| Copies: on written request + fee "decided by the Registrar" (voice: "सहकार आयुक्तांनी ठरवलेली फी"), within 45 days from paying the fee (30 days from the request if the society got Govt share capital, loan or land) | s.154B-8(2), same PDFs | ✓ (voice says 45 days only; 30-day Govt-aided case in caption/description) |
+| Fee now ₹5 per page (caption + description only, NOT in the voice) | Commissioner for Co-operation and Registrar circular, 17 Sep 2026, ₹5 per page for these documents (Free Press Journal Marathi, 20 Sep 2026). Circular text and number not found online; an advocate asked for a stay (₹2 or actual cost); no stay reported by 21 Dec 2026 | ⚠ news only. User decided 21 Dec 2026: out of the voice, kept in caption/description |
 | Still refused → complaint to the उपनिबंधक (Registrar) | The Registrar decides responsibility under s.154B-23(1)(iii); Dombivli Deputy Registrar order 12 May 2026 (New Asha Park CHS) acted on a member's complaint | ✓ |
 | A committee member held responsible under 154B-8(2) stops being a committee member | s.154B-23(1)(iii) + (2): "shall cease to be a Member of Committee and his seat shall thereupon be deemed to be vacant" | ✓ (official text) |
 | Cannot come back for 5 years | s.154B-23(3): not eligible to be re-elected, re-co-opted or re-nominated "for five years" for clause (iii) | ✓ (official text). Note: the Dombivli order (2026) is reported as a 1-year bar; the Act says 5. Voice follows the Act |
