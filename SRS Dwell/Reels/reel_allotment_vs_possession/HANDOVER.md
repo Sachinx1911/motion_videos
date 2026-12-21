@@ -9,7 +9,7 @@
 
 ## Next step (exact)
 1. Read REEL_NOTES_LESSONS.md (done once in this session) and look.md.
-2. Build 3-4 look frames first (hook phone call, allotment letter card with ticks, OC seal + part-OC tower, recap paper path), screenshot next to an accepted reel frame, get the user's OK (lesson 13 Dec).
+2. DONE 21 Dec: 4 look frames built in site/scenes.js (hook 0-5.4, allotment 9.6-20.6, OC check 39.7-46.2, recap 67.4-76.3), sheet out/look/look_test_vs_accepted.jpg. Waiting for the user OK on the look; then fill the other beats around them.
 3. Then write site/scenes.js on the cue_words.json times (every element at cue minus 0.1-0.15 s; list t0 vs word time), SFX pop_ui only on visible pops, CTA chips हो / नाही, ivory card + logo_gold.png outro.
 4. Safe area check with site/index_safe.html, then the user reviews in Studio.
 
