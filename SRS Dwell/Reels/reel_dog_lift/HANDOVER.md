@@ -9,4 +9,4 @@
 - Thumbnail: site/thumb.html → out/SRS_Dwell_Dog_Lift_thumbnail.jpg (angry secretary, notice on the lift, "कुत्रा लिफ्टमध्ये नाही!", "3 पावलं · AWBI नियम").
 - Caption + YouTube text in script.md. Synced to All videos & thumbnails.
 ## Next
-User watches once with sound (Studio QC "✓ मी बघितला"); posting only on the user's word. Not pushed.
+User watched with sound and said ठीक (21 Dec 2026). Posting only on the user's word. Not pushed.
