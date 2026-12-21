@@ -1,5 +1,5 @@
-# कुत्रा आणि लिफ्ट (society story, reel_maintenance_kaka format) DRAFT 1, 21 Dec 2026
-Format: same story beats and look as reel_maintenance_kaka (reference References/ref_maintenance_insta). Our own words. Waiting for the user's ठीक.
+# कुत्रा आणि लिफ्ट (society story, reel_maintenance_kaka format) APPROVED 21 Dec 2026 (voice recorded)
+Format: same story beats and look as reel_maintenance_kaka (reference References/ref_maintenance_insta). Our own words.
 
 ## ElevenLabs
 [angry] तुमचा कुत्रा लिफ्टमध्ये आणायचा नाही! नाहीतर दंड!
@@ -24,7 +24,7 @@ Format: same story beats and look as reel_maintenance_kaka (reference References
 
 
 ## Length
-Words: 179 → about 72 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card. Kaka reel: 161 words → 62.1 s voice. Never sped up.
+Words: 179 → about 72 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card. Voice after pause trim: 76.2 s (raw 87.8 s), never sped up. Whisper large-v3 check: 2015, लिफ्ट, नाकारू, ठरवू OK.
 
 ## End card
 माहितीसाठी, कायदेशीर सल्ला नाही · AWBI guidelines 26.02.2015 · BMC pet guidelines 2025 (2026)
