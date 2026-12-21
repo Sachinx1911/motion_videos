@@ -12,7 +12,15 @@
 
 ## Scenes (21 Dec 2026, done in the same session at the user's word)
 - site/scenes.js written from the storyboard (VOEND 75.13, END 81.3): props at K(i)=T(i)-0.12, caption CAPS table, badges/pills, cupboard SWAPS + padlock overlays, camera CK (hook desk, padlock, reading the अर्ज), CTA हो/नाही, plum end card. Frame sheet out/sheet.jpg (32 shots via `python3 ../tools/render.py shots ...` + `../tools/sheet.py 8`), no page errors. out/mix.m4a -15.2 LUFS. Studio Review open on :4547.
-- Next: user's review notes → fix → render → thumbnail.
+- User said "Render now" (no review notes). 
+
+## Render (21 Dec 2026)
+- Final: out/SRS_Dwell_society_accounts.mp4, 81.3 s, 1080x1920, 30 fps, -15.3 LUFS, bed 0.19 (Studio render, 6 clips, libx264).
+- QC sheet: out/qc_sheet.jpg (every 3 s). Thumbnail: site/thumb.html → out/SRS_Dwell_Society_Accounts_thumbnail.jpg (मोरे साहेब hand up, padlocked cupboard, गोखले काका; "हिशोब बघायचाय? काय अधिकार?" + "सभासदाचा हक्क · कलम 154B-8"). All videos & thumbnails synced (79_Society_Accounts_2026-12-21).
+- Not checked: site/index_safe.html does not exist for this reel (same as groundfloor); safe area kept by positions (nothing important right of x 860 in y 880-1700).
+
+## Next step
+User watches once with sound (Studio QC "✓ मी बघितला"); review notes if any → fix → re-render. Posting / push only on the user's word.
 
 ## Old next step (before scenes) (new session: "HANDOVER.md vachun pudhe chalu kar")
 1. Read research/REEL_NOTES_LESSONS.md, then grep reel_groundfloor_lift/site/scenes.js for its patterns (LOGO const line 3, VOEND/END line 13, caption card word-by-word, badges, संदर्भ pills, CK camera keyframes line 172, CTA, end card). Do not cat whole files.
