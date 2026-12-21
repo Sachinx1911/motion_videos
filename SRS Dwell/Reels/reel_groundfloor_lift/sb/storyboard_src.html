@@ -1,0 +1,108 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · Ground floor आणि lift</title>
+<style>
+@font-face{font-family:M;src:url(../site/a/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(../site/a/Mukta-SemiBold.ttf);font-weight:600}
+html,body{margin:0;overflow-x:hidden;background:#EEF1F4;color:#2B2340;font-family:M,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+h1{font-weight:800;font-size:30px;margin:4px 0}
+.sub{font-weight:600;font-size:16px;opacity:.75;margin-bottom:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.sw div{font:600 12px M,sans-serif;display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:4px 8px}
+.sw i{width:18px;height:18px;border-radius:4px;border:1.5px solid #2B2340;display:inline-block}
+.cast{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-radius:14px;padding:12px;margin-bottom:22px}
+.cast figure{margin:0;width:96px;text-align:center;font:600 12px M,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cell{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.fr{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:8px;background:#ddd}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.world{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ab{position:absolute}
+.t{font:800 15px M,sans-serif;margin:8px 2px 2px;display:flex;justify-content:space-between}
+.t b{color:#D7263D}
+.vo{font:600 14px M,sans-serif;margin:2px;line-height:1.35}
+.nt{font:600 12px M,sans-serif;margin:4px 2px;opacity:.7;line-height:1.35}
+</style></head><body><div class="wrap">
+<h1>Storyboard: ग्राउंड फ्लोअरवाल्यांनी lift चे पैसे का भरायचे?</h1>
+<div class="sub">reel_groundfloor_lift · layout v1 · 21 Dec 2026 · voice 69.4 s + end card ≈ 75.4 s · all art is SVG (no images) · times from site/cues.js</div>
+<div class="sw" id="sw"></div>
+<div class="cast" id="cast"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>const LOGO='../site/a/logo_gold.png';</script>
+<script src="../site/art.js"></script>
+<script>
+const at=(x,y,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);z-index:${z};${extra}">${html}</div>`;
+const who=(fn,ex,arm,x,feet,w,z=12)=>`<div class="ab" style="left:${x-w/2}px;top:${feet-w*1.52}px;width:${w}px;z-index:${z}">${fn(ex,arm)}</div>`;
+const KK=(ex,arm,x=290)=>who(KAKU,ex,arm,x,G1,260,14);
+const RN=(ex,arm)=>who(RANE,ex,arm,735,G1,240,11)+`<div class="ab" style="left:0;top:0;z-index:12">${DESK()}</div>`;
+const ROOMS=at(290,G0+34,ROOMPILL('काकूंचं घर',C.purple),9)+at(735,G0+34,ROOMPILL('सोसायटी ऑफिस',C.dgreen),9);
+const UP=[3,2,1].map(f=>at(420,FL[f][1]-28,STACK(3,64),25)).join('')+at(420,G1-30,STACK(3,64),25);
+const CONF=[[300,1080],[480,1040],[820,1090],[690,1010],[380,1150],[600,1120]].map(([x,y],i)=>at(x,y,`<div style="width:24px;height:13px;border-radius:3px;background:${[C.red,C.gold,C.blue,C.green,C.orange,C.purple][i]};border:2px solid ${C.navy}"></div>`,34)).join('');
+const F=[
+ {t:0.3,vo:'मी कधी lift वापरतच नाही! मग lift चे पैसे मी का भरू?',note:'Push-in on काकूंचं घर (1.12). Speech bubble pops, gold car rides UP past her (soft ding at floor 3). "उदाहरण" tag.',cam:{s:1.12,x:290,y:1300},set:{car:2},
+  w:KK('a','pointR')+RN('n','down')+at(300,1090,BUBBLE('मी कधी lift वापरतच नाही!',470),30)+at(170,1700,TAG('उदाहरण','#fff',C.navy,32),31),cap:'मी कधी [b:lift] वापरतच नाही! मग [b:lift] चे [r:पैसे] मी का भरू?'},
+ {t:5.2,vo:'तळमजल्यावरच्या सावंत काकूंनी, दर महिन्याला bill मधून lift चा खर्च कापला,',note:'Bill paper pops over the upper floors; scissors snip the "Lift खर्च" line, the strip drops to the road (flat, no tilt). काकू smug, holding a bill.',set:{car:3},
+  w:KK('s','bill')+RN('n','down')+at(270,700,BILL(true),30)+at(300,1760,STRIP(),31)+at(520,690,SCISSORS(130),32),cap:'दर महिन्याला [b:bill] मधून [b:lift] चा खर्च [r:कापला]'},
+ {t:8.1,vo:'आणि बाकीचेच पैसे भरले.',note:'Chips "महिना 1" then "महिना 2" pop beside the bill (only the cut bill is paid).',set:{car:3},
+  w:KK('s','give')+RN('n','down')+at(270,700,BILL(true),30)+at(680,620,CHIP('महिना 1',C.teal),31)+at(680,730,CHIP('महिना 2',C.teal),31),cap:'आणि बाकीचेच [g:पैसे] भरले.'},
+ {t:9.3,vo:'पण तिसऱ्या महिन्यात, काकूंनी स्वतःहून सगळी थकबाकी भरली.',note:'Coins hop one by one from her hand across to the office desk. Wide shot. Chip "महिना 3".',set:{car:0},
+  w:KK('w','give')+RN('h','down')+[0,1,2,3].map(i=>at(450+i*60,1250-i*14,COIN(54),33)).join('')+at(680,680,CHIP('महिना 3',C.teal),31),cap:'पण तिसऱ्या महिन्यात, काकूंनी स्वतःहून सगळी [r:थकबाकी] भरली.'},
+ {t:13.3,vo:'खजिनदार राणे साहेबांनी असं काय दाखवलं?',note:'Big "?" tile pops on the lift shaft, chime. राणे साहेब calm.',set:{car:0},
+  w:KK('n','down')+RN('n','down')+at(540,700,QTILE(),35),cap:'खजिनदार [b:राणे साहेबांनी] असं काय दाखवलं?'},
+ {t:15.3,vo:'काकूंशी भांडण केलं? नाही.',note:'"भांडण" red tag over the upper floors, red ✕ beside it (horizontal, no tilt).',set:{car:0},
+  w:KK('n','cross')+RN('n','down')+at(330,700,TAG('भांडण',C.red,'#fff',46),30)+at(560,700,XMARK(110),31),cap:'काकूंशी [r:भांडण] केलं? नाही.'},
+ {t:17.0,vo:'जनरल बॉडीत ठराव करून, तळमजल्याला सूट दिली? त्याचीही नियमात सोय नाही.',note:'Paper "GB ठराव · तळमजला: lift सूट" slides in, red ✕ on "नियमात सोय नाही". The भांडण tag shrinks to the top-left.',set:{car:0},
+  w:KK('n','down')+RN('n','down')+at(200,540,TAG('भांडण',C.red,'#fff',28),29)+at(320,540,XMARK(60),29)+at(380,760,PAPER('GB ठराव',C.purple,`<div style="${FONT(800,34)};color:${C.navy}">तळमजला: lift सूट</div>`+LINES(2),360),30)+at(640,760,XMARK(110),31),cap:'[b:जनरल बॉडीत] ठराव करून, तळमजल्याला [r:सूट]? नियमात सोय नाही.'},
+ {t:21.1,vo:'साहेबांनी फक्त नियमाचं पान उघडलं.',note:'Push-in on the office (1.12). राणे साहेब lifts the open book; the page glows warm.',cam:{s:1.12,x:735,y:1300},set:{car:0},
+  w:KK('n','down')+RN('e','book')+at(640,1080,BOOK(true),30),cap:'साहेबांनी फक्त [b:नियमाचं पान] उघडलं.'},
+ {t:23.4,vo:'पहिला मुद्दा. सहकार नियम, एकशे सहा सी, बारा.',note:'Badge 1 on the card corner; centred short title card; संदर्भ pill under it. The rule book lies on the desk.',set:{car:0},badge:1,center:true,ref:'Rule 106C-12 · MCS Rules 2026',
+  w:KK('n','down')+RN('e','explain')+at(740,G1-140,BOOK(false),13),cap:'पहिला मुद्दा: सहकार नियम [b:106C-12]'},
+ {t:27.1,vo:'Lift ची दुरुस्ती, मेंटेनन्स, आणि lift चालवण्याचा खर्च,',note:'Three chips stack over the upper floors as each word is said: दुरुस्ती, मेंटेनन्स, चालवण्याचा खर्च. Car at floor 1.',set:{car:1},badge:1,ref:'Rule 106C-12 · MCS Rules 2026',
+  w:KK('n','down')+RN('e','explain')+at(260,580,CHIP('दुरुस्ती',C.blue),30)+at(260,690,CHIP('मेंटेनन्स',C.blue),30)+at(300,800,CHIP('चालवण्याचा खर्च',C.blue),30),cap:'[b:Lift] ची दुरुस्ती, मेंटेनन्स, आणि चालवण्याचा खर्च,'},
+ {t:30.2,vo:'त्या building मधल्या सगळ्या flats मध्ये समान वाटला जातो.',note:'The shaft drops one EQUAL coin stack into every floor, ground floor too (left of the shaft). Green tag in the road band.',set:{car:1},badge:1,ref:'Rule 106C-12 · MCS Rules 2026',
+  w:KK('w','down')+RN('e','explain')+UP+at(470,1760,TAG('सगळ्या flats ना समान',C.green),30),cap:'त्या [b:building] मधल्या सगळ्या flats मध्ये [g:समान] वाटला जातो.'},
+ {t:33.8,vo:'Lift वापरा, किंवा नका.',note:'Card "✓ वापरा = ✕ नका" pops over the upper floors; coin stacks stay.',set:{car:1},badge:1,ref:'उपविधी 66(a)(iv) · 2014',
+  w:KK('w','down')+RN('n','explain')+UP+at(250,690,EQUSE(),30),cap:'[b:Lift] वापरा, किंवा नका: [g:समान]'},
+ {t:35.4,vo:'दुसरा मुद्दा. नवीन lift बसवायचा खर्च सुद्धा, असाच समान.',note:'Badge 2. A new shiny car (sparkles) slides down the shaft; price card splits into 4 equal parts.',set:{car:2,carNew:true},badge:2,ref:'Rule 106C-12(1)(d)',
+  w:KK('n','down')+RN('e','explain')+at(250,720,PRICE4(),30),cap:'दुसरा मुद्दा: [b:नवीन lift] चा खर्च सुद्धा [g:समान]'},
+ {t:39.0,vo:'फक्त ज्या building मध्ये lift च नाही, त्या flats ना हा खर्च लागत नाही.',note:'Camera pans right 360 px: small "D विंग" with no lift slides in; tag "lift नाही = खर्च नाही" + ✓ in the road band, left of x 860.',cam:{s:1,x:540,y:960,dx:-360},set:{car:2},badge:2,ref:'Rule 106C-12(1)(d)',
+  w:KK('n','down')+RN('n','down')+at(1240,1310,DWING(),22),h:at(400,1760,TAG('D विंग: lift नाही = खर्च नाही','#fff',C.navy,34),40)+at(790,1760,TICK(80),40),cap:'ज्या [b:building] मध्ये lift च नाही, त्यांना हा खर्च [g:नाही].'},
+ {t:43.3,vo:'तिसरा मुद्दा. Bill चा कापलेला भाग, म्हणजे थकबाकी.',note:'Badge 3. The dropped "Lift खर्च" strip flies back up and a red "= थकबाकी" tag drops under it.',set:{car:0},badge:3,ref:'कलम 154B-1(11)',
+  w:KK('w','down')+RN('n','down')+at(300,650,STRIP(),30)+at(300,760,TAG('= थकबाकी',C.red),31),cap:'तिसरा मुद्दा: कापलेला भाग म्हणजे [r:थकबाकी]'},
+ {t:46.3,vo:'Bill नंतर तीन महिने न भरल्यास, सभासद थकबाकीदार ठरतो.',note:'"3 महिने" card with 3 ✕ boxes; red "थकबाकीदार" tag hangs above her head. काकू worried (sweat drop).',set:{car:0},badge:3,ref:'कलम 154B-1(11)',
+  w:KK('w','cheek')+RN('n','down')+at(300,700,CARD3(),30)+at(290,1100,TAG('थकबाकीदार',C.red,'#fff',34),31),cap:'[b:Bill] नंतर [r:3 महिने] न भरल्यास, सभासद [r:थकबाकीदार].'},
+ {t:50.5,vo:'हे समजताच, काकूंनी पूर्ण bill भरलं.',note:'काकू walks to the office (in front of the shaft) and pays the full bill; coins, confetti; राणे साहेब claps; chime.',set:{car:0},
+  w:KK('h','give',500)+RN('h','clap')+at(420,1760,TAG('पूर्ण bill भरलं ✓',C.green),30)+CONF,cap:'हे समजताच, काकूंनी [g:पूर्ण bill] भरलं.'},
+ {t:53.1,vo:'तुम्हाला lift चा खर्च जास्त वाटतोय? पैसे थांबवू नका.',note:'Wide, calm. Red tag "पैसे थांबवू नका" over the upper floors.',set:{car:3},
+  w:KK('n','down')+RN('n','down')+at(300,700,TAG('पैसे थांबवू नका',C.red,'#fff',44),30),cap:'[b:lift] चा खर्च जास्त वाटतोय? [r:पैसे थांबवू नका].'},
+ {t:56.0,vo:'खर्चाचा हिशोब लेखी मागा, आणि जनरल बॉडीत प्रश्न विचारा.',note:'Paper "हिशोब मागणी (लेखी)" pops, then the GB icon (chairs + raised hand) beside it.',set:{car:3},
+  w:KK('n','bill')+RN('n','down')+at(230,720,PAPER('हिशोब मागणी',C.teal,`<div style="${FONT(800,28)};color:${C.navy}">(लेखी)</div>`+LINES(3),290),30)+at(620,720,GBICON(),30),cap:'[g:हिशोब] लेखी मागा, [b:जनरल बॉडीत] प्रश्न विचारा.'},
+ {t:59.9,vo:'Lift ही पूर्ण building ची सोय आहे, एका मजल्याची नाही.',note:'Floors glow warm one by one, ground → 3, following the car up the shaft. Label in the road band.',set:{car:3,glow:[0,1,2,3]},
+  w:KK('h','down')+RN('h','down')+at(430,1760,TAG('पूर्ण building ची सोय',C.green),30),cap:'[b:Lift] ही पूर्ण [g:building ची सोय], एका मजल्याची नाही.'},
+ {t:63.3,vo:'तुम्हाला काय वाटतं? Comment मध्ये लिहा, ग्राउंड फ्लोअर, की वरचा मजला? आणि हा video तुमच्या society group ला पाठवा.',note:'Comment box (engine/cta.js style) with 2 choices over the upper floors. काकू hand up on the ground floor; neighbours raise hands in the upper windows.',set:{car:1,hands:true},
+  w:KK('h','up')+RN('h','down'),h:at(540,1760,CMTBOX(),40),cap:'तुम्हाला काय वाटतं? [b:ग्राउंड फ्लोअर] की [g:वरचा मजला]?'},
+ {t:69.6,end:true,vo:'(end card)',note:'Straight cut to the plum end card: ivory logo card, "अशा माहितीसाठी", Follow / Save / Share pills pop one by one, Follow click flip. Disclaimer line small at the bottom.'}
+];
+function endCard(){return `<div class="ab" style="inset:0;background:${C.plum}"></div>
+ <div class="ab" style="left:540px;top:640px;transform:translate(-50%,-50%);width:420px;height:420px;border-radius:50%;background:#493475"></div>
+ <div class="ab" style="left:540px;top:640px;transform:translate(-50%,-50%);background:${C.ivory};border-radius:36px;padding:34px 46px;border:6px solid ${C.gold}"><img src="${LOGO}" style="width:220px;display:block"></div>
+ <div class="ab" style="left:540px;top:960px;transform:translateX(-50%);text-align:center;width:900px"><div style="${FONT(800,52)};color:#fff">अशा माहितीसाठी</div><div style="${FONT(800,96)};color:${C.gold}">SRS Dwell</div><div style="display:inline-block;background:#fff;border-radius:999px;padding:6px 30px 10px;${FONT(800,40)};color:${C.plum};margin-top:8px">@srsdwell</div></div>
+ <div class="ab" style="left:540px;top:1330px;transform:translateX(-50%);display:flex;gap:24px">${[['Follow',C.red],['Save',C.green],['Share',C.blue]].map(([t,c])=>`<div style="background:${c};color:#fff;border:5px solid #fff;border-radius:999px;padding:8px 34px 12px;${FONT(800,44)}">${t}</div>`).join('')}</div>
+ <div class="ab" style="left:540px;top:1560px;transform:translateX(-50%);width:900px;text-align:center;${FONT(600,30)};color:#CFC6E6">माहितीसाठी, कायदेशीर सल्ला नाही · Rule 106C-12 · उपविधी 66(a)(iv) · कलम 154B-1(11)</div>`;}
+function frameHTML(f){
+  if(f.end)return endCard();
+  const c=f.cam||{s:1,x:540,y:960};
+  const world=`<div class="world" style="transform-origin:${c.x}px ${c.y}px;transform:translateX(${c.dx||0}px) scale(${c.s})">${SET_SVG(f.set||{})}${ROOMS}${f.w||''}</div>`;
+  let hud=`<div class="ab" style="left:30px;top:110px;width:1020px;z-index:60">${CAPCARD(f.cap,f.center,f.badge)}${f.ref?`<div style="text-align:center;margin-top:22px">${REFPILL(f.ref)}</div>`:''}</div>`;
+  if(f.badge)hud+=`<div class="ab" style="left:14px;top:78px;z-index:64">${BADGE(f.badge)}</div>`;
+  return world+hud+(f.h||'');
+}
+document.getElementById('sw').innerHTML=[['sky',C.skyT],['sky low',C.skyB],['frame',C.teal],['wall',C.cream],['wall 2',C.peach],['काकूंचं घर',C.butter],['office',C.mint],['lift car',C.gold],['glass',C.glass],['road',C.road],['red',C.red],['blue',C.blue],['green',C.green],['badge',C.orange],['end card',C.plum]].map(([n,c])=>`<div><i style="background:${c}"></i>${n} ${c}</div>`).join('');
+document.getElementById('cast').innerHTML=[['a','pointR','काकू: angry'],['s','bill','smug + bill'],['w','cheek','worried'],['h','give','pays (happy)'],['h','up','hand up (CTA)']].map(([e,a,l])=>`<figure>${KAKU(e,a)}<figcaption>${l}</figcaption></figure>`).join('')+
+ [['n','down','राणे साहेब: calm'],['e','book','opens the rule book'],['e','explain','explains'],['h','clap','claps (payoff)']].map(([e,a,l])=>`<figure>${RANE(e,a)}<figcaption>${l}</figcaption></figure>`).join('');
+const fmt=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(1);return `${m}:${s.padStart(4,'0')}`};
+document.getElementById('grid').innerHTML=F.map((f,i)=>`<div class="cell"><div class="fr"><div class="stage">${frameHTML(f)}</div></div><div class="t"><span>${i+1}</span><b>${fmt(f.t)}</b></div><div class="vo">${f.vo}</div><div class="nt">${f.note}</div></div>`).join('');
+function fit(){document.querySelectorAll('.fr').forEach(fr=>{fr.firstElementChild.style.transform=`scale(${fr.clientWidth/1080})`})}
+addEventListener('resize',fit);fit();
+</script></body></html>
