@@ -1,0 +1,121 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · सोसायटी हिशोब</title>
+<style>
+@font-face{font-family:M;src:url(../site/a/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(../site/a/Mukta-SemiBold.ttf);font-weight:600}
+html,body{margin:0;overflow-x:hidden;background:#EEF1F4;color:#2B2340;font-family:M,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+h1{font-weight:800;font-size:30px;margin:4px 0}
+.sub{font-weight:600;font-size:16px;opacity:.75;margin-bottom:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.sw div{font:600 12px M,sans-serif;display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:4px 8px}
+.sw i{width:18px;height:18px;border-radius:4px;border:1.5px solid #2B2340;display:inline-block}
+.cast{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-radius:14px;padding:12px;margin-bottom:22px}
+.cast figure{margin:0;width:96px;text-align:center;font:600 12px M,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cell{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.fr{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:8px;background:#ddd}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.world{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ab{position:absolute}
+.t{font:800 15px M,sans-serif;margin:8px 2px 2px;display:flex;justify-content:space-between}
+.t b{color:#D7263D}
+.vo{font:600 14px M,sans-serif;margin:2px;line-height:1.35}
+.nt{font:600 12px M,sans-serif;margin:4px 2px;opacity:.7;line-height:1.35}
+</style></head><body><div class="wrap">
+<h1>Storyboard: सोसायटी कमिटी हिशोब दाखवत नाही?</h1>
+<div class="sub">reel_society_accounts · layout v1 · 21 Dec 2026 · voice 75.1 s + end card ≈ 81 s · look "Monsoon afternoon" · all art is SVG (no images) · times from site/cues.js</div>
+<div class="sw" id="sw"></div>
+<div class="cast" id="cast"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>const LOGO='../site/a/logo_gold.png';</script>
+<script src="../site/art.js"></script>
+<script>
+const at=(x,y,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);z-index:${z};${extra}">${html}</div>`;
+const who=(fn,ex,arm,x,feet,w,z=12)=>`<div class="ab" style="left:${x-w/2}px;top:${feet-w*1.52}px;width:${w}px;z-index:${z}">${fn(ex,arm)}</div>`;
+const GK=(ex,arm,x=790)=>who(GOKHALE,ex,arm,x,G1,290,14);
+const MR=(ex,arm)=>who(MORE,ex,arm,555,G1-30,265,11)+`<div class="ab" style="left:0;top:0;z-index:12">${DESK()}</div>`;
+const CUP=(st,glow)=>`<div class="ab" style="left:90px;top:${G1-CUP_H}px;z-index:10">${CUPBOARD(st,glow)}</div>`;
+const WALL=(cal='1',clk=false)=>at(650,G0+130,CLOCK(clk),9)+at(770,G0+125,CALENDAR(cal),9)+at(215,G0+60,ROOMPILL('सोसायटी ऑफिस',C.dgreen),9);
+const F=[
+ {t:0.3,vo:'हिशोब बघायचाय? तुम्हाला काय अधिकार आहे?',note:'Push-in on the desk (1.12). मोरे साहेब dismissive, hand up; speech bubble pops word by word. गोखले काका with his blue folder. "उदाहरण" tag. Cupboard still shut, no lock yet.',cam:{s:1.12,x:600,y:1250},
+  w:WALL()+CUP('shut')+MR('d','stop')+GK('n','folder')+at(520,890,BUBBLE('हिशोब बघायचाय?<br>तुम्हाला काय अधिकार आहे?',600,190),30)+at(170,1600,TAG('उदाहरण','#fff',C.navy,32),31),cap:'हिशोब बघायचाय? तुम्हाला काय [r:अधिकार] आहे?'},
+ {t:3.4,vo:'सेक्रेटरी मोरे साहेबांनी, निवृत्त गोखले काकांना असं सुनावलं,',note:'Wide. Name tags pop on their names (मोरे साहेब 2.9, गोखले काका 4.6) over the first floor, each with a small pointer.',
+  w:WALL()+CUP('shut')+MR('d','down')+GK('sad','folder')+at(380,730,NAMETAG('मोरे साहेब','सेक्रेटरी',C.maroon),30)+at(700,730,NAMETAG('गोखले काका','निवृत्त सभासद',C.blue),30),cap:'सेक्रेटरी [b:मोरे साहेबांनी], निवृत्त [b:गोखले काकांना] असं सुनावलं,'},
+ {t:7.1,vo:'आणि कपाटाला कुलूप लावलं.',note:'Push-in on the cupboard (1.15). The gold padlock drops onto the latch with a soft click (7.0). काका hurt.',cam:{s:1.15,x:260,y:1200},
+  w:WALL()+CUP('locked')+MR('d','keys')+GK('sad','folder'),cap:'आणि कपाटाला [r:कुलूप] लावलं.'},
+ {t:8.6,vo:'पण आठवडाभरात,',note:'Wall calendar pops big over the first floor and flips 7 pages (1 → 8), chip "7 दिवस".',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('n','folder')+at(470,690,`<div style="transform:scale(1.7)">${CALENDAR('8')}</div>`,30)+at(700,700,CHIP('7 दिवस',C.green),31),cap:'पण [g:आठवडाभरात],'},
+ {t:11.2,vo:'साहेबांनी स्वतःहून सगळ्या फाइल्स काकांच्या हातात दिल्या.',note:'Cupboard doors swing open (no lock). A stack of 4 files hops from the cupboard into काका\'s hands. काका smiles.',
+  w:WALL('8')+CUP('open')+MR('n','down')+GK('h','files'),cap:'साहेबांनी स्वतःहून सगळ्या [g:फाइल्स] काकांच्या हातात दिल्या.'},
+ {t:13.2,vo:'काकांनी असं काय केलं?',note:'Big "?" tile pops over the first floor, chime.',
+  w:WALL('8')+CUP('open')+MR('n','down')+GK('n','files')+at(540,690,QTILE(),35),cap:'काकांनी असं [b:काय केलं]?'},
+ {t:15.1,vo:'Group वर भांडण केलं? नाही.',note:'Phone with the society group chat (typing sound), red ✕ on नाही (15.0).',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('n','folder')+at(380,680,PHONE(),30)+at(620,680,XMARK(110),31),cap:'[b:Group] वर [r:भांडण] केलं? नाही.'},
+ {t:16.7,vo:'मेंटेनन्स थांबवला? नाही.',note:'Phone shrinks to the top-left with its ✕; maintenance bill pops, red ✕ on नाही (16.6).',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('n','folder')+at(170,560,`<div style="transform:scale(.45)">${PHONE()}</div>`,29)+at(250,520,XMARK(50),29)+at(460,700,BILL(),30)+at(700,700,XMARK(110),31),cap:'[r:मेंटेनन्स] थांबवला? नाही.'},
+ {t:19.1,vo:'काकांनी फक्त, एक लेखी अर्ज दिला.',note:'One white paper "लेखी अर्ज" slides up from काका\'s hand to the first floor (paper rustle). काका calm-sure.',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','paper')+at(540,700,ARJ(false,380),30),cap:'काकांनी फक्त, एक [g:लेखी अर्ज] दिला.'},
+ {t:21.9,vo:'पहिला मुद्दा. सहकार कायदा, कलम एकशे चौपन्न बी, आठ.',note:'Badge 1 on the card corner; centred short title; संदर्भ pill under it (21.8). Wide set, characters calm.',badge:1,center:true,ref:'कलम 154B-8(1) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','folder'),cap:'पहिला मुद्दा: सहकार कायदा, [b:कलम 154B-8]'},
+ {t:26.0,vo:'ऑडिट झालेली balance sheet, नफा तोटा पत्रक,',note:'Dark board over the upper floors. File cards pop on their own words: Balance sheet (24.9), नफा-तोटा (25.8). The other two wait as faint outlines.',badge:1,ref:'कलम 154B-8(1) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','folder')+at(540,690,BOARD(2),30),cap:'ऑडिट झालेली [b:balance sheet], [b:नफा तोटा] पत्रक,'},
+ {t:29.3,vo:'मीटिंगची इतिवृत्तं, आणि सभासदांचं रजिस्टर.',note:'इतिवृत्तं (27.3) and रजिस्टर (29.1) cards pop.',badge:1,ref:'कलम 154B-8(1) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','folder')+at(540,690,BOARD(4),30),cap:'मीटिंगची [b:इतिवृत्तं], आणि सभासदांचं [b:रजिस्टर].'},
+ {t:30.7,vo:'हे सगळं, ऑफिसच्या वेळेत,',note:'The wall clock glows, chip "ऑफिस वेळ" pops beside it (30.4). Board stays.',badge:1,ref:'कलम 154B-8(1) · MCS Act',
+  w:WALL('8',true)+CUP('locked')+MR('n','down')+GK('s','folder')+at(540,690,BOARD(4),30)+at(650,G0+240,CHIP('ऑफिस वेळ',C.blue),31),cap:'हे सगळं, [b:ऑफिसच्या वेळेत],'},
+ {t:33.1,vo:'कोणताही सभासद मोफत बघू शकतो.',note:'Green "मोफत" stamp lands on the board corner (32.9), soft stamp sound.',badge:1,ref:'कलम 154B-8(1) · MCS Act',
+  w:WALL('8',true)+CUP('locked')+MR('n','down')+GK('h','folder')+at(540,690,BOARD(4,true),30),cap:'कोणताही सभासद [g:मोफत] बघू शकतो.'},
+ {t:38.6,vo:'दुसरा मुद्दा. प्रत हवी? लेखी अर्ज करा, आणि सहकार आयुक्तांनी ठरवलेली फी भरा.',note:'Badge 2 (34.1). "लेखी अर्ज" paper pops left (35.4), then the receipt "फी भरली ✓" right (38.4). No amount on screen.',badge:2,ref:'कलम 154B-8(2) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','paper')+at(320,690,ARJ(false,340),30)+at(720,690,RECEIPT(),30),cap:'प्रत हवी? [g:लेखी अर्ज] करा, आणि ठरवलेली [b:फी] भरा.'},
+ {t:40.4,vo:'फी भरल्यापासून पंचेचाळीस दिवसांत,',note:'Paper and receipt shrink to the sides; the 45-day ring fills from 0 to full over the phrase (39.9 → 40.9).',badge:2,ref:'कलम 154B-8(2) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','down')+at(200,620,`<div style="transform:scale(.55)">${ARJ(false,340)}</div>`,29)+at(880,620,`<div style="transform:scale(.55)">${RECEIPT()}</div>`,29)+at(540,690,RING45(.75),30),cap:'फी भरल्यापासून [g:45 दिवसांत],'},
+ {t:42.0,vo:'प्रत देणं बंधनकारक आहे.',note:'Navy tag "बंधनकारक" pops under the full ring (41.8).',badge:2,ref:'कलम 154B-8(2) · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','down')+at(540,660,RING45(1),30)+at(540,830,TAG('बंधनकारक',C.navy),31),cap:'प्रत देणं [b:बंधनकारक] आहे.'},
+ {t:44.1,vo:'तिसरा मुद्दा. तरीही नकार?',note:'Badge 3 (42.7). The अर्ज comes back with a red ✕ on नकार (44.0). मोरे साहेब dismissive again.',badge:3,ref:'कलम 154B-23 · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('d','stop')+GK('n','down')+at(480,690,ARJ(false,340),30)+at(680,700,XMARK(120),31),cap:'तिसरा मुद्दा: तरीही [r:नकार]?'},
+ {t:45.9,vo:'उपनिबंधकांकडे तक्रार करा.',note:'Registrar office card pops (44.3); envelope "तक्रार" slides into it (45.5).',badge:3,ref:'कलम 154B-23 · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('n','down')+GK('s','paper')+at(320,680,REGOFFICE(),30)+at(680,690,ENVELOPE(),31),cap:'[b:उपनिबंधकांकडे] [r:तक्रार] करा.'},
+ {t:49.6,vo:'चौकशीत जबाबदार ठरलेला committee सदस्य, समितीतून बाहेर जातो,',note:'A row of 3 committee chairs; one "समिती सदस्य" chair (47.7) slides out of the row and turns grey on बाहेर (49.4). मोरे साहेब nervous (sweat drop).',badge:3,ref:'कलम 154B-23 · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('e','down')+GK('n','down')+at(250,690,CHAIR('सदस्य'),30)+at(450,690,CHAIR('सदस्य'),30)+at(720,710,CHAIR('समिती सदस्य',true),31),cap:'जबाबदार [b:committee सदस्य] समितीतून [r:बाहेर] जातो,'},
+ {t:51.2,vo:'आणि पाच वर्षं पुन्हा निवडून येऊ शकत नाही.',note:'Red tag "5 वर्षं पुन्हा नाही" pops under the grey chair (50.4).',badge:3,ref:'कलम 154B-23 · MCS Act',
+  w:WALL('8')+CUP('locked')+MR('e','down')+GK('n','down')+at(250,690,CHAIR('सदस्य'),30)+at(450,690,CHAIR('सदस्य'),30)+at(720,690,CHAIR('समिती सदस्य',true),31)+at(560,860,TAG('5 वर्षं पुन्हा नाही',C.red),32),cap:'आणि [r:पाच वर्षं] पुन्हा निवडून येऊ शकत नाही.'},
+ {t:53.4,vo:'अर्जातलं कलम वाचताच,',note:'Close-up on the desk (1.18). मोरे साहेब reads the अर्ज; the "कलम 154B-8" line highlights yellow (53.2).',cam:{s:1.18,x:555,y:1250},
+  w:WALL('8')+CUP('locked')+MR('e','read')+GK('s','down')+at(540,860,ARJ(true,380),30),cap:'अर्जातलं [b:कलम] वाचताच,'},
+ {t:55.0,vo:'साहेबांनी कपाट उघडलं.',note:'Padlock drops to the floor, cupboard doors swing open, files glow (54.8); chime. Both smile.',
+  w:WALL('8')+CUP('open',true)+at(230,G1-30,PADLOCK(70),15)+MR('h','keys')+GK('h','folder'),cap:'साहेबांनी [g:कपाट उघडलं].'},
+ {t:58.4,vo:'पण एक लक्षात ठेवा. दुसऱ्या सभासदांचे खाजगी व्यवहार',note:'Ledger book over the upper floors: the other members\' page is grey with a padlock and tag "खाजगी" (58.1). Own page faint.',
+  w:WALL('8')+CUP('open')+MR('n','down')+GK('n','down')+at(540,690,LEDGER(false),30),cap:'दुसऱ्या सभासदांचे [r:खाजगी] व्यवहार'},
+ {t:61.2,vo:'बघण्याचा हक्क नाही. तुमचे स्वतःचे व्यवहार, आणि वरची कागदपत्रं, एवढंच.',note:'Red tag "हक्क नाही" (59.4) on the grey page; own page lights up with ✓ (60.7); the 4 file cards come back small under the ledger (62.5).',
+  w:WALL('8')+CUP('open')+MR('n','down')+GK('s','down')+at(540,690,LEDGER(true),30)+at(250,545,TAG('हक्क नाही',C.red,'#fff',34),32)+at(540,900,`<div style="display:flex;gap:10px">${FILES4.map(([t,c])=>FILECARD(t,c,.6)).join('')}</div>`,31),cap:'[g:तुमचे स्वतःचे व्यवहार], आणि वरची कागदपत्रं, एवढंच.'},
+ {t:66.7,vo:'Committee साठी एक सल्ला. हिशोब लपवला की संशय वाढतो,',note:'Split card over the building: left = closed padlocked cupboard, "संशय" red (66.4). Right half waits faint.',
+  w:WALL('8')+CUP('open')+MR('n','down')+GK('n','down')+at(540,760,SPLIT(1),30),cap:'Committee साठी सल्ला: हिशोब लपवला की [r:संशय] वाढतो,'},
+ {t:68.6,vo:'दाखवला की विश्वास.',note:'Right half lights up: open glowing cupboard, "विश्वास" green (68.4).',
+  w:WALL('8')+CUP('open')+MR('h','down')+GK('h','down')+at(540,760,SPLIT(2),30),cap:'दाखवला की [g:विश्वास].'},
+ {t:71.8,vo:'तुमच्या सोसायटीत हिशोब मिळतो का? Comment मध्ये लिहा, हो की नाही? आणि हा video तुमच्या society group ला पाठवा.',note:'Comment box (engine/cta.js style) over the first floor; हो / नाही options pop (71.6); काका hand up. Share icon on पाठवा (74.6).',
+  w:WALL('8')+CUP('open')+MR('h','down')+GK('h','up')+at(540,680,CMTBOX(),40),cap:'तुमच्या सोसायटीत [g:हिशोब] मिळतो का? [g:हो] की [r:नाही]?'},
+ {t:75.3,end:true,vo:'(end card)',note:'Straight cut to the plum end card: ivory logo card, "अशा माहितीसाठी", Follow / Save / Share pills pop one by one, Follow click flip. Disclaimer line small at the bottom.'}
+];
+function endCard(){return `<div class="ab" style="inset:0;background:${C.plum}"></div>
+ <div class="ab" style="left:540px;top:640px;transform:translate(-50%,-50%);width:420px;height:420px;border-radius:50%;background:#493475"></div>
+ <div class="ab" style="left:540px;top:640px;transform:translate(-50%,-50%);background:${C.ivory};border-radius:36px;padding:34px 46px;border:6px solid ${C.gold}"><img src="${LOGO}" style="width:220px;display:block"></div>
+ <div class="ab" style="left:540px;top:960px;transform:translateX(-50%);text-align:center;width:900px"><div style="${FONT(800,52)};color:#fff">अशा माहितीसाठी</div><div style="${FONT(800,96)};color:${C.gold}">SRS Dwell</div><div style="display:inline-block;background:#fff;border-radius:999px;padding:6px 30px 10px;${FONT(800,40)};color:${C.plum};margin-top:8px">@srsdwell</div></div>
+ <div class="ab" style="left:540px;top:1330px;transform:translateX(-50%);display:flex;gap:24px">${[['Follow',C.red],['Save',C.green],['Share',C.blue]].map(([t,c])=>`<div style="background:${c};color:#fff;border:5px solid #fff;border-radius:999px;padding:8px 34px 12px;${FONT(800,44)}">${t}</div>`).join('')}</div>
+ <div class="ab" style="left:540px;top:1560px;transform:translateX(-50%);width:900px;text-align:center;${FONT(600,30)};color:#CFC6E6">माहितीसाठी, कायदेशीर सल्ला नाही · MCS Act कलम 154B-8 · 154B-23 · 146(p-2)/147(p-2)</div>`;}
+function frameHTML(f){
+  if(f.end)return endCard();
+  const c=f.cam||{s:1,x:540,y:960};
+  const world=`<div class="world" style="transform-origin:${c.x}px ${c.y}px;transform:translateX(${c.dx||0}px) scale(${c.s})">${SET_SVG(f.set||{})}${f.w||''}</div>`;
+  let hud=`<div class="ab" style="left:30px;top:110px;width:1020px;z-index:60">${CAPCARD(f.cap,f.center,f.badge)}${f.ref?`<div style="text-align:center;margin-top:22px">${REFPILL(f.ref)}</div>`:''}</div>`;
+  if(f.badge)hud+=`<div class="ab" style="left:14px;top:78px;z-index:64">${BADGE(f.badge)}</div>`;
+  return world+hud+(f.h||'');
+}
+document.getElementById('sw').innerHTML=[['sky',C.skyT],['sky low',C.skyB],['frame',C.frame],['floor 2',C.sage],['floor 1',C.cream],['office',C.office],['cupboard',C.steel],['padlock',C.gold],['desk',C.teak],['shirt',C.maroon],['road',C.road],['red',C.red],['blue',C.blue],['green',C.green],['badge',C.orange],['end card',C.plum]].map(([n,c])=>`<div><i style="background:${c}"></i>${n} ${c}</div>`).join('');
+document.getElementById('cast').innerHTML=[['n','folder','काका: folder'],['sad','folder','hurt (hook)'],['s','paper','लेखी अर्ज'],['h','files','gets the files'],['h','up','hand up (CTA)']].map(([e,a,l])=>`<figure>${GOKHALE(e,a)}<figcaption>${l}</figcaption></figure>`).join('')+
+ [['d','stop','मोरे: refuses'],['d','keys','locks (keys)'],['e','read','reads the अर्ज'],['e','down','nervous'],['h','keys','opens (smile)']].map(([e,a,l])=>`<figure>${MORE(e,a)}<figcaption>${l}</figcaption></figure>`).join('');
+const fmt=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(1);return `${m}:${s.padStart(4,'0')}`};
+document.getElementById('grid').innerHTML=F.map((f,i)=>`<div class="cell"><div class="fr"><div class="stage">${frameHTML(f)}</div></div><div class="t"><span>${i+1}</span><b>${fmt(f.t)}</b></div><div class="vo">${f.vo}</div><div class="nt">${f.note}</div></div>`).join('');
+function fit(){document.querySelectorAll('.fr').forEach(fr=>{fr.firstElementChild.style.transform=`scale(${fr.clientWidth/1080})`})}
+addEventListener('resize',fit);fit();
+</script></body></html>
