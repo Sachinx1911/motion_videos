@@ -1,6 +1,6 @@
 # Trading page look (from the Hindi reference reel)
 
-Reference: `References/ref_trading_insta/ref.mp4` (51.4 s, 1080x1920, 30 fps, Hindi, -14.1 LUFS). Studied 21 Dec 2026: 1 fps contact sheet `references/an/sheet_1fps.jpg`, 8 detail frames `references/an/detail_sheet.jpg`, transcript `references/transcript_ref.md`. User rule: our video must match its theme, animation and sound ("ya sarkhi video").
+Reference: `references/ref_trading.mp4` (51.4 s, 1080x1920, 30 fps, Hindi, -14.1 LUFS). Studied 21 Dec 2026: 1 fps contact sheet `references/an/sheet_1fps.jpg`, 8 detail frames `references/an/detail_sheet.jpg`, transcript `references/transcript_ref.md`. User rule: our video must match its theme, animation and sound ("ya sarkhi video").
 
 ## Idea
 "Trading is an ocean": money is there, but the deeper you go without understanding, the bigger the risk of drowning. So learn the depth first. The reel is a series trailer: 20 days, 1 concept a day, from zero to market understanding. Comment keyword CTA ("I AM READY").

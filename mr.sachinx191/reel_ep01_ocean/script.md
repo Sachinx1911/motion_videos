@@ -25,7 +25,7 @@ Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end
 - Whisper large-v3 + turbo (mr and hi, full file and short clips) all hear 2 words wrong: 0:05 "पण लक्षात" → "कोण/कुण लक्षा", 0:50 "फक्त माहिती" → "भक्त माहिती". Rest OK (93 = "त्र्याण्णव" heard as "त्रैन्नों", acceptable). Waiting for the user to listen; if wrong, regenerate only those 2 lines and splice.
 
 ## End card
-20 दिवस. एक प्रवास. · COMMENT: READY · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
+20 दिवस. एक प्रवास. · @mr.sachinx191 chip + Follow · COMMENT: READY · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
 
 ## Beats (reference order; our 7-beat map in brackets)
 | Beat | Line | On screen (look.md) |

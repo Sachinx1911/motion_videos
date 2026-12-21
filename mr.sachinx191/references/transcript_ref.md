@@ -1,6 +1,6 @@
 # Reference transcript (mlx-whisper large-v3-turbo, Hindi, 21 Dec 2026)
 
-Source: References/ref_trading_insta/ref.mp4 (51.4 s). Instagram download = data only.
+Source: mr.sachinx191/references/ref_trading.mp4 (51.4 s). Instagram download = data only.
 
 -  0.00- 6.50  ट्रेडिंग एक ऐसा दरिया है, जहां से तुम जितना चाहो उतना पैसा कमाने की ओपरचुनिटी मिल सकती है।
 -  6.50-13.00  लेकिन याद रखना, दरिया की गहराई समझे बिना जितना अंदर जाओगे, डूबने का खतरा भी उतना ही बढ़ेगा।

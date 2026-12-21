@@ -22,14 +22,14 @@
       "port": 4546
     },
     {
-      "name": "trading-studio-mac",
+      "name": "sachinx191-studio-mac",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "SRS Dwell/Reels/tools/studio.py",
         "--port",
         "4549",
         "--root",
-        "Trading"
+        "mr.sachinx191"
       ],
       "port": 4549
     }
