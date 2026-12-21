@@ -10,7 +10,11 @@
 - site/art.js = all art (shared by storyboard and scenes): SET_SVG(), CUPBOARD(state 'shut'|'locked'|'open', glow) at left 90 / top G1-CUP_H, PADLOCK, DESK() (draw after MORE), GOKHALE(ex n|sad|s|h, arm down|folder|give|paper|files|up), MORE(ex n|d|e|h, arm down|stop|read|keys|files), CLOCK(glow), CALENDAR(txt), ARJ(hl), PHONE, BILL, BOARD(n,stamp), FILECARD, STAMP, RECEIPT, RING45(f), REGOFFICE, ENVELOPE, CHAIR(t,out), LEDGER(own), SPLIT(n), BUBBLE(txt,w,tailX), NAMETAG, CMTBOX (हो / नाही, .opt class for cta.js), CAPCARD/BADGE/REFPILL/ROOMPILL/TAG/XMARK/TICK/QTILE/CHIP. Positions used in the storyboard: GK x 790 feet G1 w 290; MR x 555 feet G1-30 w 265; wall clock (650, G0+130), calendar (770, G0+125), office pill (215, G0+60); props over the upper floors y ~690.
 - site/index.html now loads art.js before scenes.js (copied from reel_groundfloor_lift). audio.json {"bed": 0.19}. site/scenes.js is still the placeholder.
 
-## Next step (new session: "HANDOVER.md vachun pudhe chalu kar")
+## Scenes (21 Dec 2026, done in the same session at the user's word)
+- site/scenes.js written from the storyboard (VOEND 75.13, END 81.3): props at K(i)=T(i)-0.12, caption CAPS table, badges/pills, cupboard SWAPS + padlock overlays, camera CK (hook desk, padlock, reading the अर्ज), CTA हो/नाही, plum end card. Frame sheet out/sheet.jpg (32 shots via `python3 ../tools/render.py shots ...` + `../tools/sheet.py 8`), no page errors. out/mix.m4a -15.2 LUFS. Studio Review open on :4547.
+- Next: user's review notes → fix → render → thumbnail.
+
+## Old next step (before scenes) (new session: "HANDOVER.md vachun pudhe chalu kar")
 1. Read research/REEL_NOTES_LESSONS.md, then grep reel_groundfloor_lift/site/scenes.js for its patterns (LOGO const line 3, VOEND/END line 13, caption card word-by-word, badges, संदर्भ pills, CK camera keyframes line 172, CTA, end card). Do not cat whole files.
 2. Write site/scenes.js on the storyboard frames: VOEND 75.1, END ≈ 81.3. Every prop at its word time minus 0.12 s (Q() from cues.js), stays for its phrase; calm fade-rise entrances; push-ins 1.0 → 1.12-1.18 only (frames 1, 3, 22). Padlock click on कुलूप 7.0; cupboard open 11.1 (twist) and 54.8 (payoff). No ₹ amount on screen.
 3. SFX per look.md §6 (pop_ui, paper_rustle, typing short, chime_magic on "?" and payoff, soft click on padlock; no whoosh / bass).
