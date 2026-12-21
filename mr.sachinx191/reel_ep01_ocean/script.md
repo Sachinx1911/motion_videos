@@ -1,4 +1,4 @@
-# Ep 01: ट्रेडिंग म्हणजे समुद्र (series trailer) DRAFT 1, 21 Dec 2026, waiting for the user's OK + voice
+# Ep 01: ट्रेडिंग म्हणजे समुद्र (series trailer) APPROVED 21 Dec 2026 (voice recorded, user checked)
 
 Look: `../look.md` (copy of the Hindi reference structure: boat → dive → dark trench → chart card → 20 days → depth line → topic cards → CTA). Tone: informal "तुम्ही", confident, calm.
 
@@ -22,7 +22,7 @@ Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end
 
 ## Voice (21 Dec 2026)
 - `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (PVC, stability 50, similarity 75, v4). Raw 58.0 s, 18 pauses of 0.3-0.6 s (7.8 s total) → about 52-53 s after pause trim (reference 51.4 s). Never sped up.
-- Whisper large-v3 + turbo (mr and hi, full file and short clips) all hear 2 words wrong: 0:05 "पण लक्षात" → "कोण/कुण लक्षा", 0:50 "फक्त माहिती" → "भक्त माहिती". Rest OK (93 = "त्र्याण्णव" heard as "त्रैन्नों", acceptable). Waiting for the user to listen; if wrong, regenerate only those 2 lines and splice.
+- Whisper large-v3 + turbo (mr and hi) hear 2 words differently (Whisper error; user listened: "Both are fine"): 0:05 "पण लक्षात" → "कोण/कुण लक्षा", 0:50 "फक्त माहिती" → "भक्त माहिती". Rest OK (93 = "त्र्याण्णव" heard as "त्रैन्नों", acceptable).
 
 ## End card
 20 दिवस. एक प्रवास. · @mr.sachinx191 chip + Follow · COMMENT: READY · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
