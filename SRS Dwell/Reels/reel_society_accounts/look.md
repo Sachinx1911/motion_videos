@@ -1,4 +1,4 @@
-# look.md: reel_society_accounts = kaka story format, NEW set "Monsoon afternoon" (21 Dec 2026, draft for approval)
+# look.md: reel_society_accounts = kaka story format, NEW set "Monsoon afternoon" (APPROVED 21 Dec 2026)
 Base: reel_maintenance_kaka/look.md (Part A = reference breakdown, approved 21 Dec). Same system: one fixed flat-vector cutaway set, no cuts, props pop in on their spoken word, word-by-word caption card, step badges, "संदर्भ" pills, calm push-ins, sparse pops + chimes over a soft bed, plum end card.
 What changes, so it looks like neither kaka (sunset, brick, 2 floors), groundfloor (morning, teal, lift shaft) nor dog_lift: a cloudy MONSOON afternoon (light, not navy), a wide 3-storey building whose big ground-floor OFFICE is the stage, a padlocked steel cupboard as the hero object, new characters. The story happens in one room, so the camera works inside the office more than across floors.
 
