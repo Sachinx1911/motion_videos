@@ -1,7 +1,7 @@
-# मेंटेनन्स भरणार नाही म्हणणारे काका (reference story, our words) DRAFT 1, 21 Dec 2026
+# मेंटेनन्स भरणार नाही म्हणणारे काका (reference story, our words) APPROVED 21 Dec 2026
 Reference: References/ref_maintenance_insta (same story and order, user 21 Dec 2026; sentences are ours, not copied).
 
-## ElevenLabs
+## ElevenLabs (APPROVED 21 Dec 2026)
 [angry] मेंटेनन्सचा एक रुपयाही देणार नाही! जा, काय करायचं ते करा!
 
 [serious] बी विंगमधले काका committee ला असं म्हणाले. आणि पुढचे बारा महिने, एकही bill भरलं नाही.
