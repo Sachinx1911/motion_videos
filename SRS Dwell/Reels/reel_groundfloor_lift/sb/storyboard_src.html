@@ -67,7 +67,7 @@ const F=[
  {t:35.4,vo:'दुसरा मुद्दा. नवीन lift बसवायचा खर्च सुद्धा, असाच समान.',note:'Badge 2. A new shiny car (sparkles) slides down the shaft; price card splits into 4 equal parts.',set:{car:2,carNew:true},badge:2,ref:'Rule 106C-12(1)(d)',
   w:KK('n','down')+RN('e','explain')+at(250,720,PRICE4(),30),cap:'दुसरा मुद्दा: [b:नवीन lift] चा खर्च सुद्धा [g:समान]'},
  {t:39.0,vo:'फक्त ज्या building मध्ये lift च नाही, त्या flats ना हा खर्च लागत नाही.',note:'Camera pans right 360 px: small "D विंग" with no lift slides in; tag "lift नाही = खर्च नाही" + ✓ in the road band, left of x 860.',cam:{s:1,x:540,y:960,dx:-360},set:{car:2},badge:2,ref:'Rule 106C-12(1)(d)',
-  w:KK('n','down')+RN('n','down')+at(1240,1310,DWING(),22),h:at(400,1760,TAG('D विंग: lift नाही = खर्च नाही','#fff',C.navy,34),40)+at(790,1760,TICK(80),40),cap:'ज्या [b:building] मध्ये lift च नाही, त्यांना हा खर्च [g:नाही].'},
+  w:KK('n','down')+RN('n','down')+at(1240,1310,`<div style="width:300px">${DWING()}</div>`,22),h:at(400,1760,TAG('D विंग: lift नाही = खर्च नाही','#fff',C.navy,34),40)+at(790,1760,TICK(80),40),cap:'ज्या [b:building] मध्ये lift च नाही, त्यांना हा खर्च [g:नाही].'},
  {t:43.3,vo:'तिसरा मुद्दा. Bill चा कापलेला भाग, म्हणजे थकबाकी.',note:'Badge 3. The dropped "Lift खर्च" strip flies back up and a red "= थकबाकी" tag drops under it.',set:{car:0},badge:3,ref:'कलम 154B-1(11)',
   w:KK('w','down')+RN('n','down')+at(300,650,STRIP(),30)+at(300,760,TAG('= थकबाकी',C.red),31),cap:'तिसरा मुद्दा: कापलेला भाग म्हणजे [r:थकबाकी]'},
  {t:46.3,vo:'Bill नंतर तीन महिने न भरल्यास, सभासद थकबाकीदार ठरतो.',note:'"3 महिने" card with 3 ✕ boxes; red "थकबाकीदार" tag hangs above her head. काकू worried (sweat drop).',set:{car:0},badge:3,ref:'कलम 154B-1(11)',
