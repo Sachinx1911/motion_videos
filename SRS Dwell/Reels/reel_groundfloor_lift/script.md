@@ -1,9 +1,9 @@
-# ग्राउंड फ्लोअरवाल्यांनी lift चे पैसे का भरायचे? (kaka story format) DRAFT 1, 21 Dec 2026
+# ग्राउंड फ्लोअरवाल्यांनी lift चे पैसे का भरायचे? (kaka story format) APPROVED 21 Dec 2026
 Format: same beats as reel_maintenance_kaka (approved 21 Dec 2026): hook quote → what happened → twist → rejected options → the rule → 3 points → payoff → member's side → moral + CTA. Our own words and characters.
 Characters (new, not the kaka pair): सावंत काकू (ground-floor member, saree + cardigan, glasses) · राणे साहेब (society treasurer, man, half-sleeve shirt, file in hand). Example story, "उदाहरण" label on screen in the hook.
 Set idea (decided at look step): tall 4-storey cutaway with a lift shaft running up the side; ground floor = काकूंचं घर, society office as a small room near the lift lobby.
 
-## ElevenLabs (draft 1)
+## ElevenLabs (APPROVED 21 Dec 2026)
 [angry] मी कधी lift वापरतच नाही! मग lift चे पैसे मी का भरू?
 
 [serious] तळमजल्यावरच्या सावंत काकूंनी, दर महिन्याला bill मधून lift चा खर्च कापला, आणि बाकीचेच पैसे भरले.
