@@ -20,6 +20,10 @@ Look: `../look.md` (copy of the Hindi reference structure: boat → dive → dar
 ## Length
 Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end card. Studio QC range 30-90 s OK. Voice never sped up; only pauses trimmed.
 
+## Voice (21 Dec 2026)
+- `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (PVC, stability 50, similarity 75, v4). Raw 58.0 s, 18 pauses of 0.3-0.6 s (7.8 s total) → about 52-53 s after pause trim (reference 51.4 s). Never sped up.
+- Whisper large-v3 + turbo (mr and hi, full file and short clips) all hear 2 words wrong: 0:05 "पण लक्षात" → "कोण/कुण लक्षा", 0:50 "फक्त माहिती" → "भक्त माहिती". Rest OK (93 = "त्र्याण्णव" heard as "त्रैन्नों", acceptable). Waiting for the user to listen; if wrong, regenerate only those 2 lines and splice.
+
 ## End card
 20 दिवस. एक प्रवास. · COMMENT: READY · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
 
