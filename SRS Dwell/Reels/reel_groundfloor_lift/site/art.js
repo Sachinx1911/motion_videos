@@ -24,13 +24,13 @@ function SET_SVG(o={}){
   const car=o.car===null?null:(o.car??0), glow=o.glow||[];
   let s=`<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;overflow:visible">
   <defs><linearGradient id="gfsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.skyT}"/><stop offset=".7" stop-color="${C.skyB}"/></linearGradient></defs>
-  <rect x="-400" width="1880" height="1920" fill="url(#gfsky)"/>
+  <rect x="-400" width="2300" height="1920" fill="url(#gfsky)"/>
   <circle cx="560" cy="300" r="120" fill="#FFF7E2" opacity=".85"/>
   <g fill="#FFFFFF" opacity=".8"><ellipse cx="900" cy="250" rx="90" ry="26"/><ellipse cx="860" cy="232" rx="50" ry="26"/><ellipse cx="170" cy="330" rx="80" ry="22"/><ellipse cx="205" cy="314" rx="44" ry="22"/></g>
-  <rect x="-400" y="1600" width="1880" height="40" fill="${C.grass}"/>
-  <rect x="-400" y="1640" width="1880" height="32" fill="#B9B4BE"/>
-  <rect x="-400" y="1672" width="1880" height="248" fill="${C.road}"/>
-  ${Array.from({length:14},(_,i)=>`<rect x="${i*130-370}" y="1860" width="74" height="12" rx="6" fill="#fff"/>`).join('')}
+  <rect x="-400" y="1600" width="2300" height="40" fill="${C.grass}"/>
+  <rect x="-400" y="1640" width="2300" height="32" fill="#B9B4BE"/>
+  <rect x="-400" y="1672" width="2300" height="248" fill="${C.road}"/>
+  ${Array.from({length:17},(_,i)=>`<rect x="${i*130-370}" y="1860" width="74" height="12" rx="6" fill="#fff"/>`).join('')}
   <!-- roof: tank left, sign right -->
   <rect x="120" y="372" width="130" height="58" rx="10" fill="#9FC3D6" stroke="${OL}" stroke-width="5"/><rect x="132" y="360" width="106" height="16" rx="6" fill="#7FA9BF" stroke="${OL}" stroke-width="4"/>
   <rect x="150" y="430" width="10" height="6" fill="${OL}"/><rect x="210" y="430" width="10" height="6" fill="${OL}"/>
@@ -182,7 +182,7 @@ const BUBBLE=(txt,w=520)=>`<div style="position:relative;width:${w}px;background
 const DWING=()=>`<svg viewBox="0 0 300 560" width="100%"><rect x="10" y="40" width="280" height="510" rx="18" fill="#5E9A9D" stroke="${OL}" stroke-width="6"/><rect x="26" y="70" width="248" height="210" fill="${C.cream}"/><rect x="26" y="294" width="248" height="240" fill="${C.peach}"/><rect x="26" y="280" width="248" height="14" fill="${C.slab}"/>${[[50,110],[170,110],[50,340],[170,340]].map(([x,y])=>`<rect x="${x}" y="${y}" width="80" height="90" rx="6" fill="#BFE0EE" stroke="${OL}" stroke-width="5"/>`).join('')}<rect x="80" y="0" width="140" height="48" rx="12" fill="${C.ivory}" stroke="${OL}" stroke-width="5"/><text x="150" y="34" text-anchor="middle" style="${FONT(800,30)}" fill="${OL}">D विंग</text></svg>`;
 const PRICE4=()=>`<div style="background:#fff;border:6px solid ${OL};border-radius:18px;padding:10px 16px 14px;${SHADOW};text-align:center"><div style="${FONT(800,34)};color:${OL};white-space:nowrap">नवीन lift चा खर्च</div><div style="display:flex;gap:8px;margin-top:8px">${[1,2,3,4].map(()=>`<div style="flex:1;height:44px;border-radius:8px;background:${C.gold};border:4px solid ${OL};${FONT(800,26)};color:${OL};line-height:36px">¼</div>`).join('')}</div></div>`;
 const EQUSE=()=>`<div style="display:flex;align-items:center;gap:18px;background:#fff;border:6px solid ${OL};border-radius:22px;padding:12px 24px;${SHADOW}"><div style="text-align:center;${FONT(800,32)};color:${OL}">${TICK(70)}<br>वापरा</div><div style="${FONT(800,80)};color:${C.green}">=</div><div style="text-align:center;${FONT(800,32)};color:${OL}">${XMARK(70)}<br>नका</div></div>`;
-const CMTBOX=(w=900)=>`<div style="width:${w}px;box-sizing:border-box;background:#fff;border:7px solid ${OL};border-radius:30px;padding:22px 30px 28px;${SHADOW}"><div style="display:flex;align-items:center;gap:16px"><div style="width:64px;height:64px;border-radius:50%;background:${C.teal};border:4px solid ${OL}"></div><div style="${FONT(800,40)};color:${OL}">Comment करा 👇</div></div><div style="${FONT(800,44)};color:${OL};margin:14px 0 18px">lift चा खर्च कोणी भरावा?</div><div style="display:flex;gap:22px"><div style="flex:1;text-align:center;background:${C.butter};border:5px solid ${OL};border-radius:18px;padding:10px 0 14px;${FONT(800,40)};color:${OL}">ग्राउंड फ्लोअर</div><div style="flex:1;text-align:center;background:#CFE7F3;border:5px solid ${OL};border-radius:18px;padding:10px 0 14px;${FONT(800,40)};color:${OL}">वरचा मजला</div></div></div>`;
+const CMTBOX=(w=900)=>`<div style="width:${w}px;box-sizing:border-box;background:#fff;border:7px solid ${OL};border-radius:30px;padding:22px 30px 28px;${SHADOW}"><div style="display:flex;align-items:center;gap:16px"><div style="width:64px;height:64px;border-radius:50%;background:${C.teal};border:4px solid ${OL}"></div><div style="${FONT(800,40)};color:${OL}">Comment करा 👇</div></div><div style="${FONT(800,44)};color:${OL};margin:14px 0 18px">lift चा खर्च कोणी भरावा?</div><div style="display:flex;gap:22px"><div class="opt" style="flex:1;text-align:center;background:${C.butter};border:5px solid ${OL};border-radius:18px;padding:10px 0 14px;${FONT(800,40)};color:${OL}">ग्राउंड फ्लोअर</div><div class="opt" style="flex:1;text-align:center;background:#CFE7F3;border:5px solid ${OL};border-radius:18px;padding:10px 0 14px;${FONT(800,40)};color:${OL}">वरचा मजला</div></div></div>`;
 // caption card: text with [r:word] [b:word] [g:word] keywords
 const KW={r:C.red,b:C.blue,g:C.green};
 const CAPHTML=t=>t.replace(/\[([rbg]):([^\]]+)\]/g,(_,k,w)=>`<span style="color:${KW[k]}">${w}</span>`);

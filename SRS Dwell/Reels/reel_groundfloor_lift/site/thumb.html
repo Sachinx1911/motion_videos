@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:#000}
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,sans-serif;background:#CFE7F3}
+#set{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:420px 1500px;transform:scale(1.32)}
+.k{position:absolute}
+</style></head><body><div id="t"><div id="set"></div></div>
+<script>const LOGO='a/logo_gold.png';</script><script src="art.js"></script>
+<script>
+const t=document.getElementById('t');
+document.getElementById('set').innerHTML=SET_SVG({car:0});
+const add=(x,y,w,html,z=5)=>{const d=document.createElement('div');d.className='k';d.style.cssText=`left:${x-w/2}px;top:${y}px;width:${w}px;z-index:${z}`;d.innerHTML=html;t.appendChild(d);return d};
+// big angry kaku pointing at the lift (feet on the zoomed ground slab)
+const gy=1500+(G1-1500)*1.32;
+add(300,gy-400*338/220,400,KAKU('a','pointR'),6);
+add(860,gy-300*337/220,300,RANE('w','down'),4);
+// title card (grid-safe band)
+add(540,300,980,`<div style="background:${C.card};border:6px solid ${OL};border-radius:30px;box-shadow:10px 10px 0 ${OL};padding:26px 36px 18px;text-align:center">
+ <div style="${FONT(800,96)};line-height:1.1;color:${C.red}">"Lift वापरत नाही!"</div>
+ <div style="${FONT(800,66)};line-height:1.25;color:${OL};margin-top:8px">मग पैसे का भरायचे?</div></div>`,10);
+add(540,650,900,`<div style="text-align:center"><span style="display:inline-block;background:${OL};border:5px solid ${C.orange};border-radius:999px;padding:14px 40px 8px;${FONT(800,50)};color:#fff;white-space:nowrap"><span style="color:${C.orange}">नियम काय सांगतो?</span> · Rule 106C-12</span></div>`,10);
+window.READY=true;
+</script></body></html>

@@ -164,7 +164,7 @@ PR(GBICON(),T(150),T(154)-.05,620,720,330);
 PR(TAG('पूर्ण building ची सोय',C.green),T(156),T(164)-.05,430,1760,480);
 // CTA: two choices, neighbours raise hands
 const cb=HU({t0:T(167)-.1,t1:VOEND+.2,x:470,y:1770,w:760,z:40,enter:'up',din:.4,sfx:'pop_ui',sfxv:.45,html:CMTBOX(760)});
-cb.draw=t=>{const o=cb.el.querySelectorAll('div[style*="flex:1"]');[[T(170),0],[T(173),1]].forEach(([tt,k])=>{const p=clamp((t-tt)/.3);o[k].style.transform=`scale(${t<tt?1:1+Math.sin(p*Math.PI)*.12})`})};
+cb.draw=t=>{const o=cb.el.querySelectorAll('.opt');[[T(170),0],[T(173),1]].forEach(([tt,k])=>{const p=clamp((t-tt)/.3);o[k].style.transform=`scale(${t<tt?1:1+Math.sin(p*Math.PI)*.12})`})};
 sfx(T(170),'pop_ui',.35);sfx(T(173),'pop_ui',.35);
 [[300,3],[660,3],[660,2],[300,1]].forEach(([x,f],i)=>P({t0:T(173)+i*.12,t1:VOEND+.2,x:x+60,y:FL[f][0]+70,w:120,z:5,html:`<svg viewBox="0 0 120 100" width="120" style="overflow:visible">${WIN(0,0,true,'up')}</svg>`}));
 
