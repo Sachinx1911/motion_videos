@@ -47,19 +47,25 @@ body.showsafe .safe{display:block}
 </div>
 <script>
 const C={gold:'#f2b632',cyan:'#3fd8e4',red:'#ef4444',green:'#22c55e',blue:'#3b82f6',teal:'#0e3a42',deep:'#071114',water:'#2fb3c0'};
+const R=(typeof REAL!=='undefined')&&REAL;
+const A='../site/a/';
 const at=(x,y,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);z-index:${z};${extra}">${html}</div>`;
 const box=(x,y,w,h,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};${extra}">${html}</div>`;
 const PH=(x,y,w,h,label,z=15)=>box(x,y,w,h,`<div class="ph" style="width:100%;height:100%"><span>${label}</span></div>`,z);
+const IM=(src,x,y,w,h,z,label)=>R?box(x,y,w,h,`<img src="${A}${src}" style="width:100%;height:100%;object-fit:contain">`,z):PH(x,y,w,h,label,z);
+const BGIMG=(src,shift=0)=>box(0,-shift,1080,1920+shift,`<img src="${A}${src}" style="width:100%;height:100%;object-fit:cover">`,1);
+const BOAT=()=>IM('IMG2_boy_boat.png',180,470,560,365,25,'IMG2 boy_boat (3:4 cut-out)<br>boy fishing in small boat');
+const DIVE=(x,y,h)=>IM('IMG4_boy_dive.png',x-h*.115,y-h/2,h*.23,h,25,h>300?'IMG4 boy_dive (3:4 cut-out)':'IMG4');
 const H=(a,b,y=400,s='')=>at(540,y,`<div class="hl ${s}">${a}${b?'<br>'+b:''}</div>`,40);
 // backgrounds (stand-ins until the Flow images arrive)
 const rays=(o=.18)=>[120,330,520,700,900].map((x,i)=>`<div class="ab" style="left:${x}px;top:-100px;width:${90+i%2*60}px;height:1500px;background:linear-gradient(180deg,rgba(170,250,255,${o}),rgba(170,250,255,0));transform:rotate(${-8+i*4}deg);filter:blur(18px)"></div>`).join('');
 const dots=(n=26,col='rgba(200,250,255,.5)')=>Array.from({length:n},(_,i)=>`<div class="ab" style="left:${(i*397)%1040+20}px;top:${(i*613)%1800+60}px;width:${6+i%3*4}px;height:${6+i%3*4}px;border-radius:50%;background:${col}"></div>`).join('');
 const BG={
- split:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#8fd3ff 0,#cfeeff 520px,#2fb3c0 560px,#1b8f9e 1100px,#0e3a42 1920px)"></div>`,1)+PH(40,1730,1000,140,'IMG1 bg_ocean_split (9:16): sky + sea cut-away, rock on left',2),
+ split:(sh=0)=>R?BGIMG('IMG1_bg_ocean_split.jpg',sh):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#8fd3ff 0,#cfeeff 520px,#2fb3c0 560px,#1b8f9e 1100px,#0e3a42 1920px)"></div>`,1)+PH(40,1730,1000,140,'IMG1 bg_ocean_split (9:16): sky + sea cut-away, rock on left',2),
  under:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#1d8d9b,#0e3a42 60%,#0a2228)"></div>`+rays(.22)+dots(),1),
- trench:(red=0)=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#123e46,#071114 70%)"></div>${red?`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(239,68,68,${.25*red}),transparent 70%)"></div>`:''}`,1)+PH(40,1730,1000,140,'IMG5 bg_trench (9:16): dark trench, rock walls both sides',2),
+ trench:(red=0)=>R?BGIMG('IMG5_bg_trench_a.jpg')+(red?box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(239,68,68,${.3*red}),transparent 70%)"></div>`,2):''):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#123e46,#071114 70%)"></div>${red?`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(239,68,68,${.25*red}),transparent 70%)"></div>`:''}`,1)+PH(40,1730,1000,140,'IMG5 bg_trench (9:16): dark trench, rock walls both sides',2),
  dark:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#103038,#071114 75%)"></div>`+dots(14,'rgba(150,230,240,.25)'),1),
- deep:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#145863,#0e3a42 45%,#071114)"></div>`+rays(.16)+dots(),1)+PH(40,40,1000,120,'IMG6 bg_underwater_rays (9:16)',2),
+ deep:()=>R?BGIMG('IMG6_bg_underwater_rays.jpg')+box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.62) 0,rgba(4,30,38,.35) 30%,rgba(4,30,38,0) 50%,rgba(3,12,15,.45) 100%)"></div>`+dots(),2):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#145863,#0e3a42 45%,#071114)"></div>`+rays(.16)+dots(),1)+PH(40,40,1000,120,'IMG6 bg_underwater_rays (9:16)',2),
 };
 // ₹500 note (SVG, stylised, not a copy of the real note)
 const NOTE=(r=0,w=150)=>`<svg width="${w}" height="${w*.46}" viewBox="0 0 150 69" style="transform:rotate(${r}deg)"><rect x="1" y="1" width="148" height="67" rx="6" fill="#b9b6a2" stroke="#6f6c5c" stroke-width="2"/><rect x="8" y="8" width="134" height="53" rx="4" fill="none" stroke="#8a876f" stroke-width="1.5"/><circle cx="108" cy="34" r="15" fill="#a29f88"/><text x="14" y="28" font-family="P" font-weight="800" font-size="16" fill="#4b4a3c">₹500</text><text x="14" y="55" font-family="P" font-weight="600" font-size="9" fill="#4b4a3c">उदाहरण</text></svg>`;
@@ -101,17 +107,17 @@ const BOY=(x,y,label)=>PH(x,y,330,440,label,25);
 
 const F=[
  {t:0.0,vo:'ट्रेडिंग म्हणजे एक समुद्र आहे.',note:'Open on the reference shot: boat on calm sea, split above/below water. Headline fades + blurs in, "समुद्र." gold 0.15 s later. ₹500 notes drift slowly below the waterline. Music bed starts, soft water swish.',img:'IMG1, IMG2',
-  w:BG.split()+BOY(380,340,'IMG2 boy_boat (3:4 cut-out)<br>boy fishing in small boat')+NOTES([[200,1250,-12],[700,1400,8],[420,1600,-4],[760,1150,15]])+H('ट्रेडिंग म्हणजे','<span class="g">समुद्र.</span>',185)},
+  w:BG.split()+BOAT()+NOTES([[200,1250,-12],[700,1400,8],[420,1600,-4],[760,1150,15]])+H('ट्रेडिंग म्हणजे','<span class="g">समुद्र.</span>',185)},
  {t:1.9,vo:'इथे हवा तितका पैसा कमवायची संधी दिसते.',note:'Camera sinks below the waterline (boat leaves the top). Notes multiply and swirl, slow parallax. Whoosh at the move.',img:'IMG1',
-  w:BG.split().replace('#8fd3ff 0','#2fb3c0 0')+NOTES([[200,800,-20],[480,700,10],[760,860,-8],[320,1000,18],[640,1050,-14],[240,1250,6],[540,1300,22],[760,1220,-5],[400,1480,-18],[700,1560,9]])+H('हवा तितका','<span class="g">पैसा?</span>',380)},
+  w:(R?BG.split(900):BG.split().replace('#8fd3ff 0','#2fb3c0 0'))+NOTES([[200,800,-20],[480,700,10],[760,860,-8],[320,1000,18],[640,1050,-14],[240,1250,6],[540,1300,22],[760,1220,-5],[400,1480,-18],[700,1560,9]])+H('हवा तितका','<span class="g">पैसा?</span>',380)},
  {t:4.1,vo:'संधी दिसते.',note:'Back up near the surface: notes gather into one big bunch next to the boat. "संधी!" gold, sub-hit.',img:'IMG1, IMG2',
-  w:BG.split()+BOY(380,340,'IMG2 boy_boat')+NOTES([[470,820,-10],[560,850,12],[520,900,-4],[600,930,20],[450,950,6],[540,990,-16],[620,1010,4]])+H('<span class="g">संधी!</span>','',200)},
+  w:BG.split()+BOAT()+NOTES([[470,820,-10],[560,850,12],[520,900,-4],[600,930,20],[450,950,6],[540,990,-16],[620,1010,4]])+H('<span class="g">संधी!</span>','',200)},
  {t:5.1,vo:'पण, लक्षात ठेवा,',note:'Boy stands and dives head-first; splash SFX; camera follows him under. Headline "पण, लक्षात ठेवा".',img:'IMG1, IMG4',
-  w:BG.split()+BOY(560,420,'IMG4 boy_dive (3:4 cut-out)<br>same boy, diving head-first')+at(640,560,`<div style="width:220px;height:60px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(6px)"></div>`,22)+H('पण, लक्षात ठेवा','',200)},
+  w:BG.split()+DIVE(640,R?1130:760,620)+at(640,R?775:560,`<div style="width:220px;height:60px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(6px)"></div>`,22)+H('पण, लक्षात ठेवा','',200)},
  {t:5.9,vo:'खोली न समजता जितके आत जाल,',note:'Trench: two dark rock walls, light fades. Boy sinks slowly in the centre, depth meter counts -10 → -35 m on the left. Bubbles rise.',img:'IMG5, IMG4',
-  w:BG.trench()+METER('-23',0)+BOY(380,760,'IMG4 boy_dive<br>small, sinking')+H('<span class="c">खोली</span> समजा,','मगच <span class="r">DIVE</span> करा.',400,'s')},
+  w:BG.trench()+METER('-23',0)+DIVE(475,980,400)+H('<span class="c">खोली</span> समजा,','मगच <span class="r">DIVE</span> करा.',400,'s')},
  {t:7.7,vo:'तितका बुडण्याचा धोका वाढतो.',note:'Deeper and darker; red glow rises from the bottom on "धोका"; meter turns red -64 m. Low sub-hit. Boy becomes a tiny silhouette.',img:'IMG5, IMG4',
-  w:BG.trench(1)+METER('-64',1)+PH(470,1000,140,190,'IMG4<br>tiny',25)+H('<span class="c">खोली</span> समजा,','मगच <span class="r">DIVE</span> करा.',400,'s')+at(475,1450,`<div class="hl" style="color:${C.red}">धोका ↑</div>`,40)},
+  w:BG.trench(1)+METER('-64',1)+DIVE(475,1100,170)+H('<span class="c">खोली</span> समजा,','मगच <span class="r">DIVE</span> करा.',400,'s')+at(475,1450,`<div class="hl" style="color:${C.red}">धोका ↑</div>`,40)},
  {t:9.8,vo:'हा धोका किती मोठा आहे? सेबीचा अभ्यास बघा.',note:'Full dark. A glass card frame draws its border (line travels round), header "SEBI STUDY · FY22-FY24" types in. Soft UI tick.',img:'-',
   w:BG.dark()+H('धोका किती <span class="r">मोठा?</span>','',400)+CARD('',640,560,'SEBI STUDY · EQUITY F&O · FY22-FY24')},
  {t:12.4,vo:'तीन वर्षांत, एफ अँड ओ ट्रेडिंग करणाऱ्या एक कोटीहून जास्त लोकांपैकी,',note:'Inside the card: 100 person icons pop in row by row (cyan). Label "1 कोटी+ traders · 3 वर्षं". Pops are soft ticks.',img:'-',
