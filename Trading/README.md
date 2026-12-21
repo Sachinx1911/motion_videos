@@ -1,0 +1,30 @@
+# Trading (Marathi trading / stock-market education page) - working folder
+
+Created 21 Dec 2026. Folder name stays `Trading/`; the page name and handle are not decided yet (ask the user, then write them here).
+
+## What this is
+Marathi 9:16 reels that teach trading and the stock market from zero, one concept a day (series of about 20 episodes, `research/SERIES_PLAN.md`). The format copies the Hindi reference reel the user gave (`References/ref_trading_insta/ref.mp4`, analysis in `look.md`): dark underwater ocean = "depth" of the market, clean chart cards, bold caps headlines, continuous camera travel, ambient music bed + whoosh/sub-hit SFX. Separate from SRS Dwell (@srsdwell), Asli Tasveer (`New Account/`) and `Marathi Documentary/`.
+
+## Rules
+- Everything for this page lives here: reels (`reel_<name>/`), scripts, research, references, finished videos. Nothing of this page goes into the other account folders, and nothing of theirs comes here.
+- Shared engine and tools are not copied: use `../SRS Dwell/Reels/engine` and `../SRS Dwell/Reels/tools`. Studio: `python3 "SRS Dwell/Reels/tools/studio.py" --port 4549 --root "Trading"` (launch.json: `trading-studio-mac`), then open http://localhost:4549.
+- One reel = one session, same as the other pages. Commit after each step; push only on the user's word.
+- Education only (SEBI): no buy/sell calls, no stock picks, no targets, no return or profit promises, no broker / app / course promotion or referral links. Every reel says "हा सल्ला नाही, फक्त माहिती" (voice or on screen) and the caption carries a one-line disclaimer.
+- Charts are illustrative: draw our own example candles, never a named stock with recent prices. SEBI rule for education-only persons: no recent market price data with a security's name (3 months in the 29 Jan 2025 circular; a 8 May 2026 circular reportedly cut it to 30 days, not yet checked on sebi.gov.in). We stay safe with drawn examples or data older than 3 months. No live tickers, no "LIVE" tag, no forex pairs like XAUUSD (forex trading by Indian residents is allowed only in INR pairs on Indian exchanges): use "उदाहरण चार्ट" / NIFTY-style generic labels.
+- Fact-check every number against a primary source (SEBI, NSE, BSE, RBI) before the voice; keep a fact table in each script.md.
+- Voice never sped up; calm motion; thumbnail + vertical cover with every reel; Studio UI in English.
+- Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
+
+## Folders
+- `look.md` - the page look (from the reference): theme, colours, layout, text, animation, sound. Each reel's own `look.md` starts from it.
+- `references/` - transcript of the reference (`transcript_ref.md`), contact sheet and detail frames (`an/`). The video itself stays in `References/ref_trading_insta/`.
+- `research/` - series plan, facts, sources.
+- `brand/` - logo, handle chip, end card (after the user names the page).
+- `reel_<name>/` - one folder per reel.
+
+## Status
+- [x] Reference analysed (21 Dec 2026): `look.md`, `references/`
+- [x] Series draft: `research/SERIES_PLAN.md` (20 concepts)
+- [ ] Page name + handle (ask the user)
+- [ ] Episode 1 concept chosen by the user
+- [ ] Episode 1 script (fact table, ElevenLabs block, CTA, caption, YouTube), then the user's voice

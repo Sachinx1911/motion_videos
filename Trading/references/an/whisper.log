@@ -1,0 +1,11 @@
+Args: {'audio': ['Trading/references/an/audio16k.wav'], 'model': 'mlx-community/whisper-large-v3-turbo', 'output_name': None, 'output_dir': 'Trading/references/an', 'output_format': 'all', 'verbose': True, 'task': 'transcribe', 'language': 'hi', 'temperature': 0, 'best_of': 5, 'patience': None, 'length_penalty': None, 'suppress_tokens': '-1', 'initial_prompt': None, 'condition_on_previous_text': True, 'fp16': True, 'compression_ratio_threshold': 2.4, 'logprob_threshold': -1.0, 'no_speech_threshold': 0.6, 'word_timestamps': True, 'prepend_punctuations': '"\'“¿([{-', 'append_punctuations': '"\'.。,，!！?？:：”)]}、', 'highlight_words': False, 'max_line_width': None, 'max_line_count': None, 'max_words_per_line': None, 'hallucination_silence_threshold': None, 'clip_timestamps': '0'}
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2228.05it/s]
+[00:00.000 --> 00:06.500]  ट्रेडिंग एक ऐसा दरिया है, जहां से तुम जितना चाहो उतना पैसा कमाने की ओपरचुनिटी मिल सकती है।
+[00:06.500 --> 00:13.000]  लेकिन याद रखना, दरिया की गहराई समझे बिना जितना अंदर जाओगे, डूबने का खतरा भी उतना ही बढ़ेगा।
+[00:13.260 --> 00:20.680]  ट्रेडिंग में सिर्फ पैसा बनाना नहीं, मार्केट को समझना और खुद पर कंट्रोल रखना भी जरूरी है।
+[00:20.680 --> 00:24.260]  अगले 20 दिन हम ट्रेडिंग को बिलकुल जीरो से समझेंगे।
+[00:24.260 --> 00:30.260]  इसलिए अगर तुम ट्रेडिंग सीखना चाहते हो, तो सबसे पहले इस दरिया की गहराई समझना सीखो।
+[00:30.820 --> 00:37.620]  Candlesticks, Price Action, Support and Resistance, Market Structure, Liquidity और Risk Management.
+[00:38.100 --> 00:44.140]  हर दिन एक नया कॉंसेप्ट, Simple Explanation और Practical Chart Examples के साथ।
+[00:44.140 --> 00:47.360]  तो फॉलो कर लो और कॉमेंट करो, I am ready!
+[00:47.360 --> 00:50.080]  नेक्स्ट वीडियो के लिए फॉलो करना मत भूलना!

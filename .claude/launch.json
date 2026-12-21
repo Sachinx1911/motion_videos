@@ -20,6 +20,18 @@
         "4546"
       ],
       "port": 4546
+    },
+    {
+      "name": "trading-studio-mac",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "SRS Dwell/Reels/tools/studio.py",
+        "--port",
+        "4549",
+        "--root",
+        "Trading"
+      ],
+      "port": 4549
     }
   ]
 }
