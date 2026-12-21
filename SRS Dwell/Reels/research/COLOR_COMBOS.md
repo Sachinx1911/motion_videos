@@ -13,7 +13,7 @@ Thumbnail: navy #0B1A33 + gold #FFC53D + white + one red pill (approved style), 
 | 6 | Newspaper | #FAF7F0 paper white | #D7263D red | #E0A800 gold | #111111 | law, GR, court rulings | redev_change_builder (6 Dec 2026) |
 | 7 | Forest Peach | #F7EDE2 peach cream | #2D6A4F forest green | #F28C6B peach | #1B2A24 | townships, gardens, family homes | rera_before_after (8 Dec 2026, board look) |
 | 8 | Maroon Gold | #5A0F1E maroon | #E9B949 gold | #F2E3C6 cream | #FFF4E0 | stamp duty, registration, documents | tried for redev_da_vs_paaa, user rejected (too dark) 5 Dec 2026 |
-| 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg); maintenance_kaka (21 Dec 2026, cartoon cutaway, user asked to change the reference sunset colours) |
+| 9 | Ocean Mint | #EAF6FF light blue | #0077B6 ocean blue | #2EC4B6 mint | #0B2545 navy | loans, EMI, banks | redev_tender (6 Dec 2026, on white bg) |
 | 10 | Black Orange | #0F0F0F black | #FF7A00 orange | #FFD7A8 light orange | #FFFFFF | builder warnings, fraud | oc (12 Dec 2026, on white bg, "Key tag") |
 | 11 | Mangrove Gold | #FFFFFF white (map sea #DDEFFA) | #157A5A mangrove green | #E9A23B gold | #10233B navy | Navi Mumbai, maps, share/data | nm_share (12 Dec 2026, "Mangrove map") |
 | 12 | Sky Brick | #8EC9EE sky / #F3E8D2 paper | #3B9EDB owner blue | #E8743B brick orange (builder) | #16A34A green (owner flats / OK) | land deals, owner vs builder stories | jda (16 Dec 2026, reference-style street story) |

@@ -1,7 +1,7 @@
 // reel_maintenance_kaka: flat cartoon "dollhouse cutaway" in the style of References/ref_maintenance_insta (our own drawing).
 // One fixed set for the whole reel, caption card + step badge + "संदर्भ" pill stay outside the camera (#hud).
 const CURSOR=`<svg viewBox="0 0 120 140" width="100%"><path d="M45 10c8 0 12 6 12 13v40l6-2c6-1 11 3 11 3l5-1c6-1 10 3 11 4l5-1c7 0 12 5 12 12v22c0 18-12 32-32 32H62c-12 0-20-6-26-14L12 85c-4-6-2-13 4-15 5-2 10 0 13 4l6 8V23c0-7 4-13 10-13z" fill="#fff" stroke="#222" stroke-width="5"/></svg>`;
-const C={navy:'#0B2545',red:'#E03131',blue:'#0077B6',green:'#12927F',orange:'#2EC4B6',brick:'#0077B6',cream:'#F4F8FC',mint:'#DDF4EF',slab:'#9FB3C8',road:'#5E6B7A',plum:'#0B2545',ivory:'#FBF6EA'};
+const C={navy:'#2B2340',red:'#D7263D',blue:'#1F5FBF',green:'#1E8E4E',orange:'#F2A33A',brick:'#A9483D',cream:'#F3E6D3',mint:'#E2ECD8',slab:'#8E8CA8',road:'#8A6E64',plum:'#26193F',ivory:'#FBF6EA'};
 const OL=C.navy, T=i=>WT[i];
 const HUDP=()=>document.getElementById('hud');
 function P(o){return A(Object.assign({float:0,enter:'pop',din:.35,exit:'fade',dout:.3,z:20},o))}
@@ -43,7 +43,7 @@ function KAKA(ex='n',arm='down'){
   ${ARMS[arm]||ARMS.down}</svg>`;
 }
 function TAI(ex='n'){
-  const S='#C98B62',SA='#2F5DA8',PA='#FF7F6B',G='#F2B33D';
+  const S='#C98B62',SA='#1F8A84',PA='#C2356B',G='#F2B33D';
   const sl=d=>`<path d="${d}" fill="none" stroke="${OL}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${SA}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`;
   const F={
     w:`<path d="M95 80 L110 74 M145 80 L130 74" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/><circle cx="104" cy="96" r="4" fill="${OL}"/><circle cx="136" cy="96" r="4" fill="${OL}"/><ellipse cx="120" cy="120" rx="6" ry="7" fill="#7A2230" stroke="${OL}" stroke-width="3"/>`,
@@ -69,44 +69,44 @@ function TAI(ex='n'){
 
 // ---------- the set ----------
 function SET_SVG(){
-  let st='';for(let i=0;i<23;i++)st+=`<rect x="${92+i*40}" y="476" width="18" height="422" fill="#E6EEF6"/>`;
-  let city='';[[0,1180],[40,1090],[1025,1120],[1050,1060],[150,370],[230,330],[330,390],[470,345],[560,385],[650,330],[720,375]].forEach(([x,y])=>city+=`<rect x="${x}" y="${y}" width="${x>1000||x<60?60:70}" height="${1400-y}" fill="#A9CFE8" opacity=".55"/>`);
-  let cal='';for(let j=0;j<3;j++)for(let i=0;i<4;i++)cal+=`<rect id="cal${j*4+i}" x="${139+i*38}" y="${567+j*36}" width="30" height="28" rx="4" fill="#E8EEF4" stroke="${OL}" stroke-width="2.5"/>`;
-  let dash='';for(let x=-20;x<1100;x+=130)dash+=`<rect x="${x}" y="1640" width="80" height="14" rx="7" fill="#FFFFFF"/>`;
+  let st='';for(let i=0;i<23;i++)st+=`<rect x="${92+i*40}" y="476" width="18" height="422" fill="#ECDAC1"/>`;
+  let city='';[[0,1180],[40,1090],[1025,1120],[1050,1060],[150,370],[230,330],[330,390],[470,345],[560,385],[650,330],[720,375]].forEach(([x,y])=>city+=`<rect x="${x}" y="${y}" width="${x>1000||x<60?60:70}" height="${1400-y}" fill="#EFC27F" opacity=".55"/>`);
+  let cal='';for(let j=0;j<3;j++)for(let i=0;i<4;i++)cal+=`<rect id="cal${j*4+i}" x="${139+i*38}" y="${567+j*36}" width="30" height="28" rx="4" fill="#E6E2EE" stroke="${OL}" stroke-width="2.5"/>`;
+  let dash='';for(let x=-20;x<1100;x+=130)dash+=`<rect x="${x}" y="1640" width="80" height="14" rx="7" fill="#F4EEE8"/>`;
   return `<svg viewBox="0 0 1080 1920" width="1080" height="1920">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F7"/><stop offset=".5" stop-color="#E6F4FD"/><stop offset="1" stop-color="#D3ECF6"/></linearGradient></defs>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CD81"/><stop offset=".5" stop-color="#F6DEA6"/><stop offset="1" stop-color="#F3C98C"/></linearGradient></defs>
   <rect width="1080" height="1920" fill="url(#sky)"/>
-  <circle cx="860" cy="250" r="125" fill="#FFFFFF" opacity=".55"/>
-  <ellipse cx="190" cy="250" rx="90" ry="26" fill="#FFFFFF" opacity=".8"/><ellipse cx="250" cy="232" rx="60" ry="22" fill="#FFFFFF" opacity=".8"/>
+  <circle cx="860" cy="250" r="125" fill="#FCEDC4" opacity=".9"/>
+  <ellipse cx="190" cy="250" rx="90" ry="26" fill="#FFF4DA" opacity=".8"/><ellipse cx="250" cy="232" rx="60" ry="22" fill="#FFF4DA" opacity=".8"/>
   ${city}
-  <rect x="842" y="374" width="118" height="64" rx="8" fill="#7FA7C9" stroke="${OL}" stroke-width="4"/><rect x="836" y="366" width="130" height="14" rx="6" fill="#5E88AE" stroke="${OL}" stroke-width="4"/>
+  <rect x="842" y="374" width="118" height="64" rx="8" fill="#6F86A8" stroke="${OL}" stroke-width="4"/><rect x="836" y="366" width="130" height="14" rx="6" fill="#5B7193" stroke="${OL}" stroke-width="4"/>
   <rect x="104" y="418" width="10" height="24" fill="${OL}"/><rect x="276" y="418" width="10" height="24" fill="${OL}"/>
   <rect x="80" y="366" width="230" height="58" rx="12" fill="${C.ivory}" stroke="${OL}" stroke-width="4"/><image href="a/logo_gold.png" x="92" y="370" width="72" height="50"/><text x="172" y="408" style="${FONT(800,30)}" fill="${OL}">B विंग</text>
-  <rect x="50" y="436" width="980" height="40" rx="10" fill="#005F92" stroke="${OL}" stroke-width="5"/>
+  <rect x="50" y="436" width="980" height="40" rx="10" fill="#8F3A31" stroke="${OL}" stroke-width="5"/>
   <rect x="60" y="460" width="960" height="914" rx="16" fill="${C.brick}" stroke="${OL}" stroke-width="5"/>
   <rect x="82" y="476" width="916" height="422" fill="${C.cream}"/>${st}
-  <rect x="82" y="868" width="916" height="30" fill="#C9D6E3"/>
-  <rect x="82" y="926" width="916" height="422" fill="${C.mint}"/><rect x="82" y="1318" width="916" height="30" fill="#BFE6DE"/>
+  <rect x="82" y="868" width="916" height="30" fill="#D8C2A4"/>
+  <rect x="82" y="926" width="916" height="422" fill="${C.mint}"/><rect x="82" y="1318" width="916" height="30" fill="#C9D9BE"/>
   <!-- top floor: window, calendar, TV, sofa, table -->
-  <rect x="800" y="520" width="160" height="190" rx="6" fill="#FFF3C4" stroke="${OL}" stroke-width="5"/><path d="M880 520 V710 M800 615 H960" stroke="${OL}" stroke-width="5"/><rect x="788" y="708" width="184" height="16" rx="5" fill="#C9D6E3" stroke="${OL}" stroke-width="4"/>
+  <rect x="800" y="520" width="160" height="190" rx="6" fill="#FBE3A4" stroke="${OL}" stroke-width="5"/><path d="M880 520 V710 M800 615 H960" stroke="${OL}" stroke-width="5"/><rect x="788" y="708" width="184" height="16" rx="5" fill="#D8C2A4" stroke="${OL}" stroke-width="4"/>
   <rect x="125" y="515" width="170" height="170" rx="10" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="125" y="515" width="170" height="42" rx="10" fill="${C.red}" stroke="${OL}" stroke-width="4"/><text x="210" y="547" text-anchor="middle" style="${FONT(800,28)}" fill="#fff">2026</text>${cal}
   <rect x="330" y="545" width="150" height="96" rx="8" fill="#3E6FA8" stroke="${OL}" stroke-width="5"/><path d="M345 625 L385 585 L410 608 L430 590 L465 625 Z" fill="#9DD0F2"/><circle cx="445" cy="570" r="9" fill="#FCE9A6"/><rect x="398" y="641" width="14" height="18" fill="${OL}"/><rect x="378" y="657" width="54" height="8" rx="4" fill="${OL}"/>
-  <rect x="112" y="768" width="290" height="74" rx="22" fill="#FF7F6B" stroke="${OL}" stroke-width="5"/><rect x="112" y="822" width="290" height="52" rx="14" fill="#F2665A" stroke="${OL}" stroke-width="5"/><rect x="92" y="790" width="44" height="90" rx="18" fill="#FF7F6B" stroke="${OL}" stroke-width="5"/><rect x="378" y="790" width="44" height="90" rx="18" fill="#FF7F6B" stroke="${OL}" stroke-width="5"/><ellipse cx="200" cy="810" rx="42" ry="20" fill="#F6C945" stroke="${OL}" stroke-width="4"/>
+  <rect x="112" y="768" width="290" height="74" rx="22" fill="#C8414B" stroke="${OL}" stroke-width="5"/><rect x="112" y="822" width="290" height="52" rx="14" fill="#B5353F" stroke="${OL}" stroke-width="5"/><rect x="92" y="790" width="44" height="90" rx="18" fill="#C8414B" stroke="${OL}" stroke-width="5"/><rect x="378" y="790" width="44" height="90" rx="18" fill="#C8414B" stroke="${OL}" stroke-width="5"/><ellipse cx="200" cy="810" rx="42" ry="20" fill="#F6C945" stroke="${OL}" stroke-width="4"/>
   <rect x="438" y="840" width="72" height="58" rx="6" fill="#8A5A3B" stroke="${OL}" stroke-width="4"/><rect x="458" y="816" width="28" height="26" rx="4" fill="#fff" stroke="${OL}" stroke-width="3.5"/><path d="M486 824 q10 2 0 12" stroke="${OL}" stroke-width="3.5" fill="none"/><path d="M466 806 q-6 -8 0 -16 M478 806 q-6 -8 0 -16" stroke="#9C8F86" stroke-width="3" fill="none" stroke-linecap="round"/>
   <!-- slab + labels -->
   <rect x="70" y="898" width="940" height="28" rx="6" fill="${C.slab}" stroke="${OL}" stroke-width="4"/>
-  <rect x="535" y="891" width="230" height="42" rx="21" fill="#0077B6" stroke="${OL}" stroke-width="3.5"/><text x="650" y="922" text-anchor="middle" style="${FONT(800,27)}" fill="#fff">काकांचं घर</text>
+  <rect x="535" y="891" width="230" height="42" rx="21" fill="#4B3B8F" stroke="${OL}" stroke-width="3.5"/><text x="650" y="922" text-anchor="middle" style="${FONT(800,27)}" fill="#fff">काकांचं घर</text>
   <!-- ground floor: office -->
   <rect x="104" y="958" width="200" height="54" rx="10" fill="${C.green}" stroke="${OL}" stroke-width="4"/><text x="204" y="994" text-anchor="middle" style="${FONT(800,28)}" fill="#fff">कार्यालय</text>
   <rect x="104" y="1050" width="170" height="14" rx="4" fill="#8A5A3B" stroke="${OL}" stroke-width="3"/>
   <rect x="112" y="1018" width="20" height="32" fill="${C.red}" stroke="${OL}" stroke-width="2.5"/><rect x="134" y="1022" width="20" height="28" fill="${C.blue}" stroke="${OL}" stroke-width="2.5"/><rect x="156" y="1016" width="20" height="34" fill="${C.orange}" stroke="${OL}" stroke-width="2.5"/><rect x="178" y="1022" width="20" height="28" fill="${C.green}" stroke="${OL}" stroke-width="2.5"/>
   <rect x="104" y="1110" width="124" height="238" rx="6" fill="#B9BCC9" stroke="${OL}" stroke-width="4"/><path d="M104 1189 H228 M104 1268 H228" stroke="${OL}" stroke-width="4"/><rect x="146" y="1140" width="40" height="10" rx="5" fill="${OL}"/><rect x="146" y="1219" width="40" height="10" rx="5" fill="${OL}"/><rect x="146" y="1298" width="40" height="10" rx="5" fill="${OL}"/>
   <circle cx="700" cy="1000" r="32" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M700 1000 V978 M700 1000 L716 1008" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>
-  <rect x="800" y="960" width="160" height="170" rx="6" fill="#FFF3C4" stroke="${OL}" stroke-width="5"/><path d="M880 960 V1130 M800 1045 H960" stroke="${OL}" stroke-width="5"/>
+  <rect x="800" y="960" width="160" height="170" rx="6" fill="#FBE3A4" stroke="${OL}" stroke-width="5"/><path d="M880 960 V1130 M800 1045 H960" stroke="${OL}" stroke-width="5"/>
   <path d="M905 1348 L915 1290 H965 L975 1348Z" fill="#C0643D" stroke="${OL}" stroke-width="4"/><path d="M940 1290 q-30 -40 -10 -70 M940 1290 q25 -45 15 -75 M940 1290 q-5 -50 0 -80" stroke="#2E8B57" stroke-width="10" fill="none" stroke-linecap="round"/>
   <rect x="70" y="1348" width="940" height="26" rx="6" fill="${C.slab}" stroke="${OL}" stroke-width="4"/>
   <!-- road -->
-  <rect x="0" y="1372" width="1080" height="548" fill="${C.road}"/><rect x="0" y="1372" width="1080" height="40" fill="#8796A5"/>${dash}
+  <rect x="0" y="1372" width="1080" height="548" fill="${C.road}"/><rect x="0" y="1372" width="1080" height="40" fill="#A88A7C"/>${dash}
   </svg>`;
 }
 
@@ -118,7 +118,7 @@ const VOEND=62.1;
 const set=P({t0:0,t1:END+1,x:540,y:960,w:1080,html:SET_SVG(),enter:'fade',din:.01,z:1});
 set.draw=t=>{const n=t<T(18)?0:t<T(24)?Math.ceil(12*clamp((t-T(18))/(T(24)-T(18)))):12;const paid=t>=T(123);
   const k=paid?12:n;if(set.k===k+(paid?100:0))return;set.k=k+(paid?100:0);
-  for(let i=0;i<12;i++){const r=set.el.querySelector('#cal'+i);r.setAttribute('fill',i<k?(paid?'#2EC4B6':'#E03131'):'#E8EEF4')}};
+  for(let i=0;i<12;i++){const r=set.el.querySelector('#cal'+i);r.setAttribute('fill',i<k?(paid?'#3FB36B':'#E0485A'):'#E6E2EE')}};
 // office label on the base slab (in front of the desk)
 P({t0:0,t1:END+1,x:520,y:1361,w:260,z:9,enter:'fade',din:.01,html:`<div style="background:${C.green};border:3.5px solid ${OL};border-radius:22px;padding:5px 0 3px;text-align:center;color:#fff;${FONT(800,27)}">सोसायटी ऑफिस</div>`});
 
@@ -158,7 +158,7 @@ const CAPS=[
  [143,148,'तुमच्या society त b:असे b:काका आहेत?'],
  [149,160,'Comment मध्ये फक्त g:हो लिहा. / आणि हा video तुमच्या b:committee ला पाठवा.'],
 ];
-const COL={r:[C.red,'#F5B0B0'],b:[C.blue,'#9CCDEA'],g:[C.green,'#9EDDD3']};
+const COL={r:[C.red,'#F3A9B2'],b:[C.blue,'#A9C3EE'],g:[C.green,'#A7DDBC']};
 const caps=CAPS.map((c,ci)=>{const [i0,i1,s,o]=c;const toks=s.split(' ');const words=toks.filter(x=>x!=='/');const n=words.length;let k=0;
   const W=toks.map(tok=>{if(tok==='/')return {br:1};let m=tok.match(/^([rbg]):/),col=m?m[1]:null;let w=m?tok.slice(2):tok;let ix=null;const a=w.match(/@(\d+)$/);if(a){ix=+a[1];w=w.slice(0,a.index)}
     if(ix===null)ix=n>1?Math.round(i0+k*(i1-i0)/(n-1)):i0;k++;return {w,col,t:T(ix)}});
@@ -179,12 +179,12 @@ const BADGE=(n,t0,t1)=>HU({t0,t1,x:66,y:118,w:84,z:64,sfx:'pop_ui',sfxv:.5,html:
 BADGE(1,T(60)-.05,T(79)-.05);BADGE(2,T(79)-.05,T(98)-.05);BADGE(3,T(98)-.05,T(119)-.05);
 const REF=(txt,t0,t1)=>HU({t0,t1,x:540,y:352,w:900,z:61,sfx:'pop_ui',sfxv:.35,html:`<div style="text-align:center"><span style="display:inline-block;background:${OL};border:3.5px solid ${C.orange};border-radius:999px;padding:9px 30px 5px;white-space:nowrap;${FONT(800,32)};color:#fff"><span style="color:${C.orange}">संदर्भ:</span>&nbsp;&nbsp;${txt}</span></div>`});
 REF('कलम 154B-1(11)',T(70),T(79)-.05);REF('कलम 154B-29 · Rule 106C-14',T(82),T(98)-.05);REF('कलम 154B-29(3)',T(114),T(119)-.05);
-HU({t0:.3,t1:T(10)-.05,x:190,y:352,w:320,z:61,html:`<span style="display:inline-block;background:#E6FAF7;border:3px solid ${C.orange};border-radius:999px;padding:6px 22px 3px;${FONT(800,28)};color:${OL}">उदाहरण कथा</span>`});
+HU({t0:.3,t1:T(10)-.05,x:190,y:352,w:320,z:61,html:`<span style="display:inline-block;background:#FFF3DC;border:3px solid ${C.orange};border-radius:999px;padding:6px 22px 3px;${FONT(800,28)};color:${OL}">उदाहरण कथा</span>`});
 
 // ---------- props on the set ----------
-const PAPER=(title,col,body,o)=>P(Object.assign({w:300,z:30,sfx:'paper_rustle',sfxv:.5,html:`<div style="background:#fff;border:4px solid ${OL};border-radius:12px;box-shadow:7px 7px 0 rgba(11,37,69,.35);overflow:hidden"><div style="background:${col};color:#fff;${FONT(800,30)};padding:10px 16px 4px;white-space:nowrap">${title}</div><div style="padding:16px 18px">${body}</div></div>`},o));
+const PAPER=(title,col,body,o)=>P(Object.assign({w:300,z:30,sfx:'paper_rustle',sfxv:.5,html:`<div style="background:#fff;border:4px solid ${OL};border-radius:12px;box-shadow:7px 7px 0 rgba(43,35,64,.35);overflow:hidden"><div style="background:${col};color:#fff;${FONT(800,30)};padding:10px 16px 4px;white-space:nowrap">${title}</div><div style="padding:16px 18px">${body}</div></div>`},o));
 const LINES=(n,extra='')=>Array.from({length:n},(_,i)=>`<div style="height:12px;border-radius:6px;background:#D9D5E3;margin:10px 0;width:${[92,78,86,64,88,70][i%6]}%"></div>`).join('')+extra;
-const TAG=(txt,t0,t1,x,y,tX,o={})=>{const g=P(Object.assign({t0,t1,x,y,w:340,z:32,sfx:'pop_ui',sfxv:.45,html:`<div style="text-align:left"><span style="display:inline-flex;align-items:center;gap:14px;background:${OL};border-radius:16px;padding:10px 24px 6px 12px;box-shadow:5px 5px 0 rgba(11,37,69,.3);color:#fff;${FONT(800,36)};white-space:nowrap"><span class="ix" style="width:44px;height:44px;border-radius:50%;background:${C.red};border:3px solid #fff;display:inline-flex;align-items:center;justify-content:center;${FONT(800,30)};margin-top:-4px">✕</span>${txt}</span></div>`},o));
+const TAG=(txt,t0,t1,x,y,tX,o={})=>{const g=P(Object.assign({t0,t1,x,y,w:340,z:32,sfx:'pop_ui',sfxv:.45,html:`<div style="text-align:left"><span style="display:inline-flex;align-items:center;gap:14px;background:${OL};border-radius:16px;padding:10px 24px 6px 12px;box-shadow:5px 5px 0 rgba(43,35,64,.3);color:#fff;${FONT(800,36)};white-space:nowrap"><span class="ix" style="width:44px;height:44px;border-radius:50%;background:${C.red};border:3px solid #fff;display:inline-flex;align-items:center;justify-content:center;${FONT(800,30)};margin-top:-4px">✕</span>${txt}</span></div>`},o));
   g.draw=t=>{const p=clamp((t-tX)/.25);const ix=g.el.querySelector('.ix');ix.style.transform=`scale(${t<tX?0:E.back2(p)})`};if(tX<t1)sfx(tX,'pop_ui',.4);return g};
 
 // hook: speech bubble
@@ -207,25 +207,25 @@ const COINS=(t0,n=5)=>{for(let i=0;i<n;i++){const s=t0+i*.14;P({t0:s,t1:s+.95,x:
 COINS(T(31));
 
 // question tile
-P({t0:T(36),t1:T(40)-.05,x:300,y:700,w:190,z:33,sfx:'chime_magic',sfxv:.45,html:`<div style="width:180px;height:180px;border-radius:30px;background:${OL};border:5px solid ${C.orange};box-shadow:7px 7px 0 rgba(11,37,69,.35);display:flex;align-items:center;justify-content:center;color:${C.orange};${FONT(800,130)};padding-top:18px;box-sizing:border-box">?</div>`});
+P({t0:T(36),t1:T(40)-.05,x:300,y:700,w:190,z:33,sfx:'chime_magic',sfxv:.45,html:`<div style="width:180px;height:180px;border-radius:30px;background:${OL};border:5px solid ${C.orange};box-shadow:7px 7px 0 rgba(43,35,64,.35);display:flex;align-items:center;justify-content:center;color:${C.orange};${FONT(800,130)};padding-top:18px;box-sizing:border-box">?</div>`});
 
 // rejected ways: water cut, fight
 TAG('पाणी बंद',T(41),T(55)-.05,300,590,T(43));
 TAG('भांडण',T(51),T(55)-.05,300,680,T(53)+.05);
 // the right road
 P({t0:T(55),t1:T(60)-.05,x:300,y:690,w:380,z:33,sfx:'pop_ui',sfxv:.45,html:`<svg viewBox="0 0 380 300" width="100%"><rect x="176" y="40" width="22" height="258" rx="6" fill="#8A5A3B" stroke="${OL}" stroke-width="4"/>
-  <rect x="20" y="40" width="200" height="66" rx="10" fill="#EEF3F8" stroke="${OL}" stroke-width="4"/><text x="120" y="86" text-anchor="middle" style="${FONT(800,34)}" fill="#8A8496">भांडण</text><path d="M40 52 L200 96 M200 52 L40 96" stroke="${C.red}" stroke-width="8" stroke-linecap="round"/>
+  <rect x="20" y="40" width="200" height="66" rx="10" fill="#E9E4F2" stroke="${OL}" stroke-width="4"/><text x="120" y="86" text-anchor="middle" style="${FONT(800,34)}" fill="#8A8496">भांडण</text><path d="M40 52 L200 96 M200 52 L40 96" stroke="${C.red}" stroke-width="8" stroke-linecap="round"/>
   <path d="M150 140 H330 L370 177 L330 214 H150 Z" fill="${C.green}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><text x="250" y="190" text-anchor="middle" style="${FONT(800,40)}" fill="#fff">कायदा</text></svg>`});
 
 // step 1: full account + written bill; 3 months; defaulter tag
 PAPER('थकबाकी bill',C.red,`<div style="display:flex;justify-content:space-between;${FONT(800,24)};color:${OL}"><span>महिने</span><span>12</span></div>`+LINES(4),{t0:T(62),t1:T(68)+.6,x:330,y:700,enter:'left',din:.55});
-const m3=P({t0:T(69)+.1,t1:T(79)-.05,x:330,y:700,w:330,z:31,sfx:'pop_ui',sfxv:.45,html:`<div style="background:#fff;border:4px solid ${OL};border-radius:14px;box-shadow:7px 7px 0 rgba(11,37,69,.35);overflow:hidden"><div style="background:${C.red};color:#fff;text-align:center;${FONT(800,36)};padding:10px 0 4px">3 महिने</div><div style="display:flex;justify-content:center;gap:16px;padding:20px 0 22px">${[0,1,2].map(i=>`<div style="width:74px;height:74px;border:4px solid ${OL};border-radius:10px;background:#F2F7FB;display:flex;align-items:center;justify-content:center;color:${C.red};${FONT(800,58)};padding-top:8px;box-sizing:border-box"><span class="mx">✕</span></div>`).join('')}</div></div>`});
+const m3=P({t0:T(69)+.1,t1:T(79)-.05,x:330,y:700,w:330,z:31,sfx:'pop_ui',sfxv:.45,html:`<div style="background:#fff;border:4px solid ${OL};border-radius:14px;box-shadow:7px 7px 0 rgba(43,35,64,.35);overflow:hidden"><div style="background:${C.red};color:#fff;text-align:center;${FONT(800,36)};padding:10px 0 4px">3 महिने</div><div style="display:flex;justify-content:center;gap:16px;padding:20px 0 22px">${[0,1,2].map(i=>`<div style="width:74px;height:74px;border:4px solid ${OL};border-radius:10px;background:#F6F2FA;display:flex;align-items:center;justify-content:center;color:${C.red};${FONT(800,58)};padding-top:8px;box-sizing:border-box"><span class="mx">✕</span></div>`).join('')}</div></div>`});
 const mxT=[T(71),T(72),T(74)];m3.draw=t=>{m3.el.querySelectorAll('.mx').forEach((s,i)=>{s.style.transform=`scale(${t<mxT[i]?0:E.back2(clamp((t-mxT[i])/.25))})`})};mxT.forEach(x=>sfx(x,'pop_ui',.35));
-P({t0:29.75,t1:T(122)+.3,x:440,y:507,w:300,z:30,enter:'stamp',din:.35,sfx:'stamp',sfxv:.3,html:`<div style="text-align:center"><span style="display:inline-block;background:${C.red};border:4px solid ${OL};border-radius:14px;padding:7px 24px 3px;color:#fff;${FONT(800,36)};box-shadow:5px 5px 0 rgba(11,37,69,.3)">थकबाकीदार</span></div>`});
+P({t0:29.75,t1:T(122)+.3,x:440,y:507,w:300,z:30,enter:'stamp',din:.35,sfx:'stamp',sfxv:.3,html:`<div style="text-align:center"><span style="display:inline-block;background:${C.red};border:4px solid ${OL};border-radius:14px;padding:7px 24px 3px;color:#fff;${FONT(800,36)};box-shadow:5px 5px 0 rgba(43,35,64,.3)">थकबाकीदार</span></div>`});
 
 // step 2: Registrar office appears; Form Y-6 with ₹100 goes from the office desk to it
-const REG=P({t0:T(86),t1:T(119)-.05,x:850,y:630,w:250,z:28,sfx:'pop_ui',sfxv:.45,html:`<svg viewBox="0 0 250 250" width="100%"><path d="M14 78 L125 14 L236 78 Z" fill="#9CC9E6" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><rect x="24" y="78" width="202" height="16" fill="#CFE6F4" stroke="${OL}" stroke-width="4"/>
-  ${[44,88,132,176].map(x=>`<rect x="${x}" y="94" width="28" height="104" fill="#fff" stroke="${OL}" stroke-width="4"/>`).join('')}<rect x="14" y="198" width="222" height="18" fill="#CFE6F4" stroke="${OL}" stroke-width="4"/>
+const REG=P({t0:T(86),t1:T(119)-.05,x:850,y:630,w:250,z:28,sfx:'pop_ui',sfxv:.45,html:`<svg viewBox="0 0 250 250" width="100%"><path d="M14 78 L125 14 L236 78 Z" fill="#B7B0D8" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><rect x="24" y="78" width="202" height="16" fill="#D9D4EE" stroke="${OL}" stroke-width="4"/>
+  ${[44,88,132,176].map(x=>`<rect x="${x}" y="94" width="28" height="104" fill="#fff" stroke="${OL}" stroke-width="4"/>`).join('')}<rect x="14" y="198" width="222" height="18" fill="#D9D4EE" stroke="${OL}" stroke-width="4"/>
   <rect x="35" y="214" width="180" height="34" rx="17" fill="${OL}"/><text x="125" y="240" text-anchor="middle" style="${FONT(800,24)}" fill="#fff">Registrar</text></svg>`});
 const y6=PAPER('फॉर्म Y-6',C.green,LINES(3,`<div class="fee" style="margin-top:6px;display:inline-block;background:${C.orange};border:3px solid ${OL};border-radius:999px;padding:4px 16px 0;${FONT(800,28)};color:${OL};transform:scale(0)">₹100 कोर्ट फी</div>`),{t0:T(88),t1:T(98)-.2,x:400,y:1080,w:280,dout:.25,moves:[{t:T(97)-.05,dur:.75,x:840,y:640,s:.35,ease:'inout'}]});
 y6.draw=t=>{const f=y6.el.querySelector('.fee');f.style.transform=`scale(${t<T(94)?0:E.back2(clamp((t-T(94))/.3))})`};sfx(T(94),'pop_ui',.4);sfx(T(97),'swoosh',.3);
@@ -264,11 +264,11 @@ HOOKS.push(t=>{let a=CK[0],b=CK[CK.length-1];for(let i=1;i<CK.length;i++){if(t<=
 
 // ---------- end card (reference rhythm, SRS Dwell brand) ----------
 const E0=VOEND;
-HU({t0:E0,t1:END+1,x:540,y:960,w:1080,z:80,enter:'fade',din:.25,html:`<div style="width:1080px;height:1920px;background:${C.plum};position:relative"><div style="position:absolute;left:210px;top:920px;width:660px;height:660px;border-radius:50%;background:#13375E"></div><div style="position:absolute;left:290px;top:1000px;width:500px;height:500px;border-radius:50%;background:#1B4A7A"></div></div>`});
+HU({t0:E0,t1:END+1,x:540,y:960,w:1080,z:80,enter:'fade',din:.25,html:`<div style="width:1080px;height:1920px;background:${C.plum};position:relative"><div style="position:absolute;left:210px;top:920px;width:660px;height:660px;border-radius:50%;background:#493475"></div><div style="position:absolute;left:290px;top:1000px;width:500px;height:500px;border-radius:50%;background:#55407F"></div></div>`});
 HU({t0:E0+.15,t1:END+1,x:540,y:330,w:900,z:82,enter:'up',din:.4,html:`<div style="text-align:center;color:#fff;${FONT(800,58)}">अशा माहितीसाठी</div>`});
 HU({t0:E0+.35,t1:END+1,x:540,y:540,w:500,z:82,sfx:'pop_ui',sfxv:.5,html:`<div style="background:${C.ivory};border-radius:30px;padding:34px 44px;box-shadow:0 24px 50px rgba(0,0,0,.3)"><img src="a/logo_gold.png" style="width:100%;display:block"></div>`});
 const PIL=(txt,col,x,t0)=>HU({t0,t1:END+1,x,y:790,w:240,z:83,sfx:'pop_ui',sfxv:.5,html:`<div style="text-align:center"><span class="pt" style="display:inline-block;background:${col};border:3.5px solid #fff;border-radius:999px;padding:10px 24px 5px;color:#fff;${FONT(800,34)};white-space:nowrap">${txt}</span></div>`});
-const fol=PIL('Follow करा',C.red,290,E0+.9);PIL('Save करा',C.green,535,E0+1.3);PIL('Share करा','#0077B6',780,E0+1.7);
+const fol=PIL('Follow करा',C.red,290,E0+.9);PIL('Save करा',C.green,535,E0+1.3);PIL('Share करा','#2D6CD8',780,E0+1.7);
 const tClick=E0+2.6;fol.fn=t=>({s:t>tClick-.05&&t<tClick+.15?.92:1,ry:t>tClick&&t<tClick+.3?Math.sin((t-tClick)/.3*Math.PI)*70:0});
 fol.draw=t=>{const f=t>=tClick+.15;if(fol.f===f)return;fol.f=f;const s=fol.el.querySelector('.pt');s.innerHTML=f?'Following ✓':'Follow करा';s.style.background=f?'#efefef':C.red;s.style.color=f?OL:'#fff'};
 HU({t0:tClick-.45,t1:END+1,x:350,y:860,w:80,z:85,html:CURSOR,enter:'up',din:.3,fn:t=>({s:t>tClick-.05&&t<tClick+.15?.85:1})});sfx(tClick,'click',.8);
