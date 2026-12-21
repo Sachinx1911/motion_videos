@@ -44,7 +44,7 @@ Words: 179 → about 72 s at our usual pace (2.5 words/s after pause trim) + abo
 | Other side | भीती वाटते? पट्टा, स्वच्छता, वेळा. पण बंदी नाही | neighbour icon; three small chips "पट्टा · स्वच्छता · वेळा" ✓, "बंदी" ✕ |
 | Moral + CTA | नियम दोघांसाठी; comment "हो" | balance scale (society / pet owner); comment box (engine/cta.js) "हो"; end card |
 
-## Fact table (checked 21 Dec 2026, primary documents read)
+## Fact-check table (checked 21 Dec 2026, primary documents read)
 | Claim in voice | Source | Status |
 |---|---|---|
 | AWBI = central government board; its pet-dog guidelines dated 2015 | AWBI circular "Guidelines with respect to Pet & Street Dogs ... and for Residents' Welfare Associations and Apartment Owners Associations", 26 Feb 2015, issued under s.9(k) Prevention of Cruelty to Animals Act 1960; AWBI is a statutory body under s.4 of that Act (letterhead: Govt. of India). Still listed on awbi.gov.in Guidelines page (item "dated 26.02.2015") | ✓ (voice says "गाईडलाईन्स", never "कायदा") |
