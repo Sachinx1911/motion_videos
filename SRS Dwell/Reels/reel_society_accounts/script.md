@@ -24,9 +24,10 @@ Set idea (decided at look step): "Monsoon evening": rain-blue dusk sky, cutaway 
 
 [confident] Committee साठी एक सल्ला. हिशोब लपवला की संशय वाढतो, दाखवला की विश्वास. [curious] तुमच्या सोसायटीत हिशोब मिळतो का? Comment मध्ये लिहा, हो की नाही? आणि हा video तुमच्या society group ला पाठवा.
 
-Decision (user, 21 Dec 2026, final): no ₹5 in the voice (fallback line used); ₹5 per page stays in the caption and YouTube description only.
 
 ## Length
+Voice (21 Dec 2026): ElevenLabs "Rohit - Calm Hindi Storyteller", 87.6 s raw → 75.1 s after the pause trim (never sped up) + about 6 s end card ≈ 81 s. Whisper check (turbo + large-v3 on clips): एकशे चौपन्न बी आठ, पंचेचाळीस (turbo wrote 25), दुसरा मुद्दा (34.1 s, turbo missed), तिसरा, पाच वर्षं, उघडलं, balance sheet, committee all spoken right. cue_words.json fixed by hand at 34.1, 39.9, 50.4-51.6 (raw Whisper in cue_words_whisper.json).
+Decision (user, 21 Dec 2026, final): no ₹5 in the voice (fallback line used); ₹5 per page stays in the caption and YouTube description only.
 Words: about 174. At the kaka-reel pace (Bunty, about 2.6 words/s after the pause trim, never sped up) ≈ 68 s + about 6 s end card ≈ 74 s. Inside the Studio QC window (30-90 s).
 
 ## End card
