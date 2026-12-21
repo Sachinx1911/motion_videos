@@ -572,5 +572,15 @@
   "why": "Same story format as reel_maintenance_kaka (user approved 21 Dec). AWBI guidelines 26.02.2015 + BMC pet guidelines 2025: no ban, no lift denial, no fine/charge; owner: licence, yearly rabies vaccine, leash, clean-up.",
   "status": "picked",
   "reel": "reel_dog_lift"
+ },
+ {
+  "id": "t2112c",
+  "slug": "groundfloor_lift",
+  "type": "Society story · kaka format (21 Dec 2026)",
+  "title": "Ground floor वाल्यांनी lift चे पैसे का भरायचे?",
+  "hook": "मी कधी lift वापरतच नाही, मग पैसे का?",
+  "why": "Same story format as reel_maintenance_kaka (user approved 21 Dec). Lift charges under model bye-law (service charges, equal share per flat) and the ground-floor exemption question: GB resolution, registrar/HC view, maintenance vs replacement.",
+  "status": "picked",
+  "reel": "reel_groundfloor_lift"
  }
 ]
