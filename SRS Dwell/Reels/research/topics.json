@@ -582,5 +582,15 @@
   "why": "Same story format as reel_maintenance_kaka (user approved 21 Dec). Lift charges under model bye-law (service charges, equal share per flat) and the ground-floor exemption question: GB resolution, registrar/HC view, maintenance vs replacement.",
   "status": "picked",
   "reel": "reel_groundfloor_lift"
+ },
+ {
+  "id": "t2112d",
+  "slug": "allotment_vs_possession",
+  "type": "Buyer's guide · two letters vs (21 Dec 2026)",
+  "title": "Allotment letter vs Possession letter: किल्ली घेण्याआधी काय तपासायचं?",
+  "hook": "फ्लॅट रेडी आहे, पझेशन लेटरवर साइन करा आणि किल्ली घ्या.",
+  "why": "User gave a reference reel on this exact topic (References/ref_allotment_possession). Allotment = booking (MahaRERA model letter), registered agreement (RERA s.13, 10%), OC before possession (MOFA 3(2)(i), model agreement 7.1), part OC, final carpet area refund, 5-yr defect liability from possession (s.14(3)), 2-month duty after OC (s.19(10)).",
+  "status": "picked",
+  "reel": "reel_allotment_vs_possession"
  }
 ]
