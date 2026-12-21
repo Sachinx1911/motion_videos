@@ -22,7 +22,9 @@ Reference: References/ref_maintenance_insta (same story and order, user 21 Dec 2
 
 [confident] वसुली पाणी तोडून नाही, कायद्याने होते. [curious] तुमच्या society त असे काका आहेत? Comment मध्ये फक्त हो लिहा. आणि हा video तुमच्या committee ला पाठवा.
 
-Words: 161 → about 64 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card. Reference: 60 s voice + 7.5 s end card.
+
+## Length
+Words: 161 → about 64 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card. Reference: 60 s voice + 7.5 s end card. Voice after pause trim: 62.1 s (raw 70.4 s, never sped up).
 
 ## End card
 माहितीसाठी, कायदेशीर सल्ला नाही · MCS Act 154B-1(11), 154B-29 · Rule 106C-14 (2026)

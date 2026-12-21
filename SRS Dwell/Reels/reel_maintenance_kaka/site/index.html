@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:400;src:url(a/Poppins-Regular.ttf)}
 @font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
 @font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
@@ -7,8 +9,12 @@
 @font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
 html,body{margin:0;background:#000}
-#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,sans-serif;
- background:radial-gradient(ellipse 80% 55% at 50% 30%,#3d5a94 0%,#22396a 45%,#15264a 100%)}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,P,sans-serif;
+ background:#F7CD81}
+/* reel_maintenance_kaka: flat cartoon cutaway look (reference style), no grain / grid / vignette */
+#grid,#spot,#vig,#grain{display:none!important}
+#cam{transform-origin:540px 960px}
+.flat{filter:none}
 #grid{position:absolute;inset:-200px;opacity:.07;background-image:linear-gradient(rgba(232,207,159,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(232,207,159,.6) 1px,transparent 1px);background-size:90px 90px;
  -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 30%,transparent 80%)}
 #spot{position:absolute;left:50%;top:-300px;width:1400px;height:1900px;margin-left:-700px;background:radial-gradient(ellipse 45% 60% at 50% 0%,rgba(232,207,159,.35),rgba(232,207,159,0) 70%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(90,200,220,.18),rgba(90,200,220,0) 70%);pointer-events:none}
@@ -75,7 +81,7 @@ function seek(t){
 async function init(){
   fxb=document.getElementById('fxb').getContext('2d');fx=document.getElementById('fx').getContext('2d');gr=document.getElementById('grain').getContext('2d');
   makeGrain();buildScenes();
-  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
+  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}for(const w of [600,800]){await document.fonts.load(w+' 50px M','अआक्ष123')}await document.fonts.ready;
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
   const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
   window.READY=true;
