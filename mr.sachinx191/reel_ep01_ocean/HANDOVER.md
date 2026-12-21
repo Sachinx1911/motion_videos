@@ -11,7 +11,7 @@ Page: Instagram @mr.sachinx191, Marathi trading education, 20-day series. Read f
 
 ## Next steps (in order)
 1. Voice stage: pause trim + word timings (Studio / tools as for other reels; mlx-whisper, language mr; Whisper mishears पण/फक्त, those are fine).
-2. Storyboard: 2 HTMLs (layout without images first, then with images), beats from script.md table, timing from cue_words.
+2. Storyboard layout v1 DONE (21 Dec): out/storyboard_layout.html + .jpg (28 frames, src sb/storyboard_src.html, build: python3 sb/build.py in the reel folder). Waiting for user OK; then images → storyboard_images.html.
 3. Image prompts (`image_prompts.md`, `ID_name (size): prompt`): 3D cartoon boy in a small boat, ocean cut-away, ₹500 notes (not ₹2000), dive, dark trench; bg 9:16, cut-outs 3:4, no text in images. Generate with flow-mcp flow_agent_images (0 credits). Flow video = credits, ask first.
 4. scenes.js: underwater world per look.md (no hard cuts, camera travel down, water wipes, chart cards drawn in SVG, 100-icon 93% grid, "20" from candles, day timeline, depth-line rings, topic cards, "1 दिवस. 1 CONCEPT.", disclaimer pill, cta.js comment box "READY" + Follow flip with @mr.sachinx191). Safe area rule (nothing right of x 860, y 880-1700). Headline font: heavy Devanagari + English caps.
 5. Sound: ambient underwater music bed, whoosh on every change, splash at the dive, sub-hits on key beats (look.md Sound); -14 LUFS target like the reference.
