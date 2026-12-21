@@ -444,7 +444,7 @@ def render(reel, end, cl, only):
         open(os.path.join(cdir, 'list.txt'), 'w').write(''.join(f"file c_{i:02d}.mp4\n" for i in range(len(cl))))
         run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', 'list.txt', '-c', 'copy', '../full.mp4'], cdir)
         st['step'] = 'encode'
-        name = final_video(d) or f"SRS_Dwell_{reel.replace('reel_', '')}.mp4"
+        name = final_video(d) or (f"mr.sachinx191_{reel.replace('reel_', '')}.mp4" if 'mr.sachinx191' in ROOT else f"SRS_Dwell_{reel.replace('reel_', '')}.mp4")  # no SRS branding on the trading page
         br = '10000k' if LONG else f"{int(min(4500, max(1800, 26 * 8192 / end - 128)))}k"
         vf = ['-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv']
         sys.path.insert(0, TOOLS); import encoder; enc = encoder.pick(); st['encoder'] = enc  # ENCODER env: libx264 (CPU, default) or a GPU encoder
