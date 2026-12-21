@@ -592,5 +592,15 @@
   "why": "User gave a reference reel on this exact topic (References/ref_allotment_possession). Allotment = booking (MahaRERA model letter), registered agreement (RERA s.13, 10%), OC before possession (MOFA 3(2)(i), model agreement 7.1), part OC, final carpet area refund, 5-yr defect liability from possession (s.14(3)), 2-month duty after OC (s.19(10)).",
   "status": "picked",
   "reel": "reel_allotment_vs_possession"
+ },
+ {
+  "id": "t2112e",
+  "slug": "society_accounts",
+  "type": "Society story · kaka format (21 Dec 2026)",
+  "title": "सोसायटी कमिटी हिशोब दाखवत नाही? सभासदाचा कागदपत्रं पाहण्याचा हक्क",
+  "hook": "हिशोब बघायचाय? तुम्हाला काय अधिकार आहे?",
+  "why": "User gave a reference reel on this topic (References/ref_society_accounts). MCS Act s.154B-8(1) free inspection in office hours, 154B-8(2) written request + Registrar's fee + copies in 45 days, s.146(p-2)/147(p-2) fine Rs 100/day up to Rs 5,000, s.154B-23(1)(iii)+(3) committee disqualification (5 years). Limit: other members' transactions are not covered.",
+  "status": "picked",
+  "reel": "reel_society_accounts"
  }
 ]
