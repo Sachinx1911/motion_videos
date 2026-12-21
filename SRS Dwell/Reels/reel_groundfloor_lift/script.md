@@ -26,7 +26,7 @@ Set idea (decided at look step): tall 4-storey cutaway with a lift shaft running
 
 
 ## Length
-Words: 183 → about 73 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card = about 79 s (QC range 30-90 s). Can drop the "हिशोब लेखी मागा" line (13 words) if the user wants it shorter. Kaka reel: 161 words → 62.1 s after trim.
+Words: 183. Voice (ElevenLabs Bunty, 21 Dec): 78.6 s raw → 69.4 s after pause trim (never sped up) + about 6 s end card = about 75 s. Whisper check: एकशे सहा सी, बारा (106C-12) and तीन OK; "तिसरा" confirmed with large-v3 at 43.3 s (turbo missed it, added to cue_words.json by hand).
 
 ## End card
 माहितीसाठी, कायदेशीर सल्ला नाही · MCS Rules 2026, Rule 106C-12 · आदर्श उपविधी 66(a)(iv) · कलम 154B-1(11)
