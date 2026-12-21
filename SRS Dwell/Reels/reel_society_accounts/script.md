@@ -24,8 +24,7 @@ Set idea (decided at look step): "Monsoon evening": rain-blue dusk sky, cutaway 
 
 [confident] Committee साठी एक सल्ला. हिशोब लपवला की संशय वाढतो, दाखवला की विश्वास. [curious] तुमच्या सोसायटीत हिशोब मिळतो का? Comment मध्ये लिहा, हो की नाही? आणि हा video तुमच्या society group ला पाठवा.
 
-### If you want to leave the ₹5 out (circular seen only in news, see fact table), replace the second point's middle line with:
-सहकार आयुक्तांनी ठरवलेली फी भरा.
+Decision (user, 21 Dec 2026): keep the ₹5 per page line.
 
 ## Length
 Words: about 175. At the kaka-reel pace (Bunty, about 2.6 words/s after the pause trim, never sped up) ≈ 68 s + about 6 s end card ≈ 74 s. Inside the Studio QC window (30-90 s).
@@ -52,7 +51,7 @@ Words: about 175. At the kaka-reel pace (Bunty, about 2.6 words/s after the paus
 |---|---|---|
 | Any member may inspect, free, in office hours (or a time the society fixes): the Act, rules, bye-laws, last audited balance sheet, profit and loss account, committee list, register of members, minutes of general and committee meetings, and the parts of the books with his own transactions | MCS Act s.154B-8(1), inserted by Maharashtra Act (LA Bill XVII of 2019, Gazette 20 Jun 2019), read in the Bill PDF (Bombay HC library) and the PRS Act PDF | ✓ (official text) |
 | Copies: on written request + fee "decided by the Registrar", within 45 days from paying the fee (30 days from the request if the society got Govt share capital, loan or land) | s.154B-8(2), same PDFs | ✓ (voice says 45 days only; 30-day Govt-aided case in caption/description) |
-| Fee now ₹5 per page | Commissioner for Co-operation and Registrar circular, 17 Sep 2026, ₹5 per page for these documents (Free Press Journal Marathi, 20 Sep 2026). Circular text and number not found online; an advocate asked for a stay (₹2 or actual cost); no stay reported by 21 Dec 2026 | ⚠ news only. Your call: keep, or use the fallback line above |
+| Fee now ₹5 per page | Commissioner for Co-operation and Registrar circular, 17 Sep 2026, ₹5 per page for these documents (Free Press Journal Marathi, 20 Sep 2026). Circular text and number not found online; an advocate asked for a stay (₹2 or actual cost); no stay reported by 21 Dec 2026 | ⚠ news only. User decided 21 Dec 2026: keep it in the voice |
 | Still refused → complaint to the उपनिबंधक (Registrar) | The Registrar decides responsibility under s.154B-23(1)(iii); Dombivli Deputy Registrar order 12 May 2026 (New Asha Park CHS) acted on a member's complaint | ✓ |
 | A committee member held responsible under 154B-8(2) stops being a committee member | s.154B-23(1)(iii) + (2): "shall cease to be a Member of Committee and his seat shall thereupon be deemed to be vacant" | ✓ (official text) |
 | Cannot come back for 5 years | s.154B-23(3): not eligible to be re-elected, re-co-opted or re-nominated "for five years" for clause (iii) | ✓ (official text). Note: the Dombivli order (2026) is reported as a 1-year bar; the Act says 5. Voice follows the Act |
