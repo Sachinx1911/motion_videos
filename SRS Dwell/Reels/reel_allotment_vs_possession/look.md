@@ -1,9 +1,17 @@
-# look.md: reel_allotment_vs_possession = own SRS look (user, 21 Dec 2026: "Own SRS look")
-The reference (References/ref_allotment_possession) gives only the topic. Its blueprint-blue grid, sticker art and "Prakash" are NOT used. Draft: the final look is approved at step 4 with 3-4 real frames next to an accepted reel (lesson 13 Dec).
+# look.md: reel_allotment_vs_possession = own SRS look + a mix of the reference (user, 21 Dec 2026: "Own SRS look", then "referance sathi ha look pan ghe, thoda mix kel tar chalel, tuzya manane")
+Base = our house page. Taken from the reference (References/ref_allotment_possession): the sticker style, numbered badges, two-tone heading and word-highlight caption (see "Mix" below). NOT taken: the blue background (user: "blue background nako"), its art, "Prakash", its brand line. Draft: the final look is approved at step 4 with 3-4 real frames next to an accepted reel (lesson 13 Dec).
 
 ## Theme in one line: "Paper trail"
 House page (white #F6F5F1 + dot grid, logo plate + section chip, as reel_redev_pmc / reel_ready_vs_uc_part2) with ONE hero idea: a path of 4 papers that builds across the reel, Allotment → Agreement → OC → Possession → key. Each beat zooms into one paper; the recap pulls back to show the whole path.
 Different from the last 3 reels (kaka, dog_lift, groundfloor_lift: cartoon cutaway building sets): no building set; documents and one small character only.
+
+## Mix: what comes from the reference
+- Sticker style: every object (letters, seal, phone, key, calendar, अमित) has a thick white outline (8 px) with a thin dark rim outside it (2 px #27272A) so the sticker edge reads on our light page, plus a soft drop shadow, flat colours, like the reference stickers.
+- Grid: the page keeps our dot grid, plus a very faint blue drafting grid (#1E3A8A at 6%) as a small nod to the reference's blueprint, never a blue background.
+- Numbered badges: round gold badges 1 / 2 / 3 on each check (Allotment, Possession, the risk), as in the reference.
+- Heading at the top: two lines, line 1 dark #27272A, line 2 in deep gold #A9790E (reference: white + yellow; plain #C9A227 is too light on the white page), builds on the spoken words, Mukta ExtraBold, line-height 1.45.
+- Caption at y ~1610: 2-3 words, the spoken word turns deep gold #A9790E (reference karaoke style).
+- Old beat dims to ~30% for a moment before the next one comes in (reference transition), instead of a hard cut.
 
 ## Palette
 | Use | Hex |
