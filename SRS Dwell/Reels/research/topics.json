@@ -562,5 +562,15 @@
   "hook": "स्वतःचं घर असेल तर CIDCO घर मिळत नाही? हा नियम बदलला.",
   "why": "CIDCO ने 29 Sep 2026 पासून खारघर, सीवूड्समधील निवडक FCFS घरांसाठी 'घर नसावं' अट शिथिल केली. कोणती घरं, कोणत्या अटी, किंमत: cidcohomes.com वर तपासणे.",
   "status": "new"
+ },
+ {
+  "id": "t2112b",
+  "slug": "dog_lift",
+  "type": "Society story · kaka format (21 Dec 2026)",
+  "title": "कुत्रा आणि लिफ्ट: सोसायटी pet ला लिफ्ट नाकारू शकते का, दंड लावू शकते का?",
+  "hook": "तुमचा कुत्रा लिफ्टमध्ये आणायचा नाही, नाहीतर दंड!",
+  "why": "Same story format as reel_maintenance_kaka (user approved 21 Dec). AWBI guidelines 26.02.2015 + BMC pet guidelines 2025: no ban, no lift denial, no fine/charge; owner: licence, yearly rabies vaccine, leash, clean-up.",
+  "status": "picked",
+  "reel": "reel_dog_lift"
  }
 ]
