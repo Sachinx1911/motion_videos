@@ -26,5 +26,6 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Reference analysed (21 Dec 2026): `look.md`, `references/`
 - [x] Series draft: `research/SERIES_PLAN.md` (20 concepts)
 - [ ] Page name + handle (ask the user)
-- [ ] Episode 1 concept chosen by the user
-- [ ] Episode 1 script (fact table, ElevenLabs block, CTA, caption, YouTube), then the user's voice
+- [x] Episode 1 concept: Day 1 series trailer (user, 21 Dec 2026) → `reel_ep01_ocean/`
+- [x] Episode 1 script draft 1 (`reel_ep01_ocean/script.md`, fact-checked vs SEBI PR 22/2024)
+- [ ] User OK on the script + voice (vo.mp3)
