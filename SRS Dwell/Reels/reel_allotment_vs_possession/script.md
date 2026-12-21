@@ -1,4 +1,4 @@
-# अलॉटमेंट लेटर vs पझेशन लेटर (buyer's guide, story format) DRAFT 1, 21 Dec 2026, waiting for user OK
+# अलॉटमेंट लेटर vs पझेशन लेटर (buyer's guide, story format) APPROVED 21 Dec 2026 (voice recorded)
 Topic from the reference References/ref_allotment_possession (Hindi, "Your Real Estate Guy"). Our own words, own order, own facts; every legal line below is in the fact table. Character: अमित (the reference uses "Prakash", we do not copy it).
 
 ## ElevenLabs
@@ -24,7 +24,7 @@ Topic from the reference References/ref_allotment_possession (Hindi, "Your Real 
 
 ## Length
 Words: 195 → about 78 s at our usual pace (2.5 words/s after pause trim) + about 6 s end card (Studio QC 30-90 s). Draft 0 had 241 words (~96 s), trimmed. Last reel (dog_lift) spoke 2.35 words/s after trim, so expect about 83 s voice + 6 s end card. If still long, cut first: "साइनआधी त्रुटींची यादी लेखी द्या".
-Voice: never speed it up; only trim the pauses.
+Voice: never speed it up; only trim the pauses. Recorded 21 Dec (ElevenLabs Bunty v4): raw 90.9 s → 81.5 s after pause trim, no speed-up; + ~6 s end card ≈ 87.5 s. Whisper large-v3 check: दहा टक्के, पाच वर्षं, दोन महिन्यांत, OC, मोफा, महारेरा all spoken right; "त्या दिवसापासून" heard as "दिवसापासून" (0.6 s gap after ठेवा, check by ear while building).
 Acronyms in Latin caps: OC, RERA. Said as one word, in Devanagari: महारेरा, मोफा.
 
 ## End card
