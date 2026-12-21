@@ -1,4 +1,4 @@
-# look.md: reel_leak_upper_flat = copy of the reference style (user, 21 Dec 2026: "apyala tasech video banvayche ahe", new topic, characters yes)
+# look.md: reel_maintenance_kaka = copy of the reference style AND its story (user, 21 Dec 2026: "apyala tasech video banvayche ahe", then "script jashi ahe tashich thev reference video madhe"; characters yes; story + order same, our own words)
 
 Reference: References/ref_maintenance_insta/ref.mp4 (study files in its an/ folder). Part A = measured breakdown, Part B = our version. Draft: final look is approved at step 4.
 
@@ -75,15 +75,12 @@ Dark purple bg, "अशा माहितीसाठी" white, brand name big
 Keep: the one-set dollhouse cutaway, sky + road, caption card style, word-by-word keyword colours, step badges, "संदर्भ" law pill, props popping in, calm push-ins, sparse pops + chimes over a soft bed, end card rhythm.
 Change: our own set and characters (different building, our own faces/clothes), our own words and script, SRS Dwell end card (ivory card + logo_gold.png per standing rule, or the dark card with SRS gold if the user picks the reference look), no "Aditi Institute" anything.
 
-# Part B: our version (SRS Dwell, leakage topic)
-- Set: one fixed THREE-storey cutaway (ours, not theirs), same sunset sky + road + brick-red frame:
-  - top floor "वरचा flat" (bathroom: tiles, shower, wash basin; the leak source; a pipe joint under the floor slab can glow);
-  - middle floor "खालचा flat" (living room: ceiling with a growing damp stain, drip into a bucket, peeling paint);
-  - ground floor "सोसायटी ऑफिस" (secretary desk, file cabinet, notice board).
-  - Floor height about 300 px each, building y ~430-1420, road below. Floor-name pills as in the reference (purple, blue, green).
-- Characters (user said yes): 3 flat-vector people of our own design, same art style (thick navy outline, flat fills, round heads): खालच्या flat च्या काकू, वरच्या flat चे भाऊ, society secretary. 3-4 expressions each (calm, angry, worried, relieved). Made as cut-outs (Flow 3:4, plain bg) or drawn in SVG: decided at step 5.
-- Caption card, keyword colours, step badges, "संदर्भ: Bye-law 160(a)" pill, word-by-word build, calm push-ins on the floor being talked about: exactly as Part A.
-- Props: water drops + bucket, damp stain spreading (scale + opacity on its phrase), "?" tile, "भांडण" ✕ tag, road sign "कायदा →", complaint letter "लेखी तक्रार", magnifier inspection, split arrow "terrace / common pipe → society" vs "toilet / sink → वरचा flat", notice paper, wrench + workers entering, court gavel card "14 वर्षं", ₹ coins.
-- End card: reference rhythm (dark plum card, Follow / Save / Share pills popping in) with our brand: ivory card + logo_gold.png (standing rule) and the standard engine/cta.js comment box before it.
-- Sound: soft pluck/ukulele bed about 15-18 dB under the voice (audio.json {"bed": ...} tuned to that), sfx/pop_ui.wav on prop entrances, sfx/water_drop.wav on the drip, sfx/chime_magic.wav on the "?" and on the payoff; no whoosh, no bass hit. Target -14 LUFS like the reference.
+# Part B: our version (SRS Dwell, same story: maintenance defaulter)
+- Set: one fixed TWO-storey cutaway like the reference (top = "काकांचं घर", ground = "सोसायटी ऑफिस"), same sunset sky + road + brick-red frame, but our own drawing: different building shape (flat roof + water tank, grille windows, B-wing sign), different furniture layout.
+- Characters (user said yes), our own design in the same flat style (thick navy outline, flat fills, round heads): the defaulter uncle (different face, kurta-pyjama, not the reference's checked shirt), the treasurer "मेघाताई" (different hair and clothes). 3-4 expressions each (angry, smug, worried, relieved). Made as cut-outs or SVG: decided at step 5.
+- Beat → prop list follows the reference 1:1 (Part A section 5): speech bubble, red month counter + calendar filling, "?" tile, "पाणी बंद ✕" and "भांडण ✕" tags, road sign "कायदा →", step badges 1-2-3, "थकबाकी bill / notice" paper, "3 महिने" card with 3 ✕, "थकबाकीदार" red tag, Registrar office building top-right, "Form Y-6 · ₹100" paper flying to it, "Registrar notice" paper, "वसुली प्रमाणपत्र" with round stamp, coins + confetti when he pays, "?" on the bill then "लेखी हरकत" paper, calm recap.
+- "संदर्भ" pill texts: "कलम 154B-1(11)" (3 months), "कलम 154B-29 · Rule 106C-14" (Y-6), "कलम 154B-29(3)" (land revenue).
+- Caption card, keyword colours, step badges, word-by-word build, calm push-ins: exactly as Part A.
+- End card: reference rhythm (dark plum card, Follow / Save / Share pills pop in one by one) with our brand: ivory card + logo_gold.png (standing rule), the standard engine/cta.js comment box ("हो") just before it.
+- Sound: soft pluck/ukulele bed about 15-18 dB under the voice (audio.json {"bed": ...} tuned to that), sfx/pop_ui.wav on prop entrances, sfx/paper_rustle.wav on papers, sfx/chime_magic.wav on the "?" and on the payoff (coins); no whoosh, no bass hit. Target -14 LUFS like the reference.
 - Voice: never sped up (only pause trim).
