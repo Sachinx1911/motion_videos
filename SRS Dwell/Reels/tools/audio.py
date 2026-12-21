@@ -24,6 +24,8 @@ def load_wav(f):
     if sr!=SR: x=np.interp(np.arange(int(len(x)*SR/sr))*sr/SR,np.arange(len(x)),x)
     return x
 def S(name):
+    f=os.path.join('sfx',name+'.wav')  # the reel's own sfx/ first (mr.sachinx191 ep01: splash, sub)
+    if os.path.exists(f): return 0.8*load_wav(f)
     f=os.path.join(SFXDIR,name+'.wav')
     if os.path.exists(f): return 0.8*load_wav(f)  # recorded sound from the sfx/ library
     if name=='whoosh': return 0.5*sweep_noise(.55,300,4000,lambda p:np.sin(np.pi*p)**2)
@@ -142,6 +144,8 @@ for b in range(nb):
         if jh<N:
             th=np.arange(min(int(.05*SR),N-jh))/SR; mus[jh:jh+len(th)]+=0.08*hp(noise(.05)[:len(th)],7000)*np.exp(-th/0.015)
 mus=lp(mus,9000)
+if os.path.exists('music.wav'):  # the reel's own music bed replaces the synth loop (mr.sachinx191 ep01 underwater ambient); level via audio.json "bed"
+    _m=load_wav('music.wav'); mus=np.zeros(N); mus[:min(N,len(_m))]=_m[:N]
 # music dynamics: drop during 89.2-91.4 build, lift after
 g=np.ones(N)
 def ramp(a,b,v0,v1):
@@ -159,6 +163,7 @@ fxd=1-DUCK*np.clip(envv*12,0,1)
 mix=vo*1.0+fx*FXG*fxd+mus*fxd
 sp=np.abs(vo)>0.02
 g=0.17/np.sqrt((mix[sp]**2).mean()); mix*=g
+mix*=10**(float(_cfg.get('gain_db',0))/20)  # per-reel loudness trim, audio.json {"gain_db": 1.3} (mr.sachinx191 ep01: -14 LUFS like its reference)
 th=0.8; a=np.abs(mix); over=a>th
 mix[over]=np.sign(mix[over])*(th+(1-th)*np.tanh((a[over]-th)/(1-th)))
 mix*=0.95
