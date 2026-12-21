@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:#000}
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,sans-serif;background:#F7CD81}
+#set{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 300px;transform:scale(1.22)}
+.k{position:absolute}
+</style></head><body><div id="t"><div id="set"></div></div>
+<script>const WT=[];</script><script src="scenes.js"></script>
+<script>
+const t=document.getElementById('t');
+document.getElementById('set').innerHTML=SET_SVG();
+const add=(x,y,w,html,z=5)=>{const d=document.createElement('div');d.className='k';d.style.cssText=`left:${x-w/2}px;top:${y}px;width:${w}px;z-index:${z}`;d.innerHTML=html;t.appendChild(d);return d};
+// big angry kaka + worried treasurer (on the zoomed set)
+add(720,1030-300*335/220,300,KAKA('a','fist'));
+add(520,1225,290,TAI('w'));
+add(520,1420,500,`<svg viewBox="0 -30 460 180" width="100%"><rect x="0" y="0" width="460" height="24" rx="6" fill="#A86A3C" stroke="${OL}" stroke-width="4"/><rect x="20" y="24" width="420" height="124" fill="#C98A4E" stroke="${OL}" stroke-width="4"/><path d="M230 24 V148" stroke="${OL}" stroke-width="4"/><rect x="140" y="44" width="180" height="42" rx="7" fill="${OL}"/><text x="230" y="74" text-anchor="middle" style="${FONT(800,26)}" fill="#fff">खजिनदार</text></svg>`,6);
+// title card (grid-safe middle band)
+add(540,300,980,`<div style="background:#FAFAF0;border:6px solid ${OL};border-radius:30px;box-shadow:10px 10px 0 ${OL};padding:26px 36px 18px;text-align:center">
+ <div style="${FONT(800,92)};line-height:1.12;color:${C.red}">"मेंटेनन्स भरणार नाही!"</div>
+ <div style="${FONT(800,60)};line-height:1.25;color:${OL};margin-top:8px">मग society काय करते?</div></div>`,10);
+add(540,1535,900,`<div style="text-align:center"><span style="display:inline-block;background:${OL};border:5px solid ${C.orange};border-radius:999px;padding:16px 44px 8px;${FONT(800,52)};color:#fff;white-space:nowrap"><span style="color:${C.orange}">3 पावलं</span> · कलम 154B-29</span></div>`,10);
+window.READY=true;
+</script></body></html>
