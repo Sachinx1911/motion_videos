@@ -14,14 +14,14 @@ Look: `../look.md` (copy of the Hindi reference structure: boat → dive → dar
 कँडलस्टिक, प्राइस ॲक्शन, सपोर्ट आणि रेझिस्टन्स, मार्केट स्ट्रक्चर, लिक्विडिटी, आणि रिस्क मॅनेजमेंट.
 रोज एक नवा कॉन्सेप्ट, सोप्या भाषेत, चार्टच्या उदाहरणासह.
 हा सल्ला नाही, फक्त माहिती.
-[playful] तुम्ही तयार असाल, तर कमेंटमध्ये लिहा, मी तयार. आणि पुढच्या भागासाठी फॉलो करा.
+[playful] तुम्ही तयार असाल, तर कमेंटमध्ये लिहा, रेडी. आणि पुढच्या भागासाठी फॉलो करा.
 ```
 
 ## Length
 Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end card. Studio QC range 30-90 s OK. Voice never sped up; only pauses trimmed.
 
 ## End card
-20 दिवस. एक प्रवास. · COMMENT: मी तयार · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
+20 दिवस. एक प्रवास. · COMMENT: READY · FOLLOW करा पुढच्या भागासाठी · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, 23 Sep 2024 (FY22-FY24)
 
 ## Beats (reference order; our 7-beat map in brackets)
 | Beat | Line | On screen (look.md) |
@@ -36,7 +36,7 @@ Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end
 | Topics | Candlestick … Risk Management | vertical cyan depth line, rings at -5 m … -30 m light up one per topic; then one chart card per topic (~1.2 s each): CANDLESTICK, PRICE ACTION, SUPPORT & RESISTANCE, MARKET STRUCTURE, LIQUIDITY, RISK MANAGEMENT (1:3 box) |
 | Method | रोज एक नवा कॉन्सेप्ट | "1 दिवस. 1 CONCEPT." over one card that builds a full example chart |
 | Disclaimer | हा सल्ला नाही, फक्त माहिती | small calm pill under the chart, white on dark glass, stays 2 s |
-| CTA | कमेंट: मी तयार + फॉलो | comment box (engine/cta.js) types "मी तयार" (big gold), handle chip + Follow flip; end card with water reflection |
+| CTA | कमेंट: रेडी + फॉलो | comment box (engine/cta.js) types "READY" (big gold), handle chip + Follow flip; end card with water reflection |
 
 ## Fact-check table (checked 21 Dec 2026)
 | Claim in voice / screen | Source | Status |
@@ -60,7 +60,7 @@ Words: 125 → about 50-52 s at the reference pace (2.4 words/s) + about 4 s end
 ◾ SEBI अभ्यास (FY22-FY24): F&O करणाऱ्या 1 कोटीहून जास्त लोकांपैकी 93% तोट्यात, सरासरी तोटा जवळपास ₹2 लाख प्रत्येकी (खर्चासह)
 ◾ पुढचे 20 दिवस, रोज एक concept: Candlestick, Price Action, Support & Resistance, Market Structure, Liquidity, Risk Management
 ◾ सोपी मराठी भाषा, chart च्या उदाहरणासह, अगदी शून्यापासून
-Comment करा: "मी तयार" आणि पुढच्या भागासाठी follow करा.
+Comment करा: "Ready" आणि पुढच्या भागासाठी follow करा.
 (हा सल्ला नाही, फक्त माहिती. Buy/sell recommendation नाही. Source: SEBI PR 22/2024)
 #stockmarketmarathi #tradingmarathi #sharebazar #financialeducation #मराठी
 
