@@ -68,7 +68,7 @@ Then reply in Marathi with a 3-line summary of what you understood and ask me fo
 
 
 ### 4d. Rules from 21 Nov 2026 (Index II reel) - rule book, check before EVERY render
-1. ONE idea per reel, 55-65 s, 130-150 words; voice speed-up atempo 1.12, pauses 0.15 s; URLs never spoken.
+1. ONE idea per reel, 55-65 s, 130-150 words; voice never sped up, only pauses trimmed to 0.15 s; URLs never spoken.
 2. First style only: navy + gold (Index II v3b `reel_index2/site` = template), big real cut-outs centre stage, numbered pills, progress bar, big transitions, stage zoom. Ivory / photo+card format is rejected.
 3. FRESH look: navy no darker than #15264a, weak vignette, bokeh on; reds bright coral; hook photo in daylight with a navy glass behind the text.
 4. Text is white (dark bg) or ink (white card). NO gradient-clip coloured words; a stressed word goes on a gold/red pill.

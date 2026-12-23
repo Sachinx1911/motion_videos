@@ -3,7 +3,7 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 
 ## 1. Format
 - 1080 x 1920 (9:16), 30 fps, H.264 + AAC, file under 29 MB.
-- Length 55-65 s. ONE idea per reel. Script 155-175 words (after 1.12x speed-up).
+- Length 55-65 s. ONE idea per reel. Script 140-155 words (natural voice speed).
 - Languages: Marathi / Hindi / English. Numbers as English digits on screen.
 
 ## 2. Structure (every reel)
@@ -50,7 +50,7 @@ Paste this whole file into any tool / chat / editor so the video comes out the s
 
 ## 7. Voice and timing
 - Voice: ElevenLabs "Bunty", energetic, clear. Never whisper. Emotion tags: [excited] [confident] [serious] [curious] [punchy].
-- Speed up 1.12x, trim pauses to 0.15 s.
+- Never speed up the voice; only trim pauses to 0.15 s.
 - Word timings from Whisper word timestamps (not forced alignment: it drifted 2 s on mixed Hindi/English). Check every sentence start before building.
 - URLs are never spoken.
 
