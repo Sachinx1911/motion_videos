@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ep02 thumbnail (?v=thumb, hook) and Instagram cover (?v=cover, same text blocks as ep01: title, DAY, 1 CONCEPT, handle). Art = paper.js. Key text inside the grid-safe band y 240-1680. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M,sans-serif;color:#1d2a33}
+svg.f{position:absolute;inset:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 130px/1.2 P,M;white-space:nowrap;letter-spacing:1px}
+.k{padding:0 22px;background:linear-gradient(177deg,transparent 44%,#f7c44a 45%,#f7c44a 90%,transparent 91%)}
+.r{color:#d64545}
+.pill{display:inline-block;font:800 48px/1 P;letter-spacing:3px;padding:20px 36px 16px;border-radius:99px;border:7px solid #1d2a33;background:#fffdf8}
+.lab{position:absolute;left:0;width:1080px;text-align:center;font:800 38px P,M}
+</style></head><body><div id="c"></div>
+<script src="paper.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'thumb',S=h=>PAPER_DEFS+`<svg class="f" viewBox="0 0 1080 1920"><g filter="url(#wob)">${h}</g></svg>`;
+const GR=(y,a,b)=>L(a,y,b,y,9)+`<rect x="${a}" y="${y+7}" width="${b-a}" height="28" fill="url(#hat)"/>`;
+document.getElementById('c').innerHTML=v==='thumb'
+?S(GR(1600,90,990)+BOY(330,1590,1.95,{mood:'think',r:[[108,-222],[132,-268]]})+`<filter id="flat"><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .19  0 0 0 0 .23  0 0 0 1 0"/></filter><g filter="url(#flat)">${SELLER(790,1590,1.95)}</g>`+TX(790,985,'?',250,K.gold)+CERT(560,1000,1.0,-4))
+ +`<div class="hl" style="top:270px;font-size:118px">हा शेअर तुम्हाला</div><div class="hl" style="top:420px;font-size:134px">विकला <span class="k r">कोणी?</span></div>`
+ +`<div class="lab" style="top:1660px;font-size:34px">DAY 02/20 · @mr.sachinx191</div>`
+:S(GR(1130,120,960)+`<g opacity=".55">${EXCH(540,1122,1.05,'')}</g>`+SELLER(700,1125,1.25,{l:[[-94,-226],[-128,-206]]})+BOY(380,1125,1.25,{r:[[94,-226],[128,-206]]}))
+ +`<div class="hl" style="top:200px;font-size:124px">शेअर बाजार<br><span class="k">चालतो कसा?</span></div>`
+ +`<div class="lab" style="top:1215px"><span class="pill">DAY 02 / 20</span></div><div class="hl" style="top:1335px;font-size:76px">1 दिवस. <span class="k">1 CONCEPT.</span></div>`
+ +`<div class="lab" style="top:1465px">शून्यापासून मार्केट समजेपर्यंत</div><div class="lab" style="top:1590px;font-size:40px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>

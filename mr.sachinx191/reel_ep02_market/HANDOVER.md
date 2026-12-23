@@ -1,16 +1,18 @@
 # HANDOVER: mr.sachinx191 ep02 "शेअर बाजार चालतो कसा?" (23 Dec 2026)
 
 ## Done
-- `script.md` APPROVED (user, 23 Dec 2026: "Script OK"): 7 beats, 131 words (~55 s after pause trim), ElevenLabs block, fact table (SEBI snapshot Nov 2026 = 246.5 mn demat accounts; BSE 1875; T+1 since 27 Jan 2023), alt hooks, caption, YouTube. Comment keyword "Market".
+- `script.md` APPROVED. Comment keyword "Market". Fact table: SEBI snapshot Nov 2026 = 246.5 mn demat accounts; BSE 1875; T+1 since 27 Jan 2023.
+- Voice: vo.mp3 (Bunty, 62.9 s) → vo_t.wav 55.2 s → cue_words.json → site/cues.js. User checked the words. Never sped up.
+- THEME (user's pick): "Paper Market" = cream graph paper, ink drawings, highlighter on the key word. Not the ep01 ocean (he found it too dark and blue). Rejected: Sunset Glass, Warli, Mini City 3D, Pop Comic, Metro Map, Soft Clay. No Flow images: everything is drawn in code.
+- Storyboard v2 approved ("OK, animate"): `sb/storyboard_paper_src.html` → `python3 sb/build_paper.py` → `out/storyboard_paper.html` + `.jpg`. `out/storyboard_layout.*` (ocean) is obsolete.
+- `site/paper.js` = art kit (BOY = buyer, SELLER, CERT, BLDG, EXCH, SAFE, SHIELD, SCALE, LENS, CNDL, CARDP). `site/scenes.js` = small page engine + 18 paper pages: PAGE(t0, 'left'|'up') new page slides over; ADD(markup | fn(t), start, 'draw'|'pop'|'drop'|'rise'|'stamp'|'fade'|'fromL'|'fromR'|'none', {k: keyframes, out, live}); HEAD(out, lines of [word, time, highlight k|gk|rk]). All times come from c('phrase') = cue - 0.12 s. In live functions copy T to a const (T is shared). END = 59.2.
+- Sound: `make_audio.py` → music.wav (kalimba + pizzicato, darker in the question parts, lift on the end card) + sfx/ (pencil, marker, page, slash, swish, step, thock, tick, chime_up; sub from ep01). audio.json bed 1.0, gain 1.4.
+
+## Render
+- `out/mr.sachinx191_ep02_market.mp4`: Studio render 23 Dec 2026, 1080x1920, 30 fps, 59.2 s, 27 MB, -13.9 LUFS, peak -0.4 dBFS. QC: 1 fps sheet, no black frames, no page errors, resting art keeps the safe area (figures and slips pass through it only while entering). Not done: the user has not watched it yet (music / sfx balance by ear).
+- Re-render: Studio (`sachinx191-studio-mac`, :4549) > Render, end 59.2.
+- Thumbnail `out/mr.sachinx191_ep02_market_thumbnail.jpg`, cover `out/cover_ep02_market_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-1. User records Bunty voice → `vo.mp3` here.
-2. Then follow ep01 (`../reel_ep01_ocean/HANDOVER.md`): pause trim → vo_t.wav, mlx-whisper cue_words.json → site/cues.js, Studio-ready (launch.json `sachinx191-studio-mac`, :4549), storyboard layout HTML, Flow images (0 credits), scenes.js, make_audio.py, render, QC, thumbnail + cover DAY 02/20.
-- Studio-ready (23 Dec 2026): site/ copied from ep01 (index.html, engine/fx/lib/cta.js, fonts), placeholder scenes.js, empty cues.js, pipeline.json script_ok. Studio showed ep02 at step 3/10 (Voice). It ran on :4550 that day because :4549 was taken.
-- Voice (23 Dec 2026): vo.mp3 62.9 s → vo_t.wav 55.2 s → cue_words.json → site/cues.js (all 131 words aligned). Words for the user to check by ear are listed in script.md ## Voice. Next = storyboard layout HTML (no images), like ../reel_ep01_ocean/sb/ (storyboard_src.html + build.py → out/storyboard_layout.html).
-- Storyboard layout v1 (23 Dec 2026): `sb/storyboard_src.html` (helpers from ep01 + ep02 helpers: CHAIN, OB order book, SCALE, SEBI shield, XPILL, XCHIP, VAULTS) → `sb/build.py` → `out/storyboard_layout.html` + sheet `out/storyboard_layout.jpg`. 28 frames on voice cues (change every 1-3.5 s), safe area checked by DOM script (nothing right of x 860 in y 880-1700). Images planned: IMG6 reused from ep01 (copied to site/a + sb/img), new IMG7 bg_seafloor_exchange (9:16), IMG8 boy_share (3:4 chroma, ep01 boy), IMG9 vault (3:4 chroma). Prompts in the storyboard "Images to make" box. Waiting for the user's OK on the layout, then Flow images → storyboard_images.html.
-- Theme change (user, 23 Dec 2026): the dark blue ocean background is too dark, he wants something unique; asked for 1-2 designs first, nothing final. `out/theme_options.html` + `.jpg`: A "Paper Market" (cream graph paper, ink drawings) and B "Sunset Glass" (peach → coral → plum), each on F1 / F12 / F22. No Flow images until he picks. After the pick: restyle all 28 frames in sb/storyboard_src.html (timing and content stay), then images.
-- Theme options round 2 (23 Dec 2026): the user rejected Paper Market and Sunset Glass and asked for 5 more. `out/theme_options_2.html` + `.jpg`: 1 Warli Wall, 2 Mini City 3D (isometric), 3 Pop Comic, 4 Metro Map, 5 Soft Clay; each on hook / chain / order book, all drawn in code (inline SVG). User rule for this step: do NOT use Google Flow images here. Nothing final until he picks; then restyle all 28 frames in sb/storyboard_src.html.
-- THEME PICKED (user, 23 Dec 2026): Option A "Paper Market" (cream graph paper, ink drawings, highlighter). He rejected the other options. No Flow images in this reel: everything drawn in code.
-- Storyboard v2 = the current one: `sb/storyboard_paper_src.html` + art kit `sb/paper.js` (BOY = buyer, SELLER, BRK, CERT, BLDG, EXCH, SAFE, PHONE, SHIELD, SCALE, LENS, CNDL, CARDP...) → `python3 sb/build_paper.py` → `out/storyboard_paper.html` + `.jpg`, prints the safe-area check (OK). 28 frames, same cue times as v1. The ocean storyboard (`storyboard_src.html`, `out/storyboard_layout.*`) is obsolete.
-- Next: user's OK on storyboard v2 → site/scenes.js with paper.js (draw-on lines, highlighter sweep, page slides), site background to paper, sounds (pencil, paper, stamp), render, QC, thumbnail + 1080x1920 cover.
+- User watches the video and gives notes. Caption + YouTube text are in script.md. Post and push only on his word.
+- Ask before Day 3: keep Paper Market for the rest of the series, or a new look? Day 3 = new session.

@@ -1,6 +1,6 @@
 # Ep 02: शेअर बाजार चालतो कसा? (Day 2 of 20) APPROVED 23 Dec 2026 (user: "Script OK")
 
-Look: `../look.md` (same underwater teal world as ep01, chart cards, ALL CAPS headline with one accent word gold / cyan / red, no hard cuts, ambient bed + whoosh + sub-hits). This episode's middle = one "chain" that the camera follows down: YOU → BROKER → EXCHANGE → match → DEMAT, SEBI watching from above, then an order book that tips the price up and down. Tone: informal "तुम्ही", confident, calm. Format: chain-reveal (hook question, "नाही" twist, chain build, insight close).
+Look (final, user 23 Dec 2026): Paper Market, see HANDOVER.md. First idea was: `../look.md` (same underwater teal world as ep01, chart cards, ALL CAPS headline with one accent word gold / cyan / red, no hard cuts, ambient bed + whoosh + sub-hits). This episode's middle = one "chain" that the camera follows down: YOU → BROKER → EXCHANGE → match → DEMAT, SEBI watching from above, then an order book that tips the price up and down. Tone: informal "तुम्ही", confident, calm. Format: chain-reveal (hook question, "नाही" twist, chain build, insight close).
 
 ## ElevenLabs
 ```
@@ -65,7 +65,7 @@ DAY 02/20 · शेअर बाजार चालतो कसा? · @mr.sach
 3. एक बटण दाबलं, आणि दुसऱ्या दिवशी शेअर तुमच्या खात्यात. मधे काय घडतं?
 
 ## Short caption
-शेअर बाजार चालतो कसा? 🌊 Day 2/20
+शेअर बाजार चालतो कसा? 📒 Day 2/20
 ◾ तुम्ही शेअर घेता तेव्हा तो रोजच्या बाजारात दुसरा गुंतवणूकदार विकतो (कंपनी फक्त IPO मध्ये विकते)
 ◾ साखळी: तुम्ही → Broker → Exchange (NSE / BSE) → Demat (NSDL / CDSL), settlement T+1
 ◾ भारतात 24 कोटींहून जास्त demat accounts (SEBI, Nov 2026); सगळ्यावर नजर SEBI ची
