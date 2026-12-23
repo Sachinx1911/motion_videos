@@ -1,7 +1,7 @@
 # सही करण्याआधी हे 12 शब्द (बुकिंगआधी 4 + पैशाचे 4 + चावीचे 4)
 Draft 1, 23 Dec 2026. Idea from References/ref_33_terms (ANALYSIS.md): a filling numbered grid of terms + keyword comment for a cheat sheet. Own script, no presenter (user, 23 Dec 2026: "ya madhil modal pan nahi use karnar").
 Format: 7 beats Promise → V1 (4 terms) → Loop1 → V2 (4 terms) → Loop2 → V3 (4 terms) → recap + CTA. Every term = name + one-line meaning (the reference gave none).
-Format choice still open (asked 23 Dec 2026): A = this one reel + free 30-term PDF for the comment keyword (recommended); B = 3-part series, this becomes part 1 (CTA line changes, see Notes).
+Format chosen (user, 23 Dec 2026): A = this one reel + free 30-term cheat-sheet PDF for the comment keyword. PDF (1-2 pages, house look) is made after the reel.
 
 ## ElevenLabs (paste as is, with audio tags)
 ```
