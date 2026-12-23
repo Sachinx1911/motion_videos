@@ -1,0 +1,194 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · शेअर बाजार चालतो कसा? (@mr.sachinx191 ep02)</title>
+<style>
+@font-face{font-family:M;src:url(../site/a/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(../site/a/Mukta-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../site/a/Poppins-Black.ttf);font-weight:800}
+@font-face{font-family:P;src:url(../site/a/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;overflow-x:hidden;background:#0b1417;color:#e8f1f2;font-family:P,M,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+h1{font:800 28px P,M,sans-serif;margin:4px 0}
+.sub{font:600 15px P,M,sans-serif;opacity:.75;margin-bottom:10px;line-height:1.45}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px;align-items:center}
+.bar div{font:600 12px P,M,sans-serif;display:flex;align-items:center;gap:6px;background:#13232a;border-radius:8px;padding:4px 9px}
+.bar i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.bar label{font:600 13px P,M,sans-serif;background:#13232a;border-radius:8px;padding:5px 10px;cursor:pointer}
+.imgs{background:#13232a;border-radius:14px;padding:12px 14px;margin-bottom:20px;font:600 13px P,M,sans-serif;line-height:1.55}
+.imgs b{color:#f2b632}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cell{background:#13232a;border-radius:14px;padding:8px}
+.fr{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:8px;background:#000}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.ab{position:absolute}
+.t{font:800 15px P,M,sans-serif;margin:8px 2px 2px;display:flex;justify-content:space-between}
+.t b{color:#3fd8e4}
+.vo{font:600 14px M,sans-serif;margin:2px;line-height:1.35}
+.nt{font:600 12px P,M,sans-serif;margin:4px 2px;opacity:.7;line-height:1.4}
+.safe{display:none;position:absolute;left:860px;top:880px;width:220px;height:820px;border:4px dashed #ff4d4d;background:rgba(255,77,77,.12);z-index:99}
+body.showsafe .safe{display:block}
+/* in-frame styles (1080x1920 units) */
+.hl{font:800 66px/1.12 P,M,sans-serif;color:#fff;text-align:center;letter-spacing:2px;text-shadow:0 0 26px rgba(120,220,255,.35),0 4px 14px rgba(0,0,0,.45);white-space:nowrap}
+.hl.s{font-size:52px}
+.g{color:#f2b632}.c{color:#3fd8e4}.r{color:#ef4444}
+.ph{border:4px dashed rgba(255,255,255,.75);border-radius:18px;background:rgba(255,255,255,.08);display:flex;align-items:flex-start;justify-content:center;text-align:center;font:600 30px/1.25 P,M,sans-serif;color:#fff;padding:14px;box-sizing:border-box}
+.ph span{background:rgba(0,0,0,.55);border-radius:10px;padding:4px 10px}
+.card{background:rgba(13,27,32,.9);border:2px solid rgba(255,255,255,.13);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.45);box-sizing:border-box}
+.ttl{font:800 46px P,M,sans-serif;color:#fff;letter-spacing:3px;text-align:center;white-space:nowrap}
+.lab{font:600 22px P,M,sans-serif;letter-spacing:2px;color:rgba(255,255,255,.6);white-space:nowrap}
+.pill{font:600 28px P,M,sans-serif;border-radius:40px;padding:10px 26px;white-space:nowrap}
+.li{font:800 44px P,M,sans-serif;color:#fff;white-space:nowrap}
+.li small{font:600 26px P;color:rgba(255,255,255,.45);margin-right:16px}
+</style></head><body><div class="wrap">
+<h1>Storyboard: शेअर बाजार चालतो कसा? (ep02, Day 2/20)</h1>
+<div class="sub">@mr.sachinx191 · layout v1 (no images yet) · 23 Dec 2026 · voice 55.2 s after pause trim + end card ≈ 4 s = ≈ 59 s · times = trimmed voice (mlx-whisper word timings) · look = ../look.md (same ocean world as ep01) · no hard cuts: camera travels down the chain, water wipes, fades · tick "show safe area" to check the right-side rule</div>
+<div class="bar" id="sw"></div>
+<div class="imgs" id="imgs"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+const C={gold:'#f2b632',cyan:'#3fd8e4',red:'#ef4444',green:'#22c55e',blue:'#3b82f6',teal:'#0e3a42',deep:'#071114',water:'#2fb3c0'};
+const R=(typeof REAL!=='undefined')&&REAL;
+const A='../site/a/';
+const at=(x,y,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);z-index:${z};${extra}">${html}</div>`;
+const box=(x,y,w,h,html,z=20,extra='')=>`<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};${extra}">${html}</div>`;
+const PH=(x,y,w,h,label,z=15)=>box(x,y,w,h,`<div class="ph" style="width:100%;height:100%"><span>${label}</span></div>`,z);
+const IM=(src,x,y,w,h,z,label)=>R?box(x,y,w,h,`<img src="${A}${src}" style="width:100%;height:100%;object-fit:contain">`,z):PH(x,y,w,h,label,z);
+const BGIMG=(src,shift=0)=>box(0,-shift,1080,1920+shift,`<img src="${A}${src}" style="width:100%;height:100%;object-fit:cover">`,1);
+const BOAT=()=>IM('IMG2_boy_boat.png',180,470,560,365,25,'IMG2 boy_boat (3:4 cut-out)<br>boy fishing in small boat');
+const DIVE=(x,y,h)=>IM('IMG4_boy_dive.png',x-h*.115,y-h/2,h*.23,h,25,h>300?'IMG4 boy_dive (3:4 cut-out)':'IMG4');
+const H=(a,b,y=400,s='')=>at(540,y,`<div class="hl ${s}">${a}${b?'<br>'+b:''}</div>`,40);
+// backgrounds (stand-ins until the Flow images arrive)
+const rays=(o=.18)=>[120,330,520,700,900].map((x,i)=>`<div class="ab" style="left:${x}px;top:-100px;width:${90+i%2*60}px;height:1500px;background:linear-gradient(180deg,rgba(170,250,255,${o}),rgba(170,250,255,0));transform:rotate(${-8+i*4}deg);filter:blur(18px)"></div>`).join('');
+const dots=(n=26,col='rgba(200,250,255,.5)')=>Array.from({length:n},(_,i)=>`<div class="ab" style="left:${(i*397)%1040+20}px;top:${(i*613)%1800+60}px;width:${6+i%3*4}px;height:${6+i%3*4}px;border-radius:50%;background:${col}"></div>`).join('');
+const BG={
+ split:(sh=0)=>R?BGIMG('IMG1_bg_ocean_split.jpg',sh):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#8fd3ff 0,#cfeeff 520px,#2fb3c0 560px,#1b8f9e 1100px,#0e3a42 1920px)"></div>`,1)+PH(40,1730,1000,140,'IMG1 bg_ocean_split (9:16): sky + sea cut-away, rock on left',2),
+ under:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#1d8d9b,#0e3a42 60%,#0a2228)"></div>`+rays(.22)+dots(),1),
+ trench:(red=0)=>R?BGIMG('IMG5_bg_trench_a.jpg')+(red?box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(239,68,68,${.3*red}),transparent 70%)"></div>`,2):''):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#123e46,#071114 70%)"></div>${red?`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(239,68,68,${.25*red}),transparent 70%)"></div>`:''}`,1)+PH(40,1730,1000,140,'IMG5 bg_trench (9:16): dark trench, rock walls both sides',2),
+ dark:()=>box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#103038,#071114 75%)"></div>`+dots(14,'rgba(150,230,240,.25)'),1),
+ deep:()=>R?BGIMG('IMG6_bg_underwater_rays.jpg')+box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.62) 0,rgba(4,30,38,.35) 30%,rgba(4,30,38,0) 50%,rgba(3,12,15,.45) 100%)"></div>`+dots(),2):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#145863,#0e3a42 45%,#071114)"></div>`+rays(.16)+dots(),1)+PH(40,40,1000,120,'IMG6 bg_underwater_rays (9:16)',2),
+};
+// ₹500 note (SVG, stylised, not a copy of the real note)
+const NOTE=(r=0,w=150)=>`<svg width="${w}" height="${w*.46}" viewBox="0 0 150 69" style="transform:rotate(${r}deg)"><rect x="1" y="1" width="148" height="67" rx="6" fill="#b9b6a2" stroke="#6f6c5c" stroke-width="2"/><rect x="8" y="8" width="134" height="53" rx="4" fill="none" stroke="#8a876f" stroke-width="1.5"/><circle cx="108" cy="34" r="15" fill="#a29f88"/><text x="14" y="28" font-family="P" font-weight="800" font-size="16" fill="#4b4a3c">₹500</text><text x="14" y="55" font-family="P" font-weight="600" font-size="9" fill="#4b4a3c">उदाहरण</text></svg>`;
+const NOTES=(pts)=>pts.map(([x,y,r],i)=>at(x,y,NOTE(r),18+i%3)).join('');
+// depth meter
+const METER=(v,red)=>box(60,560,120,900,`<div style="position:absolute;left:52px;top:0;width:4px;height:900px;background:linear-gradient(180deg,rgba(255,255,255,.35),${red?C.red:'rgba(255,255,255,.2)'})"></div><div class="lab" style="position:absolute;left:0;top:-36px">DEPTH</div><div class="pill" style="position:absolute;left:0;top:${red?760:330}px;border:3px solid ${red?C.red:'#fff'};color:${red?C.red:'#fff'};font-size:30px;padding:6px 14px;background:rgba(0,0,0,.45)">${v} m</div>`,30);
+// chart helpers (drawn example data only)
+const series=(n,seed,drift)=>{let v=50,s=seed,o=[];for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const r=s/233280-.5;const op=v;v=Math.max(8,Math.min(92,v+drift(i)+r*9));const hi=Math.max(op,v)+2+Math.abs(r)*4,lo=Math.min(op,v)-2-Math.abs(r)*4;o.push([op,v,hi,lo])}return o};
+const candles=(W,Hh,data,x0=20,y0=20)=>{const n=data.length,cw=(W-2*x0)/n,Y=v=>y0+(Hh-2*y0)*(1-v/100);return data.map(([o,c,h,l],i)=>{const x=x0+i*cw+cw/2,col=c>=o?C.green:C.red;return `<line x1="${x}" y1="${Y(h)}" x2="${x}" y2="${Y(l)}" stroke="${col}" stroke-width="2"/><rect x="${x-cw*.32}" y="${Y(Math.max(o,c))}" width="${cw*.64}" height="${Math.max(3,Math.abs(Y(o)-Y(c)))}" fill="${col}" rx="1.5"/>`}).join('')};
+const svg=(W,Hh,inner)=>`<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}">${inner}</svg>`;
+const band=(W,y,h,col,label)=>`<rect x="20" y="${y}" width="${W-40}" height="${h}" fill="${col}" opacity=".28" rx="4"/><text x="28" y="${y-8}" font-family="P" font-weight="600" font-size="18" letter-spacing="2" fill="rgba(255,255,255,.65)">${label}</text>`;
+const poly=(pts,col='#fff',w=4)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const chip=(x,y,t,col)=>`<rect x="${x-30}" y="${y-18}" width="60" height="34" rx="17" fill="${col}" opacity=".9"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="P" font-weight="800" font-size="18" fill="#08251a">${t}</text>`;
+// card at the left-safe position: x 100-850 (safe rule: nothing right of x 860 between y 880-1700)
+const CARD=(inner,y=640,h=520,head='')=>box(100,y,750,h,`<div class="card" style="width:100%;height:100%;position:relative;overflow:hidden">${head?`<div class="lab" style="position:absolute;left:26px;top:20px">${head}</div>`:''}<div style="position:absolute;left:0;top:${head?50:0}px">${inner}</div></div>`,30);
+const CW=750,CH=470;
+const CH_UP=svg(CW,CH,candles(CW,CH,series(34,7,i=>i<14?2.2:i<22?-1.8:2.4)));
+const CH_ALL=svg(CW,CH,band(CW,90,40,C.red,'RESISTANCE')+band(CW,380,36,C.blue,'SUPPORT')+`<rect x="560" y="40" width="160" height="120" fill="${C.green}" opacity=".22"/>`+candles(CW,CH,series(34,11,i=>i<10?.6:i<20?-.6:2.6))+`<text x="575" y="62" font-family="P" font-weight="600" font-size="17" fill="#9ff0c0">TARGET</text>`);
+const T_CANDLE=svg(CW,CH,[[150,180,120,330,1],[280,240,200,300,0],[410,150,110,260,1],[540,100,70,190,1],[670,140,110,210,0]].map(([x,t,hi,b,up])=>`<line x1="${x}" y1="${hi-30}" x2="${x}" y2="${b+40}" stroke="${up?C.green:C.red}" stroke-width="5"/><rect x="${x-34}" y="${t}" width="68" height="${b-t}" rx="6" fill="${up?C.green:C.red}"/>`).join(''));
+const T_PA=svg(CW,CH,candles(CW,CH,series(30,3,i=>Math.sin(i/4)*3+.8))+poly([[40,380],[180,300],[260,340],[400,220],[480,260],[620,140],[710,110]],C.cyan,5));
+const T_SR=svg(CW,CH,band(CW,80,44,C.red,'RESISTANCE')+band(CW,370,44,C.blue,'SUPPORT')+poly([[40,380],[140,110],[240,385],[340,105],[440,380],[540,108],[640,384],[710,300]],'#fff',5));
+const T_MS=svg(CW,CH,poly([[40,420],[150,300],[220,360],[350,170],[430,260],[540,90],[620,200],[680,150],[730,380]],'#fff',5)+chip(150,270,'HH',C.green)+chip(220,395,'HL',C.green)+chip(350,140,'HH',C.green)+chip(430,295,'HL',C.green)+chip(540,60,'HH',C.green)+chip(680,120,'LH','#f5a3a3')+`<line x1="430" y1="262" x2="740" y2="262" stroke="${C.red}" stroke-dasharray="8 8" stroke-width="3"/><text x="660" y="250" font-family="P" font-weight="800" font-size="20" fill="${C.red}">BREAK</text>`);
+const T_LQ=svg(CW,CH,`<line x1="30" y1="90" x2="720" y2="90" stroke="rgba(255,255,255,.4)" stroke-dasharray="6 8" stroke-width="2"/><line x1="30" y1="400" x2="720" y2="400" stroke="rgba(255,255,255,.4)" stroke-dasharray="6 8" stroke-width="2"/>`+[110,200,290,380,470,560].map(x=>`<circle cx="${x}" cy="76" r="9" fill="${C.gold}"/><circle cx="${x+30}" cy="414" r="9" fill="${C.gold}"/>`).join('')+`<text x="40" y="60" font-family="P" font-weight="600" font-size="18" fill="${C.gold}">LIQUIDITY POOL (STOP-LOSS)</text>`+poly([[40,300],[140,160],[230,330],[330,180],[420,350],[520,140],[600,430],[720,70]],'#fff',5));
+const T_RR=svg(CW,CH,`<rect x="230" y="60" width="460" height="240" fill="${C.green}" opacity=".25"/><rect x="230" y="300" width="460" height="80" fill="${C.red}" opacity=".3"/><line x1="230" y1="300" x2="690" y2="300" stroke="#fff" stroke-width="3"/><text x="245" y="92" font-family="P" font-weight="800" font-size="22" fill="#9ff0c0">TARGET</text><text x="245" y="290" font-family="P" font-weight="800" font-size="22" fill="#fff">ENTRY</text><text x="245" y="362" font-family="P" font-weight="800" font-size="22" fill="#ffb3b3">STOP-LOSS</text><rect x="560" y="150" width="110" height="56" rx="14" fill="#08161a" stroke="#fff" stroke-width="2"/><text x="615" y="188" text-anchor="middle" font-family="P" font-weight="800" font-size="28" fill="#fff">1:3</text>`+poly([[40,200],[90,320],[140,260],[200,330],[230,300]],C.red,5));
+// 100-person grid for the SEBI figure
+const PERSON=(col)=>`<svg width="44" height="54" viewBox="0 0 44 54"><circle cx="22" cy="12" r="10" fill="${col}"/><path d="M4 52 Q4 26 22 26 Q40 26 40 52Z" fill="${col}"/></svg>`;
+const GRID=(red)=>`<div style="display:grid;grid-template-columns:repeat(10,58px);gap:6px 8px;padding:22px 30px">${Array.from({length:100},(_,i)=>PERSON(i<red?C.red:'rgba(63,216,228,.85)')).join('')}</div>`;
+// day timeline + depth line
+const TIMELINE=(lit)=>box(0,1000,1080,200,`<div style="position:absolute;left:40px;top:60px;width:1000px;height:3px;background:rgba(63,216,228,.5)"></div>`+Array.from({length:10},(_,i)=>{const d=i+lit-9,x=60+i*100,on=d<=lit;return d<1?'':`<div style="position:absolute;left:${x-18}px;top:43px;width:30px;height:30px;border-radius:50%;border:3px solid ${d==20?C.gold:C.cyan};background:${on?(d==20?C.gold:'rgba(63,216,228,.35)'):'#071114'}"></div><div class="lab" style="position:absolute;left:${x-20}px;top:0">${String(d).padStart(2,'0')}</div>${d==20?`<div style="position:absolute;left:${x-170}px;top:96px;font:600 24px P;color:${C.gold};white-space:nowrap">Market Understanding</div>`:''}`}).join(''),30);
+const TWENTY=()=>{const B=['01110100010000100010001000100011111','01110100011001110101110011000101110'];let o='';B.forEach((b,d)=>{for(let k=0;k<35;k++){if(b[k]!=='1')continue;const r=Math.floor(k/5),c=k%5,x=d*270+c*48+14,y=r*66+10;o+=`<line x1="${x+10}" y1="${y}" x2="${x+10}" y2="${y+58}" stroke="${(k+d)%3?C.green:C.red}" stroke-width="3"/><rect x="${x}" y="${y+10}" width="20" height="38" rx="3" fill="${(k+d)%3?C.green:C.red}"/>`}});return svg(520,480,o)};
+const TOPICS=['CANDLESTICK','PRICE ACTION','SUPPORT & RESISTANCE','MARKET STRUCTURE','LIQUIDITY','RISK MANAGEMENT'];
+const DEPTH=(act)=>box(22,560,70,1000,`<div style="position:absolute;left:32px;top:0;width:4px;height:1000px;background:linear-gradient(180deg,${C.cyan},rgba(63,216,228,.1))"></div>`+TOPICS.map((t,i)=>`<div style="position:absolute;left:6px;top:${60+i*150}px;width:52px;height:22px;border-radius:50%;border:3px solid ${i<=act?C.cyan:'rgba(255,255,255,.3)'};background:${i==act?'rgba(63,216,228,.45)':'transparent'}"></div><div class="lab" style="position:absolute;left:-6px;top:${92+i*150}px;font-size:18px">-${(i+1)*5} m</div>`).join(''),35);
+const TOPIC=(i,chart)=>BG.deep()+DEPTH(i)+at(475,520,`<div class="ttl">${TOPICS[i]}</div>`,40)+CARD(chart,620,520);
+const COMMENT=(txt)=>box(120,1130,700,96,`<div style="width:100%;height:100%;border-radius:48px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;padding-left:36px;box-sizing:border-box;font:600 34px P,M;color:#fff">${txt}<span style="color:${C.cyan}">|</span></div>`,45);
+const FOLLOW=(on)=>box(120,1760,700,90,`<div style="display:flex;align-items:center;gap:18px;font:600 30px P;color:#fff"><div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,${C.cyan},${C.gold})"></div>@mr.sachinx191<span class="pill" style="background:${on?'#2a3a40':C.blue};color:#fff;font-size:26px;padding:8px 22px">${on?'Following ✓':'Follow'}</span></div>`,45);
+const SERIES=box(120,1640,400,90,`<div style="font:800 40px/1 P,M;color:${C.gold}">20 दिवस</div><div class="lab" style="font-size:20px;margin-top:6px">एक प्रवास · ONE JOURNEY</div>`,45);
+const SRC=(t)=>at(475,1240,`<div class="pill" style="background:rgba(0,0,0,.5);color:rgba(255,255,255,.75);font-size:24px">${t}</div>`,45);
+
+// ---------- ep02 helpers ----------
+BG.exch=(dim=0)=>(R?BGIMG('IMG7_bg_seafloor_exchange.jpg'):box(0,0,1080,1920,`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a7d8a,#0e3a42 45%,#071114)"></div>`+rays(.16)+dots()+`<div style="position:absolute;left:190px;top:1050px;width:700px;height:420px;border-radius:350px 350px 20px 20px;background:rgba(120,230,240,.12);border:4px solid rgba(160,240,250,.35)"></div>`,1)+PH(40,1730,1000,140,'IMG7 bg_seafloor_exchange (9:16): glowing glass dome hall on the sea floor',3))+(dim?box(0,0,1080,1920,'',4,`background:rgba(3,12,15,${dim})`):'');
+const BOY=(x,y,h,z=25)=>IM('IMG8_boy_share.png',x-h*.375,y-h/2,h*.75,h,z,h>300?'IMG8 boy_share (3:4 cut-out)<br>ep01 boy, mask, holds glowing card':'IMG8');
+const VAULT=(x,y,h,z=25)=>IM('IMG9_vault.png',x-h*.375,y-h/2,h*.75,h,z,h>260?'IMG9 vault (3:4 cut-out)<br>glowing underwater vault':'IMG9');
+const SHARE=(x,y,s=1,z=30)=>at(x,y,`<div style="width:${220*s}px;height:${140*s}px;border-radius:${18*s}px;background:linear-gradient(135deg,rgba(242,182,50,.95),rgba(255,214,120,.9));box-shadow:0 0 ${50*s}px rgba(242,182,50,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 ${40*s}px P;color:#2a1c00;letter-spacing:${3*s}px">SHARE<div style="font:600 ${18*s}px P;letter-spacing:${2*s}px;opacity:.7">1 शेअर</div></div>`,z);
+const FIG=(x,y,col,label,s=1,z=30)=>at(x,y,`<div style="display:flex;flex-direction:column;align-items:center;gap:${10*s}px"><svg width="${150*s}" height="${190*s}" viewBox="0 0 44 54"><circle cx="22" cy="12" r="10" fill="${col}"/><path d="M4 52 Q4 26 22 26 Q40 26 40 52Z" fill="${col}"/></svg><div class="pill" style="background:${col};color:#06181c;font-weight:800;font-size:${28*s}px">${label}</div></div>`,z);
+const XCHIP=(x,y,label,crossed,z=40)=>at(x,y,`<div class="pill" style="position:relative;background:rgba(13,27,32,.92);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:40px;padding:14px 34px">${label}${crossed?`<svg style="position:absolute;left:-6%;top:-12%;width:112%;height:124%" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="4" y1="10" x2="96" y2="90" stroke="${C.red}" stroke-width="7"/><line x1="96" y1="10" x2="4" y2="90" stroke="${C.red}" stroke-width="7"/></svg>`:''}</div>`,z);
+const XPILL=(x,y,t,on=1,z=40)=>at(x,y,`<div class="pill" style="background:${on?'rgba(63,216,228,.2)':'rgba(255,255,255,.06)'};border:3px solid ${on?C.cyan:'rgba(255,255,255,.25)'};color:#fff;font:800 54px P;padding:16px 46px;letter-spacing:4px">${t}</div>`,z);
+// the chain: 4 nodes down the safe column (x 120-830); lit = how many nodes are on
+const NODES=[['YOU','तुम्ही'],['BROKER','SEBI-registered'],['EXCHANGE','NSE · BSE'],['DEMAT','डिजिटल तिजोरी']];
+const NY=[620,860,1100,1340];
+const CHAIN=(lit,dot=-1,extra='')=>box(120,0,710,1920,`<div style="position:absolute;left:351px;top:${NY[0]+60}px;width:6px;height:${NY[3]-NY[0]}px;background:rgba(63,216,228,.18)"></div><div style="position:absolute;left:351px;top:${NY[0]+60}px;width:6px;height:${Math.max(0,NY[Math.max(0,lit-1)]-NY[0])}px;background:${C.cyan};box-shadow:0 0 18px ${C.cyan}"></div>`+NODES.map(([a,b],i)=>`<div class="card" style="position:absolute;left:105px;top:${NY[i]}px;width:500px;height:120px;display:flex;align-items:center;justify-content:center;gap:22px;opacity:${i<lit?1:.35};border-color:${i<lit?C.cyan:'rgba(255,255,255,.13)'}"><span style="font:800 46px P;color:#fff;letter-spacing:3px">${a}</span><span class="lab" style="font-size:22px;color:${i<lit?C.cyan:'rgba(255,255,255,.5)'}">${b}</span></div>`).join('')+(dot>=0?`<div style="position:absolute;left:330px;top:${dot}px;width:48px;height:48px;border-radius:50%;background:${C.green};box-shadow:0 0 30px ${C.green}"></div>`:'')+extra,30);
+// order book card (drawn example, no stock name): b / s = buy / sell bar strength 0-1, dir = price direction
+const OB=(b,s,dir)=>{const rows=[0,1,2,3,4].map(i=>`<div style="display:flex;gap:14px;align-items:center;margin:8px 0"><div style="width:300px;display:flex;justify-content:flex-end"><div style="height:30px;width:${Math.round(290*b*(1-i*.12))}px;background:${C.green};opacity:.85;border-radius:6px"></div></div><div style="width:300px"><div style="height:30px;width:${Math.round(290*s*(1-i*.12))}px;background:${C.red};opacity:.85;border-radius:6px"></div></div></div>`).join('');
+ const d=series(18,dir>0?5:9,i=>dir>0?2.4:dir<0?-2.4:Math.sin(i/2)*2);
+ return CARD(`<div style="padding:10px 50px 0"><div style="display:flex;justify-content:space-between" class="lab"><span style="color:#9ff0c0">BUY · घेणारे</span><span style="color:#f5a3a3">SELL · विकणारे</span></div>${rows}</div><div style="position:absolute;left:0;top:250px">${svg(750,300,candles(750,300,d))}</div>`,620,620,'उदाहरण · ORDER BOOK')};
+const SCALE=(tilt)=>at(475,1150,`<svg width="700" height="520" viewBox="0 0 700 520"><polygon points="350,470 300,520 400,520" fill="rgba(255,255,255,.5)"/><rect x="344" y="120" width="12" height="360" fill="rgba(255,255,255,.5)"/><g transform="rotate(${tilt} 350 120)"><rect x="70" y="112" width="560" height="14" rx="7" fill="#fff"/><line x1="110" y1="126" x2="110" y2="250" stroke="#fff" stroke-width="3"/><line x1="590" y1="126" x2="590" y2="250" stroke="#fff" stroke-width="3"/><g transform="rotate(${-tilt} 110 250)"><path d="M20 250 H200 Q110 330 20 250Z" fill="${C.green}"/><text x="110" y="370" text-anchor="middle" font-family="P" font-weight="800" font-size="34" fill="${C.green}">DEMAND</text><text x="110" y="410" text-anchor="middle" font-family="M" font-weight="800" font-size="30" fill="#fff">मागणी</text></g><g transform="rotate(${-tilt} 590 250)"><path d="M500 250 H680 Q590 330 500 250Z" fill="${C.red}"/><text x="590" y="370" text-anchor="middle" font-family="P" font-weight="800" font-size="34" fill="${C.red}">SUPPLY</text><text x="590" y="410" text-anchor="middle" font-family="M" font-weight="800" font-size="30" fill="#fff">पुरवठा</text></g></g></svg>`,35);
+const SEBI=(s=1)=>at(475,560,`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><svg width="${170*s}" height="${200*s}" viewBox="0 0 100 118"><path d="M50 4 L94 20 V58 Q94 96 50 114 Q6 96 6 58 V20Z" fill="rgba(63,216,228,.2)" stroke="${C.cyan}" stroke-width="5"/><ellipse cx="50" cy="60" rx="30" ry="17" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="60" r="9" fill="${C.cyan}"/></svg><div style="font:800 ${54*s}px P;color:#fff;letter-spacing:5px">SEBI</div><div class="lab" style="color:${C.cyan}">REGULATOR · बाजारावर नजर</div></div>`,40);
+const DAY=box(60,70,300,60,`<div class="pill" style="background:rgba(0,0,0,.45);color:${C.gold};font:800 26px P;letter-spacing:3px">DAY 02/20</div>`,45);
+const LOCK=()=>box(120,980,710,12,'',38,`background:${C.red};box-shadow:0 0 24px ${C.red};border-radius:6px`)+at(475,1035,`<div class="lab" style="color:#f5a3a3;font-size:26px">थेट प्रवेश नाही</div>`,40);
+const VAULTS=()=>CARD(`<div style="display:grid;grid-template-columns:repeat(12,44px);gap:10px;padding:26px 36px">${Array.from({length:96},(_,i)=>`<div style="width:44px;height:44px;border-radius:9px;border:3px solid ${i%9?C.cyan:C.gold};background:rgba(63,216,228,.12)"></div>`).join('')}</div>`,900,520,'DEMAT ACCOUNTS · NSDL + CDSL');
+
+const F=[
+ {t:0.0,vo:'तुम्ही एक शेअर विकत घेतला.',note:'Open underwater (ep01 world). The ep01 boy swims in holding a glowing gold SHARE card; DAY 02/20 badge top left. Headline fades + blurs in, "शेअर" gold 0.15 s later. Music bed + soft water swish.',img:'IMG6, IMG8',
+  w:BG.deep()+DAY+BOY(470,1150,720)+H('तुम्ही एक <span class="g">शेअर</span>','विकत घेतला.',380)},
+ {t:1.5,vo:'तो विकला कोणी?',note:'Camera pushes in on the card (boy leaves frame bottom). Headline changes in place. Question mark pulses once. Whoosh.',img:'IMG6',
+  w:BG.deep()+DAY+SHARE(475,1050,2)+H('हा शेअर','विकला <span class="g">कोणी?</span>',380)},
+ {t:2.3,vo:'कंपनीने? नाही.',note:'"COMPANY?" chip (glass pill) drops in under the card; on "नाही" (3.0 s) a red cross draws over it. Sub-hit on the cross.',img:'IMG6',
+  w:BG.deep()+SHARE(475,900,1.4)+XCHIP(475,1250,'🏢 COMPANY?',1)+H('कंपनीने?','<span class="r">नाही.</span>',380)},
+ {t:3.6,vo:'रोजच्या बाजारात, तो विकतो दुसरा एखादा गुंतवणूकदार.',note:'Card slides left; a red SELLER figure swims in from the right edge (stays left of x 830) and hands the card across. Small line "रोजच्या बाजारात".',img:'IMG6',
+  w:BG.deep()+FIG(650,1150,C.red,'SELLER')+SHARE(330,1100,1)+H('विकतो','<span class="c">दुसरा गुंतवणूकदार</span>',380,'s')+at(475,1500,`<div class="lab" style="font-size:26px">रोजच्या बाजारात</div>`,40)},
+ {t:6.6,vo:'शेअर बाजार म्हणजे, घेणारा',note:'Green BUYER figure fades in on the left (the boy\'s colour), SELLER stays right. Headline "शेअर बाजार =".',img:'IMG6',
+  w:BG.deep()+FIG(260,1150,C.green,'BUYER')+FIG(690,1150,C.red,'SELLER',1,25)+H('शेअर बाजार','=',380)},
+ {t:8.5,vo:'आणि विकणारा यांची भेट.',note:'Both swim to the centre and meet: soft glow ring + the SHARE card passes from red to green. Headline "BUYER + SELLER" (+ gold). Sub-hit on "भेट".',img:'IMG6',
+  w:BG.deep()+FIG(360,1150,C.green,'BUYER')+FIG(590,1150,C.red,'SELLER')+at(475,1080,`<div style="width:420px;height:420px;border-radius:50%;border:4px solid rgba(242,182,50,.6);box-shadow:0 0 60px rgba(242,182,50,.4)"></div>`,20)+SHARE(475,880,.8)+H('BUYER <span class="g">+</span> SELLER','= भेट',380)},
+ {t:10.1,vo:'ही भेट होते एक्सचेंजवर.',note:'Camera sinks to the sea floor: the glowing glass dome hall (IMG7) rises into view, the two figures shrink into it. Headline "भेट होते EXCHANGE वर" (EXCHANGE cyan). Deep whoosh.',img:'IMG7',
+  w:BG.exch()+FIG(420,1250,C.green,'',.45)+FIG(530,1250,C.red,'',.45)+H('भेट होते','<span class="c">EXCHANGE</span> वर.',380)},
+ {t:11.8,vo:'भारतात दोन मोठे एक्सचेंज, एनएसई आणि बीएसई.',note:'Two glass text pills pop above the dome on their words: NSE (13.5 s) then BSE (14.6 s). Text only, no logos. UI ticks.',img:'IMG7',
+  w:BG.exch(.15)+XPILL(300,900,'NSE')+XPILL(650,900,'BSE')+H('भारतात','<span class="c">2</span> मोठे EXCHANGE',380,'s')},
+ {t:15.1,vo:'बीएसई तर, दीडशे वर्षांहून जुनं आहे.',note:'NSE dims; BSE pill grows and flips: a year counter rolls 2026 → 1875 (gold), then "150+ वर्षं". Small "स्थापना 1875 · Asia\'s oldest". Sub-hit when it lands.',img:'IMG7',
+  w:BG.exch(.3)+XPILL(475,760,'BSE')+at(475,980,`<div style="font:800 170px P;color:${C.gold};text-shadow:0 0 40px rgba(242,182,50,.5)">1875</div>`,40)+at(475,1150,`<div class="lab" style="font-size:26px">स्थापना 1875 · ASIA'S OLDEST EXCHANGE</div>`,40)+H('BSE:','<span class="g">150+ वर्षं</span> जुनं',380,'s')},
+ {t:17.8,vo:'पण तुम्ही थेट एक्सचेंजवर जाऊ शकत नाही.',note:'Boy swims down towards the dome; a red glass line closes across the frame and stops him ("थेट प्रवेश नाही"). Headline "थेट नाही." (नाही red). Low thud.',img:'IMG7, IMG8',
+  w:BG.exch(.2)+BOY(475,700,420)+LOCK()+H('थेट EXCHANGE?','<span class="r">नाही.</span>',300,'s')},
+ {t:19.8,vo:'मग शेअर येतो कसा?',note:'Loop 1. Scene darkens; the chain appears as 4 faint empty nodes down the centre column (YOU, BROKER, EXCHANGE, DEMAT). Headline "मग शेअर येतो कसा?" (कसा gold).',img:'IMG6',
+  w:BG.dark()+CHAIN(0)+H('मग शेअर','येतो <span class="g">कसा?</span>',360)},
+ {t:21.2,vo:'तुमची ऑर्डर जाते ब्रोकरकडे,',note:'YOU node lights, a green ORDER dot drops down the cyan line to BROKER (lights, pill "SEBI-registered"). Camera follows the dot down. Whoosh + tick.',img:'IMG6',
+  w:BG.deep()+CHAIN(2,NY[1]-62)+H('ORDER →','<span class="c">BROKER</span>',380)},
+ {t:22.9,vo:'तिथून एक्सचेंजवर.',note:'Dot continues to EXCHANGE (lights, "NSE · BSE"). Camera keeps sinking.',img:'IMG6',
+  w:BG.deep()+CHAIN(3,NY[2]-62)+H('BROKER →','<span class="c">EXCHANGE</span>',380)},
+ {t:24.1,vo:'तिथे विकणाऱ्याशी जोडी जुळते.',note:'Zoom into the EXCHANGE node: green BUY dot and red SELL dot slide together, small order slips "BUY ₹100 · SELL ₹100 (उदाहरण)", "MATCH ✓" pops gold. Sub-hit on "जुळते".',img:'IMG6',
+  w:BG.deep()+CARD(`<div style="display:flex;justify-content:space-around;align-items:center;height:300px"><div class="pill" style="background:${C.green};color:#06181c;font-weight:800;font-size:34px">BUY ₹100</div><div style="font:800 60px P;color:${C.gold}">⇄</div><div class="pill" style="background:${C.red};color:#fff;font-weight:800;font-size:34px">SELL ₹100</div></div><div style="text-align:center;font:800 70px P;color:${C.gold}">MATCH ✓</div>`,700,520,'EXCHANGE · उदाहरण')+H('जोडी','<span class="g">जुळते.</span>',380)},
+ {t:25.9,vo:'आणि दुसऱ्याच दिवशी,',note:'Card shrinks; a big "T+1" pill (cyan) with a small calendar flipping 1 → 2. Line "पुढचा trading दिवस". Tick on the flip.',img:'IMG6',
+  w:BG.deep()+at(475,1000,`<div style="display:flex;gap:40px;align-items:center"><div style="width:180px;height:200px;border-radius:22px;background:#fff;display:flex;flex-direction:column;overflow:hidden"><div style="background:${C.red};height:50px"></div><div style="flex:1;display:flex;align-items:center;justify-content:center;font:800 100px P;color:#0b1d22">2</div></div><div style="font:800 150px P;color:${C.cyan};text-shadow:0 0 40px rgba(63,216,228,.5)">T+1</div></div>`,40)+at(475,1250,`<div class="lab" style="font-size:28px">पुढचा TRADING दिवस</div>`,40)+H('दुसऱ्याच','<span class="c">दिवशी</span>',380)},
+ {t:27.0,vo:'शेअर येऊन बसतो तुमच्या डीमॅट अकाउंटमध्ये,',note:'Back on the chain: dot (now the gold SHARE card) slides into the DEMAT node, which opens into the glowing vault (IMG9). Whoosh.',img:'IMG6, IMG9',
+  w:BG.deep()+VAULT(475,1150,600)+SHARE(475,700,.8)+H('शेअर →','<span class="c">DEMAT</span> खात्यात',380,'s')},
+ {t:29.6,vo:'शेअरच्या डिजिटल तिजोरीत.',note:'Vault door swings shut, soft lock click. Label under it "डिजिटल तिजोरी" + small "NSDL · CDSL".',img:'IMG6, IMG9',
+  w:BG.deep()+VAULT(475,1100,600)+at(475,1480,`<div class="lab" style="font-size:28px;color:${C.cyan}">NSDL · CDSL</div>`,40)+H('डिजिटल','<span class="g">तिजोरी.</span>',380)},
+ {t:31.5,vo:'आज भारतात अशी चोवीस कोटींहून जास्त डीमॅट अकाउंट्स आहेत.',note:'Camera pulls back: the one vault becomes a grid of many small vault icons; big counter 0 → "24 कोटी+" (gold) on "चोवीस". Source pill "SEBI · Nov 2026". Sub-hit on the number.',img:'IMG6',
+  w:BG.deep()+at(475,640,`<div style="font:800 140px P;color:${C.gold};text-shadow:0 0 40px rgba(242,182,50,.45)">24 कोटी+</div>`,40)+at(475,790,`<div class="lab" style="font-size:28px">DEMAT ACCOUNTS · भारतात</div>`,40)+VAULTS()+SRC('SEBI · Nov 2026').replace('top:1240px','top:1500px')+H('आज भारतात','',330,'s')},
+ {t:35.0,vo:'आणि या सगळ्यावर नजर ठेवते, सेबी.',note:'Pull up further: the whole chain (4 nodes) small in the lower half; a SEBI shield with an eye glows above it, a soft cyan light falls on every node. Sub-hit on "सेबी".',img:'IMG6',
+  w:BG.deep()+SEBI()+box(0,250,1080,1700,CHAIN(4),30,'transform:scale(.7) translateY(380px);transform-origin:540px 0')},
+ {t:37.2,vo:'मग शेअरची किंमत ठरवतं कोण?',note:'Loop 2. Everything fades; a big price tag "₹ ?" swings in. Headline "किंमत ठरवतं कोण?" (किंमत gold).',img:'IMG6',
+  w:BG.dark()+at(475,1050,`<div style="width:360px;height:220px;border-radius:24px 90px 90px 24px;background:rgba(242,182,50,.15);border:4px solid ${C.gold};display:flex;align-items:center;justify-content:center;font:800 110px P;color:${C.gold}">₹ ?</div>`,40)+H('<span class="g">किंमत</span>','ठरवतं कोण?',380)},
+ {t:39.9,vo:'कंपनी नाही, सेबी पण नाही.',note:'Two chips under the tag: COMPANY and SEBI, each gets a soft red cross on its "नाही" (40.5 s, 41.5 s).',img:'IMG6',
+  w:BG.dark()+at(475,800,`<div style="font:800 80px P;color:${C.gold}">₹ ?</div>`,40)+XCHIP(300,1150,'COMPANY',1)+XCHIP(650,1150,'SEBI',1)+H('ठरवतं <span class="g">कोण?</span>','',380)},
+ {t:41.8,vo:'घेणारे जास्त, तर भाव वर.',note:'Example ORDER BOOK card (no stock name): green BUY bars grow long, red SELL short; candles under it climb; green ↑ arrow. Headline "घेणारे जास्त → भाव ↑".',img:'IMG6',
+  w:BG.deep()+OB(1,.35,1)+H('घेणारे जास्त','भाव <span class="g">↑</span>',380)},
+ {t:44.0,vo:'विकणारे जास्त, तर भाव खाली.',note:'Bars swap: red SELL long, green short; candles fall; red ↓. Headline changes in place.',img:'IMG6',
+  w:BG.deep()+OB(.35,1,-1)+H('विकणारे जास्त','भाव <span class="r">↓</span>',380)},
+ {t:46.1,vo:'म्हणजे, मागणी आणि पुरवठा.',note:'Card dissolves into a balance scale: DEMAND (green) vs SUPPLY (red) pans tip one way, then the other. Headline "DEMAND vs SUPPLY". Sub-hit.',img:'IMG6',
+  w:BG.deep()+SCALE(-8)+H('<span style="color:#22c55e">DEMAND</span> vs <span class="r">SUPPLY</span>','',380,'s')+at(475,520,`<div class="hl s" style="font-size:44px">मागणी आणि पुरवठा</div>`,40)},
+ {t:48.2,vo:'हा सल्ला नाही, फक्त माहिती.',note:'Calm: scale settles level, a white pill fades in under it and stays 2 s. No SFX.',img:'IMG6',
+  w:BG.deep()+SCALE(0)+at(475,1520,`<div class="pill" style="background:rgba(255,255,255,.92);color:#0b1d22;font-size:36px">हा सल्ला नाही, फक्त माहिती.</div>`,45)},
+ {t:49.9,vo:'ही साखळी समजली असेल, तर कमेंटमध्ये लिहा, मार्केट.',note:'Recap strip at the top: YOU → BROKER → EXCHANGE → DEMAT (small, lights left to right). Comment box (engine/cta.js) slides up and types "MARKET"; on "मार्केट" (52.6 s) a big gold MARKET fills the middle. Sub-hit.',img:'IMG6',
+  w:BG.deep()+at(540,300,`<div style="font:800 30px P;color:#fff;letter-spacing:2px;white-space:nowrap">YOU <span class="c">→</span> BROKER <span class="c">→</span> EXCHANGE <span class="c">→</span> DEMAT</div>`,40)+at(475,820,`<div class="hl" style="font-size:150px;color:${C.gold}">MARKET</div>`,50)+COMMENT('MARKET')+box(120,1640,400,90,`<div style="font:800 40px/1 P,M;color:${C.gold}">DAY 02/20</div><div class="lab" style="font-size:20px;margin-top:6px">1 दिवस · 1 CONCEPT</div>`,45)+FOLLOW(0)},
+ {t:53.3,vo:'आणि उद्यासाठी फॉलो करा.',note:'Follow pill flips to "Following ✓" (cta.js FOLLOW_FLIP). Teaser line: "उद्या: ट्रेडिंग की इन्व्हेस्टिंग?".',img:'IMG6',
+  w:BG.deep()+at(475,820,`<div class="hl" style="font-size:110px;color:${C.gold};opacity:.55">MARKET</div>`,50)+at(475,1000,`<div class="hl s" style="font-size:44px">उद्या: <span class="c">ट्रेडिंग की इन्व्हेस्टिंग?</span></div>`,45)+box(120,1640,400,90,`<div style="font:800 40px/1 P,M;color:${C.gold}">DAY 02/20</div><div class="lab" style="font-size:20px;margin-top:6px">1 दिवस · 1 CONCEPT</div>`,45)+FOLLOW(1)},
+ {t:55.2,vo:'(end card, ≈ 4 s, music swells)',note:'ep01 end card: text above a horizon line, mirrored in the water below. Small disclaimer + sources at the bottom.',img:'IMG6',
+  w:BG.deep()+H('<span class="g">BUYER + SELLER</span>','= शेअर बाजार.',640,'s')+at(540,800,`<div class="lab" style="font-size:26px">COMMENT: MARKET · DAY 02/20</div>`,40)+box(0,880,1080,3,'',40,'background:rgba(255,255,255,.35)')+at(540,990,`<div class="hl s" style="transform:scaleY(-1);opacity:.25;filter:blur(2px)"><span class="g">BUYER + SELLER</span><br>= शेअर बाजार.</div>`,40)+at(540,1760,`<div class="lab" style="font-size:20px;text-align:center;line-height:1.6">हा सल्ला नाही, फक्त माहिती · @mr.sachinx191<br>Source: SEBI Capital Market Snapshot Nov 2026 · BSE · SEBI T+1</div>`,40)},
+];
+const sw=[['gold',C.gold],['cyan',C.cyan],['red',C.red],['buy / up',C.green],['teal bg',C.teal],['deep bg',C.deep]];
+document.getElementById('sw').innerHTML=sw.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')+`<label><input type="checkbox" onchange="document.body.classList.toggle('showsafe',this.checked)"> show safe area (x 860+, y 880-1700)</label>`;
+document.getElementById('imgs').innerHTML=`<b>Images to make (Flow, 0 credits, no text in images; boy = ep01 boy):</b><br>IMG6 bg_underwater_rays (9:16): reused from ep01.<br>IMG7 bg_seafloor_exchange (9:16): deep teal underwater, on the sea floor a large glowing glass dome hall with columns (an underwater exchange building), light beams from above, particles, top third empty water.<br>IMG8 boy_share (3:4 cut-out, green chroma): the ep01 boy (short black hair, warm brown skin, yellow T-shirt, blue shorts) with a small snorkel mask, swimming, holding a glowing blank gold card in both hands.<br>IMG9 vault (3:4 cut-out, green chroma): a round glowing teal-and-gold treasure vault / safe with a big round door half open, soft light inside, 3D cartoon.<br>Drawn in code (no image): SHARE card, buyer / seller figures, NSE / BSE text pills (no logos), chain nodes, order book + example candles, T+1 calendar, vault grid, SEBI shield, balance scale, comment box.`;
+function frameHTML(f,i){return `<div class="cell"><div class="fr"><div class="stage">${f.w}<div class="safe"></div></div></div><div class="t"><span>F${i+1}</span><b>${f.t.toFixed(1)} s</b></div><div class="vo">${f.vo}</div><div class="nt">${f.note}<br>Images: ${f.img}</div></div>`}
+document.getElementById('grid').innerHTML=F.map(frameHTML).join('');
+function fit(){document.querySelectorAll('.fr').forEach(fr=>{fr.firstElementChild.style.transform=`scale(${fr.clientWidth/1080})`})}
+addEventListener('resize',fit);fit();
+</script></body></html>
