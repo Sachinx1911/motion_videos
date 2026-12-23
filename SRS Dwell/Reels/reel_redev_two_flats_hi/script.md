@@ -1,4 +1,4 @@
-# एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? (Redevelopment, Hindi) DRAFT 1, 23 Dec 2026, waiting for the user's OK
+# एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? (Redevelopment, Hindi) APPROVED by the user 23 Dec 2026, voice pending
 Hook = the user's own line (kept as is). Concept picked by the user: one old flat -> two new flats in redevelopment (entitlement + paid extra area). Twist = a real MahaRERA case (Pune, 5 Jan 2026). Not a repeat of Builder Free Ghar (why the builder gives a bigger flat) or Redev Riddle HI (corpus vs rent).
 Hook honesty: by the CTA the viewer knows "2 property" is true only when the DA/PAAA, the sanctioned plan and a registered extra-area agreement all show both flats, and the costs (stamp duty, GST, income-tax question) and the builder-default risk.
 
