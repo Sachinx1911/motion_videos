@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#000}
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,P,sans-serif;background:#F6F5F1}
+</style></head><body><div id="t"></div>
+<script>const LOGO='a/logo_gold.png';const ART_IMG={mr:'a/logo_maharera.png'};</script><script src="art.js"></script>
+<script>
+// thumbnail: "12 words before you sign" = title, the filled board, pen above the सही line. Everything inside y 240-1680 (3:4 grid crop).
+const N=['महारेरा<br>नंबर','कार्पेट<br>एरिया','सुपर<br>बिल्ट-अप','CC','ॲग्रीमेंट<br>फॉर सेल','स्टॅम्प<br>ड्युटी','रेडी<br>रेकनर','TDS','इंडेक्स II','OC','पझेशन<br>लेटर','कन्व्हेयन्स'];
+let h=PAGE();
+h+=ab(415,262,250,92,`<div style="height:88px;background:#fff;border:2px solid ${C.champ};border-radius:20px;display:flex;align-items:center;justify-content:center"><img src="${LOGO}" style="height:66px"></div>`);
+h+=ab(40,372,1000,190,`<div style="text-align:center;${F(800,138)};line-height:1.4;color:${C.ink};white-space:nowrap">सही करण्याआधी</div>`);
+h+=ab(140,572,800,230,`<div style="height:230px;border-radius:44px;background:${C.sun};border:6px solid ${C.ink};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:34px;color:${C.ink}"><span style="${FP(900,220)};line-height:1">12</span><span style="${F(800,150)};line-height:1.2;padding-top:22px">शब्द</span></div>`);
+N.forEach((n,i)=>{const r=Math.floor(i/4),c=i%4,two=n.includes('<br>');
+ h+=ab(50+c*248,846+r*164,236,150,`<div style="height:150px;border-radius:22px;background:${ROWC[r]};display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;white-space:nowrap;${TERMS[i].lat?FP(800,68):F(800,two?46:42)};line-height:1.28">${n}</div>`)});
+h+=ab(50,1370,980,290,SVG(`<rect x="3" y="70" width="974" height="190" rx="28" fill="${C.paper}" stroke="${C.ink}" stroke-width="6"/>${T(60,196,96,'सही',C.ink,800,'start')}<path d="M250 212 H900" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>${T(330,194,120,'?',C.red,900,'middle','P')}
+ <g transform="translate(560 196) rotate(48)"><path d="M0 0 L-26 -60 H26z" fill="${C.sun}" ${SO}/><rect x="-26" y="-330" width="52" height="272" rx="12" fill="${C.r1}" ${SO}/><rect x="-26" y="-330" width="52" height="48" rx="12" fill="${C.ink}"/></g>`,980,290),30);
+document.getElementById('t').innerHTML=h;
+Promise.all([document.fonts.load('800 50px M','अ'),document.fonts.load('800 50px P'),document.fonts.load('900 50px P')]).then(()=>{window.READY=true});
+</script></body></html>
