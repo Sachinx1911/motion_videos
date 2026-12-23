@@ -1,26 +1,26 @@
-# look.md: reel_redev_two_flats_hi = "Twin Plan" (PROPOSED 23 Dec 2026, waiting for the user's OK)
-Preview: site/look_preview.html, out/look_preview.jpg (4 sample frames: hook, extra area, the case, checklist).
+# look.md: reel_redev_two_flats_hi = "Flat Mart" (PROPOSED 23 Dec 2026, waiting for the user's OK)
+Preview: site/look_preview2.html, out/look_preview2.jpg (4 real three.js frames: hook, extra area, the case, checklist).
+Rejected first: "Twin Plan" (flat 2D floor plans on the house page), user 23 Dec: "ase nako, thod unique banav, jara dusara velaga".
 
 ## Idea
-One furnished floor plan seen from above is the hero of the whole reel. The old small plan grows, a paid mustard "extra area" strip joins it, a dashed line cuts it into two flats; in the Pune case the second flat slides away and turns grey; the 4 checks put both flats back on paper.
-New vs the last reels: no cutaway building set (kaka, lift, society accounts), no paper trail (allotment), no term board (buyer_terms).
+The hook is a shop offer ("pay for one, take two"), so the reel happens on a supermarket shelf. Flats are boxed products with a furnished room behind the window; the extra area is a tin with its own ₹ tag; in the Pune case the second box is gone from the shelf; the 4 checks print on a bill. Real 3D (three.js), one camera that moves along the shelf.
 
-## Surface and palette (new combination, add to COLOR_COMBOS as "Twin Plan" once approved)
-House page #F8F7F3 + dot grid, logo plate top left, white cards with champagne #A8977F border.
+## Palette (new, add to COLOR_COMBOS as "Flat Mart" once approved)
 | Use | Hex |
 |---|---|
-| Flat 1 | #1F6FC4 on #DCEBFA |
-| Flat 2 | #12805E on #D8F1E6 |
-| Extra area / money | #E0A21B on #FFF0C4, text #A56A00 |
-| Lost / stuck flat | #9AA3AB on #ECEEEF |
-| Walls, text | #14283C |
-| Warning only (आरोप, उलटा पड़ा, खारिज) | #DC2626 |
+| Store wall | #FFCF2B yellow |
+| Flat 1 box, shelf edge, bill machine | #0E9F5B / #0B7A44 green |
+| Flat 2 box | #F26B1D orange |
+| Shelf, tags, text chips | #FFFFFF |
+| Text, tin | #17301F deep green-black |
+| Warning only (आरोप, उलटा पड़ा, खारिज) | #D6202A |
 
-## Type
-Mukta ExtraBold for Hindi, Poppins for numbers. Two-line heading, line-height 1.42, second line in the colour of the thing named. Caption at y 1560-1610, 2-4 spoken words, key word coloured. No letter-spacing.
+## Beats on the shelf
+Hook: twin pack with the band + burst sticker. "स्कैम?": hand tag flips. V1: old small box -> bigger box -> tin joins -> becomes two small boxes. Case: ₹32 लाख / 280 sq ft tags, box 2 slides off, dashed outline + "आरोप"; MahaRERA official logo at the counter, "खारिज". Why: rehab box outside the RERA line, empty proof slot. 4 checks: bill prints line by line. Risk: shutter comes half down, both boxes grey. Recap: both boxes with a paper seal. CTA: "1" big box or "2" small boxes, standard engine/cta.js + ivory logo card.
 
 ## Motion
-Calm: soft fade-rise, plan pieces slide into place, walls draw, doors swing once. Each element on its cue minus 0.12 s; one caption at a time. Plain soft cross-fade between beats. Music bed 0.07.
+Calm camera glides (no whip / punch), boxes slide on the shelf, tags swing once, bill prints for the whole phrase. Every element at its cue minus 0.12 s; one caption at a time. Music bed 0.07, small shop sounds only on visible actions (scanner beep, paper print).
 
 ## Rules for this reel
-"आरोप" tag stays on while the sold flat is shown; no names of the family or builder; the extra area always carries ₹; official MahaRERA logo file only; never show that a registered agreement guarantees RERA cover.
+"आरोप" tag stays while the missing flat is shown; no names of the family or builder; extra area always carries ₹; never show that a registered agreement guarantees RERA cover; no real shop brand or its look.
+Technical: site/three.min.js r149, ColorManagement on; before the full build check that tools/render.py captures WebGL and how long a frame takes.

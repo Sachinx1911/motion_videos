@@ -1,0 +1,81 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><title>Look preview 2: Flat Mart</title>
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+body{margin:0;background:#bbb;display:flex;gap:24px;padding:24px;width:max-content;font-family:M,P;font-weight:800;color:#17301F}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden}.f>*{position:absolute}.f>img.bg{left:0;top:0;width:1080px;height:1920px}
+.logo{left:60px;top:84px;width:190px;background:#FBF7EE;border-radius:20px;padding:8px 14px}.logo img{width:100%;display:block}
+.h{left:50px;right:50px;top:236px;text-align:center;font-size:100px;line-height:1.38}
+.h b,.cap b{font-weight:800;background:#fff;border-radius:18px;padding:0 24px;-webkit-box-decoration-break:clone}
+.cap{left:0;right:0;top:1580px;text-align:center;font-size:76px;line-height:1.4}.r{color:#D6202A}.g{color:#0B7A44}
+</style><body><script src="three.min.js"></script><script>
+const G='#0E9F5B',O='#F26B1D',T=THREE,W=1080,H=1920,rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+if('enabled' in T.ColorManagement)T.ColorManagement.enabled=true;else T.ColorManagement.legacyMode=false;rd.setSize(W,H);rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.NoToneMapping;
+if('outputColorSpace' in rd)rd.outputColorSpace=T.SRGBColorSpace;else rd.outputEncoding=T.sRGBEncoding;
+const mat=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.62,metalness:0},o));
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(p,w,h,d,c,x,y,z,o)=>add(p,new T.BoxGeometry(w,h,d),c.isMaterial?c:mat(c,o),x,y,z);
+const cyl=(p,a,b,h,c,x,y,z,o)=>add(p,new T.CylinderGeometry(a,b,h,40),mat(c,o),x,y,z);
+function rr(w,h,r,holes){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);if(holes)s.holes.push(holes);return s}
+const ext=(s,d,b=.02)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20});
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);const t=new T.CanvasTexture(c);t.anisotropy=8;if('colorSpace' in t)t.colorSpace=T.SRGBColorSpace;else t.encoding=T.sRGBEncoding;return t}
+const label=(p,w,h,pw,ph,fn,x,y,z)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:tex(pw,ph,fn),transparent:true,roughness:.6}));o.position.set(x,y,z);o.receiveShadow=true;p.add(o);return o};
+const txt=(g,t,x,y,s,c,f='800',fam='M,P')=>{g.fillStyle=c;g.font=`${f} ${s}px ${fam}`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
+// a flat sold as a boxed product: carton with a window, a furnished room inside
+function pack(p,x,z,o){const {w=2,h=2.9,d=1.05,c='#0E9F5B',name='',ry=0,grey=0,wall='#FFE9C9'}=o,g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;p.add(g);
+ const C=mat(c,{roughness:.42}),hw=w-.34,hh=h*.56,hy=-h*.06,k=v=>grey?'#C9CDCB':v;
+ const hole=rr(hw,hh,.12);const front=add(g,ext(rr(w,h,.1,new T.Path(hole.getPoints(20).map(q=>new T.Vector2(q.x,q.y+hy)))),.05,.018),C,0,h/2,d/2-.05);
+ box(g,w,h,.05,C,0,h/2,-d/2);box(g,.05,h,d,C,-w/2+.02,h/2,0);box(g,.05,h,d,C,w/2-.02,h/2,0);box(g,w,.05,d,C,0,h-.02,0);box(g,w,.05,d,C,0,.03,0);
+ // room
+ const fy=h/2+hy-hh/2-.02;box(g,w-.1,.04,d-.1,k('#C98D55'),0,fy,0);box(g,w-.1,hh+.1,.04,k(wall),0,fy+hh/2,-d/2+.06);box(g,.03,hh+.1,d-.1,k(wall),-w/2+.07,fy+hh/2,0);box(g,.03,hh+.1,d-.1,k(wall),w/2-.07,fy+hh/2,0);
+ const s=w/2,F=new T.Group();F.position.set(0,fy+.02,0);F.scale.setScalar(s);g.add(F);
+ box(F,.62,.13,.5,k('#8A5A34'),-.38,.09,-.12);box(F,.58,.1,.46,k('#FFFFFF'),-.38,.19,-.12);box(F,.4,.07,.48,k(c),-.28,.25,-.12);box(F,.14,.08,.3,k('#fff'),-.6,.27,-.12);box(F,.06,.42,.52,k('#8A5A34'),-.71,.21,-.12);
+ box(F,.42,.13,.26,k('#F2B705'),.42,.12,-.2);box(F,.42,.26,.08,k('#F2B705'),.42,.24,-.34);box(F,.07,.2,.26,k('#E0A400'),.22,.16,-.2);box(F,.07,.2,.26,k('#E0A400'),.62,.16,-.2);
+ cyl(F,.13,.13,.03,k('#fff'),.36,.17,.14);cyl(F,.02,.02,.17,k('#666'),.36,.08,.14);
+ box(F,.4,.4,.02,k('#fff'),.02,.78,-.42);box(F,.34,.34,.02,grey?'#D9DDDB':'#9ADCF5',.02,.78,-.41);box(F,.02,.36,.03,k('#fff'),.02,.78,-.4);
+ cyl(F,.012,.012,.34,k('#555'),.44,1.02,-.05);const sh=add(F,new T.CylinderGeometry(.05,.14,.12,30,1,true),mat(k('#FF9D1E'),{side:T.DoubleSide,emissive:grey?'#000':'#A85A00',emissiveIntensity:.5}),.44,.82,-.05);
+ cyl(F,.06,.045,.1,k('#fff'),-.02,.07,-.3);add(F,new T.SphereGeometry(.12,20,16),mat(k('#33A852')),-.02,.22,-.3);
+ if(!grey){const l=new T.PointLight('#FFD9A0',.32,2.4);l.position.set(0,fy+hh*.8,.15);g.add(l)}
+ // sheen on the plastic window
+ const gl=new T.Mesh(new T.PlaneGeometry(hw,hh),new T.MeshBasicMaterial({map:tex(256,256,(q,a,b)=>{q.fillStyle='rgba(255,255,255,.20)';q.beginPath();q.moveTo(150,0);q.lineTo(205,0);q.lineTo(75,b);q.lineTo(20,b);q.fill();q.fillStyle='rgba(255,255,255,.12)';q.beginPath();q.moveTo(222,0);q.lineTo(240,0);q.lineTo(110,b);q.lineTo(92,b);q.fill()}),transparent:true,depthWrite:false}));gl.position.set(0,h/2+hy,d/2+.02);g.add(gl);
+ label(g,w*.9,h*.17,900,320*(h/2.9),(q,a,b)=>txt(q,name,a/2,b/2+10,w>1.8?210:230,'#fff'),0,h*.885,d/2+.025);
+ // barcode strip
+ label(g,w*.8,h*.1,640,130,(q,a,b)=>{q.fillStyle='#fff';q.beginPath();q.roundRect(0,0,a,b,22);q.fill();q.fillStyle='#17301F';let X=40;for(let i=0;i<34&&X<a*.56;i++){const e=[4,8,5,12][(i*7)%4];q.fillRect(X,22,e,86);X+=e+[5,9,6][(i*5)%3]}q.font='800 66px M,P';q.textAlign='right';q.textBaseline='middle';q.fillText(o.foot||'1 BHK',a-34,70)},0,h*.085,d/2+.025);
+ return g}
+function tag(p,x,y,z,t,c='#fff',ink='#D6202A',w=1.2,h=.56,fs=150){const g=new T.Group();g.position.set(x,y,z);p.add(g);add(g,ext(rr(w,h,.08),.03,.012),mat(c,{roughness:.5}),0,0,0);label(g,w,h,w*400,h*400,(q,a,b)=>txt(q,t,a/2,b/2+8,fs,ink),0,0,.05);return g}
+function burst(p,x,y,z,r,l1,l2){const s=new T.Shape(),n=18;for(let i=0;i<=n*2;i++){const a=i/(n*2)*Math.PI*2,q=i%2?r*.86:r;s[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}const g=new T.Group();g.position.set(x,y,z);g.rotation.z=.16;p.add(g);add(g,ext(s,.07,.015),mat('#fff',{roughness:.45}),0,0,0);label(g,r*1.7,r*1.7,600,600,(q)=>{txt(q,l1,300,205,150,'#0B7A44');txt(q,l2,300,370,190,'#17301F')},0,0,.095)}
+function store(o){const s=new T.Scene();s.background=new T.Color('#FFD53A');
+ s.add(new T.HemisphereLight('#FFFFFF','#FFEFC4',.62));const k=new T.DirectionalLight('#FFF6E6',.66);k.position.set(-3.5,8,7);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-6,right:6,top:7,bottom:-5});k.shadow.radius=6;k.shadow.bias=-.0006;s.add(k);
+ const wall=box(s,30,30,.2,mat('#FFCF2B',{roughness:.9}),0,3,-1.6);
+ for(let i=-9;i<10;i++){const q=box(s,.03,30,.03,'#F5BF12',i*.9,3,-1.48);q.castShadow=false}
+ if(o.shelf!==0){box(s,30,.2,3.1,'#FFFFFF',0,-.1,-.1);box(s,30,.62,.1,mat('#0B7A44',{roughness:.5}),0,-.4,1.48);box(s,30,.05,.14,'#fff',0,-.06,1.5);
+ box(s,30,.2,3.1,'#fff',0,-4.7,-.1);box(s,30,.5,.1,mat('#0B7A44',{roughness:.5}),0,-4.95,1.48);const pc=['#FFFFFF','#FFF3C9','#FFFFFF','#E9F7EE'];for(let i=-4;i<5;i++){const h=1.7+[0,.35,.15,.45,.2][(i+5)%5],m=box(s,1.0,h,.8,mat(pc[(i+4)%4],{roughness:.6}),i*1.12,-4.6+h/2,-.7);box(s,1.01,.2,.81,mat([G,'#FFB400',O][(i+6)%3]),i*1.12,-4.6+h-.3,-.7)}}
+ return s}
+const cam=(x,y,z,tx,ty,tz,f=30)=>{const c=new T.PerspectiveCamera(f,W/H,.1,60);c.position.set(x,y,z);c.lookAt(tx,ty,tz);return c};
+
+const shots=[
+()=>{const s=store({});pack(s,-1.06,0,{c:G,name:'प्रॉपर्टी 1'});pack(s,1.06,0,{c:O,name:'प्रॉपर्टी 2',wall:'#DDF3EA'});
+ const b=mat('#fff',{roughness:.35});box(s,4.32,.3,.03,b,0,2.12,.64);box(s,.03,.3,1.2,b,-2.15,2.12,.05);box(s,.03,.3,1.2,b,2.15,2.12,.05);
+ label(s,4.2,.3,1900,136,(q,a,h)=>txt(q,'एक प्रॉपर्टी के पैसे दो',a/2,h/2+8,112,'#0B7A44'),0,2.12,.665);
+ burst(s,1.72,3.34,.6,.6,'बदले में','दो');tag(s,0,-.4,1.56,'₹','#fff','#17301F',1,.5,170);return[s,cam(-1.6,3.2,17,0,1.4,0)]},
+()=>{const s=store({});pack(s,-1.42,0,{w:1.72,h:2.5,c:G,name:'छोटा 1'});pack(s,.42,0,{w:1.72,h:2.5,c:O,name:'छोटा 2',wall:'#DDF3EA'});
+ const g=new T.Group();g.position.set(1.98,0,.25);s.add(g);cyl(g,.5,.5,1.25,'#FFFFFF',0,.63,0,{roughness:.3});cyl(g,.53,.53,.09,'#C9CED2',0,1.28,0,{metalness:.5,roughness:.3});cyl(g,.53,.53,.09,'#C9CED2',0,.05,0,{metalness:.5,roughness:.3});
+ const L=new T.Mesh(new T.CylinderGeometry(.505,.505,.95,60,1,true,-Math.PI/2.1,Math.PI/1.05),new T.MeshStandardMaterial({map:tex(700,440,(q,a,b)=>{q.fillStyle='#17301F';q.fillRect(0,0,a,b);txt(q,'एक्स्ट्रा',a/2,140,150,'#FFD53A');txt(q,'एरिया',a/2,300,150,'#fff')}),roughness:.4}));L.position.y=.66;g.add(L);
+ tag(s,-.5,-.4,1.56,'दो छोटे फ़्लैट','#fff','#0B7A44',2.1,.5,128);tag(s,1.98,-.4,1.56,'₹','#FFD53A','#17301F',.8,.5,170);return[s,cam(1.5,3.2,17.6,.22,1.35,0)]},
+()=>{const s=store({});pack(s,-1.2,0,{c:G,name:'फ़्लैट 1'});
+ const m=new T.LineBasicMaterial({color:'#17301F'});const e=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2,2.9,1.05)),new T.LineDashedMaterial({color:'#9C7A00',dashSize:.12,gapSize:.08}));e.computeLineDistances();e.position.set(1.1,1.45,0);s.add(e);
+ tag(s,1.1,1.75,.2,'आरोप','#D6202A','#fff',1.5,.6,170);tag(s,1.1,1.02,.2,'बेच दिया','#fff','#D6202A',1.7,.56,140);
+ tag(s,-1.2,-.4,1.56,'280 sq ft','#fff','#17301F',1.7,.5,126);tag(s,1.1,-.4,1.56,'₹32 लाख','#fff','#17301F',1.7,.5,136);return[s,cam(-1.6,3.2,17,0,1.4,0)]},
+()=>{const s=store({shelf:0});box(s,30,.3,8,mat('#FFFFFF'),0,-2.32,1);
+ // billing machine and a long bill
+ const g=new T.Group();g.position.set(0,-2.17,.4);s.add(g);add(g,ext(rr(3.9,1.05,.22),1.5,.05),mat('#0B7A44',{roughness:.4}),0,.6,-.7);box(g,3.3,.1,.16,'#17301F',0,1.12,.42);
+ 
+ const P=new T.PlaneGeometry(3.05,4.15,1,40),v=P.attributes.position;for(let i=0;i<v.count;i++){const u=(v.getY(i)+2.075)/4.15;v.setZ(i,Math.pow(u,2.4)*.55)}P.computeVertexNormals();
+ const pm=new T.Mesh(P,new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.85,map:tex(1220,1660,(q,a,b)=>{q.fillStyle='#fff';q.fillRect(0,0,a,b);txt(q,'SRS DWELL',a/2,110,104,'#17301F','900','P');q.strokeStyle='#9AA89F';q.lineWidth=6;q.setLineDash([22,16]);q.beginPath();q.moveTo(60,205);q.lineTo(a-60,205);q.stroke();
+  [['1','DA + PAAA','दोनों फ़्लैट के नंबर'],['2','मंज़ूर प्लान','दो अलग फ़्लैट'],['3','रजिस्टर्ड एग्रीमेंट','पेमेंट बैंक से'],['4','टैक्स','CA से लिखित में']].forEach(([n,t,u],i)=>{const y=330+i*345;if(i==1){q.fillStyle='#FFE98F';q.fillRect(40,y-130,a-80,300)}q.setLineDash([]);q.fillStyle=i<1?'#0E9F5B':'#17301F';q.beginPath();q.arc(150,y+16,66,0,7);q.fill();txt(q,i<1?'✓':n,150,y+22,84,'#fff','700','P');q.textAlign='left';q.fillStyle='#17301F';q.font='800 112px M,P';q.fillText(t,260,y-28);q.fillStyle='#4C6156';q.font='600 80px M,P';q.fillText(u,260,y+86)})})}));
+ pm.position.set(0,.98,.8);pm.castShadow=true;s.add(pm);return[s,cam(-1.7,2.8,17.2,0,1.42,.4)]}];
+const heads=[['स्कैम लगता है ना?','<b class="g">ये हो सकता है</b>','<b>दो प्रॉपर्टी ले जाओ</b>'],['एक बड़े की जगह','<b class="g">दो छोटे फ़्लैट</b>','<b>थोड़ा एक्स्ट्रा एरिया खरीदा</b>'],['पुणे में, यही सौदा','<b class="r">उलटा पड़ा</b>','<b>किसी और को <span class="r">बेच दिया</span></b>'],['साइन से पहले','<b class="g">चार चीज़ें देखो</b>','<b>दो <span class="g">अलग</span> फ़्लैट</b>']];
+heads[0][0]='एक के पैसे दो';heads[0][1]='<b class="g">दो ले जाओ</b>';
+(async()=>{await Promise.all(['800 80px M','600 80px M','700 80px P','900 80px P'].map(f=>document.fonts.load(f,'अA₹')));
+ document.body.innerHTML=shots.map((f,i)=>{const[s,c]=f();rd.render(s,c);return `<div class="f"><img class="bg" src="${rd.domElement.toDataURL('image/jpeg',.95)}"><div class="logo"><img src="a/logo_gold.png"></div><div class="h">${heads[i][0]}<br>${heads[i][1]}</div><div class="cap">${heads[i][2]}</div></div>`}).join('');document.title='ready'})();
+</script></body></html>
