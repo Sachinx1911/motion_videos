@@ -28,7 +28,12 @@ Name clash warning: art.js already defines T (SVG text), C, F, OK, NO, SVG. In s
 - out/SRS_Dwell_buyer_terms.mp4 (89 s, 1080x1920; Studio render, 6 clips of 15 s in out/clips). Thumbnail: site/thumb.html -> out/SRS_Dwell_Buyer_Terms_thumbnail.jpg. Both are in "All videos & thumbnails" as 80_Buyer_Terms_2026-12-23.
 - Not posted, not pushed.
 
+## Cheat-sheet PDF (23 Dec 2026, waiting for the user's OK)
+- out/SRS_Dwell_30_Shabd.pdf: A4, 2 pages. Page 1 = the 12 reel terms (same numbers and meanings), page 2 = the 18 extra terms (13-19 बुकिंगआधी, 20-24 पैसे, 25-30 चावी). Three Lanes colours, footer "माहितीसाठी, कायदेशीर सल्ला नाही".
+- Text and layout live in pdf/build.py; it writes pdf/index.html and the PDF and prints an overflow check ("bad" must be []). Run: python3 pdf/build.py. "| " in a line = line break.
+- Sources for the 18 terms: script.md "PDF fact table". Weakest: 23 (registration fee cap read in a copy of the official fee table, IGR page not reached); 13, 16, 21, 22 are market practice, not law.
+
 ## Next step
-1. Cheat-sheet PDF (30 terms, 1-2 pages; 12 from the reel + the 18 extra terms in script.md Notes, which still need a fact check). It must exist BEFORE the reel is posted, because the reel promises it.
+1. User OK on the PDF (fix lines in pdf/build.py if asked).
 2. Replies to "शब्द" comments are sent by the user or an auto-DM tool; nothing is set up.
 3. Post and git push only on the user's word.
