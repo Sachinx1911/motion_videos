@@ -41,8 +41,8 @@ const NI=NT.map(t=>WT.indexOf(t)),nt=NT.map(t=>t-LEAD);
 const L1=Q('पण आठवा')-LEAD,G2=Q('आता पैसे')-LEAD,L2=Q('आणि शेवटचा')-LEAD,G3=Q('शकते')+.02,PD=Q('असे आणखी')-LEAD,CT=Q('कमेंटमध्ये')-LEAD,SV=Q('सेव्ह')-LEAD,G1=Q('बुकिंगआधी')-LEAD;
 
 // ---------- page, logo plate, section chips ----------
-full(0,END+1,1,PAGE(),{din:.01});
-HU({t0:0,t1:VOEND+.2,x:540,y:960,w:1080,z:40,enter:'fade',din:.01,html:`<div style="position:relative;width:1080px;height:1920px">${HEADER(-1)}</div>`});
+full(-1,END+1,1,PAGE(),{din:.01});
+HU({t0:-1,t1:VOEND+.2,x:540,y:960,w:1080,z:40,enter:'fade',din:.01,html:`<div style="position:relative;width:1080px;height:1920px">${HEADER(-1)}</div>`});
 [[0,G1,G2],[1,G2,G3],[2,G3,PD]].forEach(([r,a,b])=>HU({t0:a,t1:b+.2,x:842,y:108,w:404,z:41,enter:'fade',din:.35,html:`<div style="height:68px;border-radius:34px;background:${ROWC[r]};color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;${F(800,38)}">${ROWN[r]}<span style="${FP(700,32)}">· ${r*4+1}-${r*4+4}</span></div>`}));
 
 // ---------- the board: 12 slots, one row per group ----------
@@ -78,20 +78,20 @@ const B0=Q('बारा शब्द माहित')-LEAD;                   
 nt.forEach(t=>pop(t,.5));
 
 // ---------- one white card that lives from the hook to the CTA; only its height moves ----------
-const PP=Q('नाहीतर')-LEAD,CK=[[PP,790,730],[G1-.05,790,730],[G1+.35,790,800],[L1-.1,790,800],[L1+.3,790,730],[G2-.05,790,730],[G2+.35,790,800],[L2-.1,790,800],[L2+.3,790,730],[G3-.1,790,730],[G3+.3,790,800],[PD-.1,790,800],[PD+.35,790,730],[CT-.05,790,730],[CT+.45,700,470],[SV-.05,700,470],[SV+.35,790,730]];
+const PP=Q('नाहीतर')-LEAD,CK=[[PP,790,730],[G1-.05,790,730],[G1+.35,790,800],[L1-.25,790,800],[L1+.08,790,730],[G2-.05,790,730],[G2+.35,790,800],[L2-.25,790,800],[L2+.08,790,730],[nt[8]-.06,790,730],[nt[8]+.3,790,800],[PD-.25,790,800],[PD+.08,790,730],[CT-.05,790,730],[CT+.45,700,470],[SV-.05,700,470],[SV+.35,790,730]];
 A({t0:PP,t1:VOEND+.15,x:450,y:960,w:780,z:30,enter:'fade',din:.35,exit:'fade',dout:.3,float:0,cls:'noshadow',html:`<div style="position:relative;width:780px;height:1920px"><div class="bx" style="position:absolute;left:0;right:0;background:#fff;border:3px solid ${C.champ};box-sizing:border-box;border-radius:34px;box-shadow:0 14px 34px rgba(20,33,61,.12)"></div></div>`,
  draw:(t,lt,o)=>{const b=o.b||(o.b=o.el.querySelector('.bx'));b.style.top=KF(t,CK.map(k=>[k[0],k[1]]))+'px';b.style.height=KF(t,CK.map(k=>[k[0],k[2]]))+'px'}});
 
 // ---------- captions (hook, loops, CTA): spoken word turns dark; one line at a time ----------
 function CAPS(lines,t1){ // lines = [[text, index of first script word], ...]
- const L=lines.map(([tx,i0])=>{let i=i0;const ws=tx.split(' ').map(w=>{const m=w.split('|'),red=m[0][0]==='!',o={tx:red?m[0].slice(1):m[0],red,t:WT[i]-.05};i+=+(m[1]||1);return o});return {ws,t0:WT[i0]-LEAD,fs:tx.replace(/[|!]\d?/g,'').length>27?46:54}});
+ const L=lines.map(([tx,i0])=>{let i=i0;const ws=tx.split(' ').map(w=>{const m=w.split('|'),red=m[0][0]==='!',o={tx:red?m[0].slice(1):m[0],red,t:WT[i]-.05};i+=+(m[1]||1);return o});return {ws,t0:i0?WT[i0]-LEAD:-1,fs:tx.replace(/[|!]\d?/g,'').length>27?46:54}});
  A({t0:L[0].t0,t1,x:450,y:1622,w:780,z:50,enter:'fade',din:.2,exit:'fade',dout:.2,float:0,cls:'noshadow',html:'<i></i>',draw:(t,lt,o)=>{let l=L[0];for(const x of L)if(t>=x.t0)l=x;
   const h=l.ws.map(w=>`<span style="color:${t>=w.t?(w.red?C.red:C.ink):'#A9B1BC'}">${w.tx}</span>`).join(' ');
   if(h!==o.lc){o.lc=h;o.inner.innerHTML=`<div class="capline" style="text-align:center;white-space:nowrap;${F(800,l.fs)};line-height:80px;height:80px;background:#fff;border:3px solid ${C.champ};border-radius:28px;padding:12px 0 8px">${h}</div>`}}})}
 
 // ---------- hook 1: the contract, pen stops at the सही line ----------
 {const q=from(0),s=q('सही'),b=q('करण्याआधी'),out=q('हे बारा');
- A({t0:0,t1:out+.25,x:450,y:930,w:780,z:30,enter:'fade',din:.01,exit:'fade',dout:.3,float:0,cls:'noshadow',draw:anim,fn:t=>({dy:-60*span(t,out-.05,out+.25)}),
+ A({t0:-1,t1:B0+.16,x:450,y:930,w:780,z:30,enter:'fade',din:.01,exit:'fade',dout:.3,float:0,cls:'noshadow',draw:anim,fn:t=>({dy:-60*span(t,B0-.16,B0+.16)}),
   html:`<div style="position:relative;width:780px;height:1160px;background:#fff;border:3px solid ${C.champ};box-sizing:border-box;border-radius:34px;box-shadow:0 14px 34px rgba(20,33,61,.12)">${SVG(`
    <rect x="90" y="60" width="600" height="1030" rx="16" fill="${C.paper}" ${SO}/><path d="M90 170 V76 a16 16 0 0 1 16 -16 H674 a16 16 0 0 1 16 16 V170z" fill="${C.ink}" ${SO}/>${T(390,140,72,'करार','#fff')}
    <g transform="translate(265 215)"><path d="M0 120 L125 10 L250 120" fill="none" stroke="${C.r3}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 112 L125 32 L216 112 V250 H34z" fill="${C.r1l}" ${SO}/><rect x="102" y="160" width="48" height="90" fill="${C.r3}" ${SO}/><rect x="54" y="130" width="36" height="40" fill="${C.sun}" stroke="${C.ink}" stroke-width="4"/><rect x="162" y="130" width="36" height="40" fill="${C.sun}" stroke="${C.ink}" stroke-width="4"/></g>
@@ -122,7 +122,7 @@ const NAMES=['महारेरा नंबर','कार्पेट एर�
 const MEAN=['प्रोजेक्ट नोंदलेला आहे, याचा पुरावा.','भिंतींच्या आतली, तुम्ही खरी वापरता ती जागा.','त्यात जिना, लिफ्ट, लॉबीचा वाटा. किंमत कार्पेटवर विचारा.','बांधकाम सुरू करायची परवानगी.','रजिस्टर्ड कराराशिवाय बिल्डर 10% पेक्षा जास्त पैसे घेऊ शकत !नाही.','कराराच्या किमतीवर सरकारचा कर.','सरकारी दर. करार कमी दाखवला, तरी ड्युटी याच दरावर.','₹50 लाख किंवा जास्तच्या घरावर 1%.|2 तो कापायचा खरेदीदारानेच.','नोंदणीचा एका पानाचा सारांश. मालकीचा पुरावा !नाही.','इमारत राहायला योग्य, याचा दाखला. OC शिवाय चावी !घेऊ !नका.','ताबा दिल्याचं पत्र.','जमीन आणि इमारत सोसायटीच्या नावावर.'];
 const MBOX=(str,i0,out)=>ab(40,556,700,160,`<div style="${F(800,str.length>28?48:58)};line-height:1.42;color:${C.ink}">${WORDS(str,i0,out)}</div>`,3);
 function CARDT(i,prop,o={}){
- const r=Math.floor(i/4),te=EN(i)+.1,ni=NI[i]+1,mi=ni+NAMES[i].split(' ').length,lat=TERMS[i].lat;
+ const r=Math.floor(i/4),te=EN(i)+(i%4===3?0:.1),ni=NI[i]+1,mi=ni+NAMES[i].split(' ').length,lat=TERMS[i].lat;
  let h=ab(36,30,96,96,G(nt[i],`<div style="width:96px;height:96px;border-radius:50%;background:${ROWC[r]};color:#fff;display:flex;align-items:center;justify-content:center;${FP(800,50)}">${i+1}</div>`,'scale',.4,0,'span'),3);
  h+=ab(152,lat?20:22,620,116,`<div style="${lat?FP(800,86):F(800,NAMES[i].length>12?68:78)};line-height:${lat?'116px':1.45};color:${ROWC[r]};white-space:nowrap">${WORDS(NAMES[i],ni)}</div>`,3);
  h+=ab(10,176,760,350,SVG(prop,760,350),3)+MBOX(MEAN[i],mi,o.mout);if(o.more)h+=o.more;
@@ -232,12 +232,12 @@ const QTILE=(t0,out,n)=>ab(190,130,400,440,G(t0,`<div style="position:relative;w
  sfx(q('आठवा')+.05,'water_drop',.3);sfx(tx,'paper_rustle',.3);pop(tu,.35);
  const k=word('पण आठवा');CAPS([['पण आठवा शब्द माहित नसेल,',k],['तर टॅक्सची !नोटीस',k+5],['बिल्डरला नाही, !तुम्हाला !येते.',k+8]],G2+.05)}
 {const q=from(Q('आणि शेवटचा')),sh=q('शेवटचा'),ch=q('चावी'),ha=q('हातात'),ja=q('जमीन'),bi=q('बिल्डरच्याच');
- PC(L2,G3+.1,QTILE(sh,ch-.2,12)+ab(20,40,740,640,SVG(`
+ PC(L2,nt[8]+.08,QTILE(sh,ch-.2,12)+ab(20,40,740,640,SVG(`
   ${G(ch,BLD(90,60,270,400,5),'soft',.5)}${G(ha,`<path d="M440 330 q70 -44 150 -22 h90 v84 h-190 q-64 -14 -50 -62z" fill="#F2C9A0" ${SO}/><rect x="662" y="292" width="66" height="106" rx="10" fill="${C.r1}" ${SO}/>`,'soft',.45)}
   ${MV(t=>({y:-70*(1-span(t,ch,ha+.35)),o:clamp((t-ch)/.25)}),KEY(490,250,1.25))}
   ${G(ja,`<path d="M20 462 H440 l-40 60 H60z" fill="#C9B48A" ${SO}/>`,'soft',.45)}${G(bi,`<g transform="translate(85 546)"><rect width="290" height="92" rx="18" fill="${C.red}" ${SO}/>${LBL(145,65,58,'बिल्डर','#fff')}</g>`,'soft',.45)}`,740,640)));
  sfx(sh+.05,'water_drop',.3);pop(ch,.3);pop(bi,.35);
- const k=word('आणि शेवटचा');CAPS([['आणि शेवटचा शब्द?',k],['चावी हातात आली, तरी',k+3],['जमीन !बिल्डरच्याच !नावावर',k+7],['राहू शकते!',k+10]],G3+.05)}
+ const k=word('आणि शेवटचा');CAPS([['आणि शेवटचा शब्द?',k],['चावी हातात आली, तरी',k+3],['जमीन !बिल्डरच्याच !नावावर',k+7],['राहू शकते!',k+10]],nt[8]+.04)}
 
 // ---------- 30-word PDF, comment, save + follow ----------
 {const q=from(Q('असे आणखी')),an=q('आणखी'),at=q('अठरा'),ar=q('अर्थासकट'),pd=q('PDF मध्ये');let cells='';
