@@ -1,5 +1,5 @@
 # सही करण्याआधी हे 12 शब्द (बुकिंगआधी 4 + पैशाचे 4 + चावीचे 4)
-Draft 1, 23 Dec 2026. Idea from References/ref_33_terms (ANALYSIS.md): a filling numbered grid of terms + keyword comment for a cheat sheet. Own script, no presenter (user, 23 Dec 2026: "ya madhil modal pan nahi use karnar").
+Draft 1, 23 Dec 2026. Script OK by the user 23 Dec 2026 (keyword शब्द). Idea from References/ref_33_terms (ANALYSIS.md): a filling numbered grid of terms + keyword comment for a cheat sheet. Own script, no presenter (user, 23 Dec 2026: "ya madhil modal pan nahi use karnar").
 Format: 7 beats Promise → V1 (4 terms) → Loop1 → V2 (4 terms) → Loop2 → V3 (4 terms) → recap + CTA. Every term = name + one-line meaning (the reference gave none).
 Format chosen (user, 23 Dec 2026): A = this one reel + free 30-term cheat-sheet PDF for the comment keyword. PDF (1-2 pages, house look) is made after the reel.
 
@@ -51,7 +51,7 @@ Link-back tags (small "पूर्ण reel पेजवर" chip on the term, o
 - About 201 spoken words → about 80 s at Bunty pace + end card, inside Studio QC 30-90 s. If the voice runs over 85 s, cut "साइटवर स्वतः तपासा" and the recap line first.
 - Letter acronyms Latin caps: CC, OC, TDS, PDF. One-word names in Devanagari: महारेरा, रेरा. Index II said "इंडेक्स टू". Numbers in words.
 - No stamp duty % in the voice on purpose (5% base + 1% local cess varies by area); no conveyance deadline in the voice (MOFA 4 months from society registration vs RERA 3 months from OC "in the absence of local law": wording differs, so only "डीम्ड कन्व्हेयन्सचा मार्ग").
-- Comment keyword = "शब्द" (Devanagari). If the user prefers a Latin keyword for an auto-DM tool (e.g. TERMS), change it before recording: it is spoken.
+- Comment keyword = "शब्द" (Devanagari), confirmed by the user 23 Dec 2026.
 - If option B (series): last line becomes "भाग दोनमध्ये पुढचे अकरा शब्द. फॉलो करा, म्हणजे सुटणार नाहीत." and the PDF line goes.
 - Cheat sheet (option A): simple 1-2 page A4 PDF, house look, 30 terms (these 12 + 18 below), one line each, "माहितीसाठी, कायदेशीर सल्ला नाही". Made after the reel. Candidate 18: बिल्ट-अप एरिया, सेल डीड, रजिस्ट्रेशन फी, सातबारा, प्रॉपर्टी कार्ड, IOD, अलॉटमेंट लेटर, टायटल सर्च, NOC, शेअर सर्टिफिकेट, मेंटेनन्स कॉर्पस, फ्लोअर राइज, PLC, FSI, TDR, पार्ट OC, लोन सँक्शन लेटर, डिफेक्ट लायबिलिटी (5 वर्षं).
 
