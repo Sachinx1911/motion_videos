@@ -1,0 +1,16 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><title>Look preview 3: mascot options</title><style>
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+body{margin:0;background:#dcdcdc;display:flex;gap:30px;padding:24px;width:max-content;font-family:M;color:#1C2B39}
+.n{font-size:80px;line-height:1.5;text-align:center}.n b{font:900 60px/100px P;background:#1C2B39;color:#fff;border-radius:50%;display:inline-block;width:100px;height:100px;margin-right:22px}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden}.f>*{position:absolute}
+.logo{left:60px;top:84px;width:180px;background:#FBF7EE;border-radius:20px;padding:8px 14px}.logo img{width:100%;display:block}
+.floor{left:0;right:0;top:1390px;bottom:0;background:rgba(28,43,57,.07)}
+.bub{left:90px;right:90px;top:260px;background:#fff;border-radius:52px;padding:34px 40px 42px;text-align:center;font-size:88px;line-height:1.42;box-shadow:0 14px 34px rgba(28,43,57,.12)}
+.bub:after{content:'';position:absolute;left:46%;bottom:-54px;border:32px solid transparent;border-top-color:#fff;border-bottom:0;border-top-width:58px}
+.m{left:50%;transform:translateX(-50%);bottom:400px;height:860px;filter:drop-shadow(0 0 0 #000)}.sh{left:50%;transform:translateX(-50%);width:460px;height:54px;top:1494px;border-radius:50%;background:rgba(28,43,57,.2);filter:blur(10px)}
+.b{width:200px;top:1105px}.cap{left:0;right:0;top:1590px;text-align:center;font-size:76px;line-height:1.4}
+</style><body><script>
+const N=[['घर','#FFF1CC','#C2410C'],['चाबी','#D9F2EA','#0B7A5B'],['लड़का','#FFE3D3','#B4350F']];
+const fl=(c)=>`<svg viewBox="0 0 215 330"><rect x="8" y="24" width="199" height="300" rx="14" fill="#fff" stroke="#1C2B39" stroke-width="7"/><rect x="0" y="6" width="215" height="34" rx="10" fill="${c}"/>${[0,1,2].map(r=>[0,1].map(k=>`<rect x="${38+k*80}" y="${66+r*66}" width="58" height="42" rx="6" fill="${c}" opacity=".85"/>`).join('')).join('')}<rect x="82" y="262" width="52" height="60" rx="6" fill="#1C2B39"/></svg>`;
+document.body.innerHTML=N.map(([n,b,c],i)=>`<div><div class="n"><b>${i+1}</b>${n}</div><div class="f" style="background:${b}"><div class="floor"></div><div class="logo"><img src="a/logo_gold.png"></div><div class="bub">एक प्रॉपर्टी के पैसे दो<br><span style="color:${c}">दो प्रॉपर्टी ले जाओ</span></div><div class="b" style="left:${i?70:34}px">${fl('#2F7DD1')}</div><div class="b" style="right:${i?70:34}px">${fl('#1E9E6A')}</div><div class="sh"></div><img class="m" src="a/mascot${i+1}.png" style="${i?'':'height:760px;margin-left:14px'}"><div class="cap">स्कैम <span style="color:${c}">लगता है</span> ना?</div></div></div>`).join('')
+</script></body></html>
