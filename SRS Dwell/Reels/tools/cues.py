@@ -4,7 +4,10 @@ Short 8 s windows every 6 s (keep the middle 6 s of each) and no carry-over betw
 on its own (mr, then hi).
 """
 import json, os, numpy as np, subprocess
-LANG = os.environ.get('CUE_LANG', 'mr')  # Hindi reels: CUE_LANG=hi
+LANG = os.environ.get('CUE_LANG')  # Hindi reels: CUE_LANG=hi, or "lang": "hi" in the reel's pipeline.json (Studio runs this in the reel folder)
+if not LANG:
+    try: LANG = json.load(open('pipeline.json', encoding='utf-8')).get('lang') or 'mr'
+    except Exception: LANG = 'mr'
 sr = 16000
 try:  # Mac (Apple silicon)
     import mlx_whisper

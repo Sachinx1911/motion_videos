@@ -612,5 +612,15 @@
   "why": "User gave an idea reference (References/ref_33_terms: 32 English terms, comment TERMS for a cheat sheet). Ours: Marathi, Maharashtra terms with one-line meanings in 3 groups (booking / money / keys), keyword comment for a free 30-term PDF. Links back to reels 01 Carpet Area, 22 Ready Reckoner, 23 Index II, 41 Buyer TDS, 58 CC, 63 OC, 78 Allotment vs Possession.",
   "status": "picked",
   "reel": "reel_buyer_terms"
+ },
+ {
+  "id": "t2312b",
+  "slug": "redev_two_flats_hi",
+  "type": "Hindi · two-choice money hook + real case twist (23 Dec 2026)",
+  "title": "एक flat के पैसे, बदले में 2 flat? Redevelopment में कब सच, कब धोखा",
+  "hook": "एक प्रॉपर्टी के पैसे दो और बदले में 2 प्रॉपर्टी ले जाओ।",
+  "why": "User's own hook line, topic Redevelopment, Hindi (like reel_navi_water_ro). New angle: one old flat -> two new flats (entitlement + paid extra area). Twist = real MahaRERA case Lad v. Ashwamedh Spaces, Pune, 5 Jan 2026. Not a repeat of Builder Free Ghar (why builder gives bigger flat) or Redev Riddle HI (corpus vs rent).",
+  "status": "picked",
+  "reel": "reel_redev_two_flats_hi"
  }
 ]
