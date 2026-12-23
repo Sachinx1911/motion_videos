@@ -9,10 +9,10 @@
 - Sound: `make_audio.py` → music.wav (kalimba + pizzicato, darker in the question parts, lift on the end card) + sfx/ (pencil, marker, page, slash, swish, step, thock, tick, chime_up; sub from ep01). audio.json bed 1.0, gain 1.4.
 
 ## Render
-- `out/mr.sachinx191_ep02_market.mp4`: Studio render 23 Dec 2026, 1080x1920, 30 fps, 59.2 s, 27 MB, -13.9 LUFS, peak -0.4 dBFS. QC: 1 fps sheet, no black frames, no page errors, resting art keeps the safe area (figures and slips pass through it only while entering). Not done: the user has not watched it yet (music / sfx balance by ear).
+- `out/mr.sachinx191_ep02_market.mp4`: Studio render 23 Dec 2026, 1080x1920, 30 fps, 59.2 s, 27 MB, -13.9 LUFS, peak -0.4 dBFS. QC: 1 fps sheet, no black frames, no page errors, resting art keeps the safe area (figures and slips pass through it only while entering).
 - Re-render: Studio (`sachinx191-studio-mac`, :4549) > Render, end 59.2.
 - Thumbnail `out/mr.sachinx191_ep02_market_thumbnail.jpg`, cover `out/cover_ep02_market_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-- User watches the video and gives notes. Caption + YouTube text are in script.md. Post and push only on his word.
+- Video APPROVED (user, 23 Dec 2026: "Video OK"). Caption + YouTube text are in script.md. Post and push only on his word.
 - Ask before Day 3: keep Paper Market for the rest of the series, or a new look? Day 3 = new session.
