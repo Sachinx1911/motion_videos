@@ -1,4 +1,4 @@
-# look.md: reel_buyer_terms = house page + "Cheat sheet board" (draft, 23 Dec 2026)
+# look.md: reel_buyer_terms = house page + "Cheat sheet board" (APPROVED by the user 23 Dec 2026, with storyboard v1)
 Base = our house page (white #F6F5F1 + dot grid, logo plate top-left, section chip, white cards with champagne border; lesson 13 Dec: a new look starts from the house page). Idea taken from References/ref_33_terms: a numbered grid that fills term by term, the current term in yellow. NOT taken: the presenter (user, 23 Dec 2026: no model), the photo set, document photos, the fixed English title.
 
 ## Theme in one line: "Cheat sheet board"

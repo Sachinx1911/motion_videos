@@ -8,7 +8,7 @@ Format chosen (user, 23 Dec 2026): A = this one reel + free 30-term cheat-sheet 
 [serious] घर घेताना सही करण्याआधी हे बारा शब्द माहित पाहिजेत. नाहीतर बिल्डर, बँक आणि एजंट काय बोलतात, ते कळणारच नाही.
 
 [calm] बुकिंगआधी चार.
-एक, महारेरा नंबर. प्रोजेक्ट नोंदलेला आहे, याचा पुरावा. साइटवर स्वतः तपासा.
+एक, महारेरा नंबर. प्रोजेक्ट नोंदलेला आहे, याचा पुरावा.
 दोन, कार्पेट एरिया. भिंतींच्या आतली, तुम्ही खरी वापरता ती जागा.
 तीन, सुपर बिल्ट-अप. त्यात जिना, लिफ्ट, लॉबीचा वाटा. किंमत कार्पेटवर विचारा.
 चार, CC. बांधकाम सुरू करायची परवानगी.
@@ -28,7 +28,6 @@ Format chosen (user, 23 Dec 2026): A = this one reel + free 30-term cheat-sheet 
 अकरा, पझेशन लेटर. ताबा दिल्याचं पत्र.
 बारा, कन्व्हेयन्स. जमीन आणि इमारत सोसायटीच्या नावावर. बिल्डरने केलं नाही, तर डीम्ड कन्व्हेयन्सचा मार्ग आहे.
 
-म्हणजे बुकिंगआधी चार, पैशाचे चार, चावीचे चार.
 
 [excited] असे आणखी अठरा शब्द, अर्थासकट, एका PDF मध्ये. कमेंटमध्ये "शब्द" लिहा, PDF तुम्हाला पाठवतो. सेव्ह करा, आणि आमच्या पेजला फॉलो करा!
 ```
@@ -124,6 +123,7 @@ real estate terms, home buyer terms, carpet area, super built up area, RERA carp
 
 ## Voice (23 Dec 2026)
 - ElevenLabs "Rohit - Calm Hindi Storyteller" v4: 104.1 s raw → 91.8 s after the pause trim (2.2 words/s, slower than Bunty). Never sped up.
+- The ElevenLabs block above now matches the final voice (the two cut lines removed from it on 23 Dec 2026 so make_cues_js aligns right).
 - As planned in Notes, two lines cut from the audio (no re-record): "साइटवर स्वतः तपासा" (trimmed 13.00-14.47 s) and the recap "म्हणजे बुकिंगआधी चार, पैशाचे चार, चावीचे चार" (78.94-82.43 s). Voice now 86.5 s. Full original kept in raw/vo_elevenlabs_full.mp3.
 - Whisper check: बारा, दहा टक्के, पन्नास लाख (Whisper "15" in Hindi mode, "पन्नास" in Marathi mode; fixed in cue_words.json), एक टक्का, CC, OC, TDS, PDF all heard. "दोन" (13.1 s) missed by Whisper, added by hand.
 - To listen once: 5.3 s and 84.6 s may sound like Hindi "और" instead of "आणि" (Whisper unsure); "करण्याआधी" comes out close to "करने आधी" (Hindi accent of this voice).

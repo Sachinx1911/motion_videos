@@ -1,5 +1,5 @@
 // reel_buyer_terms art: house page, 12-slot board, meaning cards, props (shared by sb/storyboard and site/scenes.js)
-// Design size 1080x1920. Look: look.md ("Cheat sheet board", COLOR_COMBOS #18 Three Lanes). LOGO and IMG are set by the page that loads this file.
+// Design size 1080x1920. Look: look.md ("Cheat sheet board", COLOR_COMBOS #18 Three Lanes). LOGO and ART_IMG are set by the page that loads this file.
 const C={page:'#F6F5F1',dot:'#D9D4C7',ink:'#14213D',r1:'#2B59C3',r2:'#1F9D55',r3:'#B7791F',sun:'#FFD43B',red:'#DC2626',
   champ:'#A8977F',grey:'#9AA3AE',lgrey:'#E4E7EB',r1l:'#DCE6FA',r2l:'#DDF3E6',r3l:'#F6EBD3',paper:'#FFFDF6',gold:'#C9A227'};
 const ROWC=[C.r1,C.r2,C.r3],ROWL=[C.r1l,C.r2l,C.r3l],ROWN=['बुकिंगआधी','पैसे','चावी'];
@@ -56,13 +56,13 @@ function BOARD(o={}){
 }
 // meaning card. i = term index, o={hi: number of meaning words already lit (-1 = all), prop: prop svg override}
 function CARD(i,o={}){
-  const t=TERMS[i],r=Math.floor(i/4),words=t.mean.split(' '),hi=o.hi==null?-1:o.hi;
+  const t=TERMS[i],r=Math.floor(i/4),words=(o.mean||t.mean).split(' '),hi=o.hi==null?-1:o.hi;
   const mean=words.map((w,k)=>`<span style="color:${hi<0||k<hi?C.ink:'#B8BEC6'}">${w}</span>`).join(' ');
   let h=`<div style="position:absolute;inset:0;background:#fff;border:3px solid ${C.champ};border-radius:34px;box-shadow:0 14px 34px rgba(20,33,61,.12)"></div>`;
   h+=ab(36,30,96,96,`<div style="width:100%;height:100%;border-radius:50%;background:${ROWC[r]};color:#fff;display:flex;align-items:center;justify-content:center;${FP(800,50)}">${i+1}</div>`,3);
   h+=ab(150,24,620,110,`<div style="${t.lat?FP(800,84):F(800,t.name.length>12?62:72)};line-height:1.45;color:${ROWC[r]};white-space:nowrap">${t.name}</div>`,3);
-  h+=ab(10,150,760,330,`<div style="transform:scale(1.15);transform-origin:50% 0">${o.prop||PROP[i](o)}</div>`,3);
-  h+=ab(40,560,700,150,`<div style="${F(800,t.mean.length>40?46:52)};line-height:1.45">${mean}</div>`,3);
+  h+=ab(10,150,760,330,`<div style="transform:translateY(34px) scale(.97);transform-origin:50% 0">${o.prop||PROP[i](o)}</div>`,3);
+  h+=ab(40,560,700,150,`<div style="${F(800,(o.mean||t.mean).length>40?46:52)};line-height:1.45">${mean}</div>`,3);
   if(t.link&&o.link!==0)h+=ab(450,724,310,52,`<div style="height:100%;border-radius:26px;background:${C.lgrey};color:#4B5563;display:flex;align-items:center;justify-content:center;${F(800,26)}">पेजवर पूर्ण reel ▶</div>`,3);
   return ab(60,790,780,800,h,30);
 }
@@ -92,7 +92,7 @@ const PROP=[
  o=>SVG(`<rect x="150" y="8" width="200" height="318" rx="30" fill="${C.ink}"/><rect x="164" y="34" width="172" height="270" rx="14" fill="#fff"/>
    <rect x="176" y="52" width="148" height="40" rx="20" fill="${C.lgrey}"/><circle cx="196" cy="72" r="9" fill="none" stroke="${C.ink}" stroke-width="4"/><path d="M203 79 l8 8" stroke="${C.ink}" stroke-width="4"/>
    <rect x="176" y="112" width="148" height="120" rx="12" fill="${C.r1l}" stroke="${C.r1}" stroke-width="3"/>${T(250,150,22,'PROJECT',C.r1,800,'middle','P')}<rect x="192" y="166" width="116" height="10" rx="5" fill="#9DB3E0"/><rect x="192" y="186" width="80" height="10" rx="5" fill="#9DB3E0"/>
-   ${OK(318,118,26)}<image href="${IMG.mr}" x="430" y="40" width="250" height="243"/>`),
+   ${OK(318,118,26)}<image href="${ART_IMG.mr}" x="430" y="40" width="250" height="243"/>`),
  // 2 carpet area: plan, inner floor lit, walls + balcony grey
  o=>SVG(`<rect x="150" y="20" width="400" height="290" rx="6" fill="${C.grey}" ${SO}/><rect x="176" y="46" width="348" height="238" fill="${C.r1l}" stroke="${C.r1}" stroke-width="5"/>
    <path d="M350 46 V170 M176 170 H290" stroke="${C.r1}" stroke-width="6"/>${T(350,250,46,'कार्पेट',C.r1)}
@@ -148,7 +148,7 @@ function PANEL(inner,o={}){
   let h=`<div style="position:absolute;inset:0;background:#fff;border:3px solid ${o.bd||C.champ};border-radius:34px;box-shadow:0 14px 34px rgba(20,33,61,.12)"></div>`+inner;
   return ab(60,o.y||860,780,o.h||640,h,30);
 }
-const HOOK_SIGN=()=>PANEL(ab(20,30,740,580,SVG(`${PAPER(150,10,460,520,'करार',C.ink,8)}<path d="M200 470 H560" stroke="${C.ink}" stroke-width="4"/>${T(200,505,30,'सही',C.grey,800,'start')}
+const HOOK_SIGN=()=>PANEL(ab(20,30,740,580,SVG(`${PAPER(150,10,460,520,'करार',C.ink,4)}<path d="M200 470 H560" stroke="${C.ink}" stroke-width="4"/>${T(200,505,30,'सही',C.grey,800,'start')}
   <g transform="translate(470 360) rotate(35)"><rect x="0" y="0" width="34" height="200" rx="10" fill="${C.r1}" ${SO}/><path d="M0 200 l17 40 l17 -40z" fill="${C.sun}" ${SO}/></g>`,740,580)),{y:360,h:1080});
 const HOOK_12=()=>ab(60,520,780,700,`<div style="text-align:center;${FP(900,420)};line-height:1;color:${C.ink}">12</div><div style="text-align:center;${F(800,96)};line-height:1.45;color:${C.r1}">शब्द</div>`,30);
 function HOOK_PEOPLE(){
