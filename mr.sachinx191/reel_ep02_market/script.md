@@ -20,7 +20,8 @@ Look: `../look.md` (same underwater teal world as ep01, chart cards, ALL CAPS he
 Words: 131 → ep01 rate (125 words = 52.3 s after pause trim) gives about 55 s + about 4 s end card. Studio QC range 30-90 s OK. Voice never sped up; only pauses trimmed.
 
 ## Voice
-- ElevenLabs "Bunty - Punchy, Crisp and Reel King" (same settings as ep01: stability 50, similarity 75, v4). Save as `vo.mp3` in this folder.
+- `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (PVC, stability 50, similarity 75, v4), file of 23 Dec 2026 15:14. Raw 62.9 s → pause trim `vo_t.wav` 55.2 s (never sped up) → `cue_words.json` (mlx-whisper) → `site/cues.js` (make_cues_js.py, all 131 script words aligned).
+- Whisper (Marathi) wrote some words in Hindi spelling: 0:14 and 0:53 "आणि" → "और", 0:17 "आहे" → "है", "नाही" → "नहीं" (0:19, 0:40, 0:41, 0:48), 0:49 "फक्त" → "भक्त" (same as ep01). The user checks these by ear (times = trimmed voice).
 - Watch words for Whisper: एनएसई, बीएसई, डीमॅट, सेबी, मार्केट (English terms; ep01 Whisper missed English words, fix their times by hand if needed).
 
 ## End card

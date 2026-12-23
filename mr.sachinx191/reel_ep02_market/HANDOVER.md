@@ -7,3 +7,4 @@
 1. User records Bunty voice → `vo.mp3` here.
 2. Then follow ep01 (`../reel_ep01_ocean/HANDOVER.md`): pause trim → vo_t.wav, mlx-whisper cue_words.json → site/cues.js, Studio-ready (launch.json `sachinx191-studio-mac`, :4549), storyboard layout HTML, Flow images (0 credits), scenes.js, make_audio.py, render, QC, thumbnail + cover DAY 02/20.
 - Studio-ready (23 Dec 2026): site/ copied from ep01 (index.html, engine/fx/lib/cta.js, fonts), placeholder scenes.js, empty cues.js, pipeline.json script_ok. Studio showed ep02 at step 3/10 (Voice). It ran on :4550 that day because :4549 was taken.
+- Voice (23 Dec 2026): vo.mp3 62.9 s → vo_t.wav 55.2 s → cue_words.json → site/cues.js (all 131 words aligned). Words for the user to check by ear are listed in script.md ## Voice. Next = storyboard layout HTML (no images), like ../reel_ep01_ocean/sb/ (storyboard_src.html + build.py → out/storyboard_layout.html).
