@@ -30,4 +30,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Episode 1 script draft 1 (`reel_ep01_ocean/script.md`, fact-checked vs SEBI PR 22/2024)
 - [x] Voice vo.mp3 (Bunty, 58.0 s raw)
 - [ ] User checks 2 words in the voice (0:05 पण, 0:50 फक्त), then storyboard + build
-- [ ] Episode 2 "शेअर बाजार चालतो कसा?" → `reel_ep02_market/` script draft (23 Dec 2026, fact-checked), waiting for the user's OK + Bunty vo.mp3
+- [ ] Episode 2 "शेअर बाजार चालतो कसा?" → `reel_ep02_market/` script APPROVED (23 Dec 2026), Studio-ready, waiting for Bunty vo.mp3
