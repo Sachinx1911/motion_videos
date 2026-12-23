@@ -121,3 +121,9 @@ Checked 23 Dec 2026. Not legal advice; caption says so.
 #RealEstateTerms #MahaRERA #HomeBuying #MarathiReels #SRSDwell
 ### Tags
 real estate terms, home buyer terms, carpet area, super built up area, RERA carpet area, MahaRERA number, commencement certificate, occupancy certificate, CC OC, agreement for sale, RERA section 13, stamp duty Maharashtra, ready reckoner, TDS on property, Index II, possession letter, conveyance, deemed conveyance, घर घेताना, फ्लॅट खरेदी, महारेरा, real estate Marathi, SRS Dwell
+
+## Voice (23 Dec 2026)
+- ElevenLabs "Rohit - Calm Hindi Storyteller" v4: 104.1 s raw → 91.8 s after the pause trim (2.2 words/s, slower than Bunty). Never sped up.
+- As planned in Notes, two lines cut from the audio (no re-record): "साइटवर स्वतः तपासा" (trimmed 13.00-14.47 s) and the recap "म्हणजे बुकिंगआधी चार, पैशाचे चार, चावीचे चार" (78.94-82.43 s). Voice now 86.5 s. Full original kept in raw/vo_elevenlabs_full.mp3.
+- Whisper check: बारा, दहा टक्के, पन्नास लाख (Whisper "15" in Hindi mode, "पन्नास" in Marathi mode; fixed in cue_words.json), एक टक्का, CC, OC, TDS, PDF all heard. "दोन" (13.1 s) missed by Whisper, added by hand.
+- To listen once: 5.3 s and 84.6 s may sound like Hindi "और" instead of "आणि" (Whisper unsure); "करण्याआधी" comes out close to "करने आधी" (Hindi accent of this voice).
