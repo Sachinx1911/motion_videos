@@ -1,0 +1,71 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme options · ep02 (@mr.sachinx191)</title>
+<style>
+@font-face{font-family:M;src:url(../site/a/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(../site/a/Mukta-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../site/a/Poppins-Black.ttf);font-weight:800}
+@font-face{font-family:P;src:url(../site/a/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;background:#16181b;color:#eee;font-family:P,M,sans-serif;overflow-x:hidden}
+.wrap{max-width:1300px;margin:0 auto;padding:18px 16px 50px}
+h1{font:800 26px P,M;margin:4px 0}
+.sub{font:600 14px P,M;opacity:.7;margin-bottom:14px;line-height:1.5}
+.opt{background:#202328;border-radius:16px;padding:14px;margin-bottom:22px}
+.opt h2{font:800 22px P,M;margin:0 0 4px}
+.opt p{font:600 13px P,M;opacity:.8;margin:0 0 12px;line-height:1.5}
+.sw{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.sw i{width:26px;height:26px;border-radius:6px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fr{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:10px}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.cap{font:600 13px P,M;opacity:.75;margin-top:6px}
+.ab{position:absolute}
+</style></head><body><div class="wrap">
+<h1>ep02 साठी 2 theme options (फक्त नमुना, final नाही)</h1>
+<div class="sub">त्याच 3 frames दोन वेगळ्या looks मध्ये: F1 hook · F12 साखळी (YOU → BROKER → EXCHANGE → DEMAT) · F22 order book. Voice, script आणि timing तेच राहतील; फक्त background, रंग आणि cards बदलतील. Images (Flow) निवड झाल्यावरच बनवू.</div>
+<div id="opts"></div>
+</div>
+<script>
+const at=(x,y,h,z=20,e='')=>`<div class="ab" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);z-index:${z};${e}">${h}</div>`;
+const box=(x,y,w,h,html,z=20,e='')=>`<div class="ab" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};${e}">${html}</div>`;
+let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+const series=(n,up)=>{let v=50,o=[];s=up?5:9;for(let i=0;i<n;i++){const r=rnd()-.5,op=v;v=Math.max(10,Math.min(90,v+(up?2.3:-2.3)+r*9));o.push([op,v,Math.max(op,v)+3,Math.min(op,v)-3])}return o};
+const candles=(W,H,d,T)=>{const cw=(W-40)/d.length,Y=v=>20+(H-40)*(1-v/100);return d.map(([o,c,h,l],i)=>{const x=20+i*cw+cw/2,col=c>=o?T.up:T.dn;return `<line x1="${x}" y1="${Y(h)}" x2="${x}" y2="${Y(l)}" stroke="${col}" stroke-width="3"/><rect x="${x-cw*.32}" y="${Y(Math.max(o,c))}" width="${cw*.64}" height="${Math.max(4,Math.abs(Y(o)-Y(c)))}" rx="3" fill="${col}"/>`}).join('')};
+
+const THEMES=[
+{id:'A',name:'Option A · Paper Market (light, ink drawing)',
+ desc:'उजळ क्रीम कागदाचा background, graph-paper च्या फिकट रेषा, गडद शाईचा मजकूर आणि हाताने काढल्यासारख्या line drawings (मुलगा, buyer/seller, exchange इमारत). Accent: सोनेरी, हिरवा (वर), लाल (खाली). Trading reels सहसा काळ्या असतात, म्हणून हा look feed मध्ये वेगळा दिसेल. Notebook मधला धडा वाटतो: education page ला शोभतो.',
+ sw:['#f5eedf','#1d2a33','#d99a1e','#1f9d55','#d64545','#ffffff'],
+ bg:`background:#f5eedf;background-image:linear-gradient(rgba(29,42,51,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(29,42,51,.07) 2px,transparent 2px);background-size:60px 60px`,
+ ink:'#1d2a33',acc:'#d99a1e',acc2:'#1f6f8b',up:'#1f9d55',dn:'#d64545',
+ card:'background:#fff;border:4px solid #1d2a33;border-radius:26px;box-shadow:10px 10px 0 rgba(29,42,51,.9)',
+ node:(on)=>`background:${on?'#fff':'rgba(255,255,255,.5)'};border:4px ${on?'solid':'dashed'} #1d2a33;border-radius:22px;box-shadow:${on?'8px 8px 0 #d99a1e':'none'}`,
+ hl:'color:#1d2a33;text-shadow:none',
+ extra:()=>box(60,70,300,60,`<div style="font:800 26px P;color:#1d2a33;border:3px solid #1d2a33;border-radius:30px;padding:8px 22px;display:inline-block;background:#fff">DAY 02/20</div>`,45)
+   +at(860,1780,`<svg width="260" height="120"><path d="M10 90 Q60 20 120 70 T250 30" fill="none" stroke="#d99a1e" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/></svg>`,5),
+ boy:`<svg width="420" height="560" viewBox="0 0 210 280"><g fill="none" stroke="#1d2a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="105" cy="60" r="38" fill="#f7d9b5"/><path d="M70 50 Q105 10 140 50" fill="#1d2a33"/><path d="M50 250 Q50 120 105 115 Q160 120 160 250" fill="#ffd54a"/><path d="M60 160 Q105 200 150 160"/></g></svg>`,
+ share:'background:#fff;border:4px solid #1d2a33;box-shadow:10px 10px 0 #d99a1e;color:#1d2a33'},
+{id:'B',name:'Option B · Sunset Glass (warm, colourful)',
+ desc:'संध्याकाळच्या आकाशासारखा उबदार gradient: वर peach-orange, मधे coral, खाली गडद jamun (purple). मागे एक मोठा सूर्याचा glow. Headline गडद jamun रंगात, cards गडद jamun काचेच्या, आतला मजकूर पांढरा. Accent: सोनेरी, mint हिरवा (वर), गुलाबी-लाल (खाली). निळा अजिबात नाही, premium आणि उबदार वाटतो. Images: 3D cartoon (ep01 चा मुलगा) याच प्रकाशात.',
+ sw:['#ffb889','#f2706b','#3a1f4a','#ffd166','#3ee6a8','#ff5d73'],
+ bg:`background:linear-gradient(180deg,#ffbf8f 0%,#f7856b 32%,#b94a6a 58%,#3a1f4a 100%)`,
+ ink:'#ffffff',acc:'#ffd166',acc2:'#ffe3c2',up:'#3ee6a8',dn:'#ff5d73',
+ card:'background:rgba(48,24,64,.86);border:2px solid rgba(255,255,255,.45);border-radius:30px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(58,31,74,.35)',
+ node:(on)=>`background:${on?'rgba(48,24,64,.86)':'rgba(48,24,64,.45)'};border:2px solid ${on?'#ffd166':'rgba(255,255,255,.3)'};border-radius:60px;box-shadow:${on?'0 0 30px rgba(255,209,102,.55)':'none'}`,
+ hlacc:'#a80f3c',hl:'color:#3a1f4a;text-shadow:none',
+ extra:()=>at(540,520,`<div style="width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.85),rgba(255,200,140,.35) 45%,rgba(255,200,140,0) 70%)"></div>`,2)
+   +box(60,70,300,60,`<div style="font:800 26px P;color:#3a1f4a;border-radius:30px;padding:8px 22px;display:inline-block;background:#ffd166">DAY 02/20</div>`,45)
+   +Array.from({length:18},(_,i)=>at((i*397)%1000+40,(i*613)%1700+150,`<div style="width:${6+i%3*5}px;height:${6+i%3*5}px;border-radius:50%;background:rgba(255,240,210,.55)"></div>`,3)).join(''),
+ boy:`<div style="width:420px;height:560px;border:4px dashed rgba(255,255,255,.75);border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 30px/1.3 P;color:#fff;background:rgba(255,255,255,.08)">IMG: ep01 boy<br>(3D cartoon)<br>warm sunset light</div>`,
+ share:'background:linear-gradient(135deg,#ffd166,#ffb347);box-shadow:0 0 60px rgba(255,209,102,.8);color:#3a1f4a'}
+];
+const H=(T,a,b,y=380,sz=66)=>at(540,y,`<div style="font:800 ${sz}px/1.15 P,M;text-align:center;letter-spacing:2px;white-space:nowrap;${T.hl}">${a}${b?'<br>'+b:''}</div>`,40);
+const g=(T,t)=>`<span style="color:${T.hlacc||T.acc}">${t}</span>`;
+const SHARE=(T,x,y,k=1)=>at(x,y,`<div style="width:${220*k}px;height:${140*k}px;border-radius:${18*k}px;${T.share};display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 ${40*k}px P;letter-spacing:3px">SHARE<div style="font:600 ${18*k}px P;opacity:.7">1 शेअर</div></div>`,30);
+const F1=T=>T.extra()+H(T,'तुम्ही एक '+g(T,'शेअर'),'विकत घेतला.')+at(470,1180,T.boy,25)+SHARE(T,640,1060,.9);
+const NODES=[['YOU','तुम्ही'],['BROKER','SEBI-registered'],['EXCHANGE','NSE · BSE'],['DEMAT','डिजिटल तिजोरी']],NY=[620,860,1100,1340];
+const F12=T=>T.extra()+H(T,'ORDER →',g(T,'BROKER'))+[0,1,2].map(i=>box(472,NY[i]+120,6,120,'',20,`background:${T.acc};opacity:${i?.3:1}`)).join('')+NODES.map(([a,b],i)=>box(225,NY[i],500,120,`<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:20px;opacity:${i<2?1:.45};${T.node(i<2)}"><span style="font:800 46px P;color:${T.ink};letter-spacing:3px">${a}</span><span style="font:600 22px P,M;color:${T.ink};opacity:.7">${b}</span></div>`,30)).join('')+at(475,NY[1]-60,`<div style="width:48px;height:48px;border-radius:50%;background:${T.up};box-shadow:0 0 26px ${T.up}"></div>`,35);
+const F22=T=>{const rows=[0,1,2,3,4].map(i=>`<div style="display:flex;gap:14px;margin:8px 0"><div style="width:300px;display:flex;justify-content:flex-end"><div style="height:30px;width:${Math.round(290*(1-i*.12))}px;background:${T.up};border-radius:6px"></div></div><div style="width:300px"><div style="height:30px;width:${Math.round(100*(1-i*.12))}px;background:${T.dn};border-radius:6px"></div></div></div>`).join('');
+ return T.extra()+H(T,'घेणारे जास्त','भाव '+g(T,'↑'))+box(100,620,750,620,`<div style="width:100%;height:100%;box-sizing:border-box;position:relative;overflow:hidden;${T.card}"><div style="position:absolute;left:26px;top:20px;font:600 22px P,M;letter-spacing:2px;color:${T.ink};opacity:.7">उदाहरण · ORDER BOOK</div><div style="position:absolute;left:50px;top:66px"><div style="display:flex;justify-content:space-between;width:614px;font:600 22px P,M;color:${T.ink}"><span style="color:${T.up}">BUY · घेणारे</span><span style="color:${T.dn}">SELL · विकणारे</span></div>${rows}</div><div style="position:absolute;left:0;top:300px"><svg width="750" height="300">${candles(750,300,series(18,1),T)}</svg></div></div>`,30)};
+document.getElementById('opts').innerHTML=THEMES.map(T=>`<div class="opt"><h2>${T.name}</h2><p>${T.desc}</p><div class="sw">${T.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="row">${[['F1 · hook',F1],['F12 · साखळी',F12],['F22 · order book',F22]].map(([c,f])=>`<div><div class="fr"><div class="stage" style="${T.bg}">${f(T)}</div></div><div class="cap">${c}</div></div>`).join('')}</div></div>`).join('');
+function fit(){document.querySelectorAll('.fr').forEach(fr=>fr.firstElementChild.style.transform=`scale(${fr.clientWidth/1080})`)}
+addEventListener('resize',fit);fit();
+</script></body></html>
