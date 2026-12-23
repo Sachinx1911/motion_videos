@@ -1,4 +1,4 @@
-# एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? (Redevelopment, Hindi) APPROVED by the user 23 Dec 2026, voice pending
+# एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? (Redevelopment, Hindi) APPROVED by the user 23 Dec 2026, voice recorded
 Hook = the user's own line (kept as is). Concept picked by the user: one old flat -> two new flats in redevelopment (entitlement + paid extra area). Twist = a real MahaRERA case (Pune, 5 Jan 2026). Not a repeat of Builder Free Ghar (why the builder gives a bigger flat) or Redev Riddle HI (corpus vs rent).
 Hook honesty: by the CTA the viewer knows "2 property" is true only when the DA/PAAA, the sanctioned plan and a registered extra-area agreement all show both flats, and the costs (stamp duty, GST, income-tax question) and the builder-default risk.
 
@@ -29,7 +29,7 @@ Hook honesty: by the CTA the viewer knows "2 property" is true only when the DA/
 
 ## Length
 Words: 203 (counted) -> about 81 s at 2.5 words/s, up to 86 s at the slower pace of dog_lift, + about 6 s end card. Studio QC limit 90 s. Draft 0 had 271 words (~115 s), trimmed. If still long, cut first: the line "और बिल्डर रुका, तो दोनों फ़्लैट अटकेंगे।" (keep that risk on screen).
-Voice: never speed it up; only trim pauses. Cue language: Hindi (`"lang": "hi"` in pipeline.json; tools/cues.py reads it, make_cues.py strips the danda).
+Voice: never speed it up; only trim pauses. Recorded 23 Dec (ElevenLabs Bunty v4): raw 73.9 s -> 66.9 s after pause trim, no speed-up; + ~6 s end card = about 73 s. Whisper check: every script word is there; दो सौ अस्सी, बत्तीस लाख, PAAA, महारेरा, RERA, GST right. Cue language: Hindi (`"lang": "hi"` in pipeline.json; tools/cues.py reads it, make_cues.py strips the danda).
 Acronyms in Latin caps: DA, PAAA, RERA, GST, CA. Said as one word, in Devanagari: महारेरा. After the voice, check in the Whisper words: दो सौ अस्सी, बत्तीस लाख, PAAA, महारेरा.
 
 ## End card

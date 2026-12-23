@@ -1,0 +1,47 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><title>Look preview: Twin Plan</title>
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(a/Poppins-Bold.ttf)}
+body{margin:0;background:#cfcfcf;display:flex;gap:24px;padding:24px;width:max-content}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F8F7F3 radial-gradient(#DAD6CB 2.4px,transparent 2.6px) 0 0/44px 44px;font-family:M,P,sans-serif;font-weight:800;color:#14283C}
+.f>*{position:absolute}.logo{left:60px;top:84px;width:190px;background:#FBF7EE;border-radius:20px;padding:8px 14px;box-shadow:0 0 0 2px #A8977F}.logo img{width:100%;display:block}
+.h{left:60px;right:60px;top:250px;text-align:center;font-size:92px;line-height:1.42}.cap{left:0;right:0;top:1560px;text-align:center;font-size:74px;line-height:1.4}
+.b{color:#1F6FC4}.g{color:#12805E}.y{color:#A56A00}.r{color:#DC2626}
+.pill{padding:10px 34px;border-radius:99px;font-size:50px;line-height:1.5;white-space:nowrap}
+svg{overflow:visible}.card{background:#fff;border-radius:34px;box-shadow:0 0 0 3px #A8977F,0 18px 40px rgba(20,40,60,.12)}
+.row{display:flex;align-items:center;gap:30px;padding:26px 34px;border-bottom:3px solid #ECE8DD;font-size:52px;line-height:1.4}.row:last-child{border:0}
+.n{flex:none;width:84px;height:84px;border-radius:50%;background:#14283C;color:#fff;display:grid;place-items:center;font:700 44px P}.row small{display:block;font-size:37px;font-weight:600;color:#56646F}
+</style><body><script>
+const INK='#14283C',A={w:'#1F6FC4',f:'#DCEBFA'},B={w:'#12805E',f:'#D8F1E6'},Y={w:'#E0A21B',f:'#FFF0C4'},Z={w:'#9AA3AB',f:'#ECEEEF'};
+const R=(x,y,w,h,f,s='none',r=8,k=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}"/>`;
+// one furnished flat seen from above, drawn in a 420 x 560 box
+function flat(x,y,c,s=1,sx=1){const T=c.w;return `<g transform="translate(${x} ${y}) scale(${s*sx} ${s})">
+${R(0,0,420,560,c.f)}
+<g opacity=".55" stroke="${T}" stroke-width="1.5">${[...Array(6)].map((_,i)=>`<path d="M8 ${330+i*38}H412"/>`).join('')}</g>
+${R(30,34,150,176,'#fff',T)}${R(42,46,58,40,c.f,T,8,3)}${R(110,46,58,40,c.f,T,8,3)}${R(30,104,150,106,T,'none',8)}
+${R(262,30,130,44,'#fff',T)}<circle cx="296" cy="52" r="13" fill="none" stroke="${T}" stroke-width="4"/><circle cx="342" cy="52" r="13" fill="none" stroke="${T}" stroke-width="4"/>
+${R(346,74,46,120,'#fff',T)}${R(354,96,30,40,c.f,T,8,3)}
+${R(28,404,70,132,T,'none',18)}${R(44,418,44,48,c.f)}${R(44,474,44,48,c.f)}
+${R(130,428,92,84,'#fff',T,14)}
+<circle cx="318" cy="428" r="46" fill="#fff" stroke="${T}" stroke-width="4"/>${[[318,360],[318,496],[250,428],[386,428]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="16" fill="${T}"/>`).join('')}
+<circle cx="384" cy="530" r="20" fill="#5BAE6A"/><circle cx="376" cy="522" r="9" fill="#8FD19A"/>
+<g stroke="${INK}" stroke-width="16" stroke-linecap="square" fill="none"><path d="M0 0H420V560H300M210 560H0V0"/><path d="M0 266H120M206 266H420M222 0V120M222 196V266"/></g>
+<path d="M210 560A90 90 0 0 1 300 470V560" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="9 8"/>
+<path d="M120 266A86 86 0 0 1 206 180V266" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 8"/></g>`}
+const svg=(b,t=0)=>`<svg style="left:0;top:${t}px" width="1080" height="1920" viewBox="0 0 1080 1920">${b}</svg>`;
+const pill=(x,y,t,bg,fg='#fff',e='')=>`<div class="pill" style="left:${x}px;top:${y}px;background:${bg};color:${fg};${e}">${t}</div>`;
+const F=(h)=>`<div class="f"><div class="logo"><img src="a/logo_gold.png"></div>${h}</div>`;
+document.body.innerHTML=[
+F(`<div class="h">एक प्रॉपर्टी के पैसे<br><span class="y">बदले में दो प्रॉपर्टी</span></div>`+svg(`<g transform="translate(0 0)">${flat(92,760,A)}${flat(568,760,B)}</g>
+<rect x="430" y="570" width="220" height="112" rx="16" fill="#FFF0C4" stroke="#E0A21B" stroke-width="6"/><circle cx="540" cy="626" r="34" fill="#E0A21B"/><text x="540" y="642" text-anchor="middle" font-family="P" font-weight="700" font-size="44" fill="#fff">₹</text>
+<g fill="none" stroke="#E0A21B" stroke-width="8" stroke-linecap="round"><path d="M430 626H302V728"/><path d="M650 626H778V728"/><path d="M280 706l22 24 22-24M756 706l22 24 22-24"/></g>`)+pill(222,1350,'प्रॉपर्टी 1',A.w)+pill(690,1350,'प्रॉपर्टी 2',B.w)+`<div class="cap">दो प्रॉपर्टी <span class="y">ले जाओ</span></div>`),
+F(`<div class="h">एक बड़े की जगह<br><span class="g">दो छोटे फ़्लैट</span></div>`+svg(`${flat(120,650,A)}${flat(540,650,B)}
+<g>${R(120,1210,840,180,Y.f,INK,0,16)}<g stroke="#E0A21B" stroke-width="5" opacity=".6">${[...Array(13)].map((_,i)=>`<path d="M${150+i*62} 1382l50-164"/>`).join('')}</g></g>
+<path d="M540 610V1430" stroke="#DFA018" stroke-width="12" stroke-dasharray="26 18"/>`)+pill(306,1258,'+ एक्स्ट्रा एरिया ₹','#fff','#A56A00','box-shadow:0 0 0 4px #E0A21B')+`<div class="cap">थोड़ा <span class="y">एक्स्ट्रा एरिया</span> खरीदा</div>`),
+F(`<div class="h">पुणे में, यही सौदा<br><span class="r">उलटा पड़ा</span></div>`+svg(`${flat(70,690,A,.95)}<rect x="500" y="690" width="399" height="532" fill="none" stroke="#9AA3AB" stroke-width="7" stroke-dasharray="22 16"/><g transform="rotate(5 800 960)" opacity=".97">${flat(620,730,Z,.95)}</g>
+<path d="M520 1290C600 1350 760 1350 880 1300" fill="none" stroke="#DC2626" stroke-width="9"/><path d="M850 1284l34 14-20 32" fill="none" stroke="#DC2626" stroke-width="9"/>`)+pill(668,640,'आरोप','#DC2626')+`<div class="card" style="left:160px;top:1390px;width:760px;text-align:center;font-size:60px;padding:14px 0;line-height:1.5"><span style="font-family:P,M;font-weight:700">280 sq ft</span> · <span class="y">₹32 लाख</span></div>`+`<div class="cap">किसी और को <span class="r">बेच दिया</span></div>`),
+F(`<div class="h">साइन से पहले<br><span class="b">चार चीज़ें देखो</span></div><div class="card" style="left:70px;top:590px;width:940px">
+${[['DA और PAAA','दोनों फ़्लैट के नंबर, कार्पेट एरिया'],['मंज़ूर प्लान','दो अलग फ़्लैट'],['रजिस्टर्ड एग्रीमेंट','एक्स्ट्रा एरिया, पेमेंट बैंक से'],['टैक्स','CA से लिखित में']].map(([a,b],i)=>`<div class="row" style="${i==1?'background:#FFF7DD':''}${i>1?';opacity:.32':''}"><div class="n" style="${i==0?'background:#12805E':i==1?'background:#E0A21B':''}">${i==0?'✓':i+1}</div><div>${a}<small>${b}</small></div></div>`).join('')}</div>`
++svg(`${flat(380,1335,A,.36)}${flat(549,1335,B,.36)}`)+`<div class="cap"><span class="y">दो अलग</span> फ़्लैट</div>`)
+].join('');
+</script></body></html>

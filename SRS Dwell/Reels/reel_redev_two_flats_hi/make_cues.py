@@ -16,7 +16,7 @@ cw = os.path.join(D, 'cue_words.json')
 if os.path.exists(cw):
     WW = json.load(open(cw, encoding='utf-8'))
     # Whisper writes some words in Latin / digits: map them back to the script's Devanagari so they align exactly
-    TR = {'TDS': 'टीडीएस', 'RO': 'आरओ', 'UV': 'यूवी', 'UF': 'यूएफ', 'BIS': 'बीआईएस', 'EMI': 'ईएमआई', '15': 'पंद्रह', '500': 'पाँचसौ'}
+    TR = {'280': 'दोसौअस्सी', '32': 'बत्तीस', '2': 'दो', '3': 'तीन', 'रेरा': 'RERA', 'डी': 'D', 'ए': 'A', 'पी': 'P', 'जी': 'G', 'एस्टी': 'ST', 'सी': 'C'}
     WW = [dict(x, w=TR.get(norm(x['w']), x['w'])) for x in WW]
     a = ''.join(SW); b = ''.join(norm(x['w']) for x in WW)
     # character index -> word index on both sides, then match characters
@@ -34,6 +34,20 @@ if os.path.exists(cw):
             WT[i] = WT[p] + (WT[n] - WT[p]) * (i - p) / (n - p) if p is not None and n is not None else (WT[p] + .35 * (i - p) if p is not None else 0)
     for i in range(1, len(WT)):
         WT[i] = max(WT[i], WT[i - 1] + .05)
+    # snap to the voice: Whisper often starts a word inside the pause before it (up to 0.27 s early here), so the first
+    # word after a real pause starts exactly where the sound comes back
+    import numpy as np, subprocess
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(D, 'vo_t.wav'), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+    db = 20 * np.log10(np.array([np.sqrt((x[k:k + 320] ** 2).mean()) for k in range(0, len(x) - 320, 160)]) + 1e-6)
+    a, n = None, 0
+    for i, q in enumerate(db < np.percentile(db, 95) - 26):
+        if q and a is None: a = i
+        if not q and a is not None:
+            if i - a >= 12:
+                k = min(range(len(WT)), key=lambda w: abs(WT[w] - i / 100))
+                if abs(WT[k] - i / 100) < .3: WT[k] = i / 100; n += 1
+            a = None
+    print(n, 'words snapped to pause ends; order ok:', all(p < q for p, q in zip(WT, WT[1:])))
     src = 'cue_words.json'
 else:
     WT, t = [], 0.0
