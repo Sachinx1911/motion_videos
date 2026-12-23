@@ -602,5 +602,15 @@
   "why": "User gave a reference reel on this topic (References/ref_society_accounts). MCS Act s.154B-8(1) free inspection in office hours, 154B-8(2) written request + Registrar's fee + copies in 45 days, s.146(p-2)/147(p-2) fine Rs 100/day up to Rs 5,000, s.154B-23(1)(iii)+(3) committee disqualification (5 years). Limit: other members' transactions are not covered.",
   "status": "picked",
   "reel": "reel_society_accounts"
+ },
+ {
+  "id": "t2312a",
+  "slug": "buyer_terms",
+  "type": "List reel · filling term grid (23 Dec 2026)",
+  "title": "घर घेताना सही करण्याआधी हे 12 शब्द माहित पाहिजेत",
+  "hook": "सही करण्याआधी हे बारा शब्द माहित पाहिजेत",
+  "why": "User gave an idea reference (References/ref_33_terms: 32 English terms, comment TERMS for a cheat sheet). Ours: Marathi, Maharashtra terms with one-line meanings in 3 groups (booking / money / keys), keyword comment for a free 30-term PDF. Links back to reels 01 Carpet Area, 22 Ready Reckoner, 23 Index II, 41 Buyer TDS, 58 CC, 63 OC, 78 Allotment vs Possession.",
+  "status": "picked",
+  "reel": "reel_buyer_terms"
  }
 ]
