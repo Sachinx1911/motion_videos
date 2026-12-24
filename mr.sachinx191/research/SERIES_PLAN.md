@@ -1,6 +1,6 @@
 # Series plan: 20 days, 1 concept a day (DRAFT, 21 Dec 2026, not approved)
 
-Order follows the reference trailer (candlesticks → price action → S&R → structure → liquidity → risk) and starts from zero. Every episode: ocean world, one concept, 2-3 illustrative chart cards, comment keyword CTA, "हा सल्ला नाही, फक्त माहिती". Education only.
+Order follows the reference trailer (candlesticks → price action → S&R → structure → liquidity → risk) and starts from zero. Every episode: Paper Market look (user, 24 Dec 2026; ocean was ep01 only), one concept, 2-3 illustrative chart cards, comment keyword CTA, "हा सल्ला नाही, फक्त माहिती". Education only.
 
 | Day | Concept | Marathi working title | Core point |
 |---|---|---|---|

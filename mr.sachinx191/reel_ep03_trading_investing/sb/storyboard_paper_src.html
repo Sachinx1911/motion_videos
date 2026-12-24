@@ -1,0 +1,77 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · ट्रेडिंग की इन्व्हेस्टिंग? (@mr.sachinx191 ep03)</title>
+<style>
+@font-face{font-family:M;src:url(../site/a/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(../site/a/Mukta-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(../site/a/Poppins-Black.ttf);font-weight:800}
+@font-face{font-family:P;src:url(../site/a/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;overflow-x:hidden;background:#e4dccb;color:#1d2a33;font-family:P,M,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+h1{font:800 28px P,M;margin:4px 0}.sub{font:600 15px/1.5 P,M;opacity:.8;margin-bottom:12px}
+label{font:600 13px P,M;background:#fffdf8;border:2px solid #1d2a33;border-radius:8px;padding:5px 10px;cursor:pointer;display:inline-block;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cell{background:#fffdf8;border:2px solid #1d2a33;border-radius:14px;padding:8px}
+.fr{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:8px}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#f5eedf;background-image:linear-gradient(rgba(29,42,51,.09) 3px,transparent 3px),linear-gradient(90deg,rgba(29,42,51,.09) 3px,transparent 3px);background-size:60px 60px}
+.stage>svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 92px/1.24 P,M;color:#1d2a33;white-space:nowrap;letter-spacing:1px}
+.hl span{padding:0 14px;margin:0 -6px}
+.k{background:linear-gradient(177deg,transparent 46%,#f7c44a 47%,#f7c44a 90%,transparent 91%)}
+.gk{background:linear-gradient(177deg,transparent 46%,#8fdcab 47%,#8fdcab 90%,transparent 91%)}
+.rk{background:linear-gradient(177deg,transparent 46%,#f6aaa6 47%,#f6aaa6 90%,transparent 91%)}
+.t{font:800 15px P,M;margin:8px 2px 2px;display:flex;justify-content:space-between}.t b{color:#b5700a}
+.vo{font:600 14px/1.35 M;margin:2px}.nt{font:600 12px/1.4 P,M;margin:4px 2px;opacity:.72}
+.safe{display:none;position:absolute;left:860px;top:880px;width:220px;height:820px;border:4px dashed #e00;background:rgba(255,0,0,.12);z-index:99}
+body.showsafe .safe{display:block}
+</style></head><body><div class="wrap">
+<h1>Storyboard: ट्रेडिंग की इन्व्हेस्टिंग? (Day 3, Paper Market)</h1>
+<div class="sub">@mr.sachinx191 · 24 Dec 2026 · Paper Market look · अंदाजे 53 s + end card 4 s (नक्की वेळ voice आल्यावर) · सगळी चित्रं code मध्ये, Flow image नाही</div>
+<label><input type="checkbox" onchange="document.body.classList.toggle('showsafe',this.checked)"> safe area दाखवा (x 860+, y 880-1700)</label>
+<div class="grid" id="grid"></div></div>
+<script src="paper.js"></script>
+<script>
+const H=(a,b,y=250,s=92)=>`<div class="hl" style="top:${y}px;font-size:${s}px">${a}${b?'<br>'+b:''}</div>`;
+const k=t=>`<span class="k">${t}</span>`,gk=t=>`<span class="gk">${t}</span>`,rk=t=>`<span class="rk">${t}</span>`;
+const S=(h,head='',o={})=>`<svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" filter="url(#fib)" opacity=".22"/><rect width="1080" height="1920" fill="url(#vig)"/>${o.margin===0?'':'<path d="M44 0V1920 M54 0V1920" stroke="#d64545" stroke-width="3" opacity=".35"/>'}<g filter="url(#wob)">${Rr(90,120,226,62,31,K.white,6)+TX(203,164,'DAY 03/20',34)}${h}</g></svg>${head}`;
+const GR=(y=1560,x1=90,x2=850)=>L(x1,y,x2,y,8)+`<rect x="${x1}" y="${y+6}" width="${x2-x1}" height="26" fill="url(#hat)"/>`;
+const NAME=(x,y,t,c)=>Rr(x-105,y-38,210,60,30,c,6)+TX(x,y+6,t,38,'#fff');
+const CBOX=t=>Rr(108,1328,740,104,52,K.ink)+Rr(100,1318,740,104,52,K.white,8)+C(160,1370,30,K.gold,6)+TX(210,1384,t,46,K.ink,'start')+Rr(690,1338,130,64,32,K.green,6)+TX(755,1382,'POST',32,'#fff');
+const FOL=on=>C(150,1540,44,K.gold,7)+BUST(150,1548,.62,'#fff')+TX(215,1555,'@mr.sachinx191',42,K.ink,'start')+Rr(100,1620,430,84,42,on?K.green:K.ink,7)+TX(315,1676,on?'Following ✓':'Follow',44,'#fff');
+const Q3=[['वेळ','किती काळ ठेवणार?'],['ध्येय','कशासाठी घेताय?'],['रिस्क','किती तोटा झेपेल?']];
+const VS=(a,b)=>L(465,620,465,1500,5,K.grey,'stroke-dasharray="4 20"')+a+b;
+const LOSS=n=>Array.from({length:10},(_,i)=>{const x=154+(i%5)*158,y=700+Math.floor(i/5)*300,r=i<n;return BUST(x,y,1.62,r?K.red:'#cfd4d6')+(r?ARR(`M${x} ${y+98} v52 m-20 -20 l20 22 l20 -22`,K.red,10):'')}).join('');
+const F=[
+['एकच शेअर, एकाच दिवशी, दोघांनी घेतला.','पहिल्या frame पासून दोघं आणि एकच certificate दिसतं. दोघं ते एकाच वेळी धरतात, मग त्याच्या दोन प्रती होतात.',S(GR(1540)+INV(715,1530,1.45,{l:[[-104,-300],[-112,-392]]})+TRD(225,1530,1.45,{r:[[106,-300],[114,-392]]})+CERT(470,800,1.75,-3)+P('M250 610 l-36 -40 M470 580 v-60 M694 610 l36 -40','none',9),H('एकच '+k('शेअर'),'दोघांनी घेतला'))],
+['एकाने त्याच दिवशी विकला,','घड्याळाचे काटे सकाळपासून दुपारपर्यंत फिरतात, मुलगा certificate पुढे देतो. "विकला" शिक्का.',S(GR(1580)+CLOCK(640,740,1.15,3,15)+TRD(310,1570,1.95,{r:[[112,-232],[150,-262]]})+CERT(690,1130,.98,6)+STAMP(655,1400,'विकला',1.15,-6),H('एकाने '+k('त्याच'),k('दिवशी')+' विकला'))],
+['दुसऱ्याने दहा वर्षं ठेवला.','दुसरा माणूस certificate कपाटात ठेवतो, calendar ची पानं वर्षावर्षाने उलटतात.',S(GR(1580)+CAL(690,730,1.05,'वर्षं','10',K.gold,150)+CHEST(645,1552,1.05,1)+INV(250,1570,1.8,{r:[[108,-236],[140,-262]]}),H('दुसऱ्याने '+k('10 वर्षं'),'ठेवला'))],
+['यात ट्रेडर कोण, आणि इन्व्हेस्टर कोण?','दोघं समोरासमोर, खाली पाट्या. "?" आपापल्या शब्दावर.',S(GR(1540)+TRD(255,1530,1.7,{mood:'think'})+INV(690,1530,1.7,{mood:'think'})+TX(255,790,'?',210,K.red)+TX(690,790,'?',210,K.red)+TAG(255,1650,'TRADER ?',K.white,K.ink,290)+TAG(690,1650,'INVESTOR ?',K.white,K.ink,320),H(k('TRADER')+' कोण?',k('INVESTOR')+' कोण?'))],
+['फरक शेअरमध्ये नाही,','Certificate मोठं होतं, "नाही" वर लाल फुली, sub-hit.',S(CERT(455,1060,2.6,-4)+XX(450,1050,250),H('फरक शेअरमध्ये',rk('नाही')))],
+['तीन प्रश्नांमध्ये आहे. वेळ, ध्येय, आणि रिस्क.','चिठ्ठी चिकटते, प्रत्येक ओळ आपापल्या शब्दावर लिहिली जाते.',S(LIST([['वेळ'],['ध्येय'],['रिस्क']]),H('फरक '+k('3 प्रश्नांमध्ये')))],
+['पहिला प्रश्न, किती वेळ?','प्रश्न 1. मोठं घड्याळ रेषेने काढलं जातं, लाल काटा फिरतो.',S(QN(465,610,1,1.15)+CLOCK(460,1090,2.15,10,10),H('प्रश्न 1:',k('किती वेळ?')))],
+['त्याच दिवशी घेऊन विकलं, तर इंट्राडे.','पहिली ओळ ठळक, खालची लाल पट्टी छोटीच राहते.',S(TIME(1),H('किती वेळ',k('ठेवणार?')))],
+['काही दिवस किंवा काही आठवडे ठेवलं, तर स्विंग.','दुसरी ओळ ठळक, पिवळी पट्टी पहिल्यापेक्षा लांब होते.',S(TIME(2),H('किती वेळ',k('ठेवणार?')))],
+['आणि वर्षानुवर्षं ठेवलं, तर लाँग टर्म.','तिसरी ओळ, हिरवी पट्टी पानभर वाढते. खाली "सर्वसाधारण अर्थ".',S(TIME(3)+TX(470,1668,'* सर्वसाधारण अर्थ',34,K.grey),H('किती वेळ',k('ठेवणार?')))],
+['पण फरक फक्त वेळेचा आहे का? नाही.','नवीन पान. दोघांमध्ये घड्याळ, "नाही" वर लाल फुली.',S(GR(1580)+CLOCK(465,800,1.35,10,10)+TRD(235,1570,1.35,{mood:'think'})+INV(700,1570,1.35,{mood:'think'})+XX(465,800,150),H('फरक फक्त वेळेचा?',rk('नाही.')))],
+['दुसरा प्रश्न, ध्येय काय?','प्रश्न 2. निशाण्याचा गोल, बाण मधोमध लागतो. Thock.',S(QN(465,610,2,1.15)+TARGET(430,1130,1.75),H('प्रश्न 2:',k('ध्येय काय?')))],
+['ट्रेडर बघतो, भावाची हालचाल.','Candles एकेक करून येतात, मुलगा भिंगातून बघतो. कोणत्याही कंपनीचं नाव नाही.',S(CARDP(100,560,740,560,[690,800,910,1020].map(y=>L(130,y,810,y,3,'#d8d2c4')).join('')+GG(0,0,1,CNDL(150,1080,56,1.9,0,6)+`<g transform="translate(336 0)">${CNDL(150,1080,56,1.9,1,6)}</g>`)+TX(135,625,'भाव · उदाहरण',34,K.grey,'start'))+TAPE(470,560,-3)+GR(1640)+TRD(290,1630,1.12,{r:[[100,-240],[130,-296]]})+LENS(478,1268,.75)+TAG(680,1500,'TRADER',K.gold),H('TRADER बघतो',k('भावाची हालचाल')))],
+['इन्व्हेस्टर बघतो, कंपनीची वाढ.','तीच कंपनी मजल्यामजल्याने वाढते. माणूस शांतपणे बघतो.',S(GR(1580)+FLOORS(405,1572,1.15,3)+FLOORS(560,1572,1.0,6)+FLOORS(745,1572,1.15,9)+INV(210,1570,1.5)+TAG(215,1690,'INVESTOR',TEAL,'#fff',280)+TX(600,1672,'कंपनी · उदाहरण',34,K.grey),H('INVESTOR बघतो',k('कंपनीची वाढ')))],
+['मग रिस्क कोणाला?','नवीन पान. तराजू डावी-उजवीकडे डोलतो, वर मोठं "?".',S(QN(465,600,3,1.15)+GR(1580)+SCALE2(455,1570,1.1,-9)+TX(465,890,'?',200,K.red),H('मग '+rk('रिस्क'),'कोणाला?'))],
+['दोघांनाही.','तराजू सरळ थांबतो. दोन्ही ताटांवर RISK चा शिक्का एकत्र बसतो, sub-hit.',S(GR(1580)+SCALE2(455,1570,1.1,0)+STAMP(200,1165,'RISK',.92,-7)+STAMP(710,1165,'RISK',.92,-7).replace('x="-130"','x="-122"'),H(rk('रिस्क'),'दोघांनाही'))],
+['सेबीच्या अभ्यासात, एका वर्षात','SEBI ची ढाल आणि अभ्यासाचा कागद. "FY23" लिहिलं जातं.',S(SHIELD(465,760,1.35)+CARDP(150,1050,640,500,TX(470,1160,'SEBI अभ्यास',70)+L(210,1200,730,1200,5,'#d8d2c4')+TX(470,1350,'FY23',150)+TX(470,1430,'Apr 2022 - Mar 2023',42,K.gt)+TX(470,1506,'Intraday · equity cash',42,K.grey))+TAPE(470,1050,-3),H(k('SEBI')+' चा अभ्यास'))],
+['इंट्राडे करणाऱ्या दहापैकी सात जण तोट्यात होते.','10 जण काढले जातात, 7 जण एकेक करून लाल होतात. आकडा 0 वरून 7.',S(LOSS(7)+TX(470,1400,'10 पैकी 7',150,K.red)+TX(470,1490,'खर्च धरून निव्वळ तोटा',50)+Rr(120,1540,700,66,33,K.white,6)+TX(470,1586,'Source: SEBI, Jul 2024 · FY23 · equity cash',30),H('INTRADAY मध्ये',rk('तोट्यात')))],
+['आणि लाँग टर्ममध्येही,','Investor आणि त्याची कंपनी, सगळं ठीक दिसतं. पहिली बारीक तडा जाते.',S(GR(1580)+BLDG(592,1572,1.32,'COMPANY')+INV(230,1570,1.5)+CERT(250,790,.95,-6)+P('M590 1180 l26 44 l-34 38','none',7),H('LONG TERM',k('मध्येही')))],
+['कंपनीच बुडाली, तर पैसे बुडू शकतात.','इमारत कलून कागदात बुडते, certificate दोन तुकडे होतं. SEBI च्या पानाइतकंच वजन.',S(`<clipPath id="gnd"><rect x="0" y="0" width="1080" height="1328"/></clipPath><g clip-path="url(#gnd)">${RUIN(610,1330,1.3,-11,150)}</g>`+GR(1330)+INV(190,1324,1.25,{mood:'sad'})+TORN(465,1530,1.25)+COIN(165,1540,46)+COIN(770,1530,46),H('पैसे '+rk('बुडू'),rk('शकतात')))],
+['म्हणून शेअर घेण्याआधी, स्वतःला विचारा.','दोघं विचारात, मधे एकच certificate आणि त्यावर थांबण्याची खूण.',S(GR(1580)+TRD(245,1570,1.5,{mood:'think',r:[[96,-226],[36,-300]]})+INV(690,1570,1.5,{mood:'think',l:[[-96,-226],[-36,-300]]})+CERT(465,720,1.25,-3)+C(300,905,13,K.white,6)+C(262,945,9,K.white,5)+C(630,905,13,K.white,6)+C(668,945,9,K.white,5),H('शेअर घेण्याआधी','स्वतःला '+k('विचारा')))],
+['किती वेळ, कशासाठी, आणि किती तोटा झेपेल?','तीच चिठ्ठी परत. प्रत्येक प्रश्नावर हिरवी टिक.',S(LIST([['किती वेळ?','एक दिवस / आठवडे / वर्षं'],['कशासाठी?','भाव / कंपनीची वाढ'],['किती तोटा?','झेपेल एवढाच']],3,3),H('हे '+k('3 प्रश्न')))],
+['हा सल्ला नाही, फक्त माहिती.','शांत frame, तराजू सरळ. बाकी काहीच हलत नाही, sound effect नाही.',S(GR(1500)+SCALE2(460,1490,1.12,0),H('हा सल्ला '+rk('नाही'),k('फक्त माहिती')))],
+['हा फरक समजला असेल, तर कमेंटमध्ये लिहा, फरक.','दोघांचे चेहरे आणि पाट्या पटकन परत. Comment box मध्ये "फरक" type होतं.',S(C(276,656,76,K.ink)+C(270,650,76,K.white,8)+BUST(270,652,1.15,K.gold)+C(676,656,76,K.ink)+C(670,650,76,K.white,8)+BUST(670,652,1.15,TEAL)+TX(270,790,'TRADER',40)+TX(670,790,'INVESTOR',40)+ARR('M385 650 H555 M412 624 L385 650 L412 676 M528 624 L555 650 L528 676',K.gd,10)+GG(470,1010,1,Rr(-350,-100,716,230,30,K.ink)+Rr(-362,-114,716,230,30,K.gold,9)+TX(-4,62,'फरक',180),-3)+TX(470,1262,'COMMENT मध्ये लिहा',46)+CBOX('फरक')+FOL(0),H('फरक',k('समजला?'),230))],
+['आणि उद्यासाठी फॉलो करा.','Follow चं बटण हिरवं होतं. उद्याचा विषय चिठ्ठीवर, बाजूला एक candle.',S(CARDP(100,640,740,480,TX(500,750,'उद्या · DAY 04',46,K.gt)+TX(520,880,'एक Candle',88)+TX(520,1000,'काय सांगते?',88)+L(190,740,190,1040,9)+Rr(154,800,72,170,8,K.green,8))+TAPE(470,640,-3)+CBOX('फरक')+FOL(1),H('उद्यासाठी',gk('FOLLOW')+' करा'))],
+['','दोघं शेजारी उभे, खरी नावं पाट्यांवर. नाव, disclaimer आणि source.',S(GR(1230)+TRD(270,1225,1.35)+INV(670,1225,1.35)+CERT(470,830,.8,-4)+TAG(270,1340,'TRADER',K.gold)+TAG(670,1340,'INVESTOR',TEAL,'#fff',280)+TX(470,1475,'@mr.sachinx191',60)+TX(470,1545,'COMMENT: फरक',44,K.gt)+TX(470,1620,'हा सल्ला नाही, फक्त माहिती',38)+TX(470,1670,'Source: SEBI study, Jul 2024 (FY23, equity cash intraday)',24,K.grey),H('ट्रेडिंग की',k('इन्व्हेस्टिंग?')))]
+];
+// estimated times: ep02 speaking rate (131 words = 55.2 s) until the voice comes
+let wc=0;F.forEach(f=>{f.unshift(+(wc*55.2/131).toFixed(1));wc+=f[1].split(/\s+/).filter(Boolean).length;if(!f[1])f[1]='(end card, ≈ 4 s)'});window.VO=F.map(f=>f[1]).slice(0,-1).join(' ');
+document.getElementById('grid').insertAdjacentHTML('beforebegin',PAPER_DEFS);
+document.getElementById('grid').innerHTML=F.map(([t,vo,n,w],i)=>`<div class="cell"><div class="fr"><div class="stage">${w}<div class="safe"></div></div></div><div class="t"><span>F${i+1}</span><b>${t.toFixed(1)} s</b></div><div class="vo">${vo}</div><div class="nt">${n}</div></div>`).join('');
+function fit(){document.querySelectorAll('.fr').forEach(f=>{f.firstElementChild.style.transform=`scale(${f.clientWidth/1080})`})}
+addEventListener('resize',fit);fit();
+</script></body></html>

@@ -16,7 +16,8 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
 
 ## Folders
-- `look.md` - the page look (from the reference): theme, colours, layout, text, animation, sound. Each reel's own `look.md` starts from it.
+- LOOK RULE (user, 24 Dec 2026): Paper Market for the rest of the series (from ep02 on). Latest art kit: `reel_ep03_trading_investing/site/paper.js`; page engine: `reel_ep02_market/site/scenes.js`. The ocean in `look.md` was ep01 only.
+- `look.md` - the ep01 ocean look (from the reference): theme, colours, layout, text, animation, sound. Each reel's own `look.md` starts from it.
 - `references/` - transcript of the reference (`transcript_ref.md`), contact sheet and detail frames (`an/`). The video itself: `references/ref_trading.mp4`.
 - `research/` - series plan, facts, sources.
 - `brand/` - logo, handle chip, end card (after the user names the page).
@@ -31,4 +32,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Voice vo.mp3 (Bunty, 58.0 s raw)
 - [ ] User checks 2 words in the voice (0:05 पण, 0:50 फक्त), then storyboard + build
 - [x] Episode 2 "शेअर बाजार चालतो कसा?" → `reel_ep02_market/` rendered 23 Dec 2026 (59.2 s, Paper Market look, all drawn in code), video APPROVED by the user (23 Dec 2026), not posted yet
-- [ ] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` script draft 1 (23 Dec 2026), waits for the user's OK, look choice and voice
+- [ ] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` script draft 1 + storyboard (24 Dec 2026), waits for the user's OK on both and the voice
