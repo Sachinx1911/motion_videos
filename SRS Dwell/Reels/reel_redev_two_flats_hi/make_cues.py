@@ -16,7 +16,7 @@ cw = os.path.join(D, 'cue_words.json')
 if os.path.exists(cw):
     WW = json.load(open(cw, encoding='utf-8'))
     # Whisper writes some words in Latin / digits: map them back to the script's Devanagari so they align exactly
-    TR = {'280': 'दोनशेऐंशी', '32': 'बत्तीस', '1': 'एक', '2': 'दोन', '3': 'तीन', '4': 'चार', 'रेरा': 'RERA', 'डी': 'D', 'ए': 'A', 'पी': 'P', 'जी': 'G', 'एस्टी': 'ST', 'सी': 'C'}
+    TR = {'280': 'दोसौअस्सी', '32': 'बत्तीस', '1': 'एक', '2': 'दो', '3': 'तीन', '4': 'चार', 'रेरा': 'RERA', 'डी': 'D', 'ए': 'A', 'पी': 'P', 'जी': 'G', 'एस्टी': 'ST', 'सी': 'C'}
     WW = [dict(x, w=TR.get(norm(x['w']), x['w'])) for x in WW]
     a = ''.join(SW); b = ''.join(norm(x['w']) for x in WW)
     # character index -> word index on both sides, then match characters
