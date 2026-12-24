@@ -75,3 +75,7 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 
 ## 21 Dec 2026 · reel_allotment_vs_possession (house page + reference stickers)
 - The last caption of one beat still on screen when the next beat's caption came in (5.07 s, "patimagcha ani new text overlap") -> a beat's caption ends exactly where the next beat's caption starts (same time, never later); after writing scenes, scan every 0.05 s that only one caption item (y 1610) is visible.
+
+## 24 Dec 2026 · reel_redev_two_flats_hi (real-photo story)
+- Three invented looks in a row rejected (2D floor plans, 3D supermarket, mascots; also magic show / pop-up book / comic worlds) -> check what already gets views (research/VIRAL_STUDY) first, then show ONE look with finished frames. Real faces and real buildings won.
+- "Hindi or Marathi?" changed twice after the voice was recorded -> confirm the language of the whole reel (not only the hook) in one line before the script.
