@@ -1,4 +1,4 @@
-# script v2 "दो पड़ोसी" (DRAFT 23 Dec 2026, waiting for the user's OK; the approved v1 stays in script.md)
+# script v2 "दो पड़ोसी" (NOT USED: user 23 Dec 2026 "जुना voice ठेव"; kept as an idea for another reel)
 Why: research/VIRAL_STUDY_2026-12-23.md. The user's hook line stays word for word. v1 explains a rule and lists 4 checks; v2 tells one story of two neighbours with one question ("फर्क क्या था?").
 The two neighbours are an example (screen tag "उदाहरण"); the Pune case is real and is said as a complaint, never as a finding.
 

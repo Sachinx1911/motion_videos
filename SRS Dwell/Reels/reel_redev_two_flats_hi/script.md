@@ -1,51 +1,43 @@
-# एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? (Redevelopment, Hindi) APPROVED by the user 23 Dec 2026, voice recorded
+# एक प्रॉपर्टीचे पैसे, बदल्यात 2 फ्लॅट? (Redevelopment, Marathi with a Hindi hook)
+User, 23 Dec 2026: only the hook line is in Hindi, everything else (voice and screen) in Marathi; same information as the approved Hindi v1 (kept in script_hindi_v1.md, old voice = old_hindi_vo.mp3). DRAFT, waiting for the OK and a new voice.
 Hook = the user's own line (kept as is). Concept picked by the user: one old flat -> two new flats in redevelopment (entitlement + paid extra area). Twist = a real MahaRERA case (Pune, 5 Jan 2026). Not a repeat of Builder Free Ghar (why the builder gives a bigger flat) or Redev Riddle HI (corpus vs rent).
 Hook honesty: by the CTA the viewer knows "2 property" is true only when the DA/PAAA, the sanctioned plan and a registered extra-area agreement all show both flats, and the costs (stamp duty, GST, income-tax question) and the builder-default risk.
 
 ## ElevenLabs (paste as is, with audio tags)
-[excited] एक प्रॉपर्टी के पैसे दो, और बदले में दो प्रॉपर्टी ले जाओ।
+[excited] एक प्रॉपर्टी के पैसे दो, और बदले में दो प्रॉपर्टी ले जाओ!
 
-[curious] स्कैम लगता है ना? पर रीडेवलपमेंट में, ये हो सकता है।
+[curious] स्कॅम वाटतोय ना? पण रीडेव्हलपमेंटमध्ये, हे होऊ शकतं.
 
-[confident] सालों पहले आपने एक फ़्लैट खरीदा। अब रीडेवलपमेंट में, उसके बदले अक्सर बड़ा फ़्लैट मिलता है। थोड़ा एक्स्ट्रा एरिया खरीदा, तो एक बड़े की जगह, दो छोटे फ़्लैट भी मिल सकते हैं।
+[confident] काही वर्षांपूर्वी, तुम्ही एक फ्लॅट घेतला. आता रीडेव्हलपमेंटमध्ये, त्याच्या बदल्यात बऱ्याचदा मोठा फ्लॅट मिळतो. थोडा एक्स्ट्रा एरिया विकत घेतला, तर एका मोठ्या फ्लॅटऐवजी, दोन छोटे फ्लॅट मिळू शकतात.
 
-[serious] पर पुणे में, यही सौदा उलटा पड़ा। एक परिवार को दो फ़्लैट मिलने थे। दो सौ अस्सी स्क्वेयर फ़ीट एक्स्ट्रा, बत्तीस लाख में। उनका आरोप था, कि एक फ़्लैट किसी और को बेच दिया गया। पर महारेरा में, शिकायत खारिज।
+[serious] पण पुण्यात, हाच सौदा उलटा पडला. एका कुटुंबाला दोन फ्लॅट मिळणार होते. दोनशे ऐंशी स्क्वेअर फूट एक्स्ट्रा, बत्तीस लाखांत. त्यांचा आरोप होता, की एक फ्लॅट दुसऱ्यालाच विकला. पण महारेराने, तक्रार फेटाळली.
 
-[curious] क्यों? [confident] क्योंकि पुराने घर के बदले मिला फ़्लैट, RERA में नहीं आता। और एक्स्ट्रा एरिया खरीदने का, पक्का सबूत नहीं था।
+[curious] का? [confident] कारण जुन्या घराच्या बदल्यात मिळणारा फ्लॅट, RERA मध्ये येत नाही. आणि एक्स्ट्रा एरिया विकत घेतल्याचा, ठोस पुरावा नव्हता.
 
-[confident] तो साइन से पहले, चार चीज़ें देखो।
+[confident] म्हणून सही करण्याआधी, चार गोष्टी बघा.
 
-एक। DA और PAAA में, दोनों फ़्लैट के नंबर और कार्पेट एरिया।
+एक. DA आणि PAAA मध्ये, दोन्ही फ्लॅटचे नंबर आणि कार्पेट एरिया.
 
-दो। मंज़ूर प्लान में, दो अलग फ़्लैट।
+दोन. मंजूर प्लॅनमध्ये, दोन वेगळे फ्लॅट.
 
-तीन। एक्स्ट्रा एरिया का रजिस्टर्ड एग्रीमेंट, और पेमेंट बैंक से। स्टैम्प ड्यूटी और GST अलग।
+तीन. एक्स्ट्रा एरियाचा रजिस्टर्ड करार, आणि पेमेंट बँकेतून. स्टॅम्प ड्युटी आणि GST वेगळे.
 
-चार। दो फ़्लैट पर टैक्स कितना, ये CA से लिखित में लो।
+चार. दोन फ्लॅटवर टॅक्स किती, हे CA कडून लेखी घ्या.
 
-[serious] और बिल्डर रुका, तो दोनों फ़्लैट अटकेंगे। यानी दो प्रॉपर्टी सच है, पर तभी, जब दोनों कागज़ पर हों।
+[serious] आणि बिल्डर थांबला, तर दोन्ही फ्लॅट अडकतील. म्हणजे दोन प्रॉपर्टी मिळू शकतात, पण तेव्हाच, जेव्हा दोन्ही फ्लॅट कागदावर असतील.
 
-[curious] आप क्या लोगे? एक बड़ा फ़्लैट, या दो छोटे? कमेंट में लिखो, एक या दो।
+[curious] तुम्ही काय घ्याल? एक मोठा फ्लॅट, की दोन छोटे? कमेंटमध्ये लिहा, एक किंवा दोन.
 
 ## Length
-Words: 203 (counted) -> about 81 s at 2.5 words/s, up to 86 s at the slower pace of dog_lift, + about 6 s end card. Studio QC limit 90 s. Draft 0 had 271 words (~115 s), trimmed. If still long, cut first: the line "और बिल्डर रुका, तो दोनों फ़्लैट अटकेंगे।" (keep that risk on screen).
-Voice: never speed it up; only trim pauses. Recorded 23 Dec (ElevenLabs Bunty v4): raw 73.9 s -> 66.9 s after pause trim, no speed-up; + ~6 s end card = about 73 s. Whisper check: every script word is there; दो सौ अस्सी, बत्तीस लाख, PAAA, महारेरा, RERA, GST right. Cue language: Hindi (`"lang": "hi"` in pipeline.json; tools/cues.py reads it, make_cues.py strips the danda).
-Acronyms in Latin caps: DA, PAAA, RERA, GST, CA. Said as one word, in Devanagari: महारेरा. After the voice, check in the Whisper words: दो सौ अस्सी, बत्तीस लाख, PAAA, महारेरा.
+Words: 177 -> about 71 to 65 s after the pause trim, + about 6 s end card (Studio QC 30-90 s).
+Voice: same Bunty voice, never sped up, only pauses trimmed. Cue language: Marathi (`"lang": "mr"` in pipeline.json).
+After the voice, check in the Whisper words: दोनशे ऐंशी, बत्तीस लाखांत, PAAA, महारेराने, and that the Hindi hook is spoken as Hindi.
 
 ## End card
-सिर्फ़ जानकारी, कानूनी या टैक्स सलाह नहीं · MahaRERA CC12502725 (5 Jan 2026) · UDCPR 7.6.1 · Bombay HC, Adityaraj Builders (2023) · Maharashtra GR u/s 79A (30 Sep 2026)
+फक्त माहिती, कायदेशीर किंवा टॅक्स सल्ला नाही · फोटो प्रतीकात्मक · MahaRERA CC12502725 (5 Jan 2026) · UDCPR 7.6.1 · Bombay HC, Adityaraj Builders (2023) · GR 30 Sep 2026
 
-## Beats (7-beat map)
-| Beat | Lines | Screen idea (look not chosen yet, step 4) |
-|---|---|---|
-| Hook | एक प्रॉपर्टी के पैसे दो ... ले जाओ | one payment goes in, two door tiles come out, each on its spoken word |
-| Promise | स्कैम लगता है ना ... हो सकता है | "स्कैम?" pill, then the redevelopment building |
-| V1 how it works | सालों पहले ... मिल सकते हैं | old small flat -> bigger new flat -> + paid extra-area block (₹ tag, so it never looks free) -> splits into 2 smaller flats |
-| Loop 1 + V2 the case | पर पुणे में ... शिकायत खारिज | Pune pin; 2 flats + "280 sq ft · ₹32 लाख"; one flat moves to another buyer with the tag "आरोप"; official MahaRERA logo; "खारिज" in red |
-| Loop 2 -> why | क्यों? ... सबूत नहीं था | RERA boundary: rehab flat outside; empty paper slot "extra area का सबूत" |
-| V3 4 checks | तो साइन से पहले ... लिखित में लो | white checklist card, each row on its number word; PAAA row carries the gloss "आपके फ़्लैट का करार" |
-| Risk + recap | और बिल्डर रुका ... कागज़ पर हों | crane stops, both flats grey; then both flats on paper = ✓ |
-| CTA | आप क्या लोगे ... एक या दो | standard engine/cta.js comment box "1 या 2" + Follow flip, ivory card + logo_gold.png |
+## Beats
+Same 8 beats as script_hindi_v1.md, drawn as the real-photo story in look.md (site/scenes.js).
 
 ## Fact-check table (checked 23 Dec 2026)
 Read directly: UDCPR text (local copy, not checked for later amendments). Everything else comes from legal news / law-firm / tax articles; the original MahaRERA order, HC judgment and GR were not opened.
@@ -64,31 +56,31 @@ Read directly: UDCPR text (local copy, not checked for later amendments). Everyt
 
 Not in voice on purpose: the nominal PAAA stamp duty (₹100 per Clove Legal), GST rate, s.82 ₹2 crore rule (YouTube description only).
 
-## Alt hooks (the user's line stays the main one)
-1. एक फ़्लैट दिया, बदले में दो फ़्लैट? रीडेवलपमेंट का ये सौदा कब सच है?
-2. पुणे के एक परिवार को दो फ़्लैट मिलने थे। महारेरा ने उनकी शिकायत क्यों खारिज की?
-3. बिल्डर कहे "एक्स्ट्रा एरिया लो, दो फ़्लैट ले जाओ", तो पहले ये चार कागज़ देखो।
+## Alt hooks (the user's Hindi line stays the main one)
+1. एक फ्लॅट दिला, बदल्यात दोन फ्लॅट? Redevelopment मधला हा सौदा कधी खरा असतो?
+2. पुण्यातल्या कुटुंबाला दोन फ्लॅट मिळणार होते. महारेराने तक्रार का फेटाळली?
+3. Builder म्हणाला "एक्स्ट्रा एरिया घ्या, दोन फ्लॅट घ्या", तर सहीआधी हे 4 कागद बघा.
 
 ## Comment CTA
-"आप क्या लोगे? एक बड़ा फ़्लैट, या दो छोटे? कमेंट में लिखो, एक या दो।" (CTA box: "1 या 2")
+"तुम्ही काय घ्याल? एक मोठा फ्लॅट, की दोन छोटे? कमेंटमध्ये लिहा, एक किंवा दोन." (CTA box: "2")
 
 ## Short caption
-एक फ़्लैट के पैसे, बदले में 2 फ़्लैट? 🏢🏢
-Redevelopment में ये हो सकता है, पर ये आपका हक नहीं, builder के साथ तय हुआ सौदा है। और extra area के पैसे अलग लगते हैं।
-साइन से पहले: DA + PAAA, मंज़ूर प्लान, extra area का registered agreement, और CA की लिखित सलाह।
-आप क्या लोगे? 1 बड़ा या 2 छोटे? कमेंट में लिखो 👇
-सिर्फ़ जानकारी, कानूनी या टैक्स सलाह नहीं।
-#redevelopment #maharera #societyredevelopment #punerealestate #srsdwell
+एक प्रॉपर्टी के पैसे दो, बदले में 2 ले जाओ? 🏢🏢
+Redevelopment मध्ये हे होऊ शकतं. पण हा तुमचा हक्क नाही, builder सोबत ठरलेला सौदा आहे, आणि एक्स्ट्रा एरियाचे पैसे वेगळे लागतात.
+सहीआधी 4 गोष्टी: DA + PAAA, मंजूर प्लॅन, एक्स्ट्रा एरियाचा रजिस्टर्ड करार, CA चा लेखी सल्ला.
+तुम्ही काय घ्याल? 1 मोठा की 2 छोटे? कमेंटमध्ये लिहा 👇
+फक्त माहिती, कायदेशीर किंवा टॅक्स सल्ला नाही.
+#redevelopment #maharera #housingsociety #marathi #srsdwell
 
 ## YouTube
 ### Title
-एक फ़्लैट के बदले 2 फ़्लैट? Redevelopment का सच #shorts
+1 प्रॉपर्टीचे पैसे, बदल्यात 2 फ्लॅट? Redevelopment चं सत्य #shorts
 
 ### Description
-Redevelopment में एक पुराने फ़्लैट के बदले दो नए फ़्लैट मिल सकते हैं, अगर आपका area बड़ा है और आप extra area खरीदते हैं। पर पुणे के एक परिवार की शिकायत MahaRERA ने 5 Jan 2026 को खारिज कर दी (CC12502725): rehab फ़्लैट RERA के दायरे में नहीं, और extra area खरीदने का पक्का सबूत रिकॉर्ड पर नहीं था।
-4 बातें: 1) DA और PAAA में दोनों फ़्लैट नंबर + carpet area 2) मंज़ूर प्लान में दो अलग फ़्लैट 3) extra area का अलग registered agreement, payment bank से, stamp duty + GST आपकी 4) income tax: s.82 (Income-tax Act 2025) में exemption एक घर पर, दो घर सिर्फ़ ₹2 करोड़ तक gain पर, जीवन में एक बार; CA से लिखित सलाह लें।
-नया GR (30 Sep 2026, MCS Act 79A): plinth से 2 साल में काम पूरा, ज़्यादा से ज़्यादा 3 साल।
-सिर्फ़ जानकारी, कानूनी या टैक्स सलाह नहीं।
+Redevelopment मध्ये जुन्या एका फ्लॅटच्या बदल्यात दोन नवे फ्लॅट मिळू शकतात, जर तसं करारात ठरलं असेल आणि तुम्ही एक्स्ट्रा एरिया विकत घेतला असेल. पण पुण्यातल्या एका कुटुंबाची तक्रार MahaRERA ने 5 Jan 2026 ला फेटाळली (CC12502725): जुन्या घराच्या बदल्यातला फ्लॅट RERA मध्ये येत नाही, आणि एक्स्ट्रा एरिया विकत घेतल्याचा ठोस पुरावा नव्हता.
+सहीआधी 4 गोष्टी: 1) DA आणि PAAA मध्ये दोन्ही फ्लॅटचे नंबर + कार्पेट एरिया 2) मंजूर प्लॅनमध्ये दोन वेगळे फ्लॅट 3) एक्स्ट्रा एरियाचा रजिस्टर्ड करार, पेमेंट बँकेतून, stamp duty + GST वेगळे 4) income tax: Income-tax Act 2025 s.82 ची सूट साधारण एका घरावर, दोन घरांवर फक्त ₹2 कोटींपर्यंतच्या gain वर आणि आयुष्यात एकदाच; CA कडून लेखी सल्ला घ्या.
+नवा GR (30 Sep 2026, MCS Act 79A): plinth पासून 2 वर्षांत काम पूर्ण, जास्तीत जास्त 3 वर्षं.
+फक्त माहिती, कायदेशीर किंवा टॅक्स सल्ला नाही. फोटो प्रतीकात्मक आहेत.
 
 ### Tags
-redevelopment, society redevelopment, two flats redevelopment, extra area redevelopment, MahaRERA, PAAA, development agreement, Pune redevelopment, Mumbai redevelopment, housing society, SRS Dwell
+redevelopment, society redevelopment marathi, two flats redevelopment, extra area, MahaRERA, PAAA, development agreement, Pune redevelopment, Mumbai redevelopment, housing society, SRS Dwell

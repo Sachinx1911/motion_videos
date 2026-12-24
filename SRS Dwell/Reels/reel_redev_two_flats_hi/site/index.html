@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
 @font-face{font-family:P;font-weight:400;src:url(a/Poppins-Regular.ttf)}
 @font-face{font-family:P;font-weight:500;src:url(a/Poppins-Medium.ttf)}
 @font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
@@ -42,6 +44,19 @@ canvas{position:absolute;left:0;top:0}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none}
 #grain{mix-blend-mode:overlay;opacity:.06}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.2) 100%);pointer-events:none}
+/* photo story look (look.md) */
+#root{background:#07090c}#grid,#spot{display:none}#grain{opacity:.05}
+#vig{background:linear-gradient(rgba(0,0,0,.72) 0,rgba(0,0,0,.44) 20%,rgba(0,0,0,.06) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.74) 100%)}
+.h1{font:800 92px/1.4 M;color:#fff;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.9)}
+.h2{font:800 132px/1.32 M;color:#FFC936;text-align:center;text-shadow:0 5px 24px rgba(0,0,0,.9)}
+.cap{font:800 78px/1.4 M;color:#fff;text-align:center;text-shadow:0 0 6px rgba(0,0,0,.75),0 4px 18px rgba(0,0,0,.95)}.cap b{font-weight:800;color:#FFC936}
+.src{font:600 28px/1.4 M;color:rgba(255,255,255,.78);text-align:center;text-shadow:0 2px 8px #000}
+.sym{font:600 28px/1.5 M;color:rgba(255,255,255,.85);display:inline-block;border:2px solid rgba(255,255,255,.45);border-radius:40px;padding:0 20px;background:rgba(0,0,0,.35)}
+.crd{background:#fff;color:#15191F;border-radius:28px;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.tg{display:inline-block;font:800 76px/1.42 M;border-radius:20px;padding:4px 34px;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.tg.y{background:#FFC936;color:#15191F}.tg.w{background:#fff;color:#15191F}.tg.r{background:#DC2626;color:#fff}
+.num{width:150px;height:150px;border-radius:50%;background:#FFC936;color:#15191F;font:900 86px/156px P;text-align:center;margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.clip{position:absolute;overflow:hidden}
 </style></head><body>
 <div id="root">
  <div id="grid"></div><div id="spot"></div>
@@ -75,7 +90,7 @@ function seek(t){
 async function init(){
   fxb=document.getElementById('fxb').getContext('2d');fx=document.getElementById('fx').getContext('2d');gr=document.getElementById('grain').getContext('2d');
   makeGrain();buildScenes();
-  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
+  for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}for(const w of [600,800])await document.fonts.load(w+' 50px M','अआक्षफ़₹');await document.fonts.ready;
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
   const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
   window.READY=true;
