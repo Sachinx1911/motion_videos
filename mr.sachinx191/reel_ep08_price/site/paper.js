@@ -196,3 +196,37 @@ const HLP=[[120,1470],[250,1130],[350,1320],[490,960],[620,1144],[770,740]],TLY=
 const DBOX=(i,o={})=>{const x=100+(i%5)*150,y=(o.y||600)+Math.floor(i/5)*168;return `<g opacity="${o.op??1}">`+Rr(x+7,y+8,136,148,20,K.ink,5)+Rr(x,y,136,148,20,o.f||K.white,7)+TX(x+68,y+44,'DAY',28,K.grey)+TX(x+68,y+116,i+1,72)+'</g>'};
 const COV=(i,x,y,w=228,r=0)=>{const h=w*16/9;return GG(x,y,1,Rr(-w/2+8,-h/2+10,w,h,10,K.ink,5)+`<image href="a/cov${i}.jpg" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="none"/>`+Rr(-w/2,-h/2,w,h,10,'none',8),r)};
 const COVXY=i=>[216+((i-1)%3)*254,780+Math.floor((i-1)/3)*440];
+
+// ---------- ep08 additions: a tug of war (one candle = the scorecard of one day's match) ----------
+const YR=v=>1060-(v-100)*28,RX8=350,CX8=655;                    // price -> y on the match pages (90 = 1340, 110 = 780); rope x, candle x
+const ROPE=(x,y0,y1,w=20)=>`<path d="M${x} ${y0} V${y1}" stroke="${K.ink}" stroke-width="${w+12}" stroke-linecap="round"/><path d="M${x} ${y0} V${y1}" stroke="#e3bd84" stroke-width="${w}" stroke-linecap="round"/><path d="M${x} ${y0+8} V${y1-4}" stroke="#8a5a2c" stroke-width="${w-2}" stroke-dasharray="5 19"/>`;
+const ROPEH=(x0,x1,y,w=20)=>`<path d="M${x0} ${y} H${x1}" stroke="${K.ink}" stroke-width="${w+12}" stroke-linecap="round"/><path d="M${x0} ${y} H${x1}" stroke="#e3bd84" stroke-width="${w}" stroke-linecap="round"/><path d="M${x0+8} ${y} H${x1-4}" stroke="#8a5a2c" stroke-width="${w-2}" stroke-dasharray="5 19"/>`;
+const PFLAG=(x,y,t,c=K.gold)=>P(`M${x+6} ${y-38} H${x+150} L${x+122} ${y} L${x+150} ${y+38} H${x+6}Z`,c,7)+(t?TX(x+76,y+17,t,46):'')+C(x,y,23,K.white,8);   // the price on the rope
+// teams: q 0..1 = how hard they pull. Buyers on the ledge above, sellers on the ground below; the inner hands hold the rope
+const BTEAM=(q=0,o={})=>Rr(RX8-190,668,380,26,8,'#e9bd82',7)+[-1,1].map((d,i)=>(i?INV:BOY)(RX8+d*100,666-0,.4,{shirt:K.green,pants:i?'#6b5a4a':K.blue,[d<0?'r':'l']:[[-d*120,-210-q*60],[-d*236,-170-q*120]],[d<0?'l':'r']:[[d*92,-220],[d*70,-160]],...o})).join('');
+const STEAM=(q=0,o={})=>GRD(1640,110,600)+[-1,1].map((d,i)=>(i?MAN:SELLER)(RX8+d*104,1636,.42,{kind:'man',shirt:'#e2706b',[d<0?'r':'l']:[[-d*120,-250+q*50],[-d*236,-290+q*110]],[d<0?'l':'r']:[[d*92,-220],[d*70,-160]],...o})).join('');
+const START8=(x2=840)=>L(110,YR(100),x2,YR(100),6,K.grey,'stroke-dasharray="4 20"');
+// one match: v = price now, d = candle drawn so far (or null), o: b / s = pull strength, bo / so = team options, t = flag text
+const MATCH=(v,d,o={})=>START8()+LTAG(170,YR(100),'100')+(o.tags||[]).map(([p,t,c])=>LTAG(170,YR(p),t,c)).join('')+ROPE(RX8,600-(o.b||0)*48,1560)+(o.lab===0?'':TX(655,640,'BUYERS',46,K.green)+TX(705,1600,'SELLERS',46,K.red))+BTEAM(o.b||0,o.bo)+STEAM(o.s||0,o.so)+
+ (o.trail?`<path d="M${RX8} ${YR(o.trail[0])} V${YR(o.trail[1])}" stroke="${o.tc||K.red}" stroke-width="34" stroke-linecap="round" opacity=".75"/>`:'')+PFLAG(RX8,YR(v),o.t??String(v))+(d?CN(CX8,d,YR,{w:72,sw:15,...o.cn}):'');
+// candle shapes as paper stickers, origin = body top. k: h hammer, l long-legged, d dragonfly, g gravestone. o: f fill, hl gold halo, op, gl glue edge off
+const SHP=(k,o={})=>{const f=o.f||K.green,b=k==='h'?62:9,y=k==='g'?250:k==='l'?125:0,up=k==='g'?250:k==='l'?125:0,dn=k==='g'?0:k==='l'?135:250,H=(w,c)=>`<path d="M0 ${y-up} V${y+b+dn} M-42 ${y+4} H42 V${y+b-4} H-42Z" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return `<g opacity="${o.op??1}">`+(o.hl?H(104,'#f7c44a'):'')+(o.gl===0?'':H(70,K.ink)+H(58,K.white))+(up?L(0,y-up,0,y,13):'')+(dn?L(0,y+b,0,y+b+dn,13):'')+Rr(-52,y,104,b,b>20?8:3,b>20?f:K.ink,8)+(b>20?`<rect x="20" y="${y+6}" width="26" height="${b-12}" fill="url(#hat)" opacity=".5"/>`:'')+'</g>'};
+const HMR=(x,y,s=1,o={},r=0)=>GG(x,y,s,SHP('h',o),r);
+const PALE='#d9ddd6';
+// name card of one shape
+const SC8=(x,y,k,a,b,o={})=>GG(x,y,o.s||1,CARDP(-112,-250,224,500,GG(0,-190,.92,SHP(k,{gl:0}))+TX(0,b?150:180,a,o.fs||44)+(b?TX(0,202,b,o.fs||44):'')),o.r||0);
+// falling chart and flat chart (own invented numbers in data.js); V = price -> y
+const VD=v=>1420-(v-88)*17,ZONE8=(x=90,w=760)=>`<rect x="${x}" y="${VD(95)}" width="${w}" height="${VD(88.5)-VD(95)}" rx="14" fill="${SUPC}" opacity=".85"/>`+L(x,VD(95),x+w,VD(95),5,K.ink,'stroke-dasharray="18 14"')+L(x,VD(88.5),x+w,VD(88.5),5,K.ink,'stroke-dasharray="18 14"');
+const FALL=(n=99,x=150,w=78)=>MINI(FALL8.slice(0,n),x,w,VD,8);
+const FLAT=(y0,n=99,x=130,w=78,k=22)=>MINI(FLAT8.slice(0,n),x,w,v=>y0-(v-100)*k,8);
+const SLOT=(x,y,w=104,h=250)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="${K.white}" fill-opacity=".6" stroke="${K.ink}" stroke-width="8" stroke-dasharray="20 16"/>`+TX(x,y+h/2+34,'?',110,K.red);
+// a real hammer, a traffic light with only the yellow lamp on, a dragonfly, a grave stone, scissors
+const HTOOL=(x,y,s,r=0)=>GG(x,y,s,Rr(-20,-40,40,330,14,'#d9a86a',8)+`<rect x="2" y="0" width="14" height="280" fill="url(#hat)" opacity=".6"/>`+P('M-120 -110 H70 Q120 -110 140 -60 L104 -66 Q90 -40 62 -36 H-120Z','#9fb0b8',9)+Rr(-146,-122,34,98,6,'#7f929b',8),r);
+const LIGHT8=(x,y,s,on=1)=>GG(x,y,s,L(0,300,0,560,26)+Rr(-110,-300,220,600,40,K.ink)+[['#7a2f2f',-190],[on?K.gold:'#7d6422',0],['#2a5a3e',190]].map(([c,q])=>C(0,q,70,c,8)).join('')+(on?Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36+18})">${i===2||i===7?'':L(0,-150,0,-196,12,K.gd)}</g>`).join(''):''));
+const DFLY=(x,y,s,r=0)=>GG(x,y,s,[-1,1].map(d=>P(`M0 -40 Q${d*70} -110 ${d*130} -74 Q${d*120} -30 0 -26Z`,'#cfe0e6',6)+P(`M0 -22 Q${d*80} -16 ${d*112} 24 Q${d*70} 40 0 -8Z`,'#cfe0e6',6)).join('')+P('M-9 -30 L-6 130 Q0 142 6 130 L9 -30Z',TEAL,6)+C(0,-52,20,TEAL,6),r);
+const STONE=(x,y,s)=>GG(x,y,s,P('M-70 0 V-120 Q-70 -190 0 -190 Q70 -190 70 -120 V0Z','#cdd2cf',8)+`<path d="M30 -4 V-168 Q66 -160 66 -118 V-4Z" fill="url(#hat)" opacity=".6"/>`+L(0,-150,0,-70,9)+L(-26,-124,26,-124,9)+P('M-104 0 H104','none',8));
+const SCIS=(x,y,s,r=0)=>GG(x,y,s,L(0,0,-34,-150,16,'#9fb0b8')+L(0,0,34,-150,16,'#9fb0b8')+`<ellipse cx="-40" cy="56" rx="32" ry="44" fill="none" stroke="${K.red}" stroke-width="18"/><ellipse cx="40" cy="56" rx="32" ry="44" fill="none" stroke="${K.red}" stroke-width="18"/>`+C(0,-6,11,K.ink,3),r);
+// the draw: both teams in one row, rope between them. t = tilt of the pull (-1 buyers win .. 1 sellers win)
+const DRAW8=(t=0,y=1240)=>GRD(y+4,90,850)+ROPEH(150,790,y-153)+[[160,0],[310,1]].map(([x,i])=>BUYR(x+t*20,y,.68,i,{l:[[-20,-226],[30,-222]],r:[[96,-250],[110,-226]]})).join('')+[[630,0],[780,1]].map(([x,i])=>SELR(x+t*20,y,.68,i,{l:[[-96,-250],[-110,-226]],r:[[20,-226],[-30,-222]]})).join('')+L(470,y-200,470,y,6,K.grey,'stroke-dasharray="4 18"')+P(`M${470+t*20} ${y-153} l-34 60 h68Z`,K.gold,7);
+const COVXY8=i=>i<5?[192+(i-1)*186,800]:[285+(i-5)*186,1210];   // seven covers

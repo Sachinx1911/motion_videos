@@ -1,4 +1,4 @@
-# Ep 08: फक्त Price वाचा (Day 8 of 20) script draft 1, 25 Dec 2026: waiting for the user's OK
+# Ep 08: फक्त Price वाचा (Day 8 of 20) 25 Dec 2026: script OK (voice given by the user the same day), storyboard waiting for the user's OK
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = A TUG OF WAR: one candle is the scorecard of one day's match. The rope hangs along the price ruler, BUYERS pull it up, SELLERS pull it down, a small flag on the rope is the price; the ink trail the flag leaves becomes the wick, and start and finish become the body. Then the finished scorecard is cut out and placed at two spots on a chart: pale in the middle, highlighted at support. Day 1 was a chocolate bar, ep02 a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial, ep06 a mountain trail, ep07 a house. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
@@ -20,6 +20,10 @@ Wording (user, 25 Dec 2026): technical words are the main words (price action, h
 
 ## Length
 Words: 155 (counted). By text size (bytes of the block without tags, same voice, after the pause trim): ep07 2349 = 65.1 s; this block is 2503, so about 67-71 s of voice + 3 s end card = about 70-74 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+
+## Voice
+- `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026 14:46. Raw 79.0 s, pause trim `vo_t.wav` 70.5 s (never sped up). All 155 script words are there; numbers heard right: 100, 90, 102, 100, 110, 100. With a 3 s end card the reel is about 73.5 s.
+- Whisper got stuck after 41 s on the whole file, so it ran on 9 s pieces cut at the pauses. Word starts next to a pause were moved to the real sound start: block at the end of `site/cues.js`.
 
 ## End card
 DAY 08/20 · फक्त Price वाचा · @mr.sachinx191 chip + Follow · COMMENT: Dragonfly की Gravestone? · उद्या: दुसरी Candle कोणाची? · small line: हा सल्ला नाही, फक्त माहिती · Source: NSE Technical Analysis Module, StockCharts
