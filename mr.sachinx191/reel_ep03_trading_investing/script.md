@@ -20,8 +20,8 @@ Look: Paper Market (user, 24 Dec 2026: "Paper Market ठेवा", for the rest
 Words: 126 → ep02 rate (131 words = 55.2 s after pause trim) gives about 53 s + about 4 s end card. Studio QC range 30-90 s OK. Voice never sped up; only pauses trimmed.
 
 ## Voice
-- Not recorded yet. Same voice as ep01 and ep02: ElevenLabs "Bunty - Punchy, Crisp and Reel King" → `vo.mp3` in this folder.
-- Watch words by ear: ट्रेडर, इन्व्हेस्टर, इंट्राडे, स्विंग, लाँग टर्म, सेबी, and फक्त (Whisper heard "भक्त" in ep01 and ep02).
+- `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026. Raw 62.0 s → pause trim `vo_t.wav` 53.9 s (never sped up) → `cue_words.json` (mlx-whisper) → `site/cues.js` (all 126 script words aligned).
+- Whisper wrote some words in Hindi spelling or merged them: 7.4, 12.1, 45.5 "आणि" → "और"; 24.1 "नाही" → "नाहीं"; 13.0 "पहिला" → "पहला". Same pattern as ep01 and ep02 (Whisper, not proof of a voice error). The user can check these by ear (times = trimmed voice).
 
 ## End card
 DAY 03/20 · ट्रेडिंग की इन्व्हेस्टिंग? · @mr.sachinx191 chip + Follow · COMMENT: फरक · उद्या: एक Candle काय सांगते? · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI study, Jul 2024 (FY23, equity cash intraday)

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ep03 thumbnail (?v=thumb, hook) and Instagram cover (?v=cover, same text blocks as ep01: title, DAY, 1 CONCEPT, handle). Art = paper.js. Key text inside the grid-safe band y 240-1680. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M,sans-serif;color:#1d2a33}
+svg.f{position:absolute;inset:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 130px/1.2 P,M;white-space:nowrap;letter-spacing:1px}
+.k{padding:0 22px;background:linear-gradient(177deg,transparent 44%,#f7c44a 45%,#f7c44a 90%,transparent 91%)}
+.r{color:#d64545}
+.pill{display:inline-block;font:800 48px/1 P;letter-spacing:3px;padding:20px 36px 16px;border-radius:99px;border:7px solid #1d2a33;background:#fffdf8}
+.lab{position:absolute;left:0;width:1080px;text-align:center;font:800 38px P,M}
+</style></head><body><div id="c"></div>
+<script src="paper.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'thumb',S=h=>PAPER_DEFS+`<svg class="f" viewBox="0 0 1080 1920"><g filter="url(#wob)">${h}</g></svg>`;
+const GR=(y,a,b)=>L(a,y,b,y,9)+`<rect x="${a}" y="${y+7}" width="${b-a}" height="28" fill="url(#hat)"/>`;
+document.getElementById('c').innerHTML=v==='thumb'
+?S(GR(1575,70,1010)+TRD(290,1565,1.85,{r:[[100,-250],[116,-330]]})+INV(800,1565,1.85,{l:[[-100,-250],[-116,-330]]})+CERT(545,935,1.18,-4)+STAMP(300,1700,'1 दिवस',1.15,-4,K.ink)+STAMP(790,1700,'10 वर्षं',1.15,4,K.ink))
+ +`<div class="hl" style="top:250px;font-size:118px">शेअर एकच.</div><div class="hl" style="top:405px;font-size:112px"><span class="k">TRADER</span> कोण?</div><div class="hl" style="top:545px;font-size:112px"><span class="k">INVESTOR</span> कोण?</div>`
+ +`<div class="lab" style="top:1800px;font-size:34px">DAY 03/20 · @mr.sachinx191</div>`
+:S(GR(1130,120,960)+TRD(350,1125,1.2,{r:[[100,-250],[92,-318]]})+INV(730,1125,1.2,{l:[[-100,-250],[-92,-318]]})+CERT(540,748,.86,-3))
+ +`<div class="hl" style="top:200px;font-size:124px">ट्रेडिंग की<br><span class="k">इन्व्हेस्टिंग?</span></div>`
+ +`<div class="lab" style="top:1215px"><span class="pill">DAY 03 / 20</span></div><div class="hl" style="top:1335px;font-size:76px">1 दिवस. <span class="k">1 CONCEPT.</span></div>`
+ +`<div class="lab" style="top:1465px">शून्यापासून मार्केट समजेपर्यंत</div><div class="lab" style="top:1590px;font-size:40px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
