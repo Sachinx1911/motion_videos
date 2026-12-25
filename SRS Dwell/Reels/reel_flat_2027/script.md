@@ -1,5 +1,5 @@
 # 2027 मध्ये flat स्वस्त होणार का?
-Draft 1, 25 Dec 2026. WAITING FOR THE USER'S SCRIPT OK (no voice, look, images or animation before it).
+Draft 1, 25 Dec 2026. Script OK by the user 25 Dec 2026. Next: voice, then look.
 Source of the idea: transcript of another creator's reel, pasted by the user. Same news-report flow (question → shocking figures → 3 reasons → what it means for the buyer), own wording, own verified numbers. The original's figures (Bengaluru 31%, Mumbai 15%) are NOT used: no report found with them.
 Angle: sales falling is not the same as prices falling. 2027 stays a question, no prediction, no buy / wait advice.
 Overlap check: reel_flat_price_why (why prices rose) and reel_rent_vs_buy (20-year rent vs buy) do not cover this; no number is repeated from them.
