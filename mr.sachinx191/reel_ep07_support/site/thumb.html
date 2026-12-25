@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ep07 thumbnail (?v=thumb, hook) and Instagram cover (?v=cover, same text blocks as ep01: title, DAY, 1 CONCEPT, handle). Art = paper.js. Key text inside the grid-safe band y 240-1680. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M,sans-serif;color:#1d2a33}
+svg.f{position:absolute;inset:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 130px/1.2 P,M;white-space:nowrap;letter-spacing:1px}
+.k{padding:0 22px;background:linear-gradient(177deg,transparent 44%,#f7c44a 45%,#f7c44a 90%,transparent 91%)}
+.r{color:#d64545}
+.pill{display:inline-block;font:800 48px/1 P;letter-spacing:3px;padding:20px 36px 16px;border-radius:99px;border:7px solid #1d2a33;background:#fffdf8}
+.lab{position:absolute;left:0;width:1080px;text-align:center;font:800 38px P,M}
+</style></head><body><div id="c"></div>
+<script>const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;</script><script src="data.js"></script><script src="paper.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'thumb',S=h=>PAPER_DEFS+`<svg class="f" viewBox="0 0 1080 1920"><g filter="url(#wob)">${h}</g></svg>`;
+// one cut-open room: support floor held by buyers, resistance roof, the ball drawing the price; q = how far the line is drawn
+const ROOMX=(pts,q,o={})=>INSIDE(Y2,Y1)+Rr(102,Y2-92,28,Y1-Y2+92,4,'#e9bd82',7)+Rr(810,Y2-92,28,Y1-Y2+92,4,'#e9bd82',7)+SLAB(102,838,Y2-92,{f:RESC,t:o.r||'RESISTANCE'})+SLAB(102,838,Y1,{f:SUPC,t:o.s||'SUPPORT'})+PL(pts,q,{});
+document.getElementById('c').innerHTML=v==='thumb'
+?S(GG(70,-40,1,ROOMX([[165,1060],[270,1326],[400,794],[540,1326],[680,794],[770,1326]],4.99,{})+[[250,0],[470,1],[690,2]].map(([x,i])=>BUYR(x,1700,.6,i,{})).join('')))
+ +`<div class="hl" style="top:200px;font-size:132px">भाव <span class="r">तीनदा</span></div><div class="hl" style="top:355px;font-size:132px"><span class="k">इथूनच फिरला</span></div>`
+ +`<div class="lab" style="top:1735px;font-size:56px">Support, Resistance सोप्या भाषेत</div><div class="lab" style="top:1825px;font-size:34px">DAY 07/20 · @mr.sachinx191</div>`
+:S(GG(211,108,.7,ROOMX([[165,1060],[270,1326],[400,794],[540,1326],[680,794],[765,1010]],5,{})))
+ +`<div class="hl" style="top:215px;font-size:130px">Support आणि<br><span class="k">Resistance</span></div>`
+ +`<div class="lab" style="top:1215px"><span class="pill">DAY 07 / 20</span></div><div class="hl" style="top:1335px;font-size:76px">1 दिवस. <span class="k">1 CONCEPT.</span></div>`
+ +`<div class="lab" style="top:1465px">शून्यापासून मार्केट समजेपर्यंत</div><div class="lab" style="top:1590px;font-size:40px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>

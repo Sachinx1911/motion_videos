@@ -1,4 +1,4 @@
-# Ep 07: फरशी आणि छत (Day 7 of 20) script draft 6, 25 Dec 2026: text of draft 3 chosen by the user, new series ending; OK (voice given by the user the same day)
+# Ep 07: फरशी आणि छत (Day 7 of 20) script draft 6, 25 Dec 2026: text of draft 3 chosen by the user, new series ending; OK (voice given by the user the same day); storyboard OK, video rendered 25 Dec 2026
 
 Tried and dropped by the user the same day: the price as a talking character (draft 4, "ase nako"), two people with two memories (draft 5)
 
