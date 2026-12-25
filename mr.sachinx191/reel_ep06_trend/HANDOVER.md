@@ -12,7 +12,7 @@
 - Thumbnail `out/mr.sachinx191_ep06_trend_thumbnail.jpg`, cover `out/cover_ep06_trend_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- Waiting for the user to watch the video. Not posted: only on the user's word. Caption + YouTube text are in script.md. The quiz answer (LH) is never shown.
+- Video APPROVED by the user (25 Dec 2026), no notes. Not posted: only on the user's word. Caption + YouTube text are in script.md. The quiz answer (LH) is never shown.
 
 ## Next
 - Day 7 "फरशी आणि छत" (support, resistance, trendline, role reversal) = new session, Paper Market, start from this reel's paper.js and scenes.js; the end card shows a room with a floor and a roof (ROOM).
