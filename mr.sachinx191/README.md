@@ -32,4 +32,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Voice vo.mp3 (Bunty, 58.0 s raw)
 - [ ] User checks 2 words in the voice (0:05 पण, 0:50 फक्त), then storyboard + build
 - [x] Episode 2 "शेअर बाजार चालतो कसा?" → `reel_ep02_market/` rendered 23 Dec 2026 (59.2 s, Paper Market look, all drawn in code), video APPROVED by the user (23 Dec 2026), not posted yet
-- [ ] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` rendered 25 Dec 2026 (57.9 s, Paper Market), waits for the user's OK on the video
+- [x] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` rendered 25 Dec 2026 (57.9 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet

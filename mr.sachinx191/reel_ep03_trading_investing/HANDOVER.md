@@ -13,5 +13,5 @@
 - Thumbnail `out/mr.sachinx191_ep03_trading_investing_thumbnail.jpg`, cover `out/cover_ep03_trading_investing_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-- User watches the video: OK or notes. Post and push only on his word. Caption + YouTube text are in script.md.
+- Video APPROVED (user, 25 Dec 2026: "Video OK"). Not posted, not pushed: only on his word. Caption + YouTube text are in script.md.
 - Day 4 "एक Candle काय सांगते?" = new session, Paper Market, start from this reel's paper.js and scenes.js engine.
