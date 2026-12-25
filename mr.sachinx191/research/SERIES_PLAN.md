@@ -2,7 +2,7 @@
 
 Built from the user's class mind map and images: every class topic is attached to the video where it fits. Only topic names are used; text, examples and art are our own.
 
-1. Series 1, trading basics: 20 days (days 1-3 done)
+1. Series 1, trading basics: intro + 20 days (intro and days 2-4 done; day 1 added 25 Dec 2026: the user noticed the trailer had taken the place of the first lesson)
 2. Series 2, know the company (fundamentals): 12 videos
 3. Series 3, advanced: rough order
 
@@ -13,10 +13,11 @@ Rule of the order: a day only uses what earlier days taught. Every episode: Pape
 | Day | Marathi working title | One main idea | Class topics attached | Kept out (where it goes) |
 |---|---|---|---|---|
 | | FOUNDATION | | | |
-| 1 | ट्रेडिंग म्हणजे समुद्र | series trailer | DONE | |
+| Intro | ट्रेडिंग म्हणजे समुद्र | series trailer, no day number (it says "the next 20 days") | DONE (`reel_ep01_ocean/`) | |
+| 1 | शेअर म्हणजे नक्की काय? | a share is a small part of a company | why a company sells shares, 1 share = part owner, how a holder gains (price, dividend) and that the price can also fall; leads into day 2, which opens with "you bought a share" | face value, right to vote, AGM, IPO, dividend yield (series 2) |
 | 2 | शेअर बाजार चालतो कसा? | who buys, who sells, where | DONE | |
 | 3 | ट्रेडिंग की इन्व्हेस्टिंग? | two different goals | DONE | |
-| 4 | एक Candle काय सांगते? | one candle holds 4 prices | study of graph (line vs candlestick), open, high, low, close, body and wick | bar graph (skip), last price (day 14), previous close (day 13), patterns (days 8-9) |
+| 4 | एक Candle काय सांगते? | one candle holds 4 prices | DONE; study of graph (line vs candlestick), open, high, low, close, body and wick | bar graph (skip), last price (day 14), previous close (day 13), patterns (days 8-9) |
 | 5 | 1 मिनिट की 1 दिवस? | same share, different picture | what technical analysis is (one line), timeframes, who looks at which | multi-timeframe method (series 3) |
 | | READING THE CHART | | | |
 | 6 | Trend कसा ओळखायचा? | higher highs or lower lows | up, down, sideways; HH, HL, LH, LL; Dow theory: primary, secondary, minor | |
@@ -55,7 +56,7 @@ One imaginary company runs through all 12 videos, so the numbers connect from on
 
 | No. | Concept | Marathi working title | What it covers |
 |---|---|---|---|
-| 1 | Equity and shareholder rights | 1 शेअर घेतला, हातात काय आलं? | equity, shares, right to vote, AGM, face value vs market price |
+| 1 | Equity and shareholder rights | 1 शेअर घेतला, हातात काय आलं? | goes deeper than day 1: equity, right to vote, AGM, face value vs market price |
 | 2 | Dividend | शेअर न विकता पैसे मिळतात का? | dividend, dividend yield, why a high yield is not always good |
 | 3 | IPO + FPO | IPO म्हणजे नक्की काय? | primary vs secondary market, IPO, FPO, allotment |
 | 4 | Bonus + split | फुकट शेअर मिळाले? | more shares, lower price, same total value |
