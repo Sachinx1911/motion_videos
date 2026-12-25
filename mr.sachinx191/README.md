@@ -12,6 +12,7 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - Education only (SEBI): no buy/sell calls, no stock picks, no targets, no return or profit promises, no broker / app / course promotion or referral links. Every reel says "हा सल्ला नाही, फक्त माहिती" (voice or on screen) and the caption carries a one-line disclaimer.
 - Charts are illustrative: draw our own example candles, never a named stock with recent prices. SEBI rule for education-only persons: no recent market price data with a security's name (3 months in the 29 Jan 2025 circular; a 8 May 2026 circular reportedly cut it to 30 days, not yet checked on sebi.gov.in). We stay safe with drawn examples or data older than 3 months. No live tickers, no "LIVE" tag, no forex pairs like XAUUSD (forex trading by Indian residents is allowed only in INR pairs on Indian exchanges): use "उदाहरण चार्ट" / NIFTY-style generic labels.
 - Fact-check every number against a primary source (SEBI, NSE, BSE, RBI) before the voice; keep a fact table in each script.md.
+- Wording (user, 25 Dec 2026): use the technical words (support, resistance, zone, higher low, buyers, sellers) as the main words; a Marathi comparison (फरशी, छत) comes once to explain the word and is not repeated.
 - Voice never sped up; calm motion; thumbnail + vertical cover with every reel; Studio UI in English.
 - Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
 
@@ -37,4 +38,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Episode 4 "एक Candle काय सांगते?" → `reel_ep04_candle/` rendered 25 Dec 2026 (56.2 s, Paper Market), video accepted by the user (25 Dec 2026: push and make the next one), not posted yet
 - [x] Episode 5 "1 मिनिट की 1 दिवस?" → `reel_ep05_timeframe/` rendered 25 Dec 2026 (64.0 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
 - [x] Episode 6 "Trend कसा ओळखायचा?" → `reel_ep06_trend/` rendered 25 Dec 2026 (61.2 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
-- [ ] Episode 7 "फरशी आणि छत" → `reel_ep07_support/` script draft 1 (25 Dec 2026, fact-checked vs the NSE module), Studio-ready, waiting for the user's script OK and voice
+- [ ] Episode 7 "फरशी आणि छत" → `reel_ep07_support/` script draft 2 (25 Dec 2026, technical words, fact-checked vs the NSE module), Studio-ready, waiting for the user's script OK and voice
