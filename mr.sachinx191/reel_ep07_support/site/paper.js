@@ -179,3 +179,11 @@ const HOUSE=(x1,x2,ys,o={})=>`<rect x="${x1}" y="${ys[1]}" width="${x2-x1}" heig
   Rr(x1-26,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+Rr(x2,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+SLAB(x1-46,x2+46,ys[0]-54,{f:'#e2706b'})+SLAB(x1-26,x2+26,ys[1],{hole:o.hole})+SLAB(x1-46,x2+46,ys[2],{});
 const WINDOW=(x,y,s)=>GG(x,y,s,Rr(-62,-74,124,148,8,'#cfe0e6',7)+L(0,-74,0,74,6)+L(-62,0,62,0,6)+Rr(-76,74,152,20,5,'#e9bd82',6));
 const BALL=(x,y,r=34)=>`<ellipse cx="${x+4}" cy="${y+5}" rx="${r}" ry="${r}" fill="${K.ink}"/>`+C(x,y,r,K.gold,7)+`<path d="M${x-r*.8} ${y-r*.1} Q${x} ${y+r*.5} ${x+r*.8} ${y-r*.1}" fill="none" stroke="${K.ink}" stroke-width="5"/>`;   // the price
+// price as a character (first person story), origin = centre of the ball. o: mood happy|scared|dizzy, l/r = hand points, look = [dx,dy]
+const PRICE=(x,y,s,o={})=>{const m=o.mood||'happy',l=o.l||[-104,-34],r=o.r||[104,-34],k=o.look||[0,0];
+ const eye=q=>m==='dizzy'?L(q-11,-24,q+11,-2,6)+L(q+11,-24,q-11,-2,6):C(q,-13,18,'#fff',5)+`<circle cx="${q+k[0]*7}" cy="${-13+k[1]*7}" r="7.5" fill="${K.ink}"/>`;
+ return GG(x,y,s,limb([[-54,16],l],14,K.gold)+limb([[54,16],r],14,K.gold)+limb([[-24,62],o.ll||[-34,102]],14,K.gold)+limb([[24,62],o.rl||[34,102]],14,K.gold)+C(6,8,74,K.ink)+C(0,0,74,K.gold,8)+`<path d="M34 -62 A72 72 0 0 1 10 70 Q62 30 34 -62Z" fill="url(#hat)" opacity=".55"/>`+eye(-24)+eye(24)+
+  (m==='happy'?P('M-26 24 Q0 54 26 24Z','#fff',6):m==='scared'?`<ellipse cx="0" cy="36" rx="13" ry="17" fill="${K.ink}"/>`:P('M-24 38 Q-12 24 0 38 Q12 52 24 38','none',6)),o.rot||0)};
+// CLOTH: the catching sheet, sag > 0 hangs down, sag < 0 is pushed up (under a roof sheet). Its depth is the zone. hole = 1 leaves a torn gap, patch = 1 is sewn again
+const CLOTH=(x1,x2,y,sag,f,o={})=>{const h=o.h||40,m=(x1+x2)/2,d=`M${x1} ${y} Q${m} ${y+sag*2} ${x2} ${y} L${x2-6} ${y+h} Q${m} ${y+h+sag*2} ${x1+6} ${y+h}Z`;
+ return P(d,f,8)+`<path d="${d}" fill="url(#hat)" opacity=".35"/>`+C(x1,y+h/2,15,K.white,6)+C(x2,y+h/2,15,K.white,6)+(o.patch?`<rect x="${m-52}" y="${y+sag-8}" width="104" height="${h+16}" rx="8" fill="${K.gold}" ${I(6)} stroke-dasharray="14 10"/>`:'')};
