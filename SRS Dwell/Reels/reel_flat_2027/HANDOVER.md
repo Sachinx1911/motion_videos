@@ -16,3 +16,4 @@ Updated 25 Dec 2026.
 - To re-render after notes: fix scenes.js, then double-click the changed clips in Studio (names in site/clips.json).
 - 25 Dec 2026, user "ho, bhar": the empty lower card filled at 36.8 s (couple), 49.6 s (dashed up / down arrows), 53.3 s (checklist rows from the first word). Clips 7 and 9 re-rendered, final video and the 82_ copy updated.
 - 25 Dec 2026, user: thumbnail text = "2027 मध्ये फ्लॅट स्वस्त होणार?" (no "का", big red ? for curiosity). Tag shows ₹ so there is one ? only.
+- 25 Dec 2026: thumbnail approved by the user. Next step: post / schedule only on the user's yes; then set the posted date in Studio.
