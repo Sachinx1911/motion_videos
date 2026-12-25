@@ -14,7 +14,7 @@ Rule of the order: a day only uses what earlier days taught. Every episode: Pape
 |---|---|---|---|---|
 | | FOUNDATION | | | |
 | Intro | ट्रेडिंग म्हणजे समुद्र | series trailer, no day number (it says "the next 20 days") | DONE (`reel_ep01_ocean/`) | |
-| 1 | शेअर म्हणजे नक्की काय? | a share is a small part of a company | why a company sells shares, 1 share = part owner, how a holder gains (price, dividend) and that the price can also fall; leads into day 2, which opens with "you bought a share" | face value, right to vote, AGM, IPO, dividend yield (series 2) |
+| 1 | शेअर म्हणजे नक्की काय? | a share is a small part of a company | DONE (`reel_day01_share/`); why a company sells shares, 1 share = part owner, how a holder gains (price, dividend) and that the price can also fall; leads into day 2, which opens with "you bought a share" | face value, right to vote, AGM, IPO, dividend yield (series 2) |
 | 2 | शेअर बाजार चालतो कसा? | who buys, who sells, where | DONE | |
 | 3 | ट्रेडिंग की इन्व्हेस्टिंग? | two different goals | DONE | |
 | 4 | एक Candle काय सांगते? | one candle holds 4 prices | DONE; study of graph (line vs candlestick), open, high, low, close, body and wick | bar graph (skip), last price (day 14), previous close (day 13), patterns (days 8-9) |

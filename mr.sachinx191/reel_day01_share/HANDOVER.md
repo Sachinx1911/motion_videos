@@ -13,5 +13,5 @@
 - Thumbnail `out/mr.sachinx191_day01_share_thumbnail.jpg`, cover `out/cover_day01_share_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-- The user watches the video once with sound and gives notes or OK. Two words worth one listen: 0:21 "तुम्ही", 0:53 "आणि".
+- Video APPROVED by the user (25 Dec 2026), no notes. This reel is finished.
 - Not posted, not pushed: only on the user's word. Caption + YouTube text are in script.md.
