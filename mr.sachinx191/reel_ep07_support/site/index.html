@@ -79,6 +79,7 @@ async function init(){
   for(const w of [400,500,600,700,800,900]){await document.fonts.load(w+' 50px P','अआक्ष123')}await document.fonts.ready;
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));
   const bgi=[...new Set(BGS.map(b=>b.img))];await Promise.all(bgi.map(s=>{const i=new Image();i.src='a/'+s;return i.decode().catch(()=>0)}));
+  window.KEEP=[];await Promise.all([1,2,3,4,5,6].map(i=>{const m=new Image();m.src='a/cov'+i+'.jpg';KEEP.push(m);return m.decode().catch(()=>0)}));   // covers of days 1-6
   window.READY=true;
 }
 init();
