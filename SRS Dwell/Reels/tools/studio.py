@@ -48,15 +48,28 @@ def title(name):
         return ' '.join(w[:1].upper() + w[1:] for w in name.replace('reel_', '').split('_'))
 
 
+def series(d):
+    """(order, title) of one reel. pipeline.json "order" / "title" win; else a topic with "Day 7/20" gives order 7 and "Day 7: Name"; other reels: (None, normal title)"""
+    n = os.path.basename(d); j = pj_load(d); o = j.get('order'); t = j.get('title')
+    if o is None:
+        m = re.search(r'\bDay (\d+)/\d+', j.get('topic') or ''); o = int(m.group(1)) if m else None
+        if m and not t: t = f"Day {o}: " + title(re.sub(r'^reel_(ep|day)\d+_', 'reel_', n))
+    return o, t or title(n)
+
+
+def seq(r): return (0, -r['mtime']) if r.get('order') is None else (1, r['order'])  # a day series stays in its own order; everything else newest first
+
+
 def reels():
     out = []
     for d in sorted(glob.glob(os.path.join(ROOT, 'reel_*'))):
         if os.path.basename(d).startswith('reel_theme_'): continue  # look templates (Gold, Documentary), not reels
         if not os.path.isfile(os.path.join(d, 'site', 'index.html')) or not os.path.isfile(os.path.join(d, 'site', 'scenes.js')): continue
         n = os.path.basename(d); v = final_video(d); th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); m = os.path.getmtime(os.path.join(d, 'site', 'scenes.js'))
-        out.append({'name': n, 'title': title(n), 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
+        o, tt = series(d)
+        out.append({'name': n, 'title': tt, 'order': o, 'mtime': m, 'date': time.strftime('%d %b %Y', time.localtime(m)), 'script': os.path.exists(os.path.join(d, 'script.md')),
                     'voice': os.path.exists(os.path.join(d, 'vo.mp3')), 'video': bool(v), 'thumb': bool(th), 'thumbFile': os.path.basename(max(th, key=os.path.getmtime)) if th else None})
-    return sorted(out, key=lambda r: -r['mtime'])
+    return sorted(out, key=seq)
 
 
 def final_video(d):
@@ -209,7 +222,7 @@ def image_prompts(d):
         if ln.startswith('## '): sec = ln[3:].strip(); continue
         m = re.match(r'^[-*\s]*`?([A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+)`?\s*(\([^)]*\))?\s*:\s*(.{30,})$', ln)
         if not m: continue
-        i = m.group(1); have = sorted(glob.glob(os.path.join(d, 'site', 'a', i + '.*'))) or sorted(glob.glob(os.path.join(d, 'raw', i + '.*')))
+        i = m.group(1); have = sorted(glob.glob(os.path.join(d, 'site', 'a', i + '.*'))) or sorted(glob.glob(os.path.join(d, 'raw', i + '.*'))) or sorted(glob.glob(os.path.join(d, 'site', 'a', i + '_[a-d].*')))  # _a, _b = variants of one prompt
         out.append({'id': i, 'size': (m.group(2) or '').strip('()'), 'sec': sec, 'prompt': m.group(3).strip(), 'have': bool(have),
                     'img': ('/r/%s/%s/%s' % (os.path.basename(d), 'site/a' if '/site/a/' in have[0] else 'raw', os.path.basename(have[0]))) if have else None})
     return out
@@ -533,10 +546,11 @@ def gallery():
         v = final_video(d)
         if not v or os.path.basename(d) == 'reel_studio_test': continue
         th = glob.glob(os.path.join(d, 'out', '*thumbnail*.jpg')); f = os.path.join(d, 'out', v)
-        out.append({'name': os.path.basename(d), 'title': title(os.path.basename(d)), 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
+        o, tt = series(d)
+        out.append({'name': os.path.basename(d), 'title': tt, 'order': o, 'video': v, 'thumb': os.path.basename(max(th, key=os.path.getmtime)) if th else None, 'size': round(os.path.getsize(f) / 1e6, 1),
                     'mtime': os.path.getmtime(f), 'date': time.strftime('%d %b %Y', time.localtime(os.path.getmtime(f))), 'caption': caption(d), 'youtube': youtube(d),
                     'studio': os.path.isfile(os.path.join(d, 'site', 'index.html')) and os.path.isfile(os.path.join(d, 'site', 'scenes.js'))})
-    return sorted(out, key=lambda r: -r['mtime'])
+    return sorted(out, key=seq)
 
 
 SFXLIB = {}

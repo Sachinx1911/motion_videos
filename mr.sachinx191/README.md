@@ -13,6 +13,7 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - Charts are illustrative: draw our own example candles, never a named stock with recent prices. SEBI rule for education-only persons: no recent market price data with a security's name (3 months in the 29 Jan 2025 circular; a 8 May 2026 circular reportedly cut it to 30 days, not yet checked on sebi.gov.in). We stay safe with drawn examples or data older than 3 months. No live tickers, no "LIVE" tag, no forex pairs like XAUUSD (forex trading by Indian residents is allowed only in INR pairs on Indian exchanges): use "उदाहरण चार्ट" / NIFTY-style generic labels.
 - Fact-check every number against a primary source (SEBI, NSE, BSE, RBI) before the voice; keep a fact table in each script.md.
 - Wording (user, 25 Dec 2026): use the technical words (support, resistance, zone, higher low, buyers, sellers) as the main words; a Marathi comparison (फरशी, छत) comes once to explain the word and is not repeated.
+- Studio names and order (user, 25 Dec 2026): Intro first, then Day 1, Day 2 ... Set `"title": "Day N: Name"` and `"order": N` in each reel's `pipeline.json`. Without them Studio reads "Day N/20" from `topic` and uses the folder name.
 - Voice never sped up; calm motion; thumbnail + vertical cover with every reel; Studio UI in English.
 - Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
 
