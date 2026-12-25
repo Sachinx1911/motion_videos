@@ -1,4 +1,4 @@
-# look.md - Pavankhind (25 Dec 2026, waiting for the user's approval)
+# look.md - Pavankhind (25 Dec 2026, APPROVED by the user)
 
 One unbroken drone view, top of screen = east. Real terrain for the map, generated pictures for the ground, code for every man.
 

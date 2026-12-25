@@ -1,6 +1,6 @@
 # reel_pavankhind - handover (25 Dec 2026)
 
-Done: `facts.md`; `script.md` draft 1 APPROVED by the user (25 Dec 2026); crowd test works; look built, silent 55 s version in `out/look_silent.mp4` (`look.md`), waiting for approval. NOT started: voice, sound, final timing.
+Done: `facts.md`; `script.md` draft 1 APPROVED by the user (25 Dec 2026); crowd test works; look built, silent 55 s version in `out/look_silent.mp4` (`look.md`), look APPROVED by the user (25 Dec 2026). Waiting for `vo.mp3`. NOT started: voice, sound, final timing.
 
 ## Decided by the user
 - Pavankhind first, Marathi, style of the 3 references, everything in `Maratha Battles/`.
@@ -19,13 +19,18 @@ About 600 left Panhala, about 300 at the pass, 3,000 pursuers (Dutch letter 1660
 ## Map
 Enemy from the east, uphill; fort to the west. Exact place of the pass is disputed: never pin it. `research/pass_map.jpg`.
 
+## Gun time (user asked, 25 Dec 2026)
+Forenoon, about 9 to 10:30 am (facts.md row 10b). Keep the fort scene in daylight; no clock time on screen.
+
 ## Open
 - Mehendale's book not checked (facts.md section 5). Which page will post: not decided.
 
 ## Next steps
-1. User: approve the look; record the voice from the block in `script.md` as `vo.mp3` here (never sped up).
+1. User: make the voice from the block in `script.md` as `vo.mp3` here (never sped up).
 2. Move `PH`, `CAM`, `KMK`, `BOOM` and the sim phases to the real voice timing.
-3. Sound (own or licensed drums, rain, crowd, 3 guns, tutari), cover, final render.
+   Check pace first: about 24 s of speech spread over 55 s; line starts are in the table in `script.md`. Move `BOOM` so the first gun comes just before line 4.
+3. Soften the third gun flash (41.4 s, near-white blob) and the plain-white fog at 39.6 and 42.5 s.
+4. Safe-area check (this reel has no `site/index_safe.html`), then sound (own or licensed drums, rain, crowd, 3 guns, tutari), cover, final render.
 
 ## Flow note
 Set the aspect ratio only on the tab of our own project (match the project id in the URL): other sessions share the same Chrome window. If a job says "tile menu did not open", the picture exists: `flow_assets` + `flow_download` into a new folder name.
