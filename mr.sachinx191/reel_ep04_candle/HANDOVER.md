@@ -1,12 +1,17 @@
 # HANDOVER: mr.sachinx191 ep04 "एक Candle काय सांगते?" (25 Dec 2026)
 
 ## Done
-- `script.md`: 132 words, fact table vs the NSE Technical Analysis Module. Script counted as OK because the user recorded it as written (25 Dec 2026). Quiz CTA: Open 100, Close 90, हिरवी की लाल? The answer (लाल) is never shown in the video or caption.
-- Voice: vo.mp3 (Bunty, 60.4 s) → vo_t.wav 52.1 s → cue_words.json → site/cues.js. Never sped up.
-- Storyboard: 29 frames on the real voice times, `out/storyboard_paper.html` + `.jpg`. Source `sb/frames.js`, build + checks `sb/mk.py` (Python 3.13, has Playwright; optional frame numbers save a zoom sheet to /tmp/ep04_zoom.jpg). Words match, safe area OK. WAITING for the user's OK.
-- `site/paper.js` = ep03 art kit + ep04 drawings (WAX, CN, YV, DAY1, PTAG, LVL, PENC, POT, SUN, TICKG). `site/scenes.js` = ep03 page engine + one title page only.
+- Script OK (the user recorded it as written) and storyboard OK (user, 25 Dec 2026: "Storyboard OK"). 132 words, fact table vs the NSE Technical Analysis Module. Quiz CTA: Open 100, Close 90, हिरवी की लाल? The answer (लाल) is never shown in the video or caption: reply to comments / day 5 can give it.
+- Voice: vo.mp3 (Bunty, 60.4 s) → vo_t.wav 52.1 s → cue_words.json → site/cues.js. Never sped up. 43 word starts after a pause were moved to the real sound start (table at the top of scenes.js, measured in vo_t).
+- `site/paper.js` = ep03 art kit + ep04 drawings (WAX, CN, YV, DAY1, PTAG, LVL, PENC, POT, SUN, TICKG). `site/scenes.js` = page engine + 16 pages, END 56.2.
+- Changed after the storyboard: headings use the spoken words on their cue ("4 भाव" comes in on the word, "दिवसात भाव / किती वर? / किती खाली?", "मेणबत्तीच्या / वातीसारख्या", "उद्या भाव / वाढणार?" stays up while the नाही stamp lands).
+- Sound: `make_audio.py` → music.wav + sfx/ (same instruments as ep03, new key and chords, darker 34.4-42.4 s). audio.json bed 1.0, gain 1.4.
+
+## Render
+- `out/mr.sachinx191_ep04_candle.mp4`: Studio render 25 Dec 2026, 1080x1920, 30 fps, 56.2 s, 26.9 MB, -14.0 LUFS, peak -0.3 dBFS. Studio QC 10/10, no black or frozen stretch, voice in sync (0 samples off), safe area checked every 0.3 s.
+- Re-render: Studio (`sachinx191-studio-mac`, :4549) > Render, end 56.2.
+- Thumbnail `out/mr.sachinx191_ep04_candle_thumbnail.jpg`, cover `out/cover_ep04_candle_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-1. User OK on the storyboard.
-2. Scenes in `site/scenes.js` on voice cues (copy the frame art from `sb/frames.js`; F1 → F2 = wax candle turns into the chart candle; F8 to F12 = one page, path and candle grow together). Check word onsets by loudness as in ep03.
-3. Sound (`make_audio.py` from ep03), render END about 56 s, QC, thumbnail + 1080x1920 cover, README status.
+- User watches the video once with sound and says OK or gives notes. Not posted, not pushed: only on the user's word. Caption + YouTube text are in script.md.
+- Day 5 "1 मिनिट की 1 दिवस?" = new session, Paper Market, start from this reel's paper.js and scenes.js.

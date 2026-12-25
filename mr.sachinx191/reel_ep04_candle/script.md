@@ -1,4 +1,4 @@
-# Ep 04: एक Candle काय सांगते? (Day 4 of 20) script OK 25 Dec 2026 (the user recorded it as written), storyboard waiting for OK
+# Ep 04: एक Candle काय सांगते? (Day 4 of 20) script OK 25 Dec 2026 (the user recorded it as written), storyboard OK 25 Dec 2026
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = ONE big candle that stays in the middle for the whole reel while a price ruler (90 to 120) runs down the left; ep02 was a chain, ep03 a split page. It opens as a real wax candle (मेणबत्ती) that turns into the chart candle, so "body" and "wick" explain themselves. Tone: informal "तुम्ही", calm, teacher with a pencil. Format: chain-reveal (one candle, 4 prices → line graph shows only 1 → build the candle price by price → colour rule → "green = goes up tomorrow?" twist → quiz).
 

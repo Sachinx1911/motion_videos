@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ep04 thumbnail (?v=thumb, hook) and Instagram cover (?v=cover, same text blocks as ep01: title, DAY, 1 CONCEPT, handle). Art = paper.js. Key text inside the grid-safe band y 240-1680. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M,sans-serif;color:#1d2a33}
+svg.f{position:absolute;inset:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 130px/1.2 P,M;white-space:nowrap;letter-spacing:1px}
+.k{padding:0 22px;background:linear-gradient(177deg,transparent 44%,#f7c44a 45%,#f7c44a 90%,transparent 91%)}
+.r{color:#d64545}
+.pill{display:inline-block;font:800 48px/1 P;letter-spacing:3px;padding:20px 36px 16px;border-radius:99px;border:7px solid #1d2a33;background:#fffdf8}
+.lab{position:absolute;left:0;width:1080px;text-align:center;font:800 38px P,M}
+</style></head><body><div id="c"></div>
+<script src="paper.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'thumb',S=h=>PAPER_DEFS+`<svg class="f" viewBox="0 0 1080 1920"><g filter="url(#wob)">${h}</g></svg>`;
+const GR=(y,a,b)=>L(a,y,b,y,9)+`<rect x="${a}" y="${y+7}" width="${b-a}" height="28" fill="url(#hat)"/>`;
+const D=DAY1,B=v=>1470-(v-90)*24,Q=(y,s=96)=>PTAG(y,'?',K.gold,K.ink,650,190,64);
+document.getElementById('c').innerHTML=v==='thumb'
+?S(GR(1610,70,1010)+TRD(270,1600,1.85,{mood:'think',r:[[104,-250],[60,-330]]})+CN(560,D,B,{w:130,sw:26})+[120,110,100,90].map(q=>LVL(B(q),q%30?700:580,815)+PTAG(B(q),'?',K.gold,K.ink,825,185,64)).join(''))
+ +`<div class="hl" style="top:235px;font-size:158px">1 <span class="k">CANDLE</span></div><div class="hl" style="top:430px;font-size:158px">4 भाव<span class="r">?</span></div>`
+ +`<div class="lab" style="top:1700px;font-size:60px">वाचता येतात तुम्हाला?</div><div class="lab" style="top:1805px;font-size:34px">DAY 04/20 · @mr.sachinx191</div>`
+:S(GR(1130,120,960)+WAX(330,1122,.72,1)+ARR('M440 850 H560 m-34 -28 l34 28 l-34 28',K.gd,14)+CN(720,D,q=>1105-(q-90)*17,{w:88,sw:18}))
+ +`<div class="hl" style="top:200px;font-size:124px">एक CANDLE<br><span class="k">काय सांगते?</span></div>`
+ +`<div class="lab" style="top:1215px"><span class="pill">DAY 04 / 20</span></div><div class="hl" style="top:1335px;font-size:76px">1 दिवस. <span class="k">1 CONCEPT.</span></div>`
+ +`<div class="lab" style="top:1465px">शून्यापासून मार्केट समजेपर्यंत</div><div class="lab" style="top:1590px;font-size:40px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
