@@ -13,5 +13,5 @@
 - Thumbnail `out/mr.sachinx191_ep04_candle_thumbnail.jpg`, cover `out/cover_ep04_candle_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Next
-- User watches the video once with sound and says OK or gives notes. Not posted, not pushed: only on the user's word. Caption + YouTube text are in script.md.
+- Video accepted: the user gave no notes and asked to push and make the next video (25 Dec 2026). Not posted: only on the user's word. Caption + YouTube text are in script.md.
 - Day 5 "1 मिनिट की 1 दिवस?" = new session, Paper Market, start from this reel's paper.js and scenes.js.
