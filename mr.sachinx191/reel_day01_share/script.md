@@ -22,6 +22,9 @@ Words: 135 (counted). By the ep02 and ep04 rates (Bunty, after the pause trim) a
 - `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (stability 50, similarity 75, v4), file of 25 Dec 2026 05:42 UTC. Raw 62.9 s → pause trim `vo_t.wav` 54.4 s (never sped up) → `cue_words.json` (mlx-whisper) → `site/cues.js` (all 135 script words, 8 times interpolated).
 - Every number and term is there. Whisper first wrote "15" for पन्नास (22.3, 33.4, 43.9) and "44" for चाळीसवरही (44.8), so those clips were decoded again on their own: पन्नास, साठला, दहा, चाळीस all confirmed. Worth one listen: 0:21 "तुम्ही" (heard as "तुनी"), 0:53 "आणि" (heard as "और", same as ep02).
 
+## Animation
+23 paper pages on the voice cues (`site/scenes.js`), chocolate art kit at the end of `site/paper.js`. Reel 58.5 s.
+
 ## End card
 DAY 01/20 · शेअर म्हणजे नक्की काय? · @mr.sachinx191 chip + Follow · COMMENT: मालक · उद्या: शेअर बाजार चालतो कसा? · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI, Beginner's Guide to the Capital Markets
 
