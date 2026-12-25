@@ -23,5 +23,5 @@ Marathi vertical Shorts / reels (1080x1920) of Maratha battles in the drone-view
 ## Status
 - [x] References studied, 20 battles listed (25 Dec 2026)
 - [x] First film chosen: Pavankhind (user, 25 Dec 2026)
-- [x] `reel_pavankhind/`: facts.md + script draft 1 (25 Dec 2026), waiting for approval
-- [ ] `reel_pavankhind/`: voice, look, crowd test
+- [x] `reel_pavankhind/`: facts.md, script draft 1 approved, crowd test (25 Dec 2026)
+- [ ] `reel_pavankhind/`: voice, look, animation

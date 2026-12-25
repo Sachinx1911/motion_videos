@@ -1,4 +1,4 @@
-# script.md - पावनखिंड (draft 1, 25 Dec 2026, waiting for approval)
+# script.md - पावनखिंड (draft 1, APPROVED by the user 25 Dec 2026)
 55 s, 1080x1920, one unbroken shot, no cuts. All facts from `facts.md`. Counters between first and last values are simulated and say so on screen.
 
 ## Idea
@@ -78,4 +78,4 @@ Comment question (caption + pinned comment): `तुम्ही बाजीप
 | Ending with men at 0 | no, km at 0 | sources: some men survived |
 
 ## Open for the user
-Script approval. Which page posts it (needed only before publishing).
+Which page posts it (needed only before publishing).
