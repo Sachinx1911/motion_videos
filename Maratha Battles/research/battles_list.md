@@ -6,7 +6,7 @@ Tone: military story and geography only, no religious framing.
 
 | # | Battle | Date | Strength (Maratha / other) | Result | Build | Doubt to settle |
 |---|---|---|---|---|---|---|
-| 1 | Pavankhind (Ghodkhind) | 13 Jul 1660 | ~300 at the pass (popular), 600 in the party / 3,000 to 10,000+ | Pass lost, Shivaji Maharaj reached Vishalgad | medium | Wikipedia gives 5,000 for the rearguard; both sizes disputed |
+| 1 | Pavankhind (Ghodkhind) | 13 Jul 1660 | ~300 at the pass (popular), 600 in the party / 3,000 (Dutch letter 1660) | Shivaji Maharaj reached Vishalgad; sources differ on whether the pass fell | medium | settled wording in `../reel_pavankhind/facts.md` |
 | 2 | Umberkhind | 2 or 3 Feb 1661 | few hundred named, full force unknown / 20,000 to 30,000 | Maratha win, Kartalab Khan surrendered and paid | medium | date, Maratha number |
 | 3 | Pratapgad | 10 Nov 1659 | ~13,000 / ~22,000 + 1,500 musketeers | Maratha win | hard | numbers from Wikipedia only |
 | 4 | Sinhagad (Kondhana) | night, 4 Feb 1670 | not confirmed / not confirmed | Fort taken, Tanaji killed | hard | both strengths; the ghorpad story is a legend |
