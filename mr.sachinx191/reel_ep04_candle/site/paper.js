@@ -66,3 +66,22 @@ const TICK=(x,y,s=1)=>GG(x,y,s,`<path d="M-26 2 L-6 24 L34 -30" fill="none" stro
 const LIST=(rows,lit=3,tick=0,y=600)=>CARDP(100,y,740,rows.length*280+60,rows.map(([a,b],i)=>{const v=y+170+i*280;return `<g opacity="${i<lit?1:.16}">`+QN(200,v,i+1)+TX(300,v+(b?6:32),a,b?76:104,K.ink,'start')+(b?TX(302,v+64,b,38,K.gt,'start'):'')+Rr(716,v-44,88,88,14,'#fff',7)+'</g>'+(i<tick?TICK(760,v,1.15):'')+(i<rows.length-1?L(140,v+140,800,v+140,4,'#d8d2c4'):'')}).join(''))+TAPE(470,y,-3);
 // three time rows; the bar under each row is the holding time
 const TIME=lit=>[['INTRADAY','त्याच दिवशी',110,K.blue],['SWING','काही दिवस ते आठवडे',300,K.gold],['LONG TERM','अनेक वर्षं',640,TEAL]].map(([a,b,w,c],i)=>{const v=560+i*360;return `<g opacity="${i<lit?1:.2}">`+CARDP(100,v,740,310,(i===0?CLOCK(210,v+118,.52,3,30):i===1?CAL(210,v+118,.52,'दिवस','')+[0,1,2,3,4,5].map(q=>Rr(156+(q%3)*38,v+92+(q>2?40:0),28,28,4,q<4?K.gold:'#fff',5)).join(''):[2,1,0].map(q=>CAL(196+q*17,v+126-q*13,.48,'वर्षं',q?'':'10',TEAL,150)).join(''))+TX(330,v+112,a,70,K.ink,'start')+TX(332,v+172,b,46,K.gt,'start')+Rr(146,v+236,w,34,17,c,6)+(i===2?ARR(`M${146+w-6} ${v+253} h34 m-18 -18 l20 18 l-20 18`,K.ink,8):''))+'</g>'}).join('');
+
+// ---------- ep04 additions: one candle ----------
+// real wax candle, origin = base centre, ~760 high. lit 0..1 = flame size, wk = highlight the wick
+const WAX=(x,y,s,lit=1,wk=0)=>GG(x,y,s,`<ellipse cx="0" cy="6" rx="190" ry="20" fill="url(#hat)"/>`+P('M-170 -34 Q0 34 170 -34 L150 -4 Q0 46 -150 -4Z','#d9a86a',8)+
+ P('M-98 -20 V-560 Q-98 -596 -60 -588 Q-20 -574 10 -590 Q60 -604 98 -566 V-20 Q0 16 -98 -20Z','#fbe7b4',9)+`<path d="M46 -14 V-580 Q90 -584 92 -560 V-22Z" fill="url(#hat)"/>`+
+ P('M-98 -500 Q-104 -404 -76 -404 Q-54 -404 -58 -470 Q-58 -500 -40 -500 Q-22 -498 -24 -440 Q-22 -412 -4 -414 Q14 -418 10 -480 Q10 -540 40 -578','none',6)+
+ (wk?`<path d="M0 -586 Q6 -626 -2 -664" fill="none" stroke="#f7c44a" stroke-width="44" stroke-linecap="round"/>`:'')+P('M0 -586 Q6 -626 -2 -664','none',12)+
+ (lit>0?GG(-2,-640,lit,P('M0 24 Q-62 -6 -40 -78 Q-26 -124 4 -176 Q22 -118 46 -78 Q66 -6 0 24Z',K.gold,8)+`<path d="M2 10 Q-28 -8 -16 -48 Q-6 -72 4 -94 Q14 -66 24 -46 Q32 -8 2 10Z" fill="#fff3c9"/>`):''));
+const YV=v=>1390-(v-90)*23;                                   // price -> y on the day pages (90..120)
+// chart candle. d={o,h,l,c}, Y = price -> y, o: w half width, f body fill, sw, hl = highlight wicks, nw = no wicks
+const CN=(x,d,Y=YV,o={})=>{const w=o.w||85,t=Y(Math.max(d.o,d.c)),b=Y(Math.min(d.o,d.c)),f=o.f||(d.c>=d.o?K.green:K.red),wk=(a,z)=>(o.hl?`<line x1="${x}" y1="${a}" x2="${x}" y2="${z}" stroke="#f7c44a" stroke-width="58" stroke-linecap="round"/>`:'')+L(x,a,x,z,o.sw||14);
+ return (o.nw?'':wk(Y(d.h),t)+wk(b,Y(d.l)))+Rr(x-w+11,t+11,w*2,b-t,12,K.ink)+Rr(x-w,t,w*2,b-t,12,f,9)+(f===K.white?'':`<rect x="${x+w*.42}" y="${t+8}" width="${w*.5}" height="${b-t-16}" fill="url(#hat)" opacity=".5"/>`)};
+const DAY1={o:100,h:120,l:90,c:110};
+const PTAG=(y,t,f=K.white,c=K.ink,x=84,w=272,fs=42)=>Rr(x+7,y-37,w,88,18,K.ink,5)+Rr(x,y-44,w,88,18,f,7)+TX(x+w/2,y+15,t,fs,c);
+const LVL=(y,x1,x2,c=K.grey)=>L(x1,y,x2,y,5,c,'stroke-dasharray="4 18"');
+const PENC=(x,y,s,r=0)=>GG(x,y,s,P('M0 0 L-24 -58 H24Z','#efd3a4',6)+P('M0 0 L-9 -22 H9Z',K.ink,3)+Rr(-24,-300,48,242,3,K.gold,7)+L(-8,-292,-8,-66,4,K.gd)+Rr(-24,-336,48,38,8,'#e2706b',7),r);
+const POT=(x,y,s,c,t)=>GG(x,y,s,P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z',K.white,8)+`<path d="M-84 -6 Q-98 -84 -78 -100 Q0 -74 78 -100 Q98 -84 84 -6Z" fill="${c}"/>`+P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z','none',8)+Rr(-74,-188,148,42,10,K.ink,6)+TX(0,-24,t,46,'#fff'));
+const SUN=(x,y,s)=>GG(x,y,s,Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})">${L(0,-62,0,-84,9)}</g>`).join('')+C(0,0,44,K.gold,8));
+const TICKG=(x,y,s)=>GG(x,y,s,`<path d="M-60 0 L-16 46 L70 -58" fill="none" stroke="${K.green}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);

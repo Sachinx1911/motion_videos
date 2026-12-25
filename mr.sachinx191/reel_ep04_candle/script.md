@@ -1,4 +1,4 @@
-# Ep 04: एक Candle काय सांगते? (Day 4 of 20) DRAFT 1, 25 Dec 2026, waiting for the user's OK
+# Ep 04: एक Candle काय सांगते? (Day 4 of 20) script OK 25 Dec 2026 (the user recorded it as written), storyboard waiting for OK
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = ONE big candle that stays in the middle for the whole reel while a price ruler (90 to 120) runs down the left; ep02 was a chain, ep03 a split page. It opens as a real wax candle (मेणबत्ती) that turns into the chart candle, so "body" and "wick" explain themselves. Tone: informal "तुम्ही", calm, teacher with a pencil. Format: chain-reveal (one candle, 4 prices → line graph shows only 1 → build the candle price by price → colour rule → "green = goes up tomorrow?" twist → quiz).
 
@@ -15,11 +15,11 @@ Look: Paper Market (series rule): cream graph paper, ink drawings in code, highl
 ```
 
 ## Length
-Words: 132 (counted). By ep02 and ep03 rates (Bunty, after the pause trim) the voice comes to about 50 to 56 s, plus about 4 s end card = 54 to 60 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+Words: 132 (counted). By ep02 and ep03 rates (Bunty, after the pause trim) the estimate was 50 to 56 s; the real voice is 52.1 s, plus about 4 s end card = 56 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
 
 ## Voice
-- To be made by the user: ElevenLabs "Bunty - Punchy, Crisp and Reel King" (stability 50, similarity 75), paste the block above as it is.
-- Listen for: कॅन्डल, लाइन ग्राफ, "हा हाय" (High), "हा लो" (Low), विक (Wick, must not sound like वीक), एकशे वीसला, एकशे दहाला.
+- `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026. Raw 60.4 s → pause trim `vo_t.wav` 52.1 s (never sped up) → `cue_words.json` (mlx-whisper) → `site/cues.js` (all 132 script words, 4 times interpolated).
+- Every number and term is there (100, 120, 90, 110, 100, 90; ओपन, हाय, लो, क्लोज, बॉडी, विक). Whisper heard three words differently, times in the trimmed voice, worth one listen: 2.3 "वाचता येतात" → "वास्ता यता", 43.5 "फक्त" → "भक्त" (same in ep01 and ep02), 45.5 "उघडला" → "उखडला" (the first one at 12.5 is right).
 
 ## End card
 DAY 04/20 · एक Candle काय सांगते? · @mr.sachinx191 chip + Follow · COMMENT: हिरवी की लाल? (Open 100, Close 90) · उद्या: 1 मिनिट की 1 दिवस? · small line: हा सल्ला नाही, फक्त माहिती · Source: NSE Technical Analysis Module
