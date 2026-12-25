@@ -82,3 +82,4 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 
 ## 25 Dec 2026 · reel_flat_2027 (house page)
 - "Flow images chi style nako, aplya style ne": a data / explainer reel (percentages, EMI) goes on our house page drawn in code; do not start Flow images for it before the user picks photos.
+- Two-card layout: a card must never stay empty while the voice waits for its cue word -> put a base drawing, dashed outline or empty rows there from the first frame of the beat; the word then fills it.

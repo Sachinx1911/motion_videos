@@ -14,3 +14,4 @@ Updated 25 Dec 2026.
 - out/SRS_Dwell_flat_2027.mp4: 66.0 s, 1080x1920, 30 fps, 26.9 MB, -15.1 LUFS, peak -0.8 dBFS, no black or frozen parts. Thumbnail: site/thumb.html -> out/SRS_Dwell_Flat_2027_thumbnail.jpg. Both copied to All videos & thumbnails as 82_Flat_2027_2026-12-25.
 - Studio status 9 of 10; open step = publish (only on the user's yes). No Knight Frank Oct-Dec 2026 report on 25 Dec, so the Jul-Sep figures stay (dated on screen).
 - To re-render after notes: fix scenes.js, then double-click the changed clips in Studio (names in site/clips.json).
+- 25 Dec 2026, user "ho, bhar": the empty lower card filled at 36.8 s (couple), 49.6 s (dashed up / down arrows), 53.3 s (checklist rows from the first word). Clips 7 and 9 re-rendered, final video and the 82_ copy updated.
