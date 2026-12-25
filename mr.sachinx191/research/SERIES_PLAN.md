@@ -34,7 +34,7 @@ Rule of the order: a day only uses what earlier days taught. Every episode: Pape
 | 16 | किती रिस्क, किती पैसे? | quantity comes from the loss you can bear | risk-reward ratio, position sizing; 1% is a convention, not a law | expectancy, drawdown (series 3) |
 | 17 | नफा झाला, पण हातात किती? | costs eat small profits | brokerage, STT, other charges, tax | |
 | | DANGERS AND DISCIPLINE | | | |
-| 18 | F&O मध्ये तोटा का होतो? | leverage grows the loss too | future vs option in one line each, expiry, SEBI loss data | call, put, premium, strike, strategies (series 3) |
+| 18 | F&O मध्ये तोटा का होतो? | leverage grows the loss too | market segments in one opening picture (equity = the share itself, derivative = a contract on it, currency, commodity); future vs option in one line each, expiry, SEBI loss data | call, put, premium, strike, strategies, currency and commodity in detail (series 3) |
 | 19 | Telegram Tips आणि FOMO चा सापळा | hurry is the trap | fake tips, guaranteed returns, SEBI registration check, illegal forex apps; FOMO, revenge trading | |
 | 20 | Trade आधीचे 6 प्रश्न | plan first, trade later | which company, why, how much money, risk, how long, target; entry and exit; journal in a simple sheet; recap; hands over to series 2 | backtesting sheet (series 3) |
 
