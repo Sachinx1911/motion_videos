@@ -1,4 +1,4 @@
-# Day 01: शेअर म्हणजे नक्की काय? (Day 1 of 20) script draft 1, 25 Dec 2026, waiting for the user's OK
+# Day 01: शेअर म्हणजे नक्की काय? (Day 1 of 20) script OK 25 Dec 2026 (draft 1, unchanged)
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = ONE big chocolate bar with 100 squares (10 x 10) made by an imaginary chocolate company: the bar is the company, one square is one share. The wrapper, the snapped square and its paper slip carry the whole reel. ep02 was a chain, ep03 a split page, ep04 one big candle, ep05 two chart sheets with a dial. Tone: informal "तुम्ही", calm, teacher with a pencil. Format: chain-reveal (chocolate → company → why it sells → 1 square of 100 → "free chocolate?" twist → 2 ways to gain → no guarantee → tomorrow).
 
