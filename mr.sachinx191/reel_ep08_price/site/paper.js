@@ -77,7 +77,7 @@ const WAX=(x,y,s,lit=1,wk=0)=>GG(x,y,s,`<ellipse cx="0" cy="6" rx="190" ry="20" 
 const YV=v=>1390-(v-90)*23;                                   // price -> y on the day pages (90..120)
 // chart candle. d={o,h,l,c}, Y = price -> y, o: w half width, f body fill, sw, hl = highlight wicks, nw = no wicks
 const CN=(x,d,Y=YV,o={})=>{const w=o.w||85,t=Y(Math.max(d.o,d.c)),b=Y(Math.min(d.o,d.c)),f=o.f||(d.c>=d.o?K.green:K.red),wk=(a,z)=>(o.hl?`<line x1="${x}" y1="${a}" x2="${x}" y2="${z}" stroke="#f7c44a" stroke-width="58" stroke-linecap="round"/>`:'')+L(x,a,x,z,o.sw||14);
- return (o.nw?'':wk(Y(d.h),t)+wk(b,Y(d.l)))+Rr(x-w+11,t+11,w*2,b-t,12,K.ink)+Rr(x-w,t,w*2,b-t,12,f,9)+(f===K.white?'':`<rect x="${x+w*.42}" y="${t+8}" width="${w*.5}" height="${b-t-16}" fill="url(#hat)" opacity=".5"/>`)};
+ return (o.nw?'':wk(Y(d.h),t)+wk(b,Y(d.l)))+Rr(x-w+11,t+11,w*2,b-t,12,K.ink)+Rr(x-w,t,w*2,b-t,12,f,9)+(f===K.white?'':`<rect x="${x+w*.42}" y="${t+8}" width="${w*.5}" height="${Math.max(0,b-t-16)}" fill="url(#hat)" opacity=".5"/>`)};
 const DAY1={o:100,h:120,l:90,c:110};
 const PTAG=(y,t,f=K.white,c=K.ink,x=84,w=272,fs=42)=>Rr(x+7,y-37,w,88,18,K.ink,5)+Rr(x,y-44,w,88,18,f,7)+TX(x+w/2,y+15,t,fs,c);
 const LVL=(y,x1,x2,c=K.grey)=>L(x1,y,x2,y,5,c,'stroke-dasharray="4 18"');
@@ -223,7 +223,7 @@ const FLAT=(y0,n=99,x=130,w=78,k=22)=>MINI(FLAT8.slice(0,n),x,w,v=>y0-(v-100)*k,
 const SLOT=(x,y,w=104,h=250)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="${K.white}" fill-opacity=".6" stroke="${K.ink}" stroke-width="8" stroke-dasharray="20 16"/>`+TX(x,y+h/2+34,'?',110,K.red);
 // a real hammer, a traffic light with only the yellow lamp on, a dragonfly, a grave stone, scissors
 const HTOOL=(x,y,s,r=0)=>GG(x,y,s,Rr(-20,-40,40,330,14,'#d9a86a',8)+`<rect x="2" y="0" width="14" height="280" fill="url(#hat)" opacity=".6"/>`+P('M-120 -110 H70 Q120 -110 140 -60 L104 -66 Q90 -40 62 -36 H-120Z','#9fb0b8',9)+Rr(-146,-122,34,98,6,'#7f929b',8),r);
-const LIGHT8=(x,y,s,on=1)=>GG(x,y,s,L(0,300,0,560,26)+Rr(-110,-300,220,600,40,K.ink)+[['#7a2f2f',-190],[on?K.gold:'#7d6422',0],['#2a5a3e',190]].map(([c,q])=>C(0,q,70,c,8)).join('')+(on?Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36+18})">${i===2||i===7?'':L(0,-150,0,-196,12,K.gd)}</g>`).join(''):''));
+const LIGHT8=(x,y,s,on=1)=>GG(x,y,s,L(0,300,0,560,26)+Rr(-110,-300,220,600,40,K.ink)+[['#7a2f2f',-190],[on?K.gold:'#7d6422',0],['#2a5a3e',190]].map(([c,q])=>C(0,q,70,c,8)).join('')+(on?Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36+18})">${[0,2,4,5,7,9].includes(i)?'':L(0,-150,0,-196,12,K.gd)}</g>`).join(''):''));
 const DFLY=(x,y,s,r=0)=>GG(x,y,s,[-1,1].map(d=>P(`M0 -40 Q${d*70} -110 ${d*130} -74 Q${d*120} -30 0 -26Z`,'#cfe0e6',6)+P(`M0 -22 Q${d*80} -16 ${d*112} 24 Q${d*70} 40 0 -8Z`,'#cfe0e6',6)).join('')+P('M-9 -30 L-6 130 Q0 142 6 130 L9 -30Z',TEAL,6)+C(0,-52,20,TEAL,6),r);
 const STONE=(x,y,s)=>GG(x,y,s,P('M-70 0 V-120 Q-70 -190 0 -190 Q70 -190 70 -120 V0Z','#cdd2cf',8)+`<path d="M30 -4 V-168 Q66 -160 66 -118 V-4Z" fill="url(#hat)" opacity=".6"/>`+L(0,-150,0,-70,9)+L(-26,-124,26,-124,9)+P('M-104 0 H104','none',8));
 const SCIS=(x,y,s,r=0)=>GG(x,y,s,L(0,0,-34,-150,16,'#9fb0b8')+L(0,0,34,-150,16,'#9fb0b8')+`<ellipse cx="-40" cy="56" rx="32" ry="44" fill="none" stroke="${K.red}" stroke-width="18"/><ellipse cx="40" cy="56" rx="32" ry="44" fill="none" stroke="${K.red}" stroke-width="18"/>`+C(0,-6,11,K.ink,3),r);
