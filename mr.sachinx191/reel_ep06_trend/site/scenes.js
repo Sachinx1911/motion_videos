@@ -85,7 +85,6 @@ const DRW=(x,y,s)=>GG(x,y,s,Rr(-176,-340,352,112,12,'#e9bd82',8)+Rr(-92,-316,184
 
 const hx=(a,b,q)=>{q=clamp(q);return '#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),q)).toString(16).padStart(2,'0')).join('')};
 const LV=(y,x1,x2)=>LVL(y,x1,x2);
-const ZL=(x,y,r,h)=>P(`M${x+r*.7} ${y+r*.7} L${x+r*1.32} ${y+r*1.32}`,'none',lerp(24,40,r/215))+C(x,y,r,'#fffdf4',16)+`<clipPath id="zl"><circle cx="${x}" cy="${y}" r="${Math.max(1,r-8)}"/></clipPath><g clip-path="url(#zl)">${h}</g>`;
 const along=(P0,u)=>{const m=P0.length-1,k=Math.min(m-1,Math.floor(u*m)),q=u*m-k;return [P0.slice(0,k+1),[lerp(P0[k][0],P0[k+1][0],q),lerp(P0[k][1],P0[k+1][1],q)],k+(q>=1?1:0)]};
 
 function buildScenes(){
@@ -93,8 +92,8 @@ function buildScenes(){
 window.END=6;
 stage().insertAdjacentHTML('beforebegin',PAPER_DEFS);
 PAGE(0);
-ADD(RIDGE(UP6,{})+UP6.map((p,i)=>i%2?FLAG(p[0],p[1],1,[,'',,'HH',,'HH'][i]):i&&i<6?CAMP(p[0],p[1],1,'HL'):'').join(''),-1,'none');
-ADD(BOY(152,1337,.52,{r:[[84,-240],[124,-300]]}),-1,'none');
+ADD(RANGE()+TRAIL(UPL)+GRD()+[1,3,5].map(i=>FLAG(UPL[i][0],UPL[i][1],1,i>1?'HH':'')).join('')+[2,4].map(i=>CAMP(UPL[i][0],UPL[i][1],1,i>2?'HL':'')).join(''),-1,'none');
+ADD(HIKER(165,1316,.5),-1,'none');
 ADD(TX(470,1610,'उदाहरण',38),-1,'none');
 HEAD(0,[[['Trend कसा',-1]],[['ओळखायचा?',-1,'k']]]);
 SFX.length=0;

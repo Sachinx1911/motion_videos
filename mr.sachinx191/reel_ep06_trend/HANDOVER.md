@@ -1,7 +1,7 @@
 # HANDOVER: mr.sachinx191 ep06 "Trend कसा ओळखायचा?" (25 Dec 2026)
 
-- State: script OK by the user (25 Dec 2026), 140 words, fact-checked (`script.md`). Waiting for the voice file (ElevenLabs Bunty).
-- Look idea: one mountain trail (price line = trek, flags on tops, tents at bottoms). First drawings at the end of `site/paper.js`: RIDGE, FLAG, CAMP, UP6 (100 / 120 / 110 / 130 / 115 / 140).
-- Studio-ready shell: `site/` from ep05 (paper.js, page engine), stub `cues.js`, one title page in `scenes.js`. `site/data.js` is still the ep05 one-minute data, only because the shared kit in paper.js reads MIN1.
-- Next: voice in -> pause trim -> Whisper cues -> storyboard (`../reel_ep05_timeframe/sb/mk.py`, `frames.js`) -> user OK -> animation.
-- Whisper puts words that follow a pause too early: correct the starts from the silence gaps in `vo_t.f32`, as in the block at the end of ep05's `site/cues.js`.
+- State: script OK (user, 25 Dec 2026). Voice in: vo.mp3 (Bunty, 65.6 s) -> vo_t.wav 57.2 s -> cue_words.json -> site/cues.js. Storyboard ready (39 frames on the voice times), waiting for the user's OK.
+- Storyboard: `sb/frames.js` + `sb/mk.py` -> `out/storyboard_paper.html` / `.jpg` (checks: words match the script, safe area).
+- Look: one mountain trail. Art kit = end of `site/paper.js`: TRAIL(points, n legs) draws a partial trail, HIKER, FLAG, CAMP, RANGE, PLATE, BIGM (the big mountain; hook, Dow rows and the answer all use the same one), DROW, BOOK, FOG, MCARD, ROOM. `site/data.js` is the ep05 data, only because the shared kit reads MIN1.
+- Cues: keep the correction block at the end of `site/cues.js` if make_cues_js.py is run again (Whisper looped at 42-49 s).
+- `site/scenes.js` is still one title page. After the OK: pages on the cues (`w(i)` = start of script word i minus 0.12 s), sound (`../reel_ep05_timeframe/make_audio.py`), 3-4 real frames check, render, QC, thumbnail + 1080x1920 cover, README line.

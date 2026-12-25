@@ -129,12 +129,42 @@ const MAPC=(y,z,lit=1)=>{const s=4.1*Math.pow(.96/4.1,z),cx=lerp(371,370,z),cy=l
 const WHO=(i,t,sub,mk,d,w,sw,lit=1,so=[1,1])=>{const y=560+i*330;return `<g opacity="${lerp(.18,1,+lit)}">`+CARDP(100,y,740,284,Rr(596,y+36,216,212,16,'#fbf4e2',6)+MINI(d,704-(d.length-1)*w/2,w,v=>y+222-(v-88)*4.9,sw))+GG(180,y+150,1.45,mk)+TX(262,y+(sub[1]?104:124),t,50,K.ink,'start')+sub.map((q,k)=>TX(262,y+(sub[1]?166:198)+k*56,q,42,K.gt,'start',`opacity="${so[k]}"`)).join('')+'</g>'};
 
 // ---------- ep06 additions: the price line as a mountain trail ----------
-// UP6 = [x, y] corners, start 100 / 120 / 110 / 130 / 115 / 140 (y = 1340 - (v-100)*17)
-const TY=v=>1340-(v-100)*17;
-const UP6=[[110,100],[265,120],[390,110],[540,130],[665,115],[815,140]].map(([x,v])=>[x,TY(v)]);
-// hill under the line, hatched right-hand slopes, ink trail on top
-const RIDGE=(p,o={})=>{const b=o.base||1480,f=o.f||'#cfe3cf';return `<path d="${pts(p)} L${p[p.length-1][0]} ${b} L${p[0][0]} ${b}Z" fill="${f}"/>`+
- p.slice(1).map((q,i)=>q[1]>p[i][1]?`<path d="M${p[i][0]} ${p[i][1]} L${q[0]} ${q[1]} L${q[0]} ${b} L${p[i][0]} ${b}Z" fill="url(#hat)" opacity=".45"/>`:'').join('')+
- L(p[0][0]-20,b,p[p.length-1][0]+20,b,8)+P(pts(p),'none',o.sw||14)};
-const FLAG=(x,y,s,t,c=K.gold)=>GG(x,y,s,L(0,0,0,-150,9)+P('M4 -150 H112 L88 -116 L112 -82 H4Z',c,7)+(t?TX(50,-101,t,42):''));   // on a peak
-const CAMP=(x,y,s,t,c=K.white)=>GG(x,y,s,P('M-58 92 L0 14 L58 92Z',c,7)+P('M-14 92 L0 58 L14 92Z',K.ink,4)+(t?TX(0,146,t,42):''));   // tent below a dip
+const TY=v=>1400-(v-100)*20;                                  // price -> y on the trail pages
+const UP5=[[130,100],[295,120],[440,110],[615,130],[775,115]].map(([x,v])=>[x,TY(v)]);
+const UPL=[[110,1430],[230,1190],[330,1300],[480,1000],[590,1130],[770,760]];        // the long rising trail
+const DNL=[[110,800],[230,1080],[340,950],[480,1260],[590,1130],[760,1440]];         // its mirror, falling
+const SDL=[[110,1080],[210,930],[320,1150],[430,925],[545,1155],[660,935],[770,1090]];  // flat strip
+// first n legs of a trail (n may be 2.4) -> points, and the point where it ends
+const CUT=(p,n)=>{const m=p.length-1;n=Math.max(0,Math.min(m,n));const k=Math.min(m-1,Math.floor(n)),q=n-k,e=[lerp(p[k][0],p[k+1][0],q),lerp(p[k][1],p[k+1][1],q)];return [...p.slice(0,k+1),e]};
+const ENDP=(p,n)=>{const c=CUT(p,n);return c[c.length-1]};
+// ground under the trail: hatched falling slopes, coloured up / down legs, ink line on top
+const TRAIL=(p,n=99,o={})=>{const c=CUT(p,n),b=o.base||1560,f=o.f||'#cfe3cf',e=c[c.length-1],lg=(q,i)=>q[1]>c[i][1];return `<path d="${pts(c)} L${e[0]} ${b} L${c[0][0]} ${b}Z" fill="${f}"/>`+
+ `<path d="${pts(c.map(q=>[q[0],Math.min(b,q[1]+70)]))} L${e[0]} ${b} L${c[0][0]} ${b}Z" fill="${o.f2||'#b9d6bd'}"/>`+
+ c.slice(1).map((q,i)=>lg(q,i)?`<path d="M${c[i][0]} ${c[i][1]} L${q[0]} ${q[1]} L${q[0]} ${b} L${c[i][0]} ${b}Z" fill="url(#hat)" opacity=".4"/>`:'').join('')+
+ (o.col===0?'':c.slice(1).map((q,i)=>`<path d="M${c[i][0]} ${c[i][1]} L${q[0]} ${q[1]}" stroke="${lg(q,i)?K.red:K.green}" stroke-width="${o.cw||30}" stroke-linecap="round"/>`).join(''))+P(pts(c),'none',o.sw||11)};
+const RANGE=(b=1560,x2=850)=>`<clipPath id="rg"><rect x="60" y="500" width="${x2-60}" height="${b-500}"/></clipPath><g clip-path="url(#rg)"><path d="M60 ${b} V1180 L190 990 L300 1120 L450 900 L610 1130 L730 980 L${x2} 1150 V${b}Z" fill="#dfe6da"/><path d="M60 ${b} V1330 L260 1170 L420 1310 L640 1150 L${x2} 1320 V${b}Z" fill="#d3dfd0"/></g>`;
+const GRD=(b=1560,x1=80,x2=850)=>L(x1,b,x2,b,8)+`<rect x="${x1}" y="${b+6}" width="${x2-x1}" height="26" fill="url(#hat)"/>`;
+const PINE=(x,y,s)=>GG(x,y,s,L(0,0,0,-24,12)+P('M-44 -20 H44 L20 -64 H32 L0 -128 L-32 -64 H-20Z','#4e9a6c',6));
+const CLOUD=(x,y,s)=>GG(x,y,s,P('M-86 26 Q-120 24 -112 -8 Q-104 -34 -74 -28 Q-62 -70 -18 -62 Q18 -84 48 -46 Q92 -52 94 -12 Q104 24 72 26Z',K.white,6));
+const FLAG=(x,y,s,t,c=K.gold,f=K.ink)=>GG(x,y,s,L(0,0,0,-168,10)+P('M4 -168 H138 L112 -128 L138 -88 H4Z',c,7)+(t?TX(60,-111,t,48,f):'')+C(0,0,11,K.white,6));   // stands on a top
+const CAMP=(x,y,s,t,c=K.white,f=K.ink)=>GG(x,y,s,C(0,0,11,K.white,6)+P('M-66 116 L0 26 L66 116Z','#e2706b',7)+P('M-18 116 L0 76 L18 116Z',K.ink,4)+(t?Rr(-62,126,124,62,14,c,6)+TX(0,173,t,46,f):''));   // under a bottom
+// the series boy as a trekker: backpack + stick. o as in MAN
+const HIKER=(x,y,s,o={})=>{const f=o.dir||1;return `<g transform="translate(${x} ${y}) scale(${s*f} ${s})">`+Rr(-112,-300,74,140,24,'#e2706b',8)+Rr(-124,-236,34,64,12,'#c9564f',6)+BOY(0,0,1,{r:[[84,-230],[118,-262]],...o})+(o.nostick?'':L(122,-300,150,6,11,'#8a5a2c'))+'</g>'};
+// one label plate (HIGHER HIGH ...), sh = short form chip
+const PLATE=(x,y,t,sh,c=K.gold,w=600)=>Rr(x-w/2+9,y-50,w,112,24,K.ink)+Rr(x-w/2,y-60,w,112,24,c,8)+(sh?TX(x-w/2+36,y+19,t,60,K.ink,'start')+Rr(x+w/2-150,y-42,128,76,18,K.white,6)+TX(x+w/2-86,y+14,sh,52):TX(x,y+21,t,66));
+// the whole mountain: big climb, middle dips, small day steps. u,v 0..1 -> x,y box
+const BIGC=[[0,0],[.22,.38],[.33,.22],[.55,.7],[.67,.5],[.9,1],[1,.86]];
+const BIG=(x,y,w,h)=>{const o=[];BIGC.slice(1).forEach((q,i)=>{const a=BIGC[i],m=i===5?3:i%2?4:7;for(let k=0;k<m;k++){const t=k/m,j=k?(k%2?1:-1)*.028*(q[1]>a[1]?1:-1):0;o.push([x+w*lerp(a[0],q[0],t),y-h*(lerp(a[1],q[1],t)+j)])}});o.push([x+w,y-h*.86]);return o};
+const BCOR=(x,y,w,h)=>BIGC.map(([a,b])=>[x+w*a,y-h*b]);
+const BIGM=(x,y,w,h,o={})=>{const p=CUT(BIG(x,y,w,h),o.n??999),e=p[p.length-1],b=y+(o.pad??50);return `<path d="${pts(p)} L${e[0]} ${b} L${x} ${b}Z" fill="#cfe3cf"/><path d="${pts(p.map(q=>[q[0],Math.min(b,q[1]+h*.13)]))} L${e[0]} ${b} L${x} ${b}Z" fill="#b9d6bd"/><path d="${pts(p.map(q=>[q[0],Math.min(b,q[1]+h*.3)]))} L${e[0]} ${b} L${x} ${b}Z" fill="url(#hat)" opacity=".22"/>`+P(pts(p),'none',o.sw||9)};
+const GLOW=(d,c,w=34,op=.85)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+const ARW=(x1,y1,x2,y2,c,w=26)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.1,p=(d,k)=>[(x2-Math.cos(a+d)*k).toFixed(1),(y2-Math.sin(a+d)*k).toFixed(1)].join(' ');const s=`M${x1} ${y1} L${x2} ${y2} M${p(.6,h)} L${x2} ${y2} L${p(-.6,h)}`;return `<path d="${s}" fill="none" stroke="${K.ink}" stroke-width="${w+14}" stroke-linecap="round" stroke-linejoin="round"/><path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const RC=(x,y,h,t,s=1,w=62)=>GG(x,y,s,L(0,-h/2-46,0,h/2+46,9)+Rr(-w/2+8,-h/2+9,w,h,9,K.ink,5)+Rr(-w/2,-h/2,w,h,9,K.red,8)+(t?Rr(-62,-h/2-128,124,66,16,K.white,6)+TX(0,-h/2-79,t,44):''));   // red day candle with its day on top
+const SEC='#4a90c4',MNR='#e2706b';
+// the three Dow rows under the mountain
+const DROW=(i,t,en,sub,c,o=1)=>{const y=1210+i*138;if(!o)return `<rect x="100" y="${y}" width="740" height="122" rx="22" fill="${K.white}" fill-opacity=".5" stroke="${K.grey}" stroke-width="5" stroke-dasharray="14 14"/>`;return `<g>`+Rr(108,y+8,740,122,22,K.ink,5)+Rr(100,y,740,122,22,K.white,7)+Rr(100,y,34,122,16,c,7)+TX(160,y+60,t,58,K.ink,'start')+TX(162,y+102,en,28,K.grey,'start')+TX(815,y+77,sub,sub.length>14?37:45,K.gt,'end')+'</g>'};
+const BOOK=(x,y,s)=>GG(x,y,s,P('M0 -20 Q-150 -90 -330 -40 V210 Q-150 160 0 230 Q150 160 330 210 V-40 Q150 -90 0 -20Z','#d9a86a',9)+P('M0 -40 Q-150 -108 -306 -64 V180 Q-150 134 0 204Z',K.white,7)+P('M0 -40 Q150 -108 306 -64 V180 Q150 134 0 204Z',K.white,7)+[0,1,2,3].map(i=>P(`M-262 ${-22+i*46} Q-150 ${-52+i*46} -44 ${-2+i*46}`,'none',5)+P(`M262 ${-22+i*46} Q150 ${-52+i*46} 44 ${-2+i*46}`,'none',5)).join(''));
+const FOG=(x,y,s)=>GG(x,y,s,CLOUD(0,0,1.7)+CLOUD(130,84,1.5)+CLOUD(-40,150,1.6));
+const MCARD=(x,y,w,h,p,c,t)=>CARDP(x,y,w,h,(()=>{const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),a=Math.min(...X),b=Math.max(...X),m=Math.min(...Y),n=Math.max(...Y);const q=p.map(z=>[x+34+(z[0]-a)/(b-a)*(w*.42),y+34+(z[1]-m)/(n-m||1)*(h-68)]);return GLOW(pts(q),c,22,.6)+P(pts(q),'none',8)})()+TX(x+w*.535,y+h*.46,t[0],46,K.ink,'start')+TX(x+w*.535,y+h*.46+56,t[1],40,K.gt,'start'));
+const ROOM=(x,y,s)=>GG(x,y,s,Rr(-250,-170,500,44,6,'#d9a86a',7)+Rr(-250,130,500,44,6,'#d9a86a',7)+`<rect x="-246" y="-166" width="492" height="36" fill="url(#hat)" opacity=".5"/><rect x="-246" y="134" width="492" height="36" fill="url(#hat)" opacity=".5"/>`+P('M-214 60 L-140 -118 L-56 122 L36 -118 L118 122 L196 -60','none',14));   // tomorrow: floor and roof
+const ZL=(x,y,r,h)=>P(`M${x+r*.7} ${y+r*.7} L${x+r*1.32} ${y+r*1.32}`,'none',lerp(24,40,r/215))+C(x,y,r,'#fffdf4',16)+`<clipPath id="zl"><circle cx="${x}" cy="${y}" r="${Math.max(1,r-8)}"/></clipPath><g clip-path="url(#zl)">${h}</g>`;
