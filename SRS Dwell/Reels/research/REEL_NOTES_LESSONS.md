@@ -79,3 +79,6 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 ## 24 Dec 2026 · reel_redev_two_flats_hi (real-photo story)
 - Three invented looks in a row rejected (2D floor plans, 3D supermarket, mascots; also magic show / pop-up book / comic worlds) -> check what already gets views (research/VIRAL_STUDY) first, then show ONE look with finished frames. Real faces and real buildings won.
 - "Hindi or Marathi?" changed twice after the voice was recorded -> confirm the language of the whole reel (not only the hook) in one line before the script.
+
+## 25 Dec 2026 · reel_flat_2027 (house page)
+- "Flow images chi style nako, aplya style ne": a data / explainer reel (percentages, EMI) goes on our house page drawn in code; do not start Flow images for it before the user picks photos.
