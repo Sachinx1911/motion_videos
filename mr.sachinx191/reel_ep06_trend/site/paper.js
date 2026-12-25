@@ -142,7 +142,7 @@ const TRAIL=(p,n=99,o={})=>{const c=CUT(p,n),b=o.base||1560,f=o.f||'#cfe3cf',e=c
  `<path d="${pts(c.map(q=>[q[0],Math.min(b,q[1]+70)]))} L${e[0]} ${b} L${c[0][0]} ${b}Z" fill="${o.f2||'#b9d6bd'}"/>`+
  c.slice(1).map((q,i)=>lg(q,i)?`<path d="M${c[i][0]} ${c[i][1]} L${q[0]} ${q[1]} L${q[0]} ${b} L${c[i][0]} ${b}Z" fill="url(#hat)" opacity=".4"/>`:'').join('')+
  (o.col===0?'':c.slice(1).map((q,i)=>`<path d="M${c[i][0]} ${c[i][1]} L${q[0]} ${q[1]}" stroke="${lg(q,i)?K.red:K.green}" stroke-width="${o.cw||30}" stroke-linecap="round"/>`).join(''))+P(pts(c),'none',o.sw||11)};
-const RANGE=(b=1560,x2=850)=>`<clipPath id="rg"><rect x="60" y="500" width="${x2-60}" height="${b-500}"/></clipPath><g clip-path="url(#rg)"><path d="M60 ${b} V1180 L190 990 L300 1120 L450 900 L610 1130 L730 980 L${x2} 1150 V${b}Z" fill="#dfe6da"/><path d="M60 ${b} V1330 L260 1170 L420 1310 L640 1150 L${x2} 1320 V${b}Z" fill="#d3dfd0"/></g>`;
+const RANGE=(b=1560,x2=850)=>`<g><path d="M60 ${b} V1180 L190 990 L300 1120 L450 900 L610 1130 L730 980 L${x2} 1150 V${b}Z" fill="#dfe6da"/><path d="M60 ${b} V1330 L260 1170 L420 1310 L640 1150 L${x2} 1320 V${b}Z" fill="#d3dfd0"/></g>`;
 const GRD=(b=1560,x1=80,x2=850)=>L(x1,b,x2,b,8)+`<rect x="${x1}" y="${b+6}" width="${x2-x1}" height="26" fill="url(#hat)"/>`;
 const PINE=(x,y,s)=>GG(x,y,s,L(0,0,0,-24,12)+P('M-44 -20 H44 L20 -64 H32 L0 -128 L-32 -64 H-20Z','#4e9a6c',6));
 const CLOUD=(x,y,s)=>GG(x,y,s,P('M-86 26 Q-120 24 -112 -8 Q-104 -34 -74 -28 Q-62 -70 -18 -62 Q18 -84 48 -46 Q92 -52 94 -12 Q104 24 72 26Z',K.white,6));

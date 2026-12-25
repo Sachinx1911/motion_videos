@@ -16,7 +16,7 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
 
 ## Folders
-- LOOK RULE (user, 24 Dec 2026): Paper Market for the rest of the series (from ep02 on). Latest art kit: `reel_ep05_timeframe/site/paper.js`; page engine: `reel_ep05_timeframe/site/scenes.js`. The ocean in `look.md` was ep01 only.
+- LOOK RULE (user, 24 Dec 2026): Paper Market for the rest of the series (from ep02 on). Latest art kit: `reel_ep06_trend/site/paper.js`; page engine: `reel_ep06_trend/site/scenes.js`. The ocean in `look.md` was ep01 only.
 - `look.md` - the ep01 ocean look (from the reference): theme, colours, layout, text, animation, sound. Each reel's own `look.md` starts from it.
 - `references/` - transcript of the reference (`transcript_ref.md`), contact sheet and detail frames (`an/`). The video itself: `references/ref_trading.mp4`.
 - `research/` - series plan, facts, sources.
@@ -36,4 +36,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` rendered 25 Dec 2026 (57.9 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
 - [x] Episode 4 "एक Candle काय सांगते?" → `reel_ep04_candle/` rendered 25 Dec 2026 (56.2 s, Paper Market), video accepted by the user (25 Dec 2026: push and make the next one), not posted yet
 - [x] Episode 5 "1 मिनिट की 1 दिवस?" → `reel_ep05_timeframe/` rendered 25 Dec 2026 (64.0 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
-- [ ] Episode 6 "Trend कसा ओळखायचा?" → `reel_ep06_trend/`: script and voice OK, storyboard waiting for the user's OK
+- [x] Episode 6 "Trend कसा ओळखायचा?" → `reel_ep06_trend/` rendered 25 Dec 2026 (61.2 s, Paper Market), waiting for the user to watch, not posted yet

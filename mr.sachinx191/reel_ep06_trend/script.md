@@ -1,4 +1,4 @@
-# Ep 06: Trend कसा ओळखायचा? (Day 6 of 20) script OK by the user, 25 Dec 2026, storyboard waiting for the OK
+# Ep 06: Trend कसा ओळखायचा? (Day 6 of 20) script OK by the user, 25 Dec 2026, storyboard OK 25 Dec 2026
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = ONE MOUNTAIN TRAIL: the price line is a trek, the series boy walks it, every top gets a flag, every bottom gets a tent. ep02 was a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
@@ -16,7 +16,7 @@ Look: Paper Market (series rule): cream graph paper, ink drawings in code, highl
 ```
 
 ## Length
-Words: 140 (counted). By text size (bytes of the block, same voice, after the pause trim): ep04 1884 = 52.1 s, ep05 2239 = 59.9 s, day 1 2041 = 54.4 s; this block is 2047, so about 55-57 s of voice + 4 s end card = about 59-61 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+Words: 140 (counted). By text size (bytes of the block, same voice, after the pause trim): ep04 1884 = 52.1 s, ep05 2239 = 59.9 s, day 1 2041 = 54.4 s; this block is 2047, so about 55-57 s of voice + 4 s end card = about 59-61 s. Real voice 57.2 s, so the reel is 61.2 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
 
 ## Voice
 - `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026 13:02. Raw 65.6 s, pause trim `vo_t.wav` 57.2 s (never sped up). All 140 script words are there; numbers checked in Whisper: 120, 110, 130, 115, 130, 125. With the 4 s end card the reel is about 61 s.
