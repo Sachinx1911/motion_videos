@@ -80,16 +80,12 @@ const BULL=(x,y,s)=>GG(x,y,s,C(9,11,170,K.ink)+C(0,0,170,K.white,9)+C(0,0,122,K.
 const DART=(x,y,s)=>GG(x,y,s,L(4,-4,176,-176,13)+P('M150 -150 L156 -214 L206 -262 L212 -212 L262 -206 L214 -156Z',K.gold,7));
 const DRW=(x,y,s)=>GG(x,y,s,Rr(-176,-340,352,112,12,'#e9bd82',8)+Rr(-92,-316,184,64,10,K.white,5)+TX(0,-268,'10 वर्षं',44));
 
-// chocolate bar: n x n squares, (x,y) = top left, q = square size, gold = index of your square
-const CHOC=(x,y,q,n=10,gold=-1)=>Rr(x-14,y-10,q*n+48,q*n+48,22,K.ink)+Rr(x-24,y-24,q*n+48,q*n+48,22,'#6b4226',9)+Array.from({length:n*n},(_,i)=>{const a=x+(i%n)*q,b=y+Math.floor(i/n)*q,g=i===gold;
-  return `<rect x="${a+4}" y="${b+4}" width="${q-8}" height="${q-8}" rx="8" fill="${g?K.gold:'#8a5a36'}" stroke="${K.ink}" stroke-width="${g?6:3}"/><path d="M${a+13} ${b+q-16} V${b+13} H${a+q-16}" fill="none" stroke="${g?'#fff3c4':'#b98359'}" stroke-width="5" stroke-linecap="round"/>`}).join('');
-
 function buildScenes(){
 // Claude writes the scenes here (after the storyboard OK and the voice). Until then: one title page.
 window.END=6;
 stage().insertAdjacentHTML('beforebegin',PAPER_DEFS);
 PAGE(0);
-ADD(CHOC(150,700,64,10,44)+TX(470,1470,'1 तुकडा = 1 SHARE',60),-1,'none');
+ADD(CHOC(150,700,64,{gold:44})+TX(470,1470,'1 तुकडा = 1 SHARE',60),-1,'none');
 HEAD(0,[[['शेअर म्हणजे',-1]],[['नक्की काय?',-1,'k']]]);
 SFX.length=0;
 }

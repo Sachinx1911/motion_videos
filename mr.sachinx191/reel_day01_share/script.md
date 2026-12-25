@@ -16,10 +16,11 @@ Look: Paper Market (series rule): cream graph paper, ink drawings in code, highl
 ```
 
 ## Length
-Words: 135 (counted). By the ep02 and ep04 rates (Bunty, after the pause trim) about 53 to 57 s, plus about 4 s end card = 57 to 61 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+Words: 135 (counted). By the ep02 and ep04 rates (Bunty, after the pause trim) about 53 to 57 s, plus about 4 s end card = 57 to 61 s. Real voice 54.4 s, so the reel is about 58 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
 
 ## Voice
-Not made yet. ElevenLabs "Bunty - Punchy, Crisp and Reel King" (same settings as ep04: stability 50, similarity 75). Watch words after the voice: साठ (must not sound like सात), चाळीस, डिव्हिडंड, शंभरावा, फॅक्टरी, मालक.
+- `vo.mp3` = ElevenLabs "Bunty - Punchy, Crisp and Reel King" (stability 50, similarity 75, v4), file of 25 Dec 2026 05:42 UTC. Raw 62.9 s → pause trim `vo_t.wav` 54.4 s (never sped up) → `cue_words.json` (mlx-whisper) → `site/cues.js` (all 135 script words, 8 times interpolated).
+- Every number and term is there. Whisper first wrote "15" for पन्नास (22.3, 33.4, 43.9) and "44" for चाळीसवरही (44.8), so those clips were decoded again on their own: पन्नास, साठला, दहा, चाळीस all confirmed. Worth one listen: 0:21 "तुम्ही" (heard as "तुनी"), 0:53 "आणि" (heard as "और", same as ep02).
 
 ## End card
 DAY 01/20 · शेअर म्हणजे नक्की काय? · @mr.sachinx191 chip + Follow · COMMENT: मालक · उद्या: शेअर बाजार चालतो कसा? · small line: हा सल्ला नाही, फक्त माहिती · Source: SEBI, Beginner's Guide to the Capital Markets

@@ -85,3 +85,28 @@ const PENC=(x,y,s,r=0)=>GG(x,y,s,P('M0 0 L-24 -58 H24Z','#efd3a4',6)+P('M0 0 L-9
 const POT=(x,y,s,c,t)=>GG(x,y,s,P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z',K.white,8)+`<path d="M-84 -6 Q-98 -84 -78 -100 Q0 -74 78 -100 Q98 -84 84 -6Z" fill="${c}"/>`+P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z','none',8)+Rr(-74,-188,148,42,10,K.ink,6)+TX(0,-24,t,46,'#fff'));
 const SUN=(x,y,s)=>GG(x,y,s,Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})">${L(0,-62,0,-84,9)}</g>`).join('')+C(0,0,44,K.gold,8));
 const TICKG=(x,y,s)=>GG(x,y,s,`<path d="M-60 0 L-16 46 L70 -58" fill="none" stroke="${K.green}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+// ---------- day 01 additions: chocolate bar = company, 1 square = 1 share ----------
+const CB='#8a5a36',CB2='#6b4226',CBL='#b98359',WR='#d64545';
+// one chocolate square, (x,y) = centre, q = size, g = gold (your share)
+const SQ=(x,y,q,g=0,sw=0)=>{const h=q/2,k=q/100;return `<rect x="${x-h}" y="${y-h}" width="${q}" height="${q}" rx="${12*k+2}" fill="${g?K.gold:CB}" stroke="${K.ink}" stroke-width="${sw||Math.max(3,8*k)}"/><rect x="${x-h+17*k}" y="${y-h+17*k}" width="${q-34*k}" height="${q-34*k}" rx="${8*k}" fill="${g?'#f7cf5e':'#9b6840'}" stroke="${g?K.gd:CB2}" stroke-width="${Math.max(1.5,4*k)}"/><path d="M${x-h+27*k} ${y+h-34*k} V${y-h+27*k} H${x+h-40*k}" fill="none" stroke="${g?'#fff3c4':CBL}" stroke-width="${Math.max(2,6*k)}" stroke-linecap="round"/>`};
+// bar: (x,y) = top left, q = square size. o: c,r = columns, rows; gold = index of your square; miss = index that is out of the bar; f = i -> gold?
+const CHOC=(x,y,q,o={})=>{const n=o.c||10,m=o.r||10,e=q*.36;return Rr(x-e+10,y-e+14,q*n+e*2,q*m+e*2,22,K.ink)+Rr(x-e,y-e,q*n+e*2,q*m+e*2,22,CB2,9)+Array.from({length:n*m},(_,i)=>{const a=x+(i%n+.5)*q,b=y+(Math.floor(i/n)+.5)*q;return i===o.miss?`<rect x="${a-q/2+4}" y="${b-q/2+4}" width="${q-8}" height="${q-8}" rx="6" fill="#3d2413" stroke="${K.gold}" stroke-width="4" stroke-dasharray="8 7"/>`:SQ(a,b,q-7,i===o.gold||(o.f&&o.f(i)))}).join('')};
+// wrapped bar: squares on top, torn foil, paper wrapper. origin = centre, ~440 x 820
+const WBAR=(x,y,s,rot=0)=>GG(x,y,s,CHOC(-180,-390,120,{c:3,r:4})+P('M-236 -20 L-206 -62 L-170 -26 L-134 -70 L-94 -24 L-54 -66 L-14 -28 L30 -72 L70 -26 L112 -66 L150 -24 L190 -62 L236 -20 V30 H-236Z','#dfe6e8',7)+
+ P('M-236 6 H236 V400 Q236 420 216 420 H-216 Q-236 420 -236 400Z',WR,9)+`<rect x="130" y="12" width="100" height="402" fill="url(#hat)" opacity=".5"/>`+P('M-236 64 H236 M-236 362 H236','none',5)+Rr(-196,110,392,206,20,K.white,8)+TX(0,242,'चॉकलेट',104,CB2),rot);
+// factory, origin = ground centre, ~620 wide, ~560 high. o: sign, smoke 0..1, plan = dashed outline only, shut = lights off
+const FACT=(x,y,s,o={})=>{const body='M-300 0 V-250 L-180 -340 V-250 L-60 -340 V-250 L60 -340 V-250 H300 V0Z',ch='M170 -250 V-470 H250 V-250Z';
+ if(o.plan)return GG(x,y,s,`<path d="${body} ${ch}" fill="rgba(255,253,248,.6)" stroke="${K.grey}" stroke-width="9" stroke-dasharray="6 22" stroke-linecap="round" stroke-linejoin="round"/>`);
+ const lit=o.shut?'#9aa3a6':K.gold,sm=o.smoke===undefined?1:o.smoke;
+ return GG(x,y,s,(sm?[[214,-520,34],[252,-574,44],[312,-622,54]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r*sm}" fill="#fff" stroke="${K.ink}" stroke-width="7"/>`).join(''):'')+P(ch,'#e2906b',8)+P('M160 -470 H260 V-500 H160Z',WR,7)+`<rect x="214" y="-466" width="34" height="212" fill="url(#hat)"/>`+
+ P(body,o.shut?'#e4dfd3':'#fff',9)+`<path d="M180 -246 H296 V-4 H180Z" fill="url(#hat)" opacity=".55"/>`+[-270,-150,-30].map(a=>P(`M${a+6} -262 L${a+80} -318 V-262Z`,'#cfe0e6',5)).join('')+Rr(-282,-222,564,76,12,o.shut?'#c9c4b8':K.gold,7)+TX(0,-166,o.sign||'चॉकलेट कंपनी',50)+[-250,-160,150,235].map(a=>Rr(a-32,-112,64,54,6,lit,6)+L(a,-112,a,-58,4)).join('')+Rr(-62,-120,124,120,8,o.shut?'#6d5a4a':CB,7)+L(0,-116,0,-4,5)+L(-340,0,340,0,9))};
+// price tag with a string, (x,y) = centre
+const PRT=(x,y,s,t,c=K.white,rot=0,f=K.ink)=>GG(x,y,s,P('M-150 -58 H96 L150 0 L96 58 H-150Z',K.ink,5)+P('M-158 -66 H88 L142 -8 L88 50 H-158Z',c,8)+C(100,-8,12,K.paper,6)+TX(-38,20,t,82,f),rot);
+const COINS=(x,y,n,r=34)=>Array.from({length:n},(_,i)=>COIN(x+(i%2)*6,y-i*r*.62,r)).join('');
+const HOLDSQ=(x,y,q)=>SQ(x,y,q,1);
+const POST=(x,y,s,a,b)=>GG(x,y,s,Rr(-14,-560,28,560,6,'#d9a86a',7)+P('M-10 -530 H-270 L-320 -480 L-270 -430 H-10Z',K.white,8)+TX(-150,-460,a,64)+(b?P('M10 -390 H270 L320 -340 L270 -290 H10Z',K.gold,8)+TX(150,-320,b,64):''));
+const PLATE=(x,y,s,t,w=420,c=K.white)=>GG(x,y,s,L(0,0,0,-150,16)+Rr(-w/2,-250,w,120,14,c,8)+TX(0,-168,t,66));
+const JAR=(x,y,s,rot=0)=>GG(x,y,s,P('M-110 0 V-230 Q-110 -262 -80 -270 V-300 H80 V-270 Q110 -262 110 -230 V0 Q110 24 86 24 H-86 Q-110 24 -110 0Z','rgba(207,224,230,.6)',9)+[[-60,-14],[0,-8],[60,-14],[-34,-64],[30,-62],[-66,-108],[0,-114],[64,-110]].map(p=>COIN(p[0],p[1],32)).join('')+Rr(-92,-326,184,36,8,K.ink,5)+Rr(-82,-226,164,72,10,K.white,6)+TX(0,-172,'नफा',52),rot);
+const SHELF=(x,y,s)=>GG(x,y,s,Rr(-330,-640,660,640,14,'#e9bd82',9)+Rr(-300,-560,600,230,8,'#fff6e2',6)+Rr(-300,-290,600,250,8,'#fff6e2',6)+[-215,-72,72,215].map(a=>WBAR(a,-440,.235)+WBAR(a,-146,.235)).join('')+P('M-360 -640 H360 L330 -740 H-330Z',WR,9)+TX(0,-666,'दुकान',72,'#fff'));
+const PPL=(x,y,s)=>BUST(x,y,s,K.gold)+BUST(x+s*92,y+8,s,'#5fa39a')+BUST(x+s*184,y,s,'#e2706b');
