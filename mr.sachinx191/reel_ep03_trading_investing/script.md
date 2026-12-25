@@ -1,4 +1,4 @@
-# Ep 03: ट्रेडिंग की इन्व्हेस्टिंग? (Day 3 of 20) DRAFT 1, 23 Dec 2026 (waiting for the user's OK)
+# Ep 03: ट्रेडिंग की इन्व्हेस्टिंग? (Day 3 of 20) APPROVED 25 Dec 2026 (user: "दोन्ही OK", script + storyboard)
 
 Look: Paper Market (user, 24 Dec 2026: "Paper Market ठेवा", for the rest of the series): cream graph paper, ink drawings in code, highlighter on the key word. Frames: `sb/storyboard_paper_src.html`, `out/storyboard_paper.html`. This episode's idea = one share, two people, a page split down the middle: left hand = ट्रेडर (clock), right hand = इन्व्हेस्टर (calendar and a growing tree). Tone: informal "तुम्ही", calm, neutral: neither side is called better. Format: chain-reveal (same share, two people → "फरक शेअरमध्ये नाही" twist → 3 questions → both carry risk → insight close).
 
