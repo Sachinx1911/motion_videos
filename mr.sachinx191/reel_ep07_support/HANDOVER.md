@@ -1,8 +1,9 @@
-# HANDOVER: mr.sachinx191 ep07 "फरशी आणि छत" (25 Dec 2026)
+# HANDOVER: mr.sachinx191 ep07 "Support आणि Resistance" (फरशी आणि छत) (25 Dec 2026)
 
-- State: script draft 6 (`script.md`) = the text of draft 3, chosen by the user, with a new series ending (start from day 1). Waiting for the voice; the voice file counts as the OK. User decisions (25 Dec 2026): technical words are the main words; no talking price character (draft 4), no two-people story (draft 5).
-- Look idea: a house cut open. The price is a ball between a floor (support) and a roof (resistance); the roof of the lower storey is the floor of the upper one (role reversal). फरशी / छत once each as words. Drawings at the end of `site/paper.js`: SLAB (with a broken `hole`), HOUSE, WINDOW, BALL.
-- Studio-ready shell: `site/` from ep06 (paper.js, page engine), stub `cues.js`, one title page in `scenes.js`. `site/data.js` is still the ep05 data, only because the kit reads MIN1.
-- Next: voice in (check the content, other sessions use the same voice) -> pause trim -> Whisper cues -> storyboard (`../reel_ep06_trend/sb/mk.py`, `sb/frames.js`) -> user OK -> animation.
-- Whisper puts words that follow a pause too early: correct the starts from the silence gaps in `vo_t.f32`, as in the block at the end of ep06's `site/cues.js`.
+- State: script OK, voice in, storyboard made (`out/storyboard_paper.html`, 41 frames on the voice times), waiting for the user's storyboard OK. Then animation.
+- User decisions (25 Dec 2026): technical words are the main words, फरशी / छत once each; no talking price character, no two-people story; the ending sends people to day 1 of the series.
+- Voice: vo.mp3 (Bunty, 76.7 s) -> vo_t.wav 65.1 s -> cue_words.json -> site/cues.js (155 words). Never sped up. Keep the block at the end of `site/cues.js` if make_cues_js.py is run again.
+- Look: a house cut open. Support = green floor slab with the word on it, held up by buyers; resistance = red roof slab pressed down by sellers; the price = a gold ball drawing an ink line. The red slab turns green in the role reversal. Drawings at the end of `site/paper.js` (SLAB, BALL, PL, WALLS, BUYS, SELS, THINK, HLP trail, DBOX day boxes, COV covers). Frame layouts in `sb/frames.js`; rebuild with `sb/mk.py <frame numbers to zoom>`.
+- `site/a/cov1-6.jpg` = the real covers of days 1-6 (460 px wide). They are svg <image>: preload them in index.html init before the render.
+- `site/scenes.js` = page engine + one title page (END 68.2). Next: 14-16 pages from the storyboard, pattern in `../reel_ep06_trend/site/scenes.js`; then make_audio.py (from ep06), Studio render, QC, thumbnail, cover.
 - Days 1-6 must be on the page before this reel is posted (the voice says so).

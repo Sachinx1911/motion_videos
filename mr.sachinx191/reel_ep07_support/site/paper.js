@@ -169,13 +169,30 @@ const MCARD=(x,y,w,h,p,c,t)=>CARDP(x,y,w,h,(()=>{const X=p.map(q=>q[0]),Y=p.map(
 const ROOM=(x,y,s)=>GG(x,y,s,Rr(-250,-170,500,44,6,'#d9a86a',7)+Rr(-250,130,500,44,6,'#d9a86a',7)+`<rect x="-246" y="-166" width="492" height="36" fill="url(#hat)" opacity=".5"/><rect x="-246" y="134" width="492" height="36" fill="url(#hat)" opacity=".5"/>`+P('M-214 60 L-140 -118 L-56 122 L36 -118 L118 122 L196 -60','none',14));   // tomorrow: floor and roof
 const ZL=(x,y,r,h)=>P(`M${x+r*.7} ${y+r*.7} L${x+r*1.32} ${y+r*1.32}`,'none',lerp(24,40,r/215))+C(x,y,r,'#fffdf4',16)+`<clipPath id="zl"><circle cx="${x}" cy="${y}" r="${Math.max(1,r-8)}"/></clipPath><g clip-path="url(#zl)">${h}</g>`;
 
-// ---------- ep07 additions: a house cut open (floor = support, roof = resistance) ----------
-// SLAB: one floor / roof plate, y = its walking surface. hole = [x1,x2] leaves a broken gap.
-const SLAB=(x1,x2,y,o={})=>{const h=o.h||54,f=o.f||'#d9a86a',part=(a,b,l,r)=>{const L1=l?`L${a+16} ${y+h*.35} L${a-8} ${y+h*.62} L${a+12} ${y+h}`:`L${a} ${y+h}`,R1=r?`L${b-14} ${y+h*.3} L${b+10} ${y+h*.66} L${b-8} ${y+h}`:`L${b} ${y+h}`;
-  const d=`M${a} ${y} L${b} ${y} ${R1} L${l?a+12:a} ${y+h} ${l?`L${a-8} ${y+h*.62} L${a+16} ${y+h*.35}`:''}Z`;return P(d,f,8)+`<path d="${d}" fill="url(#hat)" opacity=".45"/>`};
-  return o.hole?part(x1,o.hole[0],0,1)+part(o.hole[1],x2,1,0):part(x1,x2,0,0)};
-// HOUSE: two storeys cut open. ys = [upper roof, middle slab, ground floor]
-const HOUSE=(x1,x2,ys,o={})=>`<rect x="${x1}" y="${ys[1]}" width="${x2-x1}" height="${ys[2]-ys[1]}" fill="#fbf3df"/><rect x="${x1}" y="${ys[0]}" width="${x2-x1}" height="${ys[1]-ys[0]}" fill="#e6eee4"/>`+
-  Rr(x1-26,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+Rr(x2,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+SLAB(x1-46,x2+46,ys[0]-54,{f:'#e2706b'})+SLAB(x1-26,x2+26,ys[1],{hole:o.hole})+SLAB(x1-46,x2+46,ys[2],{});
-const WINDOW=(x,y,s)=>GG(x,y,s,Rr(-62,-74,124,148,8,'#cfe0e6',7)+L(0,-74,0,74,6)+L(-62,0,62,0,6)+Rr(-76,74,152,20,5,'#e9bd82',6));
-const BALL=(x,y,r=34)=>`<ellipse cx="${x+4}" cy="${y+5}" rx="${r}" ry="${r}" fill="${K.ink}"/>`+C(x,y,r,K.gold,7)+`<path d="M${x-r*.8} ${y-r*.1} Q${x} ${y+r*.5} ${x+r*.8} ${y-r*.1}" fill="none" stroke="${K.ink}" stroke-width="5"/>`;   // the price
+// ---------- ep07 additions: a house cut open (support = the floor, resistance = the roof) ----------
+const SUPC='#8fdcab',RESC='#f6aaa6',WOOD='#d9a86a';
+// SLAB: one floor / roof plate, y = its top. o: h, f colour, t word written on it, tx, ts, hole [a,b] = broken gap, mend = planks over the gap
+const SLAB=(x1,x2,y,o={})=>{const h=o.h||92,f=o.f||WOOD,part=(a,b,l,r)=>{const d=`M${a} ${y} L${b} ${y} ${r?`L${b-20} ${y+h*.3} L${b+12} ${y+h*.62} L${b-12} ${y+h}`:`L${b} ${y+h}`} L${l?a+16:a} ${y+h} ${l?`L${a-12} ${y+h*.6} L${a+20} ${y+h*.32}`:''}Z`;return P(d,f,8)+`<path d="${d}" fill="url(#hat)" opacity=".26"/>`};
+  const w=o.hole;return (w?part(x1,w[0],0,1)+part(w[1],x2,1,0):part(x1,x2,0,0))+(w&&o.mend?[0,1].map(i=>`<g transform="rotate(${i?4:-3} ${(w[0]+w[1])/2} ${y+h/2})">`+Rr(w[0]-46,y+6+i*(h/2-2),w[1]-w[0]+92,h/2-8,5,K.gold,6)+C(w[0]-26,y+6+i*(h/2-2)+h/4-4,5,K.ink,1)+C(w[1]+26,y+6+i*(h/2-2)+h/4-4,5,K.ink,1)+'</g>').join(''):'')+(o.t?TX(o.tx||(x1+x2)/2,y+h/2+(o.ts||62)*.36,o.t,o.ts||62,K.ink,'middle','letter-spacing="3"'):'')};
+const BALL=(x,y,r=30)=>C(x+4,y+6,r,K.ink,5)+C(x,y,r,K.gold,7)+`<path d="M${x-r*.5} ${y-r*.42} Q${x-r*.1} ${y-r*.8} ${x+r*.35} ${y-r*.55}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;   // the price
+const PL=(p,n=99,o={})=>{const c=CUT(p,n),e=c[c.length-1];return P(pts(c),'none',o.sw||12)+(o.b===0?'':BALL(e[0],e[1],o.r||30))};
+const Y1=1360,Y2=760,RX=[130,810];                              // 100 = floor top, 120 = underside of the roof
+const WALLS=(y0=Y2-92,y1=Y1+92)=>[RX[0]-28,RX[1]].map(x=>Rr(x,y0,28,y1-y0,4,'#e9bd82',7)).join('');
+const INSIDE=(y0=Y2,y1=Y1,f='#fbf3df')=>`<rect x="${RX[0]}" y="${y0}" width="${RX[1]-RX[0]}" height="${y1-y0}" fill="${f}"/>`;
+const PP=[[172,960],[290,Y1-30],[430,Y2+30],[575,Y1-30],[705,Y2+30],[775,1010]];   // the price inside the room
+const LTAG=(x,y,t,c=K.white)=>Rr(x-58+5,y-34+7,116,68,14,K.ink,5)+Rr(x-58,y-34,116,68,14,c,6)+TX(x,y+17,t,48);
+const UPH={l:[[-82,-322],[-66,-392]],r:[[82,-322],[66,-392]]},DNH={l:[[-88,-196],[-70,-120]],r:[[88,-196],[70,-120]]};   // pushing up / pressing down
+const BUYR=(x,y,s,i=0,o={})=>(i%2?INV:BOY)(x,y,s,{shirt:K.green,pants:i%2?'#6b5a4a':K.blue,...UPH,...o});
+const SELR=(x,y,s,i=0,o={})=>(i%2?MAN:SELLER)(x,y,s,{kind:'man',shirt:'#e2706b',...DNH,...o});
+const BUYS=(n=4,y=1655,o)=>[200,380,560,740].slice(0,n).map((x,i)=>BUYR(x,y,.46,i,o)).join('');
+const SELS=(n=4,y=Y2-92,o)=>[220,390,560,730].slice(0,n).map((x,i)=>SELR(x,y,.4,i,o)).join('');
+const THINK=(x,y,w,h,inner,tx,ty)=>[0,1,2].map(i=>C(lerp(x,tx,.55+i*.2),lerp(y+h/2,ty,.35+i*.27),[19,13,8][i],K.white,6)).join('')+P(`M${x-w/2+50} ${y-h/2} Q${x} ${y-h/2-34} ${x+w/2-50} ${y-h/2} Q${x+w/2+34} ${y-h/2+6} ${x+w/2} ${y} Q${x+w/2+30} ${y+h/2} ${x+w/2-56} ${y+h/2} Q${x} ${y+h/2+30} ${x-w/2+56} ${y+h/2} Q${x-w/2-36} ${y+h/2-4} ${x-w/2} ${y} Q${x-w/2-34} ${y-h/2+4} ${x-w/2+50} ${y-h/2}Z`,K.white,8)+inner;
+const SHARD=(x,y,s,r,f=RESC)=>GG(x,y,s,P('M-26 -12 L18 -22 L28 10 L-12 22Z',f,6),r);
+const WINDOW=(x,y,s,f='#cfe0e6')=>GG(x,y,s,Rr(-62,-74,124,148,8,f,7)+L(0,-74,0,74,6)+L(-62,0,62,0,6)+Rr(-76,74,152,20,5,'#e9bd82',6));
+const CRACK=(x,y,s,r=0)=>GG(x,y,s,P('M0 0 L14 26 L-6 44 L12 78 M14 26 L38 40','none',8),r);
+// yesterday's trail, its three lows lie on one straight line
+const HLP=[[120,1470],[250,1130],[350,1320],[490,960],[620,1144],[770,740]],TLY=x=>1470-(x-120)*.6522;
+// series pages: 20 day boxes, six covers
+const DBOX=(i,o={})=>{const x=100+(i%5)*150,y=(o.y||600)+Math.floor(i/5)*168;return `<g opacity="${o.op??1}">`+Rr(x+7,y+8,136,148,20,K.ink,5)+Rr(x,y,136,148,20,o.f||K.white,7)+TX(x+68,y+44,'DAY',28,K.grey)+TX(x+68,y+116,i+1,72)+'</g>'};
+const COV=(i,x,y,w=228,r=0)=>{const h=w*16/9;return GG(x,y,1,Rr(-w/2+8,-h/2+10,w,h,10,K.ink,5)+`<image href="a/cov${i}.jpg" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="none"/>`+Rr(-w/2,-h/2,w,h,10,'none',8),r)};
+const COVXY=i=>[216+((i-1)%3)*254,780+Math.floor((i-1)/3)*440];

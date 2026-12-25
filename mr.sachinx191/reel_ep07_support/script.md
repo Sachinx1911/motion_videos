@@ -1,4 +1,4 @@
-# Ep 07: फरशी आणि छत (Day 7 of 20) script draft 6, 25 Dec 2026: text of draft 3 chosen by the user, new series ending; the voice file counts as the OK
+# Ep 07: फरशी आणि छत (Day 7 of 20) script draft 6, 25 Dec 2026: text of draft 3 chosen by the user, new series ending; OK (voice given by the user the same day)
 
 Tried and dropped by the user the same day: the price as a talking character (draft 4, "ase nako"), two people with two memories (draft 5)
 
@@ -25,6 +25,10 @@ Look: Paper Market (series rule): cream graph paper, ink drawings in code, highl
 
 ## Length
 Words: 155 (counted). By text size (bytes of the block without tags, same voice, after the pause trim): ep04 1884 = 52.1 s, ep05 2239 = 59.9 s, day 1 2041 = 54.4 s, ep06 2047 = 57.2 s; this block is 2349, so about 63-66 s of voice + 2-3 s end card = about 65-69 s (the series ending is about 11 s of it). Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+
+## Voice
+- `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026 14:49. Raw 76.7 s, pause trim `vo_t.wav` 65.1 s (never sped up). All 155 script words are there; 100, 120, 20 days, 7th day heard right. With a 3 s end card the reel is about 68 s.
+- Whisper got stuck between 9.8 and 11.4 s; that part was transcribed again on its own. Word starts next to a pause were moved to the real sound start: block at the end of `site/cues.js`.
 
 ## End card
 DAY 07/20 · Support आणि Resistance (small: फरशी आणि छत, the title ep06 announced) · @mr.sachinx191 chip + Follow · COMMENT: Support की Resistance? · उद्या: फक्त Price वाचा · small line: हा सल्ला नाही, फक्त माहिती · Source: NSE Technical Analysis Module

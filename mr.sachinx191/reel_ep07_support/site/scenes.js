@@ -94,14 +94,11 @@ const EXL=(o={})=>ADD(TX(470,1625,'उदाहरण',36,K.grey),-1,'none',o);
 
 function buildScenes(){
 // Claude writes the scenes here (after the storyboard OK and the voice). Until then: one title page.
-window.END=6;
+window.END=68.2;
 stage().insertAdjacentHTML('beforebegin',PAPER_DEFS);
 PAGE(0);
-const X1=130,X2=810,YS=[640,1010,1490],path=[[176,1180],[262,1452],[350,1100],[436,1452],[524,1104],[600,1452],[668,1010],[716,800],[760,972]];
-ADD(HOUSE(X1,X2,YS,{hole:[618,726]})+WINDOW(400,826,.9)+WINDOW(560,826,.9),-1,'none');
-ADD(P(pts(path),'none',11)+[1,3,5].map(i=>C(path[i][0],1484,13,K.red,5)).join('')+BALL(760,972,34),-1,'none');
-ADD(BOY(236,1010,.46,{r:[[84,-240],[124,-300]]}),-1,'none');
-ADD(TX(470,1650,'उदाहरण',38),-1,'none');
-HEAD(0,[[['Support',-1,'gk'],['आणि',-1]],[['Resistance',-1,'rk']]]);
+ADD(INSIDE()+WALLS()+SLAB(RX[0]-28,RX[1]+28,Y1,{f:SUPC,t:'SUPPORT'})+SLAB(RX[0]-28,RX[1]+28,Y2-92,{f:RESC,t:'RESISTANCE'})+PL(PP)+SELS()+BUYS()+GRD(1655,100,850),-1,'none');
+ADD(TX(420,164,'उदाहरण',38),-1,'none');
+HEAD(0,[[['SUPPORT आणि',-1]],[['RESISTANCE',-1,'k']]],226,80);
 SFX.length=0;
 }
