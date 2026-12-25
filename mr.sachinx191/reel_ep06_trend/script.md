@@ -1,4 +1,4 @@
-# Ep 06: Trend कसा ओळखायचा? (Day 6 of 20) script draft 1, 25 Dec 2026, waiting for the user's OK
+# Ep 06: Trend कसा ओळखायचा? (Day 6 of 20) script OK by the user, 25 Dec 2026
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = ONE MOUNTAIN TRAIL: the price line is a trek, the series boy walks it, every top gets a flag, every bottom gets a tent. ep02 was a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
