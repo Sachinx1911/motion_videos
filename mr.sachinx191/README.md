@@ -36,3 +36,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Episode 3 "ट्रेडिंग की इन्व्हेस्टिंग?" → `reel_ep03_trading_investing/` rendered 25 Dec 2026 (57.9 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
 - [x] Episode 4 "एक Candle काय सांगते?" → `reel_ep04_candle/` rendered 25 Dec 2026 (56.2 s, Paper Market), video accepted by the user (25 Dec 2026: push and make the next one), not posted yet
 - [x] Episode 5 "1 मिनिट की 1 दिवस?" → `reel_ep05_timeframe/` rendered 25 Dec 2026 (64.0 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
+- [ ] Episode 6 "Trend कसा ओळखायचा?" → `reel_ep06_trend/`: script draft 1, fact-checked, waiting for the user's OK and voice

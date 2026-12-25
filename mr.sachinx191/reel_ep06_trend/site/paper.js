@@ -1,0 +1,140 @@
+// Paper Market art kit (ep02): everything is drawn here, no Flow images. Reused by the storyboard and later by site/scenes.js.
+const K={ink:'#1d2a33',paper:'#f5eedf',gold:'#f0b429',gd:'#d99a1e',green:'#1f9d55',red:'#d64545',white:'#fffdf8',skin:'#efb98a',skin2:'#d99a6a',blue:'#4a7fb5',grey:'#6d757b',gt:'#a2600a'};
+const PAPER_DEFS=`<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="fib" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5 .7" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 .45 0 -.16"/></filter>
+<pattern id="hat" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="13" stroke="#1d2a33" stroke-width="3.2" opacity=".5"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".6" stop-color="#b98d4a" stop-opacity="0"/><stop offset="1" stop-color="#b98d4a" stop-opacity=".1"/></radialGradient></defs></svg>`;
+const I=(w=7)=>`stroke="${K.ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const P=(d,f='none',w=7,e='')=>`<path d="${d}" fill="${f}" ${I(w)} ${e}/>`;
+const Rr=(x,y,w,h,r,f,sw=7,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${I(sw)} ${e}/>`;
+const C=(x,y,r,f,w=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${I(w)}/>`;
+const L=(x1,y1,x2,y2,w=7,c=K.ink,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const TX=(x,y,t,s,f=K.ink,a='middle',e='')=>`<text x="${x}" y="${y}" font-family="P,M" font-weight="800" font-size="${s}" fill="${f}" text-anchor="${a}" ${e}>${t}</text>`;
+const GG=(x,y,s,h,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${h}</g>`;
+const pts=a=>'M'+a.map(p=>p.join(' ')).join(' L');
+const limb=(a,w,c)=>`<path d="${pts(a)}" fill="none" ${I(w+12)}/><path d="${pts(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// person, origin = feet centre, ~430 high. o: kind boy|man|broker, shirt, pants, l/r = [elbow, hand], mood smile|think|sad
+const MAN=(x,y,s,o={})=>{const b=o.kind==='boy',sh=o.shirt||K.gold,pt=o.pants||'#5a6b78',l=o.l||[[-84,-220],[-74,-160]],r=o.r||[[84,-220],[74,-160]],k=b?1.16:1;
+ const ph=o.walk||0,leg=q=>{const dx=q*26+Math.sin(ph)*q*34,up=o.walk?Math.max(0,Math.cos(ph)*q)*26:0,f=o.face===-1?-1:1;return limb([[q*24,-150],[dx,-20-up]],30,b?K.skin:pt)+(b?limb([[q*23,-158],[(q*24+dx)/2,-100-up*.5]],38,pt):'')+P(`M${dx-f*20} ${-up} Q${dx-f*22} ${-24-up} ${dx} ${-26-up} Q${dx+f*30} ${-20-up} ${dx+f*30} ${-up}Z`,'#fff',6)};
+ const arm=(q,a)=>limb([[a[0][0],a[0][1]],[a[1][0],a[1][1]]],22,K.skin)+limb([[q*50,-274],a[0]],30,sh)+C(a[1][0],a[1][1],16,K.skin,6);
+ const face=`${P('M-15 -318 V-292 Q0 -278 15 -292 V-318Z',K.skin2,6)}<g transform="translate(0 -352) scale(${k})">${P('M-46 -4 q-14 -6 -13 9 q2 15 15 12',K.skin,6)}${P('M46 -4 q14 -6 13 9 q-2 15 -15 12',K.skin,6)}${P('M-46 -22 Q-50 48 0 54 Q50 48 46 -22 Q40 -62 0 -62 Q-40 -62 -46 -22Z',K.skin,7)}${
+  b?P('M-50 -14 Q-64 -78 -14 -84 Q10 -98 34 -82 Q62 -68 50 -12 Q42 -26 38 -40 Q10 -24 -20 -42 Q-40 -38 -50 -14Z',K.ink,5):P('M-49 -10 Q-60 -72 -8 -78 Q56 -84 49 -10 Q44 -30 34 -44 Q-6 -44 -26 -54 Q-42 -40 -49 -10Z',K.ink,5)}
+  ${o.blink?L(-24,1,-12,1,5)+L(14,1,26,1,5):`<circle cx="-18" cy="0" r="5.5" fill="${K.ink}"/><circle cx="20" cy="0" r="5.5" fill="${K.ink}"/>`}${o.mood==='think'?P('M-28 -18 L-10 -14 M12 -20 Q22 -28 32 -20','none',5):P('M-28 -16 Q-18 -23 -9 -17 M11 -17 Q20 -23 30 -16','none',5)}${P('M1 6 Q8 14 0 17','none',4)}${
+  o.mood==='think'?P('M-10 32 Q2 26 14 32','none',5):o.mood==='sad'?P('M-14 36 Q0 24 16 36','none',5):P('M-16 28 Q1 46 19 28','none',5)}${o.kind==='man'?P('M-22 25 Q-10 14 1 21 Q12 14 24 25 Q12 27 1 25 Q-10 27 -22 25Z',K.ink,3):''}${o.kind==='broker'?`<circle cx="-18" cy="0" r="14" fill="none" ${I(5)}/><circle cx="20" cy="0" r="14" fill="none" ${I(5)}/>${L(-4,0,6,0,5)}`:''}</g>`;
+ const bob=o.walk?-Math.abs(Math.sin(ph))*7:0;return GG(x,y,s,`<ellipse cx="0" cy="4" rx="82" ry="13" fill="url(#hat)"/>${leg(-1)}${leg(1)}<g transform="translate(0 ${bob})">${o.behind?arm(-1,l):''}${P('M-56 -288 Q0 -306 56 -288 L54 -150 Q0 -138 -54 -150Z',sh,7)}<path d="M26 -284 L50 -284 L49 -152 L30 -148Z" fill="url(#hat)" opacity=".7"/>${o.kind==='broker'?P('M-16 -294 L0 -276 L16 -294 M0 -276 L-9 -262 L-7 -206 L1 -194 L9 -206 L9 -262Z',K.red,5):P('M-20 -296 Q0 -276 20 -296','none',6)}${o.kind==='man'?L(0,-280,0,-152,5)+[ -250,-215,-180].map(v=>`<circle cx="0" cy="${v}" r="4" fill="${K.ink}"/>`).join(''):''}${o.behind?'':arm(-1,l)}${arm(1,r)}${face}</g>`)};
+const BOY=(x,y,s,o={})=>MAN(x,y,s,{kind:'boy',shirt:K.gold,pants:K.blue,...o});
+const SELLER=(x,y,s,o={})=>MAN(x,y,s,{kind:'man',shirt:'#e2706b',pants:'#5a6b78',...o});
+const BRK=(x,y,s,o={})=>MAN(x,y,s,{kind:'broker',shirt:'#fff',pants:K.ink,...o});
+const BUST=(x,y,s,c)=>GG(x,y,s,P('M-40 44 Q-40 4 0 2 Q40 4 40 44Z',c,6)+C(0,-22,24,K.skin,6)+P('M-25 -24 Q-26 -50 2 -50 Q27 -48 25 -24 Q12 -36 -4 -34 Q-18 -34 -25 -24Z',K.ink,4));
+// share certificate
+const CERT=(x,y,s,rot=0)=>GG(x,y,s,Rr(-122,-70,260,168,10,K.ink)+Rr(-134,-84,260,168,10,K.white)+`<rect x="-120" y="-70" width="232" height="140" rx="4" fill="none" stroke="${K.gd}" stroke-width="5" stroke-dasharray="12 7"/>`+TX(-4,-10,'SHARE',56)+L(-92,14,30,14,4,K.grey)+L(-92,34,10,34,4,K.grey)+P('M62 44 L54 84 L70 72 L86 84 L78 44Z',K.red,5)+C(70,30,25,K.gold,6)+TX(70,41,'1',30),rot);
+const BLDG=(x,y,s,label)=>GG(x,y,s,P('M-150 0 V-330 H60 V0Z','#fff')+P('M60 0 V-250 H160 V0Z','#e9dfc8')+`<rect x="60" y="-250" width="100" height="250" fill="url(#hat)" opacity=".7"/>`+[0,1,2,3].map(r=>[0,1,2].map(c=>Rr(-128+c*62,-306+r*62,40,38,3,(r+c)%3?'#cfe0e6':K.gold,5)).join('')).join('')+Rr(-70,-56,52,56,3,K.ink,5)+P('M-30 -330 V-384 M-30 -384 L20 -368 L-30 -352','none',6)+L(-180,0,190,0,8)+(label?Rr(-150,-440,310,72,10,K.white)+TX(5,-388,label,46):''));
+const EXCH=(x,y,s,sign='EXCHANGE')=>GG(x,y,s,P('M-330 0 H330 V-26 H-330Z','#e9dfc8')+P('M-300 -26 H300 V-52 H-300Z','#fff')+[-250,-150,-50,50,150,250].map(c=>P(`M${c-24} -52 V-270 H${c+24} V-52Z`,'#fff')+`<rect x="${c+4}" y="-268" width="18" height="214" fill="url(#hat)"/>`+P(`M${c-34} -270 H${c+34} V-290 H${c-34}Z`,'#fff',6)).join('')+P('M-310 -290 H310 V-344 H-310Z',K.gold)+TX(0,-301,sign,44)+P('M-320 -344 L0 -470 L320 -344Z','#fff')+C(0,-396,30,K.gold)+P('M-14 -392 L-2 -404 L6 -392 L16 -410','none',5)+P('M0 -470 V-540 M0 -540 L64 -520 L0 -500',K.red,6));
+const DESK=(x,y,s)=>GG(x,y,s,BRK(0,-60,1.05,{l:[[-80,-216],[-40,-176]],r:[[80,-216],[46,-176]]})+P('M-190 0 V-150 H190 V0Z','#d9a86a')+P('M-210 -150 H210 V-176 H-210Z','#e9bd82')+`<rect x="60" y="-146" width="126" height="142" fill="url(#hat)" opacity=".5"/>`+Rr(-170,-124,220,70,8,K.white,6)+TX(-60,-76,'BROKER',44));
+const SAFE=(x,y,s,open=0,a0=0)=>GG(x,y,s,P('M-150 0 l-6 26 h44 l4 -26 M150 0 l6 26 h-44 l-4 -26',K.ink,6)+Rr(-180,-330,360,330,26,'#9fc0ae',9)+(open?Rr(-140,-292,280,254,12,'#33464f',7)+(open===2?'':CERT(6,-166,.86,-5))+P('M180 -300 L300 -340 V-10 L180 -34Z','#86ac98',8)+`<path d="M192 -290 L292 -324 V-24 L192 -44Z" fill="url(#hat)" opacity=".5"/>`:Rr(-140,-292,280,254,12,'#b9d4c5',7)+`<path d="M60 -288 H134 V-44 H60Z" fill="url(#hat)" opacity=".5"/>`+C(-10,-166,66,K.gold,8)+C(-10,-166,18,K.white,7)+[0,60,120].map(a=>`<g transform="rotate(${a+a0} -10 -166)">${L(-10,-252,-10,-184,9)}${L(-10,-148,-10,-80,9)}</g>`).join('')));
+const PHONE=(x,y,s,rot=0)=>GG(x,y,s,Rr(-88,-150,190,330,30,K.ink)+Rr(-98,-162,190,330,30,K.white,8)+L(-26,-140,22,-140,7)+TX(-3,-76,'BUY',58,K.green)+TX(-3,-24,'1 शेअर',36)+Rr(-70,10,134,58,29,K.green,6)+TX(-3,52,'ORDER',32,'#fff')+L(-60,104,50,104,5,K.grey)+L(-60,128,16,128,5,K.grey),rot);
+const TAPE=(x,y,r)=>`<rect x="${x-62}" y="${y-20}" width="124" height="40" fill="#f0b429" opacity=".55" transform="rotate(${r} ${x} ${y})"/>`;
+const CARDP=(x,y,w,h,inner='')=>Rr(x+12,y+12,w,h,24,K.ink)+Rr(x,y,w,h,24,K.white)+inner;
+const XX=(x,y,r)=>`<path d="M${x-r} ${y-r} Q${x} ${y+8} ${x+r} ${y+r} M${x+r} ${y-r} Q${x-6} ${y} ${x-r} ${y+r}" fill="none" stroke="${K.red}" stroke-width="22" stroke-linecap="round" opacity=".92"/>`;
+const ARR=(d,c=K.ink,w=10,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const COIN=(x,y,r=34)=>C(x+4,y+5,r,K.ink,5)+C(x,y,r,K.gold,6)+TX(x,y+r*.4,'₹',r*1.15);
+const OHLC=[[0,30],[24,58],[50,42],[40,76],[70,104],[98,84],[82,122],[116,150],[144,132],[130,176]];
+const CNDL=(x,y,w,k,dn=0,n=10)=>OHLC.slice(0,n).map(([o,c],i)=>{if(dn){o=180-o;c=180-c}const u=c>=o,cx=x+i*w,t=y-Math.max(o,c)*k;return L(cx,y-Math.min(o,c)*k+22,cx,t-26,6)+Rr(cx-w*.3,t,w*.6,Math.max(12,Math.abs(c-o)*k),4,u?K.green:K.red,6)}).join('');
+const SHIELD=(x,y,s,dx=0)=>GG(x,y,s,P('M8 -128 L116 -88 V14 Q116 104 8 152 Q-100 104 -100 14 V-88Z',K.ink)+P('M0 -138 L108 -98 V4 Q108 94 0 142 Q-108 94 -108 4 V-98Z',K.gold,9)+P('M-66 0 Q0 -66 66 0 Q0 62 -66 0Z','#fff',8)+C(dx,-2,25,K.blue,7)+`<circle cx="${dx}" cy="-2" r="10" fill="${K.ink}"/>`);
+const SCALE=(x,y,s,t)=>GG(x,y,s,P('M-110 0 H110 L80 -34 H-80Z','#d9a86a')+Rr(-12,-470,24,440,8,'#e9bd82')+GG(0,-460,1,Rr(-290,-12,580,24,12,K.gold)+[[-250,K.green,'मागणी'],[250,K.red,'पुरवठा']].map(([q,c,n])=>GG(q,0,1,P('M0 8 L-96 170 M0 8 L96 170','none',6)+P('M-110 170 H110 Q90 250 0 250 Q-90 250 -110 170Z',c)+TX(0,228,n,42,'#fff'),-t)).join('')+C(0,0,24,'#fff'),t));
+const LENS=(x,y,s)=>GG(x,y,s,P('M58 58 L130 130','none',30)+C(0,0,78,'rgba(207,224,230,.55)',12)+P('M-44 -20 Q-30 -48 0 -50','none',7));
+
+// ---------- ep03 additions: trading vs investing ----------
+const TEAL='#5fa39a';
+const TRD=(x,y,s,o={})=>BOY(x,y,s,o);                                      // trader = the series boy
+const INV=(x,y,s,o={})=>MAN(x,y,s,{kind:'man',shirt:TEAL,pants:'#6b5a4a',...o});   // investor
+const CLOCK=(x,y,s,hr=9,mn=0)=>GG(x,y,s,C(9,11,150,K.ink)+C(0,0,150,K.white,10)+Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})">${L(0,-128,0,i%3?-116:-104,i%3?6:10)}</g>`).join('')+`<g transform="rotate(${hr*30+mn*.5})">${L(0,14,0,-66,14)}</g><g transform="rotate(${mn*6})">${L(0,18,0,-100,9,K.red)}</g>`+C(0,0,11,K.gold,6));
+const CAL=(x,y,s,top,big,c=K.gold,fs=130)=>GG(x,y,s,Rr(-138,-148,300,330,22,K.ink)+Rr(-150,-160,300,330,22,K.white,8)+Rr(-150,-160,300,88,22,c,8)+TX(0,-98,top,52)+TX(0,88,big,fs)+[-80,80].map(d=>Rr(d-10,-188,20,56,8,K.ink,4)).join(''));
+const CHEST=(x,y,s,open=0)=>GG(x,y,s,P('M-150 0 v24 M150 0 v24','none',16)+Rr(-180,-400,360,400,16,'#d9a86a',9)+`<rect x="60" y="-394" width="114" height="388" fill="url(#hat)" opacity=".45"/>`+[0,1,2].map(i=>Rr(-152,-376+i*126,304,106,10,'#e9bd82',7)+C(0,-323+i*126,13,K.gold,6)).join('')+(open?Rr(-152,-376,304,106,8,'#33464f',7)+(open===2?'':CERT(10,-372,.72,-4)+Rr(-176,-340,352,112,12,'#e9bd82',8)+Rr(-92,-316,184,64,10,K.white,5)+TX(0,-268,'10 वर्षं',44)):''));
+const TAG=(x,y,t,c=K.white,f=K.ink,w=250)=>P(`M${x-50} ${y-42} L${x} ${y-92} L${x+50} ${y-42}`,'none',5)+Rr(x-w/2,y-42,w,84,16,c,7)+TX(x,y+17,t,46,f);
+const FLOORS=(x,y,s,n)=>GG(x,y,s,P(`M-90 0 V${-n*74-20} H90 V0Z`,'#fff')+`<rect x="44" y="${-n*74-16}" width="42" height="${n*74+12}" fill="url(#hat)" opacity=".6"/>`+Array.from({length:n},(_,r)=>[-66,-14,38].map((q,c)=>r===0&&c===1?Rr(q-4,-52,40,52,3,K.ink,4):Rr(q,-62-r*74,32,36,3,(r+c)%3?'#cfe0e6':K.gold,4)).join('')).join('')+P(`M0 ${-n*74-20} v-54 l44 14 l-44 16`,K.green,5));
+// company that sinks into the ground: tilted building, cracks, ground drawn over it
+const RUIN=(x,y,s,deg=-11,sink=70,crack=1)=>GG(x,y,s,`<g transform="translate(0 ${sink}) rotate(${deg})">${BLDG(0,0,1,'COMPANY')}${crack?P('M-60 -330 L-28 -262 L-64 -214 L-12 -150 L-46 -96 L-10 -20','none',9)+P('M-28 -262 L22 -226 M-12 -150 L34 -128','none',6):''}</g>`);
+const TORN=(x,y,s,gap=26)=>GG(x,y,s,`<clipPath id="tl"><path d="M-160 -110 H6 L-16 -62 L18 -24 L-14 20 L16 58 L-4 120 H-160Z"/></clipPath><clipPath id="tr"><path d="M160 -110 H6 L-16 -62 L18 -24 L-14 20 L16 58 L-4 120 H160Z"/></clipPath><g transform="translate(${-gap} 0) rotate(-7)"><g clip-path="url(#tl)">${CERT(0,0,1)}</g></g><g transform="translate(${gap} 10) rotate(9)"><g clip-path="url(#tr)">${CERT(0,0,1)}</g></g>`);
+const TARGET=(x,y,s)=>GG(x,y,s,C(9,11,170,K.ink)+C(0,0,170,K.white,9)+C(0,0,122,K.red,7)+C(0,0,76,K.white,7)+C(0,0,32,K.gold,7)+L(4,-4,176,-176,13)+P('M150 -150 L156 -214 L206 -262 L212 -212 L262 -206 L214 -156Z',K.gold,7));
+const STAMP=(x,y,t,s=1,rot=-6,c=K.red)=>GG(x,y,s,`<rect x="-130" y="-58" width="260" height="116" rx="18" fill="${K.paper}" stroke="${c}" stroke-width="12"/>`+TX(0,/[a-z]/i.test(t)?29:24,t,/[a-z]/i.test(t)?82:70,c),rot);
+const SCALE2=(x,y,s,t,a=['TRADER',K.gold],b=['INVESTOR',TEAL])=>GG(x,y,s,P('M-110 0 H110 L80 -34 H-80Z','#d9a86a')+Rr(-12,-470,24,440,8,'#e9bd82')+GG(0,-460,1,Rr(-270,-12,540,24,12,K.ink)+[[-232,a],[232,b]].map(([q,[n,c]])=>GG(q,0,1,P('M0 8 L-104 210 M0 8 L104 210','none',6)+P('M-120 210 H120 Q98 296 0 296 Q-98 296 -120 210Z',c)+TX(0,260,n,32),-t)).join('')+C(0,0,24,'#fff'),t));
+const QN=(x,y,n,s=1)=>GG(x,y,s,C(6,8,62,K.ink)+C(0,0,62,K.gold,8)+TX(0,30,n,84));
+const TICK=(x,y,s=1)=>GG(x,y,s,`<path d="M-26 2 L-6 24 L34 -30" fill="none" stroke="${K.green}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`);
+// checklist: rows [title, sub], lit = rows written so far, tick = rows ticked
+const LIST=(rows,lit=3,tick=0,y=600)=>CARDP(100,y,740,rows.length*280+60,rows.map(([a,b],i)=>{const v=y+170+i*280;return `<g opacity="${i<lit?1:.16}">`+QN(200,v,i+1)+TX(300,v+(b?6:32),a,b?76:104,K.ink,'start')+(b?TX(302,v+64,b,38,K.gt,'start'):'')+Rr(716,v-44,88,88,14,'#fff',7)+'</g>'+(i<tick?TICK(760,v,1.15):'')+(i<rows.length-1?L(140,v+140,800,v+140,4,'#d8d2c4'):'')}).join(''))+TAPE(470,y,-3);
+// three time rows; the bar under each row is the holding time
+const TIME=lit=>[['INTRADAY','त्याच दिवशी',110,K.blue],['SWING','काही दिवस ते आठवडे',300,K.gold],['LONG TERM','अनेक वर्षं',640,TEAL]].map(([a,b,w,c],i)=>{const v=560+i*360;return `<g opacity="${i<lit?1:.2}">`+CARDP(100,v,740,310,(i===0?CLOCK(210,v+118,.52,3,30):i===1?CAL(210,v+118,.52,'दिवस','')+[0,1,2,3,4,5].map(q=>Rr(156+(q%3)*38,v+92+(q>2?40:0),28,28,4,q<4?K.gold:'#fff',5)).join(''):[2,1,0].map(q=>CAL(196+q*17,v+126-q*13,.48,'वर्षं',q?'':'10',TEAL,150)).join(''))+TX(330,v+112,a,70,K.ink,'start')+TX(332,v+172,b,46,K.gt,'start')+Rr(146,v+236,w,34,17,c,6)+(i===2?ARR(`M${146+w-6} ${v+253} h34 m-18 -18 l20 18 l-20 18`,K.ink,8):''))+'</g>'}).join('');
+
+// ---------- ep04 additions: one candle ----------
+// real wax candle, origin = base centre, ~760 high. lit 0..1 = flame size, wk = highlight the wick
+const WAX=(x,y,s,lit=1,wk=0)=>GG(x,y,s,`<ellipse cx="0" cy="6" rx="190" ry="20" fill="url(#hat)"/>`+P('M-170 -34 Q0 34 170 -34 L150 -4 Q0 46 -150 -4Z','#d9a86a',8)+
+ P('M-98 -20 V-560 Q-98 -596 -60 -588 Q-20 -574 10 -590 Q60 -604 98 -566 V-20 Q0 16 -98 -20Z','#fbe7b4',9)+`<path d="M46 -14 V-580 Q90 -584 92 -560 V-22Z" fill="url(#hat)"/>`+
+ P('M-98 -500 Q-104 -404 -76 -404 Q-54 -404 -58 -470 Q-58 -500 -40 -500 Q-22 -498 -24 -440 Q-22 -412 -4 -414 Q14 -418 10 -480 Q10 -540 40 -578','none',6)+
+ (wk?`<path d="M0 -586 Q6 -626 -2 -664" fill="none" stroke="#f7c44a" stroke-width="44" stroke-linecap="round"/>`:'')+P('M0 -586 Q6 -626 -2 -664','none',12)+
+ (lit>0?GG(-2,-640,lit,P('M0 24 Q-62 -6 -40 -78 Q-26 -124 4 -176 Q22 -118 46 -78 Q66 -6 0 24Z',K.gold,8)+`<path d="M2 10 Q-28 -8 -16 -48 Q-6 -72 4 -94 Q14 -66 24 -46 Q32 -8 2 10Z" fill="#fff3c9"/>`):''));
+const YV=v=>1390-(v-90)*23;                                   // price -> y on the day pages (90..120)
+// chart candle. d={o,h,l,c}, Y = price -> y, o: w half width, f body fill, sw, hl = highlight wicks, nw = no wicks
+const CN=(x,d,Y=YV,o={})=>{const w=o.w||85,t=Y(Math.max(d.o,d.c)),b=Y(Math.min(d.o,d.c)),f=o.f||(d.c>=d.o?K.green:K.red),wk=(a,z)=>(o.hl?`<line x1="${x}" y1="${a}" x2="${x}" y2="${z}" stroke="#f7c44a" stroke-width="58" stroke-linecap="round"/>`:'')+L(x,a,x,z,o.sw||14);
+ return (o.nw?'':wk(Y(d.h),t)+wk(b,Y(d.l)))+Rr(x-w+11,t+11,w*2,b-t,12,K.ink)+Rr(x-w,t,w*2,b-t,12,f,9)+(f===K.white?'':`<rect x="${x+w*.42}" y="${t+8}" width="${w*.5}" height="${b-t-16}" fill="url(#hat)" opacity=".5"/>`)};
+const DAY1={o:100,h:120,l:90,c:110};
+const PTAG=(y,t,f=K.white,c=K.ink,x=84,w=272,fs=42)=>Rr(x+7,y-37,w,88,18,K.ink,5)+Rr(x,y-44,w,88,18,f,7)+TX(x+w/2,y+15,t,fs,c);
+const LVL=(y,x1,x2,c=K.grey)=>L(x1,y,x2,y,5,c,'stroke-dasharray="4 18"');
+const PENC=(x,y,s,r=0)=>GG(x,y,s,P('M0 0 L-24 -58 H24Z','#efd3a4',6)+P('M0 0 L-9 -22 H9Z',K.ink,3)+Rr(-24,-300,48,242,3,K.gold,7)+L(-8,-292,-8,-66,4,K.gd)+Rr(-24,-336,48,38,8,'#e2706b',7),r);
+const POT=(x,y,s,c,t)=>GG(x,y,s,P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z',K.white,8)+`<path d="M-84 -6 Q-98 -84 -78 -100 Q0 -74 78 -100 Q98 -84 84 -6Z" fill="${c}"/>`+P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z','none',8)+Rr(-74,-188,148,42,10,K.ink,6)+TX(0,-24,t,46,'#fff'));
+const SUN=(x,y,s)=>GG(x,y,s,Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})">${L(0,-62,0,-84,9)}</g>`).join('')+C(0,0,44,K.gold,8));
+const TICKG=(x,y,s)=>GG(x,y,s,`<path d="M-60 0 L-16 46 L70 -58" fill="none" stroke="${K.green}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+// ---------- ep05 additions: timeframe ----------
+// small candles: d = [[o,h,l,c],...], x = first centre, w = step, Y = price -> y
+const MINI=(d,x,w,Y,sw=6)=>d.map(([o,h,l,c],i)=>{const u=c>=o,X=x+i*w,t=Y(Math.max(o,c)),b=Y(Math.min(o,c));return L(X,Y(h),X,Y(l),sw)+Rr(X-w*.32,t,w*.64,Math.max(8,b-t),4,u?K.green:K.red,sw)}).join('');
+const AGG=(d,n)=>{const r=[];for(let i=0;i<d.length;i+=n){const s=d.slice(i,i+n);r.push([s[0][0],Math.max(...s.map(a=>a[1])),Math.min(...s.map(a=>a[2])),s[s.length-1][3]])}return r};
+// all 375 one-minute candles as thin strokes, n = how many are shown
+const ALL=(d,x0,x1,Y,n=1e9)=>{const st=(x1-x0)/(d.length-1),p={u:'',d:'',w:''};d.slice(0,n).forEach(([o,h,l,c],i)=>{const X=(x0+i*st).toFixed(1),k=c>=o?'u':'d',a=Y(o),b=Y(c);p.w+=`M${X} ${Y(h).toFixed(1)}V${Y(l).toFixed(1)}`;p[k]+=`M${X} ${(Math.min(a,b)-3).toFixed(1)}V${(Math.max(a,b)+3).toFixed(1)}`});
+ return `<path d="${p.w}" stroke="${K.ink}" stroke-width="1.1" fill="none"/><path d="${p.u}" stroke="${K.green}" stroke-width="2.5" fill="none"/><path d="${p.d}" stroke="${K.red}" stroke-width="2.5" fill="none"/>`};
+// speech tag with a tail (dir -1 = tail left, 1 = right)
+const BUB=(x,y,t,f,w=300,dir=1,s=64)=>P(`M${x+dir*w*.2} ${y+44} L${x+dir*w*.36} ${y+100} L${x+dir*w*.02} ${y+46}Z`,f,7)+Rr(x-w/2+8,y-50,w,112,30,K.ink,5)+Rr(x-w/2,y-58,w,112,30,f,8)+`<path d="M${x+dir*w*.18} ${y+50} L${x+dir*w*.33} ${y+88} L${x+dir*w*.05} ${y+50}Z" fill="${f}"/>`+TX(x,y+20,t,s,'#fff');
+const DOWN10=MIN1.slice(-10);
+// the two chart sheets that disagree: h = height
+const SHA=(y,h=440,lab=1,n=10)=>CARDP(100,y,740,h,[.3,.55,.8].map(q=>L(130,y+h*q,810,y+h*q,3,'#e4ddcc')).join('')+(lab?Rr(614,y+26,196,66,16,K.gold,6)+TX(712,y+76,'1 मिनिट',44):'')+MINI(DOWN10.slice(0,n),190,62,v=>y+h*.2+(115.3-v)*h*.127,6))+TAPE(470,y,-3);
+const SHB=(y,h=440,lab=1,q=1,f)=>CARDP(100,y,740,h,[.3,.55,.8].map(q=>L(130,y+h*q,810,y+h*q,3,'#e4ddcc')).join('')+(lab?Rr(130,y+26,178,66,16,K.gold,6)+TX(219,y+76,'1 दिवस',44):'')+(q<=0?'':CN(640,{o:100,c:100+10*q,h:100+20*q,l:100-10*q},v=>y+h*.92-(v-90)*h*.028,{w:74,sw:14,f})))+TAPE(470,y,3);
+// timeframe dial: q 0 = 1 minute, 1 = 1 day
+const DIAL=(x,y,s,q=0,lit=1)=>GG(x,y,s,C(10,14,232,K.ink)+C(0,0,232,K.white,11)+C(0,0,186,'#efe3c6',7)+Array.from({length:9},(_,i)=>`<g transform="rotate(${-60+i*15})">${L(0,-224,0,i%8?-204:-190,i%8?7:13)}</g>`).join('')+`<path d="M-161 -93 A186 186 0 0 1 161 -93" fill="none" stroke="${K.gold}" stroke-width="16" stroke-linecap="round" opacity=".9"/>`+
+ `<g transform="rotate(${-60+120*q})">${C(6,9,122,K.ink)+C(0,0,122,K.gold,10)+P('M-22 -96 L0 -168 L22 -96Z',K.red,7)+L(0,-86,0,-30,14)}</g>`+C(0,0,34,K.white,8)+
+ [[-1,'1 मिनिट'],[1,'1 दिवस']].map(([d,t],i)=>{const on=lit&&Math.abs(q-i)<.3;return Rr(d*250-118+7,-262+8,236,92,22,K.ink,5)+Rr(d*250-118,-262,236,92,22,on?K.gold:K.white,8)+TX(d*250,-262+64,t,58)}).join(''));
+// empty candle that is filled with time (a clock inside)
+const JAR=(x,y,s,q=.7,hr=9,mn=0)=>GG(x,y,s,L(0,-470,0,-330,20)+L(0,330,0,450,20)+Rr(-178,-318,380,660,26,K.ink)+Rr(-190,-330,380,660,26,K.white,12)+`<clipPath id="jr"><rect x="-182" y="-322" width="364" height="644" rx="20"/></clipPath><g clip-path="url(#jr)"><path d="M-190 ${322-644*q} Q-95 ${300-644*q} 0 ${322-644*q} T190 ${322-644*q} V330 H-190Z" fill="${K.gold}" opacity=".75"/></g>`+CLOCK(0,-10,.98,hr,mn));
+// the day candle opened like a cupboard: small candles inside
+const OPENC=(x,y,s,o=1,w=190,h=330,up=150,dn=130,n=8)=>{const e=w-w*Math.cos(o*2.7),sk=46*o;return GG(x,y,s,L(0,-h-up,0,-h,20)+L(0,h,0,h+dn,20)+(o<.02?Rr(-w+11,-h+11,w*2,h*2,14,K.ink):'')+Rr(-w,-h,w*2,h*2,14,'#fffbe9',12)+(o>.05?MINI(AGG(MIN1,47).slice(0,n),-150,43,v=>250-(v-90)*17,6):'')+
+ (o<.02?Rr(-w,-h,w*2,h*2,14,K.green,11):[-1,1].map(d=>P(`M${d*w} ${-h} L${d*e} ${-h-sk} V${h+sk} L${d*w} ${h}Z`,K.green,11)+(o>.5?C(d*(w+(e-w)*.82),0,13,K.gold,6):'')).join(''))+(o<.02?`<rect x="${w*.42}" y="${-h+8}" width="${w*.5}" height="${h*2-16}" fill="url(#hat)" opacity=".5"/>`:''))};
+// invented town seen from above, 740 x 740 units; the lane sits around (370,372)
+const TOWN=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,cols=['#e2706b','#f0b429','#8fb8a8','#d9a86a','#9fb6cc','#efe0c0'];let h='<rect width="740" height="740" fill="#dfe6c6"/>';
+ const xs=[10,130,250,382,500,620],ys=[10,120,232,300,460,590];let b='';
+ h+=`<path d="M-10 640 C150 560 240 720 420 640 S640 520 760 560" fill="none" stroke="${K.ink}" stroke-width="58"/><path d="M-10 640 C150 560 240 720 420 640 S640 520 760 560" fill="none" stroke="#9cc3d8" stroke-width="50"/>`;
+ const road=(d,w)=>`<path d="${d}" fill="none" stroke="${K.ink}" stroke-width="${w+5}"/>`,fill=(d,w)=>`<path d="${d}" fill="none" stroke="#fffdf8" stroke-width="${w}"/>`;
+ const R=[['M0 104H740',16],['M0 216H740',16],['M0 280H740',22],['M0 462H740',22],['M118 0V740',16],['M238 0V740',16],['M370 0V740',20],['M490 0V740',16],['M610 0V740',16],['M0 380L118 462',12]];
+ h+=R.map(a=>road(...a)).join('')+R.map(a=>fill(...a)).join('');
+ const hs=(x,y,w,q,c)=>`<rect x="${x+2.5}" y="${y+2.5}" width="${w}" height="${q}" fill="${K.ink}"/><rect x="${x}" y="${y}" width="${w}" height="${q}" fill="${c}" stroke="${K.ink}" stroke-width="2.2"/><path d="M${x} ${y+q/2}H${x+w}" stroke="${K.ink}" stroke-width="1.5"/>`,tr=(x,y,q)=>`<circle cx="${x+1.5}" cy="${y+2}" r="${q}" fill="${K.ink}"/><circle cx="${x}" cy="${y}" r="${q}" fill="#5f9e6c" stroke="${K.ink}" stroke-width="2"/>`;
+ for(const [x0,x1] of [[8,106],[250,356],[386,478],[502,598],[622,732],[130,226]])for(const [y0,y1] of [[8,92],[116,204],[228,264],[478,560],[676,732]]){if(x0===502&&y0===116){for(let i=0;i<9;i++)b+=tr(x0+12+(i%3)*36,y0+14+Math.floor(i/3)*28,9);continue}
+  for(let y=y0;y+20<=y1;y+=30)for(let x=x0;x+26<=x1;x+=34)if(rnd()>.16)b+=hs(x,y,24+rnd()*4,20,cols[Math.floor(rnd()*6)]);else b+=tr(x+12,y+10,7)}
+ for(const [x0,x1] of [[8,106],[130,226],[502,598],[622,732]])for(let y=300;y+20<=450;y+=32)for(let x=x0;x+26<=x1;x+=34)if(!(x0===8&&y>370)&&rnd()>.12)b+=hs(x,y,25,20,cols[Math.floor(rnd()*6)]);
+ // the lane: 3 houses on each side, trees, one scooter
+ [[300,0],[348,3],[398,1]].forEach(([y,c],i)=>{b+=hs(300,y,48,36,cols[c])+hs(394,y,48,36,cols[[4,1,2][i]])+tr(284,y+18,8)+tr(460,y+16,8)});
+ b+=`<path d="M370 296V446" stroke="${K.ink}" stroke-width="1.6" stroke-dasharray="8 9"/><rect x="361" y="372" width="6" height="15" rx="3" fill="${K.red}" stroke="${K.ink}" stroke-width="1.6"/><circle cx="364" cy="379" r="2.6" fill="${K.ink}"/>`;
+ return h+b})();
+// map card: z 0 = the lane fills the card, 1 = the whole town
+const MAPC=(y,z,lit=1)=>{const s=4.1*Math.pow(.96/4.1,z),cx=lerp(371,370,z),cy=lerp(372,370,z);return CARDP(100,y,740,740)+`<clipPath id="mp"><rect x="112" y="${y+12}" width="716" height="716" rx="16"/></clipPath><g clip-path="url(#mp)"><g class="x" transform="translate(${470-cx*s} ${y+370-cy*s}) scale(${s})">${TOWN}${lit&&z>.05?`<rect x="276" y="288" width="190" height="166" rx="10" fill="rgba(240,180,41,${(.32*clamp(z*1.6-.1)).toFixed(2)})" stroke="${K.red}" stroke-width="9" opacity="${clamp(z*1.6-.1)}"/>`:''}</g></g>`+Rr(100,y,740,740,24,'none',8)};
+// who looks at which: row i, m = number of small candles
+const WHO=(i,t,sub,mk,d,w,sw,lit=1,so=[1,1])=>{const y=560+i*330;return `<g opacity="${lerp(.18,1,+lit)}">`+CARDP(100,y,740,284,Rr(596,y+36,216,212,16,'#fbf4e2',6)+MINI(d,704-(d.length-1)*w/2,w,v=>y+222-(v-88)*4.9,sw))+GG(180,y+150,1.45,mk)+TX(262,y+(sub[1]?104:124),t,50,K.ink,'start')+sub.map((q,k)=>TX(262,y+(sub[1]?166:198)+k*56,q,42,K.gt,'start',`opacity="${so[k]}"`)).join('')+'</g>'};
+
+// ---------- ep06 additions: the price line as a mountain trail ----------
+// UP6 = [x, y] corners, start 100 / 120 / 110 / 130 / 115 / 140 (y = 1340 - (v-100)*17)
+const TY=v=>1340-(v-100)*17;
+const UP6=[[110,100],[265,120],[390,110],[540,130],[665,115],[815,140]].map(([x,v])=>[x,TY(v)]);
+// hill under the line, hatched right-hand slopes, ink trail on top
+const RIDGE=(p,o={})=>{const b=o.base||1480,f=o.f||'#cfe3cf';return `<path d="${pts(p)} L${p[p.length-1][0]} ${b} L${p[0][0]} ${b}Z" fill="${f}"/>`+
+ p.slice(1).map((q,i)=>q[1]>p[i][1]?`<path d="M${p[i][0]} ${p[i][1]} L${q[0]} ${q[1]} L${q[0]} ${b} L${p[i][0]} ${b}Z" fill="url(#hat)" opacity=".45"/>`:'').join('')+
+ L(p[0][0]-20,b,p[p.length-1][0]+20,b,8)+P(pts(p),'none',o.sw||14)};
+const FLAG=(x,y,s,t,c=K.gold)=>GG(x,y,s,L(0,0,0,-150,9)+P('M4 -150 H112 L88 -116 L112 -82 H4Z',c,7)+(t?TX(50,-101,t,42):''));   // on a peak
+const CAMP=(x,y,s,t,c=K.white)=>GG(x,y,s,P('M-58 92 L0 14 L58 92Z',c,7)+P('M-14 92 L0 58 L14 92Z',K.ink,4)+(t?TX(0,146,t,42):''));   // tent below a dip
