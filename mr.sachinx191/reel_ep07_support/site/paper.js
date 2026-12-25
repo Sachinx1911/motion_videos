@@ -169,21 +169,8 @@ const MCARD=(x,y,w,h,p,c,t)=>CARDP(x,y,w,h,(()=>{const X=p.map(q=>q[0]),Y=p.map(
 const ROOM=(x,y,s)=>GG(x,y,s,Rr(-250,-170,500,44,6,'#d9a86a',7)+Rr(-250,130,500,44,6,'#d9a86a',7)+`<rect x="-246" y="-166" width="492" height="36" fill="url(#hat)" opacity=".5"/><rect x="-246" y="134" width="492" height="36" fill="url(#hat)" opacity=".5"/>`+P('M-214 60 L-140 -118 L-56 122 L36 -118 L118 122 L196 -60','none',14));   // tomorrow: floor and roof
 const ZL=(x,y,r,h)=>P(`M${x+r*.7} ${y+r*.7} L${x+r*1.32} ${y+r*1.32}`,'none',lerp(24,40,r/215))+C(x,y,r,'#fffdf4',16)+`<clipPath id="zl"><circle cx="${x}" cy="${y}" r="${Math.max(1,r-8)}"/></clipPath><g clip-path="url(#zl)">${h}</g>`;
 
-// ---------- ep07 additions: a house cut open (floor = support, roof = resistance) ----------
-// SLAB: one floor / roof plate, y = its walking surface. hole = [x1,x2] leaves a broken gap.
-const SLAB=(x1,x2,y,o={})=>{const h=o.h||54,f=o.f||'#d9a86a',part=(a,b,l,r)=>{const L1=l?`L${a+16} ${y+h*.35} L${a-8} ${y+h*.62} L${a+12} ${y+h}`:`L${a} ${y+h}`,R1=r?`L${b-14} ${y+h*.3} L${b+10} ${y+h*.66} L${b-8} ${y+h}`:`L${b} ${y+h}`;
-  const d=`M${a} ${y} L${b} ${y} ${R1} L${l?a+12:a} ${y+h} ${l?`L${a-8} ${y+h*.62} L${a+16} ${y+h*.35}`:''}Z`;return P(d,f,8)+`<path d="${d}" fill="url(#hat)" opacity=".45"/>`};
-  return o.hole?part(x1,o.hole[0],0,1)+part(o.hole[1],x2,1,0):part(x1,x2,0,0)};
-// HOUSE: two storeys cut open. ys = [upper roof, middle slab, ground floor]
-const HOUSE=(x1,x2,ys,o={})=>`<rect x="${x1}" y="${ys[1]}" width="${x2-x1}" height="${ys[2]-ys[1]}" fill="#fbf3df"/><rect x="${x1}" y="${ys[0]}" width="${x2-x1}" height="${ys[1]-ys[0]}" fill="#e6eee4"/>`+
-  Rr(x1-26,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+Rr(x2,ys[0],26,ys[2]-ys[0]+54,4,'#e9bd82',7)+SLAB(x1-46,x2+46,ys[0]-54,{f:'#e2706b'})+SLAB(x1-26,x2+26,ys[1],{hole:o.hole})+SLAB(x1-46,x2+46,ys[2],{});
-const WINDOW=(x,y,s)=>GG(x,y,s,Rr(-62,-74,124,148,8,'#cfe0e6',7)+L(0,-74,0,74,6)+L(-62,0,62,0,6)+Rr(-76,74,152,20,5,'#e9bd82',6));
-const BALL=(x,y,r=34)=>`<ellipse cx="${x+4}" cy="${y+5}" rx="${r}" ry="${r}" fill="${K.ink}"/>`+C(x,y,r,K.gold,7)+`<path d="M${x-r*.8} ${y-r*.1} Q${x} ${y+r*.5} ${x+r*.8} ${y-r*.1}" fill="none" stroke="${K.ink}" stroke-width="5"/>`;   // the price
-// price as a character (first person story), origin = centre of the ball. o: mood happy|scared|dizzy, l/r = hand points, look = [dx,dy]
-const PRICE=(x,y,s,o={})=>{const m=o.mood||'happy',l=o.l||[-104,-34],r=o.r||[104,-34],k=o.look||[0,0];
- const eye=q=>m==='dizzy'?L(q-11,-24,q+11,-2,6)+L(q+11,-24,q-11,-2,6):C(q,-13,18,'#fff',5)+`<circle cx="${q+k[0]*7}" cy="${-13+k[1]*7}" r="7.5" fill="${K.ink}"/>`;
- return GG(x,y,s,limb([[-54,16],l],14,K.gold)+limb([[54,16],r],14,K.gold)+limb([[-24,62],o.ll||[-34,102]],14,K.gold)+limb([[24,62],o.rl||[34,102]],14,K.gold)+C(6,8,74,K.ink)+C(0,0,74,K.gold,8)+`<path d="M34 -62 A72 72 0 0 1 10 70 Q62 30 34 -62Z" fill="url(#hat)" opacity=".55"/>`+eye(-24)+eye(24)+
-  (m==='happy'?P('M-26 24 Q0 54 26 24Z','#fff',6):m==='scared'?`<ellipse cx="0" cy="36" rx="13" ry="17" fill="${K.ink}"/>`:P('M-24 38 Q-12 24 0 38 Q12 52 24 38','none',6)),o.rot||0)};
-// CLOTH: the catching sheet, sag > 0 hangs down, sag < 0 is pushed up (under a roof sheet). Its depth is the zone. hole = 1 leaves a torn gap, patch = 1 is sewn again
-const CLOTH=(x1,x2,y,sag,f,o={})=>{const h=o.h||40,m=(x1+x2)/2,d=`M${x1} ${y} Q${m} ${y+sag*2} ${x2} ${y} L${x2-6} ${y+h} Q${m} ${y+h+sag*2} ${x1+6} ${y+h}Z`;
- return P(d,f,8)+`<path d="${d}" fill="url(#hat)" opacity=".35"/>`+C(x1,y+h/2,15,K.white,6)+C(x2,y+h/2,15,K.white,6)+(o.patch?`<rect x="${m-52}" y="${y+sag-8}" width="104" height="${h+16}" rx="8" fill="${K.gold}" ${I(6)} stroke-dasharray="14 10"/>`:'')};
+// ---------- ep07 additions: two people, two memories, one chart ----------
+// ZBAND: a price zone (green = support, red = resistance), PLN: price line, THINK: thought bubble with trailing dots
+const ZBAND=(x1,x2,y,c,o={})=>{const h=o.h||74;return `<rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="10" fill="${c}" opacity=".62"/><rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="10" fill="url(#hat)" opacity=".28"/>`+L(x1,y-h/2,x2,y-h/2,5,K.ink,'stroke-dasharray="16 14"')+L(x1,y+h/2,x2,y+h/2,5,K.ink,'stroke-dasharray="16 14"')+(o.t?Rr(x1+14,y-34,120,68,14,K.white,6)+TX(x1+74,y+18,o.t,48):'')};
+const PLN=(p,w=12)=>P(pts(p),'none',w);
+const THINK=(x,y,w,h,inner,tx,ty)=>[0,1,2].map(i=>C(lerp(x,tx,.62+i*.15),lerp(y+h/2,ty,.35+i*.27),[19,13,8][i],K.white,6)).join('')+P(`M${x-w/2+50} ${y-h/2} Q${x} ${y-h/2-34} ${x+w/2-50} ${y-h/2} Q${x+w/2+34} ${y-h/2+6} ${x+w/2} ${y} Q${x+w/2+30} ${y+h/2} ${x+w/2-56} ${y+h/2} Q${x} ${y+h/2+30} ${x-w/2+56} ${y+h/2} Q${x-w/2-36} ${y+h/2-4} ${x-w/2} ${y} Q${x-w/2-34} ${y-h/2+4} ${x-w/2+50} ${y-h/2}Z`,K.white,8)+inner;
