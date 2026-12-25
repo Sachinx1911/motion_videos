@@ -1,4 +1,4 @@
-# Series plan v5: 3 series (PROPOSED 25 Dec 2026, waiting for the user's final OK)
+# Series plan v5: 3 series (FINAL, approved by the user 25 Dec 2026)
 
 Built from the user's class mind map and images: every class topic is attached to the video where it fits. Only topic names are used; text, examples and art are our own.
 

@@ -25,7 +25,7 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 
 ## Status
 - [x] Reference analysed (21 Dec 2026): `look.md`, `references/`
-- [x] Series draft: `research/SERIES_PLAN.md` (20 concepts)
+- [x] Series plan FINAL (user, 25 Dec 2026): `research/SERIES_PLAN.md` (20 days basics, then 12 fundamentals videos, then advanced)
 - [x] Page: Instagram @mr.sachinx191 (user, 21 Dec 2026)
 - [x] Episode 1 concept: Day 1 series trailer (user, 21 Dec 2026) → `reel_ep01_ocean/`
 - [x] Episode 1 script draft 1 (`reel_ep01_ocean/script.md`, fact-checked vs SEBI PR 22/2024)
