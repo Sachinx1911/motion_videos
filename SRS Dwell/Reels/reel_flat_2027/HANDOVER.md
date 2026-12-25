@@ -9,3 +9,8 @@ Updated 25 Dec 2026.
 
 - Checked 25 Dec 2026: frames of every beat, overlaps (only the CTA parts cross, as designed), mix -15.1 LUFS / peak -0.7 dBFS. NOT done: final render, QC, thumbnail, looks_log line. Nobody has listened to the mix yet.
 - User decisions: voice OK, house style, no Flow images.
+
+## Rendered 25 Dec 2026 (user: "Render kar")
+- out/SRS_Dwell_flat_2027.mp4: 66.0 s, 1080x1920, 30 fps, 26.9 MB, -15.1 LUFS, peak -0.8 dBFS, no black or frozen parts. Thumbnail: site/thumb.html -> out/SRS_Dwell_Flat_2027_thumbnail.jpg. Both copied to All videos & thumbnails as 82_Flat_2027_2026-12-25.
+- Studio status 9 of 10; open step = publish (only on the user's yes). No Knight Frank Oct-Dec 2026 report on 25 Dec, so the Jul-Sep figures stay (dated on screen).
+- To re-render after notes: fix scenes.js, then double-click the changed clips in Studio (names in site/clips.json).
