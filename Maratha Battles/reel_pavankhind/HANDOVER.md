@@ -1,6 +1,6 @@
 # reel_pavankhind - handover (25 Dec 2026)
 
-Done: facts, script (approved), look (approved), voice `vo.mp3`, retiming, sound, cover, final render v1 = `out/pavankhind_final.mp4` (59.5 s). WAITING for the user's review of v1. Not posted anywhere; which page posts it is not decided.
+Done: facts, script (approved), look (approved), voice `vo.mp3`, retiming, sound, cover, final render v1 = `out/pavankhind_final.mp4` (59.5 s). v1 APPROVED by the user as final (25 Dec 2026). Not posted anywhere; which page posts it is not decided.
 
 ## Voice stage, how it works (25 Dec 2026)
 - `site/main.js`: `WARP` maps real seconds to the simulation clock. `PH`, `BOOM`, Baji's tag, the counter pulses use REAL seconds; `CAM`, `KMK`, map and fog windows use the simulation clock.
@@ -33,7 +33,7 @@ Forenoon, about 9 to 10:30 am (facts.md row 10b). Keep the fort scene in dayligh
 - Mehendale's book not checked (facts.md section 5). Which page will post: not decided.
 
 ## Next steps
-1. User reviews v1 (picture, sound, cover). Fix notes: re-render only the changed seconds with `render.py clip a b`, then join with `out/mix.wav`.
+1. Film is finished. If a fix is ever needed: re-render only the changed seconds with `render.py clip a b`, then join with `out/mix.wav`.
 2. Ask which page posts it. Publish only after an explicit yes.
 
 ## Flow note
