@@ -14,7 +14,7 @@ One unbroken drone view, top of screen = east. Real terrain for the map, generat
 - Type: Mukta 600 / 800; Menlo only for REC time (macOS font; bundle one before rendering on Windows).
 - Light: night blue on the map, blue dawn 10.5-17 s, grey monsoon day after. Rain all through. No blood.
 - Joins: the shot passes through cloud at 4.8, 10.5, 37.9, 39.5 and 42.3 s, so there is no visible cut.
-- Guns: 3 flashes at 40.0, 40.7, 41.4 s (`BOOM` in main.js), to be moved to the voice.
+- Guns: 3 flashes at 42.4, 43.1, 45.35 s (`BOOM` in main.js, real seconds), each one softer. Cloud joins use a noise picture, not a flat colour.
 - Km counter grows and gets a small saffron flag when it reaches 0.
 - Route on the map: Panhala, Masai plateau, Ambewadi, Sukamacha Dhangarwada, Pandharpani, pass. Pandharpani and forts from OSM; a drawn approximation, no pin on the pass.
 - Raw Flow pictures: `raw/` (local, not in git). Flow project "Pavankhind look".

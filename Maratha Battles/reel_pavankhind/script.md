@@ -45,14 +45,19 @@ M ends at 41, not 0. 41 and every in-between number is simulation, not history.
 
 बाजीप्रभू पडले. पण आधी शून्य झालं, ते अंतर.
 ```
-| Line | Starts at | Over |
+Real timing from `vo.mp3` (25 Dec 2026, ElevenLabs Bunty, 29.8 s; film is now 59.5 s):
+
+| Line | Spoken at | Over |
 |---|---|---|
-| 1 | 0.2 s | hook |
-| 2 | 5 s | night map |
-| 3 | 11.5 s | split |
-| none | 18-37 s | drums, rain and battle sound only |
-| 4 | 38.5 s | guns: first boom BEFORE the line |
-| 5 | 49 s | result |
+| 1 | 0.1-6.9 s | hook; counters pulse on 300, 3,000 and the question |
+| 2 | 7.35-13.95 s | night map |
+| 3 | 14.95-20.85 s | split |
+| none | 21-39.4 s | three assaults: drums, steel, shouting; full stop at 39.4 s |
+| 4a "आणि मग" | 39.95 s | glide to the fort |
+| guns | 42.4, 43.1, 45.35 s | first two before the line |
+| 4b | 43.75-46.9 s | fort |
+| 5a "बाजीप्रभू पडले" | 52.1-53.05 s | he falls at 51.5 s |
+| 5b | 54.5-56.95 s | result; tutari at 57.0 s |
 
 Voice is never sped up; if a line runs long, the picture waits for it. Final times come from the real recording.
 
@@ -79,3 +84,19 @@ Comment question (caption + pinned comment): `तुम्ही बाजीप
 
 ## Open for the user
 Which page posts it (needed only before publishing).
+
+## YouTube
+Title: पावनखिंड: 300 विरुद्ध 3,000, आधी 0 काय झालं? #Shorts
+Description:
+जुलै 1660. सिद्दी जोहरचा वेढा फोडून शिवाजी महाराज भर पावसात विशाळगडाकडे निघाले. पहाटे फौजेने गाठलं आणि बाजीप्रभू देशपांडे निम्मे मावळे घेऊन खिंडीत उभे राहिले.
+हे ड्रोन दृश्य म्हणजे संगणकावरचं सिम्युलेशन आहे. 300 हा प्रचलित आकडा आहे. 3,000 चा आधार: 15 सप्टेंबर 1660 चं डच पत्र. मधले बदलणारे आकडे सिम्युलेशनचे आहेत. तोफेचा आधार: 91 कलमी बखर. खिंडीची नेमकी जागा अभ्यासकांत वादाची आहे.
+तुम्ही बाजीप्रभूंच्या जागी असता तर रांग कुठे लावली असती? A) खिंडीच्या तोंडाशी B) खिंडीच्या आत
+#पावनखिंड #बाजीप्रभूदेशपांडे #शिवाजीमहाराज #विशाळगड #मराठाइतिहास
+Tags: पावनखिंड, pavankhind, बाजीप्रभू देशपांडे, baji prabhu deshpande, विशाळगड, पन्हाळा, सिद्दी जोहर, shivaji maharaj, maratha history, battle simulation
+
+## Instagram caption
+300 मावळे. समोर 3,000 ची फौज. आणि तरी आधी 0 झालं ते अंतर.
+जुलै 1660, पावनखिंड. बाजीप्रभू देशपांडे उभे राहिले म्हणून शिवाजी महाराज विशाळगडावर पोहोचले.
+तुम्ही त्यांच्या जागी असता तर रांग कुठे लावली असती? A) खिंडीच्या तोंडाशी B) खिंडीच्या आत. कमेंटमध्ये सांगा.
+(सिम्युलेशन. आकडे अंदाजे. तोफेचा आधार: 91 कलमी बखर.)
+#पावनखिंड #बाजीप्रभूदेशपांडे #शिवाजीमहाराज #विशाळगड #मराठाइतिहास

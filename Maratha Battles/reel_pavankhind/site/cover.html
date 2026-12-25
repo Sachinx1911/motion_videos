@@ -1,0 +1,21 @@
+<!doctype html><html lang="mr"><meta charset="utf-8"><title>Pavankhind cover</title>
+<!-- 1080x1920 cover. Text sits inside the 3:4 grid crop (y 240-1680). Uses the film's own crowd. -->
+<style>
+@font-face{font-family:Mk;src:url(fonts/Mukta-SemiBold.ttf);font-weight:600}@font-face{font-family:Mk;src:url(fonts/Mukta-ExtraBold.ttf);font-weight:800}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#12140f;color:#fff;font-family:Mk;font-weight:800}
+canvas{position:absolute;left:0;top:0}#h{display:none}.t{position:absolute;left:70px;white-space:nowrap;line-height:1.1}
+</style><body><canvas id="c" width="1080" height="1920"></canvas>
+<div id="h"><i id="rec"></i><i id="m"></i><i id="mb"></i><i id="f"></i><i id="fb"></i><i id="k"></i><i id="fl"></i><i id="nt"></i><i id="ph"></i><i id="ti"></i><i id="su"></i><i id="bar"></i><i id="cnt"></i></div>
+<div class="t" style="top:300px;font-size:236px;letter-spacing:-2px">पावनखिंड</div>
+<div class="t" style="top:566px;font-size:62px;font-weight:600;color:#e9e4d4">जुलै 1660</div>
+<div class="t" style="top:1340px;font-size:150px"><span style="color:#ffb648">300</span> <span style="font-size:84px;font-weight:600">विरुद्ध</span> 3,000</div>
+<div class="t" style="top:1530px;font-size:74px;color:#ffe04a">आधी 0 काय होणार?</div>
+<script src="sim.js"></script><script src="main.js"></script>
+<script>
+seek = window.seek = () => {
+  CAM.length = 0; CAM.push([0,7.2,19],[99,7.2,19]); C.setTransform(1,0,0,1,0,0);
+  // full-height view: draw the pass, then darken top and bottom for the words
+  drawPass(35, 35); C.setTransform(1,0,0,1,0,0);
+  for (const [a, b] of [[0, 760], [1920, 1230]]) { const q = C.createLinearGradient(0, a, 0, b); q.addColorStop(0, '#12140f'); q.addColorStop(.62, '#12140fe0'); q.addColorStop(1, '#12140f00'); C.fillStyle = q; C.fillRect(0, Math.min(a,b), 1080, Math.abs(a-b)); }
+};
+</script></body></html>

@@ -1,6 +1,13 @@
 # reel_pavankhind - handover (25 Dec 2026)
 
-Done: `facts.md`; `script.md` draft 1 APPROVED by the user (25 Dec 2026); crowd test works; look built, silent 55 s version in `out/look_silent.mp4` (`look.md`), look APPROVED by the user (25 Dec 2026). Waiting for `vo.mp3`. NOT started: voice, sound, final timing.
+Done: facts, script (approved), look (approved), voice `vo.mp3`, retiming, sound, cover, final render v1 = `out/pavankhind_final.mp4` (59.5 s). WAITING for the user's review of v1. Not posted anywhere; which page posts it is not decided.
+
+## Voice stage, how it works (25 Dec 2026)
+- `site/main.js`: `WARP` maps real seconds to the simulation clock. `PH`, `BOOM`, Baji's tag, the counter pulses use REAL seconds; `CAM`, `KMK`, map and fog windows use the simulation clock.
+- `research/make_audio.py` builds `out/mix.wav`: voice cut only at its own pauses (never sped up) + rain, thunder, dhol, tasha, hooves, steel, shouts, guns, tutari, all synthesized with numpy (own, no samples). Cue times at the top must match `PH` / `BOOM`.
+- `site/sim.js`: a Mavla falls only while an enemy is within reach; the counter waits in the lull between assault 1 and 2.
+- `site/cover.html` -> `out/cover.png` (1080x1920, text inside the 3:4 grid crop).
+- Text width check: widest title ends at x 598, inside the safe area.
 
 ## Decided by the user
 - Pavankhind first, Marathi, style of the 3 references, everything in `Maratha Battles/`.
@@ -26,11 +33,8 @@ Forenoon, about 9 to 10:30 am (facts.md row 10b). Keep the fort scene in dayligh
 - Mehendale's book not checked (facts.md section 5). Which page will post: not decided.
 
 ## Next steps
-1. User: make the voice from the block in `script.md` as `vo.mp3` here (never sped up).
-2. Move `PH`, `CAM`, `KMK`, `BOOM` and the sim phases to the real voice timing.
-   Check pace first: about 24 s of speech spread over 55 s; line starts are in the table in `script.md`. Move `BOOM` so the first gun comes just before line 4.
-3. Soften the third gun flash (41.4 s, near-white blob) and the plain-white fog at 39.6 and 42.5 s.
-4. Safe-area check (this reel has no `site/index_safe.html`), then sound (own or licensed drums, rain, crowd, 3 guns, tutari), cover, final render.
+1. User reviews v1 (picture, sound, cover). Fix notes: re-render only the changed seconds with `render.py clip a b`, then join with `out/mix.wav`.
+2. Ask which page posts it. Publish only after an explicit yes.
 
 ## Flow note
 Set the aspect ratio only on the tab of our own project (match the project id in the URL): other sessions share the same Chrome window. If a job says "tile menu did not open", the picture exists: `flow_assets` + `flow_download` into a new folder name.

@@ -63,7 +63,11 @@ const SIM = (() => {
     for (let k = 0; k < N; k++) if (death[k] > t) { const dx = X[k]-X0[k], dy = Y[k]-Y0[k], d = Math.hypot(dx, dy), m = (type[k] === 2 ? 9 : type[k] === 1 ? 10 : 7.5)*DT; if (d > m) { X[k] = X0[k] + dx*m/d; Y[k] = Y0[k] + dy*m/d; } }
     // falls: only men at the contact line can fall; the counter is the number still standing
     const wantM = Math.round(at(KM_, t)), wantF = Math.round(at(KF, t));
-    while (aliveM > wantM) { let b = 0; for (let f = 1; f < FILES; f++) if (files[f].length > files[b].length || (files[f].length === files[b].length && rnd() < .5)) b = f;
+    // a Mavla can fall only while an enemy stands within reach of his file; the counter waits during a lull
+    let touch = 0; const reach = new Uint8Array(FILES); for (let k = NM+NR; k < N; k++) if (death[k] > 1e8 && Y[k] > -9 && front(X[k], t) - Y[k] < (type[k] === 2 ? 3.4 : 2.3)) { const f = clamp(Math.round((X[k]-cx(Y[k]))/5.7*5 + 5), 0, FILES-1); if (!reach[f]) { reach[f] = 1; touch++; } }
+    let quota = t < 43 ? 1 : 2;
+    while (aliveM > wantM && touch && quota-- > 0) { let b = -1; for (let f = 0; f < FILES; f++) if (reach[f] && files[f].length > 1) if (b < 0 || files[f].length > files[b].length || (files[f].length === files[b].length && rnd() < .5)) b = f;
+      if (b < 0) break;
       const F = files[b]; let r = rnd() < .75 ? 0 : 1; if (F[r] === BAJI) r = 1 - r; if (F[r] === undefined || F[r] === BAJI) break; const k = F.splice(r, 1)[0]; death[k] = t + DT/2; aliveM--; }
     if (t > 46.4 && death[BAJI] > 1e8) { for (const F of files) { const q = F.indexOf(BAJI); if (q >= 0) F.splice(q, 1); } death[BAJI] = t + DT/2; aliveM--; }
     if (aliveF > wantF) { const near = []; for (let k = NM+NR; k < N; k++) if (k !== MASUD && death[k] > 1e8 && Math.abs(front(X[k], t) - Y[k]) < (type[k] === 2 ? 2.4 : 1.7)) near.push(k);
