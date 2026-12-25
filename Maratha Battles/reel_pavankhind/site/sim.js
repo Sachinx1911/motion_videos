@@ -3,7 +3,7 @@
 const SIM = (() => {
   const T0 = 11, T1 = 55, DT = 1/20, EVERY = 2, FPS = 10;
   const NM = 300, NR = 300, NC = 2000, NI = 1000, N = NM + NR + NC + NI;
-  const FILES = 11, BAJI = 38;
+  const FILES = 11, BAJI = 38, MASUD = NM + NR + 24*3 + 14;
   let s = 16600713; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ss = (a, b, v) => { v = clamp((v-a)/(b-a), 0, 1); return v*v*(3-2*v); };
   const cx = y => 5*Math.sin((y+20)/38) * ss(-140, -20, y) ;            // centre line of the path
@@ -40,21 +40,22 @@ const SIM = (() => {
     for (let k = NM; k < NM+NR; k++) { const v = 7.5*run*spd[k]; const ty = Y[k]+5; VX[k] += ((cx(ty) + lane[k]*4.6 - X[k])*1.2 - VX[k])*.2; VY[k] += (v - VY[k])*.2; }
     const shift = -46*(1 - ss(11, 18, t));
     for (let k = NM+NR; k < N; k++) { if (death[k] <= t) continue; const cav = type[k] === 2;
-      let go; if (cav) go = t > 18 && t < 23.6; else go = (t > 23.8 && t < 31 && hy[k] > -64) || (t > 31 && t < 37.2) || t > 42.6;
+      let go; if (cav) go = t > 18 && t < 23.4; else go = (t > 23.2 && t < 31 && hy[k] > -64) || (t > 31 && t < 37.2) || t > 42.6;
       let vx, vy; const hold = !go;
-      if (hold) { const quiet = t > 37 ? 5 : 0; const dx = hx[k] - X[k], dy = hy[k] + shift + quiet - Y[k], d = Math.hypot(dx, dy)+1e-6, v = Math.min(d*1.4, cav ? 7.5 : 5); 
+      if (hold) { const quiet = t > 37 ? 5 : 0; const lead = k === MASUD && t > 23.4, dx = (lead ? cx(-11) - 3 : hx[k]) - X[k], dy = (lead ? -11 : hy[k] + shift + quiet) - Y[k], d = Math.hypot(dx, dy)+1e-6, v = Math.min(d*1.4, cav ? 7.5 : 5); 
         // leave the neck along the path first
         if (Y[k] > -26 && dy < -4) { const ty = Y[k]-6; vx = (cx(ty) + lane[k]*hw(ty) - X[k])*1.2; vy = -(cav ? 7 : 5); } else { vx = dx/d*v; vy = dy/d*v; } }
       else { const V = (cav ? 7.5 : t > 43 ? 7 : 6.4)*spd[k], ty = Y[k]+6, q = ss(-34, -12, ty), tx = cx(ty) + (lane[k]*(1-q) + lane2[k]*q)*(hw(ty)-1); const dx = tx - X[k], d = Math.hypot(dx, 6); vx = dx/d*V*1.3; vy = 6/d*V; if (t > LINE_BREAK && Y[k] > 5) vy *= .55; }
       VX[k] += (vx - VX[k])*.18; VY[k] += (vy - VY[k])*.18; }
     X0.set(X); Y0.set(Y);
     for (let k = 0; k < N; k++) if (death[k] > t) { X[k] += VX[k]*DT; Y[k] += VY[k]*DT; }
-    // contacts
+    // contacts; horsemen turning back let the foot soldiers through
+    const ghost = t > 22.8 && t < 41;
     for (let it = 0; it < 3; it++) {
       head.fill(-1); for (let k = 0; k < N; k++) if (death[k] > t) { const c = cell(X[k], Y[k]); next[k] = head[c]; head[c] = k; }
       for (let k = 0; k < N; k++) { if (death[k] <= t) continue; const gx = clamp((X[k]+66)/CS|0, 0, GW-1), gy = clamp((Y[k]+260)/CS|0, 0, GH-1);
         for (let yy = Math.max(0, gy-1); yy <= Math.min(GH-1, gy+1); yy++) for (let xx = Math.max(0, gx-1); xx <= Math.min(GW-1, gx+1); xx++)
-          for (let j = head[xx+GW*yy]; j >= 0; j = next[j]) { if (j <= k) continue; let dx = X[j]-X[k], dy = Y[j]-Y[k]; const m = R[j]+R[k], d2 = dx*dx+dy*dy; if (d2 >= m*m) continue; const d = Math.sqrt(d2)+1e-5, p = (m-d)*.5/d*.8, wk = R[j]/m*2, wj = R[k]/m*2; X[k] -= dx*p*wk; Y[k] -= dy*p*wk; X[j] += dx*p*wj; Y[j] += dy*p*wj; } }
+          for (let j = head[xx+GW*yy]; j >= 0; j = next[j]) { if (j <= k) continue; let dx = X[j]-X[k], dy = Y[j]-Y[k]; let m = R[j]+R[k]; if (ghost && type[j] !== type[k] && type[k] > 1) m *= .5; const d2 = dx*dx+dy*dy; if (d2 >= m*m) continue; const d = Math.sqrt(d2)+1e-5, p = (m-d)*.5/d*.8, wk = R[j]/m*2, wj = R[k]/m*2; X[k] -= dx*p*wk; Y[k] -= dy*p*wk; X[j] += dx*p*wj; Y[j] += dy*p*wj; } }
       for (let k = 0; k < N; k++) { if (death[k] <= t) continue; const fleeing = type[k] === 0 && t > LINE_BREAK+1; if (!fleeing) { const w = hw(Y[k]) - R[k]*.6, c = cx(Y[k]); X[k] = clamp(X[k], c-w, c+w); }
         if (type[k] > 1 && t < LINE_BREAK) { const lim = front(X[k], t) - (type[k] === 2 ? 1.1 : .15); if (Y[k] > lim) Y[k] = lim; } }
     }
@@ -65,7 +66,8 @@ const SIM = (() => {
     while (aliveM > wantM) { let b = 0; for (let f = 1; f < FILES; f++) if (files[f].length > files[b].length || (files[f].length === files[b].length && rnd() < .5)) b = f;
       const F = files[b]; let r = rnd() < .75 ? 0 : 1; if (F[r] === BAJI) r = 1 - r; if (F[r] === undefined || F[r] === BAJI) break; const k = F.splice(r, 1)[0]; death[k] = t + DT/2; aliveM--; }
     if (t > 46.4 && death[BAJI] > 1e8) { for (const F of files) { const q = F.indexOf(BAJI); if (q >= 0) F.splice(q, 1); } death[BAJI] = t + DT/2; aliveM--; }
-    let guard = 0; while (aliveF > wantF && guard++ < 6) { let best = -1, bs = 1e9; for (let q = 0; q < 260; q++) { const k = NM+NR + (rnd()*(NC+NI)|0); if (death[k] < 1e8) continue; const g = Math.abs(front(X[k], t) - Y[k]) + rnd()*1.5; if (g < bs) { bs = g; best = k; } } if (best < 0 || bs > 8) break; death[best] = t + DT/2; aliveF--; }
+    if (aliveF > wantF) { const near = []; for (let k = NM+NR; k < N; k++) if (k !== MASUD && death[k] > 1e8 && Math.abs(front(X[k], t) - Y[k]) < (type[k] === 2 ? 2.4 : 1.7)) near.push(k);
+      let guard = 0; while (aliveF > wantF && near.length && guard++ < 5) { const k = near.splice(rnd()*near.length|0, 1)[0]; death[k] = t + DT/2; aliveF--; } }
   }
   const n = Math.round((T1-T0)/DT);
   for (let q = 0; q < 80; q++) step(T0);  // settle overlaps before the first recorded frame
@@ -75,5 +77,5 @@ const SIM = (() => {
       CM[f] = aliveM; CF[f] = aliveF; }
     step(t); }
   const state = t => { const u = clamp((t-T0)*FPS, 0, NF-1.001), f = u|0; return {f, k: u-f}; };
-  return {N, NM, NR, NC, NI, BAJI, type, variant, death, PX, PY, PA, CM, CF, cx, hw, front, state, T0, T1, clamp, ss, NF};
+  return {N, NM, NR, NC, NI, BAJI, MASUD, type, variant, death, PX, PY, PA, CM, CF, cx, hw, front, state, T0, T1, clamp, ss, NF};
 })();
