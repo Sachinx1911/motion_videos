@@ -15,7 +15,7 @@
 - Thumbnail `out/mr.sachinx191_ep07_support_thumbnail.jpg`, cover `out/cover_ep07_support_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- Waiting for the user's video approval. Not posted: only on the user's word, and only after days 1-6 are on the page (the voice says so). Caption + YouTube text are in script.md. The quiz answer (resistance) is never shown.
+- Video APPROVED by the user (25 Dec 2026), no notes. Not posted: only on the user's word, and only after days 1-6 are on the page (the voice says so). Caption + YouTube text are in script.md. The quiz answer (resistance) is never shown.
 
 ## Next
 - Day 8 "फक्त Price वाचा" = a new session, Paper Market, start from this reel's paper.js and scenes.js.
