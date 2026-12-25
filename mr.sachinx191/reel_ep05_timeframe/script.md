@@ -1,4 +1,4 @@
-# Ep 05: 1 मिनिट की 1 दिवस? (Day 5 of 20) script OK by the user, 25 Dec 2026
+# Ep 05: 1 मिनिट की 1 दिवस? (Day 5 of 20) script OK by the user, 25 Dec 2026, storyboard OK 25 Dec 2026
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = TWO chart sheets that disagree, one above the other, joined by a round TIMEFRAME dial (1 मिनिट / 1 दिवस) that clicks; the day candle opens like a box and 375 tiny candles come out. ep02 was a chain, ep03 a left / right page, ep04 one big candle. Continuity: the day candle is yesterday's candle (Open 100, High 120, Low 90, Close 110). Tone: informal "तुम्ही", calm, teacher with a pencil.
 

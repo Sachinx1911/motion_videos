@@ -9,7 +9,7 @@ h=f'''<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="vie
 <div class="sub">@mr.sachinx191 · 25 Dec 2026 · वेळा तुमच्या voice वरून · voice 59.9 s + end card 4 s · सगळी चित्रं code मध्ये, Flow image नाही</div>
 <label><input type="checkbox" onchange="document.body.classList.toggle('showsafe',this.checked)"> safe area दाखवा (x 860+, y 880-1700)</label>
 <div class="grid" id="grid"></div></div>
-<script>\nconst lerp=(a,b,q)=>a+(b-a)*q;\n{r('site/data.js')}\n{r('site/paper.js')}\n{r('site/cues.js')}</script><script>\n{r('sb/frames.js')}</script></body></html>'''
+<script>\nconst lerp=(a,b,q)=>a+(b-a)*q,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));\n{r('site/data.js')}\n{r('site/paper.js')}\n{r('site/cues.js')}</script><script>\n{r('sb/frames.js')}</script></body></html>'''
 open('out/storyboard_paper.html','w',encoding='utf-8').write(h)
 # checks: words, safe area (nothing right of x 860 in y 880-1700), sheet; args = frame numbers to save in /tmp
 import os,sys
