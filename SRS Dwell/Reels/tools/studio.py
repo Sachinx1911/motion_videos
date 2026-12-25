@@ -57,7 +57,7 @@ def series(d):
     return o, t or title(n)
 
 
-def seq(r): return (0, -r['mtime']) if r.get('order') is None else (1, r['order'])  # a day series stays in its own order; everything else newest first
+def seq(r): return (0, -r['mtime']) if r.get('order') is None else (1, -r['order'])  # a day series goes by day number, latest day on top; everything else newest first
 
 
 def reels():
