@@ -15,3 +15,4 @@ Updated 25 Dec 2026.
 - Studio status 9 of 10; open step = publish (only on the user's yes). No Knight Frank Oct-Dec 2026 report on 25 Dec, so the Jul-Sep figures stay (dated on screen).
 - To re-render after notes: fix scenes.js, then double-click the changed clips in Studio (names in site/clips.json).
 - 25 Dec 2026, user "ho, bhar": the empty lower card filled at 36.8 s (couple), 49.6 s (dashed up / down arrows), 53.3 s (checklist rows from the first word). Clips 7 and 9 re-rendered, final video and the 82_ copy updated.
+- 25 Dec 2026, user: thumbnail text = "2027 मध्ये फ्लॅट स्वस्त होणार?" (no "का", big red ? for curiosity). Tag shows ₹ so there is one ? only.
