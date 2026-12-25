@@ -81,8 +81,6 @@ const DART=(x,y,s)=>GG(x,y,s,L(4,-4,176,-176,13)+P('M150 -150 L156 -214 L206 -26
 const DRW=(x,y,s)=>GG(x,y,s,Rr(-176,-340,352,112,12,'#e9bd82',8)+Rr(-92,-316,184,64,10,K.white,5)+TX(0,-268,'10 वर्षं',44));
 
 // colour a -> b
-// small candles: d = [[o,h,l,c],...], x = first centre, w = step, Y = price -> y
-const MINI=(d,x,w,Y,sw=6)=>d.map(([o,h,l,c],i)=>{const u=c>=o,X=x+i*w,t=Y(Math.max(o,c)),b=Y(Math.min(o,c));return L(X,Y(h),X,Y(l),sw)+Rr(X-w*.32,t,w*.64,Math.max(8,b-t),4,u?K.green:K.red,sw)}).join('');
 
 function buildScenes(){
 // Claude writes the scenes here (after the storyboard OK and the voice). Until then: one title page.

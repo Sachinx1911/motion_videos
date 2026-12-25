@@ -85,3 +85,45 @@ const PENC=(x,y,s,r=0)=>GG(x,y,s,P('M0 0 L-24 -58 H24Z','#efd3a4',6)+P('M0 0 L-9
 const POT=(x,y,s,c,t)=>GG(x,y,s,P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z',K.white,8)+`<path d="M-84 -6 Q-98 -84 -78 -100 Q0 -74 78 -100 Q98 -84 84 -6Z" fill="${c}"/>`+P('M-90 0 Q-112 -120 -62 -150 H62 Q112 -120 90 0Z','none',8)+Rr(-74,-188,148,42,10,K.ink,6)+TX(0,-24,t,46,'#fff'));
 const SUN=(x,y,s)=>GG(x,y,s,Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})">${L(0,-62,0,-84,9)}</g>`).join('')+C(0,0,44,K.gold,8));
 const TICKG=(x,y,s)=>GG(x,y,s,`<path d="M-60 0 L-16 46 L70 -58" fill="none" stroke="${K.green}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+// ---------- ep05 additions: timeframe ----------
+// small candles: d = [[o,h,l,c],...], x = first centre, w = step, Y = price -> y
+const MINI=(d,x,w,Y,sw=6)=>d.map(([o,h,l,c],i)=>{const u=c>=o,X=x+i*w,t=Y(Math.max(o,c)),b=Y(Math.min(o,c));return L(X,Y(h),X,Y(l),sw)+Rr(X-w*.32,t,w*.64,Math.max(8,b-t),4,u?K.green:K.red,sw)}).join('');
+const AGG=(d,n)=>{const r=[];for(let i=0;i<d.length;i+=n){const s=d.slice(i,i+n);r.push([s[0][0],Math.max(...s.map(a=>a[1])),Math.min(...s.map(a=>a[2])),s[s.length-1][3]])}return r};
+// all 375 one-minute candles as thin strokes, n = how many are shown
+const ALL=(d,x0,x1,Y,n=1e9)=>{const st=(x1-x0)/(d.length-1),p={u:'',d:'',w:''};d.slice(0,n).forEach(([o,h,l,c],i)=>{const X=(x0+i*st).toFixed(1),k=c>=o?'u':'d',a=Y(o),b=Y(c);p.w+=`M${X} ${Y(h).toFixed(1)}V${Y(l).toFixed(1)}`;p[k]+=`M${X} ${(Math.min(a,b)-3).toFixed(1)}V${(Math.max(a,b)+3).toFixed(1)}`});
+ return `<path d="${p.w}" stroke="${K.ink}" stroke-width="1.1" fill="none"/><path d="${p.u}" stroke="${K.green}" stroke-width="2.5" fill="none"/><path d="${p.d}" stroke="${K.red}" stroke-width="2.5" fill="none"/>`};
+// speech tag with a tail (dir -1 = tail left, 1 = right)
+const BUB=(x,y,t,f,w=300,dir=1,s=64)=>P(`M${x+dir*w*.2} ${y+44} L${x+dir*w*.36} ${y+100} L${x+dir*w*.02} ${y+46}Z`,f,7)+Rr(x-w/2+8,y-50,w,112,30,K.ink,5)+Rr(x-w/2,y-58,w,112,30,f,8)+`<path d="M${x+dir*w*.18} ${y+50} L${x+dir*w*.33} ${y+88} L${x+dir*w*.05} ${y+50}Z" fill="${f}"/>`+TX(x,y+20,t,s,'#fff');
+const DOWN10=MIN1.slice(-10);
+// the two chart sheets that disagree: h = height
+const SHA=(y,h=440,lab=1)=>CARDP(100,y,740,h,[.3,.55,.8].map(q=>L(130,y+h*q,810,y+h*q,3,'#e4ddcc')).join('')+(lab?Rr(614,y+26,196,66,16,K.gold,6)+TX(712,y+76,'1 मिनिट',44):'')+MINI(DOWN10,190,62,v=>y+h*.2+(115.3-v)*h*.127,6))+TAPE(470,y,-3);
+const SHB=(y,h=440,lab=1)=>CARDP(100,y,740,h,[.3,.55,.8].map(q=>L(130,y+h*q,810,y+h*q,3,'#e4ddcc')).join('')+(lab?Rr(130,y+26,178,66,16,K.gold,6)+TX(219,y+76,'1 दिवस',44):'')+CN(640,DAY1,v=>y+h*.92-(v-90)*h*.028,{w:74,sw:14}))+TAPE(470,y,3);
+// timeframe dial: q 0 = 1 minute, 1 = 1 day
+const DIAL=(x,y,s,q=0,lit=1)=>GG(x,y,s,C(10,14,232,K.ink)+C(0,0,232,K.white,11)+C(0,0,186,'#efe3c6',7)+Array.from({length:9},(_,i)=>`<g transform="rotate(${-60+i*15})">${L(0,-224,0,i%8?-204:-190,i%8?7:13)}</g>`).join('')+`<path d="M-161 -93 A186 186 0 0 1 161 -93" fill="none" stroke="${K.gold}" stroke-width="16" stroke-linecap="round" opacity=".9"/>`+
+ `<g transform="rotate(${-60+120*q})">${C(6,9,122,K.ink)+C(0,0,122,K.gold,10)+P('M-22 -96 L0 -168 L22 -96Z',K.red,7)+L(0,-86,0,-30,14)}</g>`+C(0,0,34,K.white,8)+
+ [[-1,'1 मिनिट'],[1,'1 दिवस']].map(([d,t],i)=>{const on=lit&&Math.round(q)===i;return Rr(d*250-118+7,-262+8,236,92,22,K.ink,5)+Rr(d*250-118,-262,236,92,22,on?K.gold:K.white,8)+TX(d*250,-262+64,t,58)}).join(''));
+// empty candle that is filled with time (a clock inside)
+const JAR=(x,y,s,q=.7,hr=9,mn=0)=>GG(x,y,s,L(0,-470,0,-330,20)+L(0,330,0,450,20)+Rr(-178,-318,380,660,26,K.ink)+Rr(-190,-330,380,660,26,K.white,12)+`<clipPath id="jr"><rect x="-182" y="-322" width="364" height="644" rx="20"/></clipPath><g clip-path="url(#jr)"><path d="M-190 ${322-644*q} Q-95 ${300-644*q} 0 ${322-644*q} T190 ${322-644*q} V330 H-190Z" fill="${K.gold}" opacity=".75"/></g>`+CLOCK(0,-10,.98,hr,mn));
+// the day candle opened like a cupboard: small candles inside
+const OPENC=(x,y,s,o=1)=>{const w=190,h=330,k=lerp(0,w*.92,o),sk=lerp(0,46,o);return GG(x,y,s,L(0,-h-150,0,-h,20)+L(0,h,0,h+130,20)+Rr(-w,-h,w*2,h*2,16,'#fffbe9',12)+MINI(AGG(MIN1,47),-150,43,v=>250-(v-90)*17,6)+
+ [-1,1].map(d=>P(`M${d*w} ${-h} L${d*(w+k)} ${-h-sk} V${h+sk} L${d*w} ${h}Z`,K.green,11)+P(`M${d*(w+k*.2)} ${-h+30} V${h-30}`,'none',5,'opacity=".35"')+C(d*(w+k*.78),0,13,K.gold,6)).join(''))};
+// invented town seen from above, 740 x 740 units; the lane sits around (370,372)
+const TOWN=(()=>{let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,cols=['#e2706b','#f0b429','#8fb8a8','#d9a86a','#9fb6cc','#efe0c0'];let h='<rect width="740" height="740" fill="#dfe6c6"/>';
+ const xs=[10,130,250,382,500,620],ys=[10,120,232,300,460,590];let b='';
+ h+=`<path d="M-10 640 C150 560 240 720 420 640 S640 520 760 560" fill="none" stroke="${K.ink}" stroke-width="58"/><path d="M-10 640 C150 560 240 720 420 640 S640 520 760 560" fill="none" stroke="#9cc3d8" stroke-width="50"/>`;
+ const road=(d,w)=>`<path d="${d}" fill="none" stroke="${K.ink}" stroke-width="${w+5}"/>`,fill=(d,w)=>`<path d="${d}" fill="none" stroke="#fffdf8" stroke-width="${w}"/>`;
+ const R=[['M0 104H740',16],['M0 216H740',16],['M0 280H740',22],['M0 462H740',22],['M118 0V740',16],['M238 0V740',16],['M370 0V740',20],['M490 0V740',16],['M610 0V740',16],['M0 380L118 462',12]];
+ h+=R.map(a=>road(...a)).join('')+R.map(a=>fill(...a)).join('');
+ const hs=(x,y,w,q,c)=>`<rect x="${x+2.5}" y="${y+2.5}" width="${w}" height="${q}" fill="${K.ink}"/><rect x="${x}" y="${y}" width="${w}" height="${q}" fill="${c}" stroke="${K.ink}" stroke-width="2.2"/><path d="M${x} ${y+q/2}H${x+w}" stroke="${K.ink}" stroke-width="1.5"/>`,tr=(x,y,q)=>`<circle cx="${x+1.5}" cy="${y+2}" r="${q}" fill="${K.ink}"/><circle cx="${x}" cy="${y}" r="${q}" fill="#5f9e6c" stroke="${K.ink}" stroke-width="2"/>`;
+ for(const [x0,x1] of [[8,106],[250,356],[386,478],[502,598],[622,732],[130,226]])for(const [y0,y1] of [[8,92],[116,204],[228,264],[478,560],[676,732]]){if(x0===502&&y0===116){for(let i=0;i<9;i++)b+=tr(x0+12+(i%3)*36,y0+14+Math.floor(i/3)*28,9);continue}
+  for(let y=y0;y+20<=y1;y+=30)for(let x=x0;x+26<=x1;x+=34)if(rnd()>.16)b+=hs(x,y,24+rnd()*4,20,cols[Math.floor(rnd()*6)]);else b+=tr(x+12,y+10,7)}
+ for(const [x0,x1] of [[8,106],[130,226],[502,598],[622,732]])for(let y=300;y+20<=450;y+=32)for(let x=x0;x+26<=x1;x+=34)if(!(x0===8&&y>370)&&rnd()>.12)b+=hs(x,y,25,20,cols[Math.floor(rnd()*6)]);
+ // the lane: 3 houses on each side, trees, one scooter
+ [[300,0],[348,3],[398,1]].forEach(([y,c],i)=>{b+=hs(300,y,48,36,cols[c])+hs(394,y,48,36,cols[[4,1,2][i]])+tr(284,y+18,8)+tr(460,y+16,8)});
+ b+=`<path d="M370 296V446" stroke="${K.ink}" stroke-width="1.6" stroke-dasharray="8 9"/><rect x="361" y="372" width="6" height="15" rx="3" fill="${K.red}" stroke="${K.ink}" stroke-width="1.6"/><circle cx="364" cy="379" r="2.6" fill="${K.ink}"/>`;
+ return h+b})();
+// map card: z 0 = the lane fills the card, 1 = the whole town
+const MAPC=(y,z,lit=1)=>{const s=lerp(4.1,.96,z),cx=lerp(371,370,z),cy=lerp(372,370,z);return CARDP(100,y,740,740)+`<clipPath id="mp"><rect x="112" y="${y+12}" width="716" height="716" rx="16"/></clipPath><g clip-path="url(#mp)"><g class="x" transform="translate(${470-cx*s} ${y+370-cy*s}) scale(${s})">${TOWN}${lit&&z>.5?`<rect x="276" y="288" width="190" height="166" rx="10" fill="rgba(240,180,41,.32)" stroke="${K.red}" stroke-width="9"/>`:''}</g></g>`+Rr(100,y,740,740,24,'none',8)};
+// who looks at which: row i, m = number of small candles
+const WHO=(i,t,sub,mk,d,w,sw,lit=1)=>{const y=560+i*330;return `<g opacity="${lit?1:.18}">`+CARDP(100,y,740,284,Rr(596,y+36,216,212,16,'#fbf4e2',6)+MINI(d,704-(d.length-1)*w/2,w,v=>y+222-(v-88)*4.9,sw))+GG(180,y+150,1.45,mk)+TX(262,y+(sub[1]?104:124),t,50,K.ink,'start')+sub.map((q,k)=>TX(262,y+(sub[1]?166:198)+k*56,q,42,K.gt,'start')).join('')+'</g>'};

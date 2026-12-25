@@ -18,6 +18,10 @@ Look: Paper Market (series rule): cream graph paper, ink drawings in code, highl
 ## Length
 Words: 135 (counted). ep04 rate (same voice, after the pause trim): 132 words = 52.1 s, so about 53 s of voice + 4 s end card = about 57 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
 
+## Voice
+- `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 25 Dec 2026 11:21. Raw 67.2 s, pause trim `vo_t.wav` 59.9 s (never sped up). All 135 script words are there; numbers checked in Whisper: पावणेचारशे, 115, 110, शंभरला. With the 4 s end card the reel is about 64 s (the estimate was 57 s).
+- 63 word starts next to a pause were moved to the real sound start: block at the end of `site/cues.js`.
+
 ## End card
 DAY 05/20 · 1 मिनिट की 1 दिवस? · @mr.sachinx191 chip + Follow · COMMENT: मिनिट की दिवस? · उद्या: Trend कसा ओळखायचा? · small line: हा सल्ला नाही, फक्त माहिती · Source: NSE Technical Analysis Module, Zerodha Varsity
 
