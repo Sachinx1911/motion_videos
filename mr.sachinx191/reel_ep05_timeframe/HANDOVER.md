@@ -13,7 +13,7 @@
 - Thumbnail `out/mr.sachinx191_ep05_timeframe_thumbnail.jpg`, cover `out/cover_ep05_timeframe_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- The user watches the video once with sound and gives notes or an OK. Not posted: only on the user's word. Caption + YouTube text are in script.md.
+- Video APPROVED by the user (25 Dec 2026), no notes. Not posted: only on the user's word. Caption + YouTube text are in script.md.
 - Question still open: put the answer of the Day 4 quiz (लाल) in the caption? The optional line is ready in script.md; it is not in the caption now.
 
 ## Next
