@@ -216,9 +216,9 @@ Project codes: **SRS** = SRS Dwell Marathi real-estate reels 9:16 · **Doc** = M
 
 ### `drone-battle-sim` - drone-view battle simulation (user's 3 references, 25 Dec 2026)
 - Look: straight-down "aerial recon" camera, thousands of tiny soldiers, two live counters, REC / phase HUD, dark bands top and bottom, one unbroken shot, no voice, epic drums.
-- Studies: [Cannae](ref_best_work/ANALYSIS.md) (base method + our build recipe, read first) · [300](ref_300/ANALYSIS.md) (small force, hero tag, day / night, hidden path) · [Helm's Deep](ref_rohan/ANALYSIS.md) (fort siege, rain, explosion, sunrise).
+- Studies: [Cannae](../Maratha%20Battles/references/ref_best_work/ANALYSIS.md) (base method + our build recipe, read first) · [300](../Maratha%20Battles/references/ref_300/ANALYSIS.md) (small force, hero tag, day / night, hidden path) · [Helm's Deep](../Maratha%20Battles/references/ref_rohan/ANALYSIS.md) (fort siege, rain, explosion, sunrise).
 - They share: complete frame 1 with both numbers, 2-4 word phase titles, zoom instead of cuts, silence before the hit, result held at the end. They differ: Cannae = pure crowd shape in 30 s; 300 = emotion, 65 s; Helm's Deep = place, weather and effects, 71 s.
-- Fits: **Doc** (Maratha battles and forts, Shorts). Weak fit for SRS Dwell, Asli Tasveer, @mr.sachinx191.
+- Fits: own project folder `Maratha Battles/` (Maratha battles and forts, Shorts). Weak fit for SRS Dwell, Asli Tasveer, @mr.sachinx191.
 - Make: Flow still for the ground (0 credits) + WebGL instanced sprites + deterministic movement for `seek(t)` + HTML HUD. No Flow video credits.
 - Caution: test crowd size on the GPU first; print "simulation"; starting numbers from facts.md; own music; brighter than the Rohan film. Nearest catalog styles: `battle-map-tactics` (tactics arrows), `siege-fortress-diagram` (forts); neither has a live crowd.
 

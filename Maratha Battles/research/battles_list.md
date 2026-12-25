@@ -1,5 +1,5 @@
 # Maratha battles for the drone-battle series (25 Dec 2026)
-Style: `References/STYLE_CATALOG.md` > `drone-battle-sim`. Order = make first to make last (story pull, how clear the crowd shape is from above, how much our tools can do).
+Style: `../references/ref_best_work/ANALYSIS.md` (catalog entry `drone-battle-sim`). Order = make first to make last (story pull, how clear the crowd shape is from above, how much our tools can do).
 User: Pavankhind is right as the first film. The rest of the order is proposed, not yet approved.
 WARNING: numbers below come from Wikipedia, fort sites and blogs, not from primary sources. They are good enough to pick topics only. Before any voice or on-screen counter, make `facts.md` for that battle (Jedhe Shakavali, Sabhasad, Sarkar, Sardesai, Mehendale) and print "simulation" on screen.
 Tone: military story and geography only, no religious framing.
