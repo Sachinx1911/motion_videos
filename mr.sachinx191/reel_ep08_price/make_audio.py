@@ -74,17 +74,42 @@ for dt, g, d in [(0, .5, .03), (.07, 1, .018)]:
 save('sfx/snip.wav', x, .5)
 t = tt(.7); save('sfx/flutter.wav', f_(nz(.7), [500, 3200], 'band') * (np.sin(2*np.pi*23*t) > 0) * np.sin(np.pi * t / .7) ** 1.5, .35)   # dragonfly wings
 
-# ---- price glide: pitch = price (10 rupees = 1 octave, 100 = B4), loud only while the price moves ----
+# ---- price sound: one wav for each price move, made from its px name (scenes.js) ----
+# STYLE count = a counter, one wooden tick for every rupee on the flag, notes go down / up the G major scale, a low drop or a bright ring at the end;
+#       power = a machine that powers down / up; fall = air rushing past something that drops, with a landing. The first glide (flute) was rejected by the user.
 import json, glob, os
+STYLE = os.environ.get('PXSTYLE', 'count')
+SC = [0, 2, 3, 5, 7, 9, 10]                       # steps of G major counted from D
+deg = lambda r: 587.33 * 2 ** ((12 * ((r - 100) // 7) + SC[(r - 100) % 7]) / 12)      # 100 = D5, 110 = G6, 90 = A3
+def eased(u, ez): return 1 - (1 - u) ** 3 if ez == 'o' else u if ez[:1] == 'l' else np.where(u < .5, 4 * u ** 3, 1 - (2 - 2 * u) ** 3 / 2)
+def tickn(f, ring):                               # wood tick with a short clear note
+    t = np.arange(int((.16 + ring) * SR)) / SR
+    return (np.sin(2*np.pi*f*t) * np.exp(-t / (.045 + ring * .3)) + .35 * np.sin(2*np.pi*f*3.93*t) * np.exp(-t/.014) + .5 * f_(R.standard_normal(len(t)), [1400, 5200], 'band') * np.exp(-t/.005)) * np.minimum(1, t/.0015) * np.minimum(1, (t[-1] - t)/.02)
 for f in glob.glob('sfx/px_*.wav'): os.remove(f)
 for name in sorted({e['type'] for e in json.load(open('out/sfx.json')) if e['type'].startswith('px_')}):   # run tools/render.py sfx 0 0 out/sfx.json first
-    q = [int(x) for x in name.split('_')[1:]]; vals, ms = q[::2], q[1::2]; tail = .18
-    n = int((sum(ms) / 1000 + tail) * SR); t = np.arange(n) / SR; p = np.full(n, float(vals[-1])); g = np.zeros(n); a = 0
+    q = name.split('_')[1:]; ez = q.pop() if not q[-1].isdigit() else ''; q = [int(x) for x in q]; vals, ms = q[::2], q[1::2]
+    n = int((sum(ms) / 1000 + .8) * SR); t = np.arange(n) / SR; x = np.zeros(n + SR); p = np.full(n, float(vals[-1])); sp = np.zeros(n); a = 0
     for i, d in enumerate(ms):
-        b = a + d / 1000; k = (t >= a) & (t < b); u = (t[k] - a) / (b - a)
-        p[k] = vals[i] + (vals[i + 1] - vals[i]) * u * u * (3 - 2 * u); g[k] = .3 + .7 * np.sin(np.pi * u) ** .5; a = b
-    g[t >= a] = .3 * np.exp(-(t[t >= a] - a) / .05)
-    g = np.convolve(np.pad(g, 1200, 'edge'), np.ones(1201) / 1201, 'same')[1200:1200 + n] * np.minimum(1, t / .05) * np.minimum(1, (t[-1] - t) / .04)
-    f = 494 * 2 ** ((p - 100) / 10) * (1 + .004 * np.sin(2*np.pi*5.2*t)); ph = 2*np.pi*np.cumsum(f) / SR
-    x = np.sin(ph) + .32 * np.sin(2*ph) + .12 * np.sin(3*ph) + .05 * np.sin(4*ph) + .08 * f_(R.standard_normal(n), [500, 2500], 'band')   # soft wooden flute with a little air
-    save('sfx/' + name + '.wav', x * g * (494 / f) ** .25, .85)
+        b = a + d / 1000; k = (t >= a) & (t < b); u = (t[k] - a) / (b - a); p[k] = vals[i] + (vals[i + 1] - vals[i]) * eased(u, ez); sp[k] = np.sin(np.pi * u) ** .6; a = b
+    down = vals[-1] < vals[0]
+    if STYLE == 'count':
+        r = np.round(p).astype(int); hits = [(j, r[j]) for j in np.flatnonzero(np.diff(r)) + 1]
+        for h, (j, v) in enumerate(hits):
+            last = h == len(hits) - 1; y = tickn(deg(int(v)), .35 if last else 0) * (1.15 if last else .8); x[j:j + len(y)] += y
+        if down and len(ms) == 1:                  # the drop at the bottom
+            j = hits[-1][0]; u = np.arange(int(.42 * SR)) / SR; f = 90 + 150 * np.exp(-u * 9); y = np.sin(2*np.pi*np.cumsum(f)/SR) * np.exp(-u/.13) * np.minimum(1, u/.004); x[j:j + len(y)] += .8 * y
+        elif not down:
+            j = hits[-1][0] + int(.05 * SR); y = kal(int(round(69 + 12 * np.log2(deg(vals[-1]) / 440))) + 7, .6); x[j:j + len(y)] += .45 * y * np.linspace(1, 0, len(y))
+        x = x[:n]
+    else:
+        sp = np.convolve(sp, np.ones(1323) / 1323, 'same')
+        if STYLE == 'power':
+            f = 330 * 2 ** ((p - 100) / 8); ph = np.cumsum(f) / SR
+            y = sum(np.sin(2*np.pi*k*ph) / k for k in range(1, 7)); wob = .7 + .3 * np.sin(2*np.pi*np.cumsum(9 * 2 ** ((p - 100) / 8)) / SR); x = f_(y, 2600, 'low') * wob * sp
+        else:
+            x = np.zeros(n); W = R.standard_normal(n); S_ = 1024; w_ = np.hanning(2 * S_)
+            for j in range(0, n - 2 * S_, S_):
+                c = 1100 * 2 ** ((p[j + S_] - 100) / 5); x[j:j + 2*S_] += f_(W[j:j + 2*S_], [c * .7, min(9000, c * 1.5)], 'band') * w_
+            x = x / x.std() * .3 * sp ** 1.3
+            x += .35 * sp * np.sin(2*np.pi*np.cumsum(240 * 2 ** ((p - 100) / 7)) / SR)
+    save('sfx/' + name + '.wav', x * np.minimum(1, (t[-1] - t) / .05), .85 if STYLE == 'count' else .55)

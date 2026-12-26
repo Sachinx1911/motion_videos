@@ -6,9 +6,9 @@ const c=(ph,after=-1)=>+(Q(ph,after)-.12).toFixed(2);
 camAt=()=>({s:1,x:0,y:0,r:0});   // paper stays still: no ambient camera
 E.in=p=>p*p;
 const s_=(t,n,v=1)=>sfx(t,n,v);
-// price sound (user, 26 Dec 2026): a slow glide that falls while the price falls and rises while it rises. px(t0, value, t1, value, t2, value ...);
-// make_audio.py makes one wav for each move, exactly as long as the move (name = value_ms_value_ms_value)
-const px=(t0,...a)=>{let n='px_'+Math.round(a[0]),p=t0;for(let i=1;i<a.length;i+=2){n+='_'+Math.round((a[i]-p)*1000)+'_'+Math.round(a[i+1]);p=a[i];}sfx(t0,n,.52);};
+// price sound (user, 26 Dec 2026): it falls while the price falls and rises while it rises. px(t0, value, t1, value, t2, value ... , ease);
+// ease: 'o' = out, 'l7' = 7 even steps (candles that drop one by one), nothing = inout like step(). make_audio.py makes one wav for each move from the name
+const px=(t0,...a)=>{const ez=typeof a[a.length-1]==='string'?a.pop():'';let n='px_'+Math.round(a[0]),p=t0;for(let i=1;i<a.length;i+=2){n+='_'+Math.round((a[i]-p)*1000)+'_'+Math.round(a[i+1]);p=a[i];}sfx(t0,n+(ez?'_'+ez:''),1);};
 const pr=(t,t0,d,e='out')=>E[e](clamp((t-t0)/d));
 {const st=document.createElement('style');st.textContent=`
 @font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
@@ -146,7 +146,7 @@ EXS();
 ADD(t=>GG(170,YR(90),br(t,w(27),.35,.12),LTAG(0,0,'90',t<c?RESC:K.white)),w(26),'pop',{live:1,c:[170,YR(90)],d:.22});s_(w(26),'thock',.7);
 LIVEM(V,B,S,{f0:w(23),blink:[10.9,13.2,16.2],cd:t=>t<a?null:{o:100,h:Math.max(100,V(t)),l:t<b?Math.min(100,V(t)):90,c:t>f?102:V(t)}});s_(w(23),'pop_ui',.8);
 ADD(t=>TX(655,1150,'OPEN',64*br(t,w(24)+.1,.3,.1),K.gt),w(24),'rise',{live:1,c:[655,1130],d:.22,out:a-.02,od:.12});s_(w(24),'tick',.7);
-px(a,100,b,90);s_(b-.05,'thock',.9);px(c,90,d,99);px(e,99,f,102);s_(f,'thock',.9);s_(f+.05,'chime_up',.35);
+px(a,100,b,90);s_(b-.05,'thock',.9);px(c,90,d,99);px(e,99,f,102,'o');s_(f,'thock',.9);s_(f+.05,'chime_up',.35);
 ADD(t=>GG(CX8,YR(102)-52,br(t,f+.2,.35,.08),TX(0,0,'CLOSE 102',52,K.gt)),w(35),'rise',{live:1,c:[CX8,YR(102)-60],d:.22});
 HEAD(w(25)-.02,[[['समजा,',T+.02],['शेअर',w(22)]],[['100 ला',w(23),'k'],['उघडला',w(24),'k']]],226,84);
 HEAD(w(29)-.02,[[['SELLERS नी',w(25),'rk']],[['90 पर्यंत',w(26)],['खाली',w(27)],['ओढला',w(28)]]],226,76);
@@ -156,7 +156,7 @@ HEAD(0,[[['बंद',w(34)]],[['102 ला',w(35),'k']]],226,84);}
 {const T=w(37);PAGE(T);const m=w(42),q=t=>pr(t,m-.05,.42,'inout'),TA=(y,tx,t0,x1)=>{ADD(t=>L(x1,y,lerp(x1,636,pr(t,t0,.2)),y,8),t0,'none',{live:1,out:m-.08,od:.12});ADD(t=>GG(740,y,br(t,t0+.25,.3,.07),Rr(-100,-50,200,100,20,K.gold,8)+TX(0,20,tx,58)),t0+.05,'pop',{live:1,c:[740,y],d:.22,out:m-.08,od:.12});s_(t0,'pop_ui',.8)};
 EXS();
 FALL8.forEach((_,i)=>{const t0=m+.12+i*.09;ADD(one(FALL8,i,FALLX,FALLW,VD),t0,'drop',{c:[FALLX+i*FALLW,VD(FALL8[i][0])],d:.18});if(i%2===0)s_(t0,'tick',.6)});
-ADD(t=>ARP(330,1330,560,1470+8*Math.sin(t*8),K.red,26,pr(t,m+.35,.35)),m+.35,'none',{live:1});px(m+.12,104,m+.95,94);
+ADD(t=>ARP(330,1330,560,1470+8*Math.sin(t*8),K.red,26,pr(t,m+.35,.35)),m+.35,'none',{live:1});px(m+.18,104,m+.81,97,'l7');
 ADD(t=>{const y=lerp(862,1410,pr(t,w(40)-.03,.5,'inout'));return t<m-.05?`<path d="M470 862 V${y}" stroke="#f7c44a" stroke-width="80" stroke-linecap="round"/>`:''},w(40)-.03,'none',{live:1});s_(w(40),'marker',.9);
 ADD(t=>{const k=q(t);return STK(lerp(470,735,k),lerp(700,VD(99),k),lerp(2.3,.62,k)*br(t,w(37)+.1,.35,.05),{gl:k,hl:pr(t,w(43),.25)},lerp(1.2*Math.sin(t*2.6),1.6*Math.sin(t*3),k))},-1,'none',{live:1});s_(m-.03,'swish',.7);s_(w(43),'marker',.6);
 TA(770,'BODY',w(38),604);TA(1120,'WICK',w(41),530);
@@ -217,7 +217,7 @@ HEAD(0,[[['तर',w(75)],['फारसा',w(76)]],[['अर्थ',w(77),'rk'
 EXS();
 ADD(t=>{const q=pr(t,z-.02,.35);return `<clipPath id="zc8"><rect x="80" y="1100" width="${780*q}" height="400"/></clipPath><g clip-path="url(#zc8)">`+ZONE8()+'</g>'},z-.02,'none',{live:1,k:up});ADD(t=>GG(290,VD(91.75)+18,br(t,z+.35,.35,.08),TX(0,0,'SUPPORT',54)),z+.12,'rise',{live:1,c:[290,VD(92)],d:.2,k:up});s_(z,'marker',.8);
 FALL8.forEach((_,i)=>{const t0=w(80)-.1+i*(w(83)-w(80))/7;ADD(one(FALL8,i,FALLX,FALLW,VD),t0,'drop',{c:[FALLX+i*FALLW,VD(FALL8[i][0])],d:.2,k:up});s_(t0,'tick',.55)});
-ADD(t=>ARP(460,820,650,1010+8*Math.sin(t*8),K.red,26,pr(t,w(81),.35)),w(81),'none',{live:1,out:w(84),od:.2});px(w(80)-.1,105,w(83)+.15,92);
+ADD(t=>ARP(460,820,650,1010+8*Math.sin(t*8),K.red,26,pr(t,w(81),.35)),w(81),'none',{live:1,out:w(84),od:.2});px(w(80)-.04,102,w(83)-.04,95,'l7');
 ADD(t=>{const q=pr(t,w(85)-.05,d+.05-w(85),'inout');return STK(lerp(600,735,q),lerp(620,VD(99),q),lerp(1.15,.62,q)*br(t,d+.1,.3,.1),{hl:pr(t,d+.08,.25)},lerp(-10,0,q)+1.5*Math.sin((t-d)*3)*q)},w(85)-.05,'fade',{live:1,d:.12,k:up});s_(w(85),'swish',.6);s_(d+.05,'thock',.9);s_(d+.12,'marker',.6);
 ADD(GRD(1655,100,850),u,'fade',{d:.2});
 [200,380,560,740].forEach((x,i)=>{const a=w(88)+i*.15,UP=[[-104,-286],[-128,-372]];ADD(t=>BUYR(x,1655-hop(t,a,a+.5),.46,i,{l:mix(IL,UP,pr(t,w(89)+i*.05,.3,'back')),r:mix(IR,UP.map(([p,q])=>[-p,q]),pr(t,w(89)+i*.05,.3,'back')),blink:bl(t,41.2+i*.1)}),a,'rise',{live:1,d:.26});s_(a,'step',.7)});
@@ -237,7 +237,7 @@ HEAD(0,[[['CANDLE',T+.02],['तीच',w(93)]],[['फरक',a,'k'],['जाग�
 {const T=w(96);PAGE(T);const a=w(98),q0=w(100);
 EXS();ADD(ZONE8()+FALL8.slice(2).map((q,i)=>one(FALL8,i+2,130-156,78,VD)).join(''),-1,'none');
 ADD(t=>STK(555,VD(99),.62*br(t,w(97),.35,.08),{hl:1},1.6*Math.sin(t*3)),-1,'none',{live:1});
-ADD(t=>{const q=pr(t,a,w(99)+.35-a,'inout'),n=Math.max(.02,q);return `<path d="M640 1190 L${lerp(640,775,n)} ${lerp(1190,850,n)}" fill="none" stroke="${K.green}" stroke-width="24" stroke-dasharray="34 28" stroke-dashoffset="${-(t-a)*40}" stroke-linecap="round"/>`},a,'none',{live:1});px(a,94,w(99)+.35,104);
+ADD(t=>{const q=pr(t,a,w(99)+.35-a,'inout'),n=Math.max(.02,q);return `<path d="M640 1190 L${lerp(640,775,n)} ${lerp(1190,850,n)}" fill="none" stroke="${K.green}" stroke-width="24" stroke-dasharray="34 28" stroke-dashoffset="${-(t-a)*40}" stroke-linecap="round"/>`},a,'none',{live:1});px(a,96,w(99)+.35,104,'l8');
 ADD(t=>GG(745,735,br(t,q0+.25,.4,.08)*(1+.02*Math.sin(t*6)),TX(0,58,'?',190,K.red)),q0,'stamp',{live:1,c:[745,735],d:.2});s_(q0,'pop_ui',.9);
 HEAD(0,[[['मग',T+.02],['भाव',w(97)]],[['नक्की',a,'k'],['वर',w(99),'k'],['जाईल?',q0]]]);}
 // ---- 17. नाही. एक candle म्हणजे इशारा (46.3 - 48.5): only the yellow lamp
@@ -328,7 +328,7 @@ SFX.sort((a,b)=>a.t-b.t);
 {const MAP={page:['paper_rustle',.42],creak:['whoosh_deep',.4],swish:['whoosh_deep',.32],flutter:null,slash:['paper_rustle',.45],sub:null,snip:['snip',.45],pencil:['pencil',.6],
 marker:['marker',.6],tick:['tick',.45],pop_ui:['pop_ui',.5],thock:['thock',.75],step:['step',.65],stamp:['stamp',.7],chime_up:['chime_up',.4],click:['click',.6],impact_bass:['impact_bass',.4],typing:['typing',.4]};
 const RANK=['impact_bass','stamp','click','creak','thock','chime_up','snip','pop_ui','page','pencil','typing','slash','step','swish','marker','tick'],RUN={tick:.15,step:.14,snip:.2,thock:.15};
-const PX=SFX.filter(e=>e.type.startsWith('px_')),span=PX.map(e=>[e.t,e.t+e.type.split('_').slice(1).filter((_,i)=>i%2).reduce((a,b)=>a+ +b,0)/1000]),inPx=t=>span.some(([a,b])=>t>a-.1&&t<b);
+const PX=SFX.filter(e=>e.type.startsWith('px_')),span=PX.map(e=>[e.t,e.t+e.type.split('_').slice(1).filter((x,i)=>i%2&&+x).reduce((a,b)=>a+ +b,0)/1000]),inPx=t=>span.some(([a,b])=>t>a-.1&&t<b);
 const all=SFX.filter(e=>MAP[e.type]&&!(e.type==='marker'&&e.vol<.6)&&!(inPx(e.t)&&['tick','swish','slash','creak','marker'].includes(e.type))).sort((a,b)=>RANK.indexOf(a.type)-RANK.indexOf(b.type)||a.t-b.t),keep=[];
 for(const e of all)if(keep.every(k=>Math.abs(k.t-e.t)>=(k.type===e.type&&RUN[e.type]||.3)))keep.push(e);
 SFX.length=0;keep.forEach(e=>SFX.push({...e,type:MAP[e.type][0],vol:MAP[e.type][1]}));SFX.push(...PX);SFX.sort((a,b)=>a.t-b.t);}
