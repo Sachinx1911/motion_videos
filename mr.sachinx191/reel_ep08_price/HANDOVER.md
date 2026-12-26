@@ -8,17 +8,18 @@
 - Engine changes worth keeping for ep09: `ADD(..., {nf:1})` puts small text outside the wobble filter (08 looked like 98), and an empty full-page rect in the filter group stops stickers from being cut at their edges.
 - `site/a/cov1-7.jpg` = the real covers of days 1-7; index.html preloads them before READY.
 - Sound v2 (user, 26 Dec 2026, on v1: music and effects do not feel right, music too loud): `make_audio.py` -> music.wav = calm felt piano + pad, G major, 80 bpm, steady 25 dB under the voice (v1 was about 18), no rise in the pauses, end card 17 dB under. To change the level: `UNDER` and `ENDC` in make_audio.py. It assumes Studio's DUCK 0.4.
-- Effects: 80 instead of 238. The SOUND PLAN block at the end of `site/scenes.js` picks one sound per event and sets each volume; page turns, whooshes and pops use the recorded library. No creak / wing / per-word marker sounds.
+- Effects v3 (user, 26 Dec 2026, on v2: a little too few; when the price goes down there must be a slow falling sound, when it goes up a rising one): `px(t0, value, t1, value ...)` in scenes.js = a soft flute glide on each price move, pitch = price, exactly as long as the move. 10 moves (11.7, 14.1, 15.6, 19.2, 21.8, 27.9, 37.4, 45.0, 55.3, 57.0 s). Volume = the last number in `px`. 108 sounds in all (v1 238, v2 80); the SOUND PLAN block at the end of `site/scenes.js` picks the rest.
+- Order when the sound changes: `render.py sfx 0 0 out/sfx.json`, then `make_audio.py` (it reads the px names and writes sfx/px_*.wav), then Studio render or audio.py (END=73.5 FXG=0.24 DUCK=0.4).
 
 ## Render
 - `out/mr.sachinx191_ep08_price.mp4`: 73.5 s, 1080x1920, 30 fps, -13.7 LUFS, 27 MB (26 Dec 2026). Studio QC 10/10, no black or frozen part, voice offset 0 ms.
-- Picture = the Studio render; sound v2 was put on it without rendering the picture again. A new Studio render makes the same sound by itself (run `make_audio.py` first only if it was changed).
+- Picture = the Studio render; sound v3 was put on it without rendering the picture again. A new Studio render makes the same sound by itself (sound order: see above).
 - `site/clips.json` splits the render into 13 short clips; the first try with long clips broke when the Mac slept.
 - Re-render: Studio (`sachinx191-studio-mac`, :4549) > Render, end 73.5.
 - Thumbnail `out/mr.sachinx191_ep08_price_thumbnail.jpg`, cover `out/cover_ep08_price_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- Waiting for the user's OK on the video, sound v2 included (levels are measured, the feel has to be judged by ear). Not posted: only on the user's word, and only after days 1-7 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md. The quiz answer (gravestone) is never shown.
+- Waiting for the user's OK on the video, sound v3 included (levels are measured, the feel has to be judged by ear). Not posted: only on the user's word, and only after days 1-7 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md. The quiz answer (gravestone) is never shown.
 
 ## Next
 - Day 9 "दुसरी Candle कोणाची?" = a new session, Paper Market, start from this reel's paper.js and scenes.js. The end card and the follow page already announce it (hammer + an empty dashed second candle).

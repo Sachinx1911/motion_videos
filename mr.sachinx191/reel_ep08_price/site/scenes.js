@@ -6,6 +6,9 @@ const c=(ph,after=-1)=>+(Q(ph,after)-.12).toFixed(2);
 camAt=()=>({s:1,x:0,y:0,r:0});   // paper stays still: no ambient camera
 E.in=p=>p*p;
 const s_=(t,n,v=1)=>sfx(t,n,v);
+// price sound (user, 26 Dec 2026): a slow glide that falls while the price falls and rises while it rises. px(t0, value, t1, value, t2, value ...);
+// make_audio.py makes one wav for each move, exactly as long as the move (name = value_ms_value_ms_value)
+const px=(t0,...a)=>{let n='px_'+Math.round(a[0]),p=t0;for(let i=1;i<a.length;i+=2){n+='_'+Math.round((a[i]-p)*1000)+'_'+Math.round(a[i+1]);p=a[i];}sfx(t0,n,.52);};
 const pr=(t,t0,d,e='out')=>E[e](clamp((t-t0)/d));
 {const st=document.createElement('style');st.textContent=`
 @font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
@@ -143,7 +146,7 @@ EXS();
 ADD(t=>GG(170,YR(90),br(t,w(27),.35,.12),LTAG(0,0,'90',t<c?RESC:K.white)),w(26),'pop',{live:1,c:[170,YR(90)],d:.22});s_(w(26),'thock',.7);
 LIVEM(V,B,S,{f0:w(23),blink:[10.9,13.2,16.2],cd:t=>t<a?null:{o:100,h:Math.max(100,V(t)),l:t<b?Math.min(100,V(t)):90,c:t>f?102:V(t)}});s_(w(23),'pop_ui',.8);
 ADD(t=>TX(655,1150,'OPEN',64*br(t,w(24)+.1,.3,.1),K.gt),w(24),'rise',{live:1,c:[655,1130],d:.22,out:a-.02,od:.12});s_(w(24),'tick',.7);
-s_(a,'creak',.8);s_(b-.05,'thock',.9);s_(c,'creak',.8);s_(e,'swish',.6);s_(f,'thock',.9);s_(f+.05,'chime_up',.35);
+px(a,100,b,90);s_(b-.05,'thock',.9);px(c,90,d,99);px(e,99,f,102);s_(f,'thock',.9);s_(f+.05,'chime_up',.35);
 ADD(t=>GG(CX8,YR(102)-52,br(t,f+.2,.35,.08),TX(0,0,'CLOSE 102',52,K.gt)),w(35),'rise',{live:1,c:[CX8,YR(102)-60],d:.22});
 HEAD(w(25)-.02,[[['समजा,',T+.02],['शेअर',w(22)]],[['100 ला',w(23),'k'],['उघडला',w(24),'k']]],226,84);
 HEAD(w(29)-.02,[[['SELLERS नी',w(25),'rk']],[['90 पर्यंत',w(26)],['खाली',w(27)],['ओढला',w(28)]]],226,76);
@@ -153,7 +156,7 @@ HEAD(0,[[['बंद',w(34)]],[['102 ला',w(35),'k']]],226,84);}
 {const T=w(37);PAGE(T);const m=w(42),q=t=>pr(t,m-.05,.42,'inout'),TA=(y,tx,t0,x1)=>{ADD(t=>L(x1,y,lerp(x1,636,pr(t,t0,.2)),y,8),t0,'none',{live:1,out:m-.08,od:.12});ADD(t=>GG(740,y,br(t,t0+.25,.3,.07),Rr(-100,-50,200,100,20,K.gold,8)+TX(0,20,tx,58)),t0+.05,'pop',{live:1,c:[740,y],d:.22,out:m-.08,od:.12});s_(t0,'pop_ui',.8)};
 EXS();
 FALL8.forEach((_,i)=>{const t0=m+.12+i*.09;ADD(one(FALL8,i,FALLX,FALLW,VD),t0,'drop',{c:[FALLX+i*FALLW,VD(FALL8[i][0])],d:.18});if(i%2===0)s_(t0,'tick',.6)});
-ADD(t=>ARP(330,1330,560,1470+8*Math.sin(t*8),K.red,26,pr(t,m+.35,.35)),m+.35,'none',{live:1});s_(m+.35,'slash',.5);
+ADD(t=>ARP(330,1330,560,1470+8*Math.sin(t*8),K.red,26,pr(t,m+.35,.35)),m+.35,'none',{live:1});px(m+.12,104,m+.95,94);
 ADD(t=>{const y=lerp(862,1410,pr(t,w(40)-.03,.5,'inout'));return t<m-.05?`<path d="M470 862 V${y}" stroke="#f7c44a" stroke-width="80" stroke-linecap="round"/>`:''},w(40)-.03,'none',{live:1});s_(w(40),'marker',.9);
 ADD(t=>{const k=q(t);return STK(lerp(470,735,k),lerp(700,VD(99),k),lerp(2.3,.62,k)*br(t,w(37)+.1,.35,.05),{gl:k,hl:pr(t,w(43),.25)},lerp(1.2*Math.sin(t*2.6),1.6*Math.sin(t*3),k))},-1,'none',{live:1});s_(m-.03,'swish',.7);s_(w(43),'marker',.6);
 TA(770,'BODY',w(38),604);TA(1120,'WICK',w(41),530);
@@ -170,7 +173,7 @@ HEAD(0,[[['तर',T+.02],['हा',w(45)]],[['HAMMER',h,'k']]]);}
 EXS();
 LIVEM(V,t=>Math.max(.3,pull(t,T+.15,w(48)-.05),pull(t,w(49),w(50)+.2)),t=>Math.max(.3,pull(t,w(48),w(49)),pull(t,w(49),w(50)+.2)*.6),{out:x-.05,blink:[22.6,24.1]});
 ADD(t=>t<x?CN(CX8,{o:100,h:hi(t),l:lo(t),c:t>w(50)+.3?100.3:V(t)},YR,{w:72,sw:15}):'',T+.1,'none',{live:1});
-s_(T+.15,'creak',.7);s_(w(48),'creak',.7);s_(w(50)+.3,'thock',.8);
+px(T+.15,100,w(48)-.02,107,w(49),93,w(50)+.3,100);s_(w(50)+.3,'thock',.8);
 ADD(t=>GG(CX8,YR(107)-46,br(t,w(50),.35,.07),TX(0,0,'OPEN = CLOSE',42,K.gt)),w(49)+.1,'rise',{live:1,c:[CX8,YR(107)-46],d:.22,out:x-.05,od:.15});s_(w(49)+.1,'pop_ui',.6);
 ADD(TX(655,1440,'?',190,K.red),w(51),'stamp',{c:[655,1380],d:.2,out:x-.05,od:.12});s_(w(51),'pop_ui',.8);
 ADD(t=>{const k=pr(t,x,.36,'inout');return GG(lerp(CX8,470,k),lerp(879,760,k),lerp(1.45,2.1,k)*br(t,w(53)+.05,.35,.06),SHP('l',{gl:0}),1.5*Math.sin((t-x)*4))},x,'none',{live:1});s_(x,'swish',.7);s_(w(53),'stamp',.7);
@@ -184,7 +187,7 @@ HEAD(0,[[['जणू',T+.02],['रस्सीखेच',w(55),'k']],[['बर�
 // ---- 10. दोन्हीकडे लांब wick (27.7 - 29.2)
 {const T=w(58);PAGE(T);const V=t=>step(t,[[0,.01,100],[T+.12,w(59)-.05,109],[w(59)-.02,w(60)+.1,91],[w(60)+.12,w(61)-.12,100.2]]);
 EXS();LIVEM(V,t=>Math.max(.3,pull(t,T+.1,w(59))),t=>Math.max(.3,pull(t,w(59),w(60)+.1)),{blink:[28.9],cd:t=>({o:100,h:t<w(59)-.05?Math.max(100.2,V(t)):109,l:t<w(59)-.02?100:t<w(60)+.1?Math.min(100,V(t)):91,c:t>w(61)-.2?100.3:V(t)})});
-s_(T+.12,'creak',.7);s_(w(59),'creak',.7);
+px(T+.12,100,w(59)-.03,109,w(60)+.11,91,w(61)-.12,100);
 ADD(LTAG(170,YR(109),'109'),w(59)-.08,'pop',{c:[170,YR(109)],d:.2});ADD(LTAG(170,YR(91),'91'),w(60)+.06,'pop',{c:[170,YR(91)],d:.2});s_(w(59)-.08,'tick',.7);s_(w(60)+.06,'tick',.7);
 HEAD(0,[[['दोन्हीकडे',T+.02,'k']],[['लांब',w(59)],['WICK',w(60)]]],226,84);}
 // ---- 11. LONG-LEGGED, DRAGONFLY, GRAVESTONE (29.2 - 33.3)
@@ -214,7 +217,7 @@ HEAD(0,[[['तर',w(75)],['फारसा',w(76)]],[['अर्थ',w(77),'rk'
 EXS();
 ADD(t=>{const q=pr(t,z-.02,.35);return `<clipPath id="zc8"><rect x="80" y="1100" width="${780*q}" height="400"/></clipPath><g clip-path="url(#zc8)">`+ZONE8()+'</g>'},z-.02,'none',{live:1,k:up});ADD(t=>GG(290,VD(91.75)+18,br(t,z+.35,.35,.08),TX(0,0,'SUPPORT',54)),z+.12,'rise',{live:1,c:[290,VD(92)],d:.2,k:up});s_(z,'marker',.8);
 FALL8.forEach((_,i)=>{const t0=w(80)-.1+i*(w(83)-w(80))/7;ADD(one(FALL8,i,FALLX,FALLW,VD),t0,'drop',{c:[FALLX+i*FALLW,VD(FALL8[i][0])],d:.2,k:up});s_(t0,'tick',.55)});
-ADD(t=>ARP(460,820,650,1010+8*Math.sin(t*8),K.red,26,pr(t,w(81),.35)),w(81),'none',{live:1,out:w(84),od:.2});s_(w(81),'slash',.5);
+ADD(t=>ARP(460,820,650,1010+8*Math.sin(t*8),K.red,26,pr(t,w(81),.35)),w(81),'none',{live:1,out:w(84),od:.2});px(w(80)-.1,105,w(83)+.15,92);
 ADD(t=>{const q=pr(t,w(85)-.05,d+.05-w(85),'inout');return STK(lerp(600,735,q),lerp(620,VD(99),q),lerp(1.15,.62,q)*br(t,d+.1,.3,.1),{hl:pr(t,d+.08,.25)},lerp(-10,0,q)+1.5*Math.sin((t-d)*3)*q)},w(85)-.05,'fade',{live:1,d:.12,k:up});s_(w(85),'swish',.6);s_(d+.05,'thock',.9);s_(d+.12,'marker',.6);
 ADD(GRD(1655,100,850),u,'fade',{d:.2});
 [200,380,560,740].forEach((x,i)=>{const a=w(88)+i*.15,UP=[[-104,-286],[-128,-372]];ADD(t=>BUYR(x,1655-hop(t,a,a+.5),.46,i,{l:mix(IL,UP,pr(t,w(89)+i*.05,.3,'back')),r:mix(IR,UP.map(([p,q])=>[-p,q]),pr(t,w(89)+i*.05,.3,'back')),blink:bl(t,41.2+i*.1)}),a,'rise',{live:1,d:.26});s_(a,'step',.7)});
@@ -234,7 +237,7 @@ HEAD(0,[[['CANDLE',T+.02],['तीच',w(93)]],[['फरक',a,'k'],['जाग�
 {const T=w(96);PAGE(T);const a=w(98),q0=w(100);
 EXS();ADD(ZONE8()+FALL8.slice(2).map((q,i)=>one(FALL8,i+2,130-156,78,VD)).join(''),-1,'none');
 ADD(t=>STK(555,VD(99),.62*br(t,w(97),.35,.08),{hl:1},1.6*Math.sin(t*3)),-1,'none',{live:1});
-ADD(t=>{const q=pr(t,a,w(99)+.35-a,'inout'),n=Math.max(.02,q);return `<path d="M640 1190 L${lerp(640,775,n)} ${lerp(1190,850,n)}" fill="none" stroke="${K.green}" stroke-width="24" stroke-dasharray="34 28" stroke-dashoffset="${-(t-a)*40}" stroke-linecap="round"/>`},a,'none',{live:1});s_(a,'swish',.6);
+ADD(t=>{const q=pr(t,a,w(99)+.35-a,'inout'),n=Math.max(.02,q);return `<path d="M640 1190 L${lerp(640,775,n)} ${lerp(1190,850,n)}" fill="none" stroke="${K.green}" stroke-width="24" stroke-dasharray="34 28" stroke-dashoffset="${-(t-a)*40}" stroke-linecap="round"/>`},a,'none',{live:1});px(a,94,w(99)+.35,104);
 ADD(t=>GG(745,735,br(t,q0+.25,.4,.08)*(1+.02*Math.sin(t*6)),TX(0,58,'?',190,K.red)),q0,'stamp',{live:1,c:[745,735],d:.2});s_(q0,'pop_ui',.9);
 HEAD(0,[[['मग',T+.02],['भाव',w(97)]],[['नक्की',a,'k'],['वर',w(99),'k'],['जाईल?',q0]]]);}
 // ---- 17. नाही. एक candle म्हणजे इशारा (46.3 - 48.5): only the yellow lamp
@@ -264,7 +267,7 @@ HEAD(0,[[['हा',T+.02],['सल्ला',w(113)],['नाही',w(114),'rk'
 {const T=w(117);PAGE(T,'up');const u0=w(122)+.1,u1=w(124)+.25,d0=w(126),d1=w(127)+.35,k=w(131),pl=w(134),cm=w(137)-.03,li=w(138)-.25,G='Dragonfly की Gravestone?';
 const V=t=>step(t,[[0,.01,100],[u0,u1,110],[d0,d1,100]])+(t>w(119)&&t<k&&!(t>u0&&t<d1)?.16*Math.sin(t*14):0);
 LIVEM(V,t=>Math.max(.15,pull(t,u0,u1)),t=>Math.max(.12,pull(t,d0,d1)*.8),{out:k-.05,blink:[54.2,56.4,58.9]});ADD(TX(420,164,'उदाहरण',34,K.grey),-1,'none',{nf:1,out:pl-.05,od:.15});
-ADD(LTAG(170,YR(110),'110'),w(123),'pop',{c:[170,YR(110)],d:.2,out:k-.05,od:.15});s_(w(123),'thock',.7);s_(u0,'creak',.8);s_(d0,'creak',.7);s_(d1-.05,'thock',.9);
+ADD(LTAG(170,YR(110),'110'),w(123),'pop',{c:[170,YR(110)],d:.2,out:k-.05,od:.15});s_(w(123),'thock',.7);px(u0,100,u1,110);px(d0,110,d1,100);s_(d1-.05,'thock',.9);
 // 100 च्या खाली गेलाच नाही: the empty rope below 100 is brushed over
 ADD(t=>`<path d="M${RX8} ${YR(99)} V${lerp(YR(99),YR(90),pr(t,w(128),.45,'inout'))}" stroke="#f7c44a" stroke-width="70" stroke-linecap="round" opacity=".45"/>`,w(128),'none',{live:1,out:k-.05,od:.15});s_(w(128),'marker',.8);
 const RT=[w(120)+.05,w(124)+.1,w(130),w(127)+.1],RW=[['OPEN',100],['HIGH',110],['LOW',100],['CLOSE',100]];
@@ -320,12 +323,13 @@ ADD(TX(470,1520,'हा सल्ला नाही, फक्त माहि�
 HEAD(0,[[['फक्त',T0+.15]],[['PRICE',T0+.25,'k'],['वाचा',T0+.32,'k']]],226,88);}
 for(let i=SFX.length;i--;)if(SFX[i].t<0)SFX.splice(i,1);   // parts that stand on frame 1 make no sound
 SFX.sort((a,b)=>a.t-b.t);
-// SOUND PLAN (user, 26 Dec 2026: effects did not feel right; there were 238 in 73 s). One clear sound per real event:
-// no scratch for every written word, no made-up creak / wing sounds, page turns use the recorded paper, never two sounds at once.
-{const MAP={page:['paper_rustle',.42],creak:['whoosh_deep',.4],swish:['whoosh_deep',.3],flutter:null,slash:['paper_rustle',.45],sub:null,snip:['snip',.4],pencil:['pencil',.5],
-marker:['marker',.5],tick:['tick',.4],pop_ui:['pop_ui',.5],thock:['thock',.75],step:['step',.65],stamp:['stamp',.7],chime_up:['chime_up',.35],click:['click',.6],impact_bass:['impact_bass',.4],typing:['typing',.4]};
-const RANK=['impact_bass','stamp','click','creak','thock','chime_up','snip','pop_ui','page','pencil','typing','slash','swish','step','marker','tick'];
-const all=SFX.filter(e=>!(e.type==='marker'&&e.vol<.6)&&MAP[e.type]).sort((a,b)=>RANK.indexOf(a.type)-RANK.indexOf(b.type)||a.t-b.t),keep=[];
-for(const e of all){const gap=e.type==='creak'?1.2:e.type==='tick'||e.type==='marker'?.7:.42;if(keep.every(k=>Math.abs(k.t-e.t)>=gap))keep.push(e);}
-SFX.length=0;keep.sort((a,b)=>a.t-b.t).forEach(e=>SFX.push({...e,type:MAP[e.type][0],vol:MAP[e.type][1]}));}
+// SOUND PLAN (user, 26 Dec 2026). v1 had 238 sounds in 73 s, v2 80 ("a little too few"), so: the price glide on every price move,
+// one clear sound per real event, short runs (steps, ticks) stay as runs. No scratch for every written word, no creak / wing sounds.
+{const MAP={page:['paper_rustle',.42],creak:['whoosh_deep',.4],swish:['whoosh_deep',.32],flutter:null,slash:['paper_rustle',.45],sub:null,snip:['snip',.45],pencil:['pencil',.6],
+marker:['marker',.6],tick:['tick',.45],pop_ui:['pop_ui',.5],thock:['thock',.75],step:['step',.65],stamp:['stamp',.7],chime_up:['chime_up',.4],click:['click',.6],impact_bass:['impact_bass',.4],typing:['typing',.4]};
+const RANK=['impact_bass','stamp','click','creak','thock','chime_up','snip','pop_ui','page','pencil','typing','slash','step','swish','marker','tick'],RUN={tick:.15,step:.14,snip:.2,thock:.15};
+const PX=SFX.filter(e=>e.type.startsWith('px_')),span=PX.map(e=>[e.t,e.t+e.type.split('_').slice(1).filter((_,i)=>i%2).reduce((a,b)=>a+ +b,0)/1000]),inPx=t=>span.some(([a,b])=>t>a-.1&&t<b);
+const all=SFX.filter(e=>MAP[e.type]&&!(e.type==='marker'&&e.vol<.6)&&!(inPx(e.t)&&['tick','swish','slash','creak','marker'].includes(e.type))).sort((a,b)=>RANK.indexOf(a.type)-RANK.indexOf(b.type)||a.t-b.t),keep=[];
+for(const e of all)if(keep.every(k=>Math.abs(k.t-e.t)>=(k.type===e.type&&RUN[e.type]||.3)))keep.push(e);
+SFX.length=0;keep.forEach(e=>SFX.push({...e,type:MAP[e.type][0],vol:MAP[e.type][1]}));SFX.push(...PX);SFX.sort((a,b)=>a.t-b.t);}
 }

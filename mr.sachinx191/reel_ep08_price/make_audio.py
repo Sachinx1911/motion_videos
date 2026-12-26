@@ -73,3 +73,18 @@ for dt, g, d in [(0, .5, .03), (.07, 1, .018)]:
     j = int(dt * SR); u = tt(.12); x[j:j + len(u)] += g * (f_(nz(.12), [3200, 9500], 'band') * np.exp(-u/d) + .25 * np.sin(2*np.pi*4100*u) * np.exp(-u/.02))
 save('sfx/snip.wav', x, .5)
 t = tt(.7); save('sfx/flutter.wav', f_(nz(.7), [500, 3200], 'band') * (np.sin(2*np.pi*23*t) > 0) * np.sin(np.pi * t / .7) ** 1.5, .35)   # dragonfly wings
+
+# ---- price glide: pitch = price (10 rupees = 1 octave, 100 = B4), loud only while the price moves ----
+import json, glob, os
+for f in glob.glob('sfx/px_*.wav'): os.remove(f)
+for name in sorted({e['type'] for e in json.load(open('out/sfx.json')) if e['type'].startswith('px_')}):   # run tools/render.py sfx 0 0 out/sfx.json first
+    q = [int(x) for x in name.split('_')[1:]]; vals, ms = q[::2], q[1::2]; tail = .18
+    n = int((sum(ms) / 1000 + tail) * SR); t = np.arange(n) / SR; p = np.full(n, float(vals[-1])); g = np.zeros(n); a = 0
+    for i, d in enumerate(ms):
+        b = a + d / 1000; k = (t >= a) & (t < b); u = (t[k] - a) / (b - a)
+        p[k] = vals[i] + (vals[i + 1] - vals[i]) * u * u * (3 - 2 * u); g[k] = .3 + .7 * np.sin(np.pi * u) ** .5; a = b
+    g[t >= a] = .3 * np.exp(-(t[t >= a] - a) / .05)
+    g = np.convolve(np.pad(g, 1200, 'edge'), np.ones(1201) / 1201, 'same')[1200:1200 + n] * np.minimum(1, t / .05) * np.minimum(1, (t[-1] - t) / .04)
+    f = 494 * 2 ** ((p - 100) / 10) * (1 + .004 * np.sin(2*np.pi*5.2*t)); ph = 2*np.pi*np.cumsum(f) / SR
+    x = np.sin(ph) + .32 * np.sin(2*ph) + .12 * np.sin(3*ph) + .05 * np.sin(4*ph) + .08 * f_(R.standard_normal(n), [500, 2500], 'band')   # soft wooden flute with a little air
+    save('sfx/' + name + '.wav', x * g * (494 / f) ** .25, .85)
