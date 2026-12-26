@@ -1,4 +1,4 @@
-# Ep 08: फक्त Price वाचा (Day 8 of 20) 25 Dec 2026: script OK (voice given by the user the same day), storyboard OK, video rendered 26 Dec 2026
+# Ep 08: फक्त Price वाचा (Day 8 of 20) 25 Dec 2026: script OK (voice given by the user the same day), storyboard OK, video APPROVED by the user 26 Dec 2026, not posted yet
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = A TUG OF WAR: one candle is the scorecard of one day's match. The rope hangs along the price ruler, BUYERS pull it up, SELLERS pull it down, a small flag on the rope is the price; the ink trail the flag leaves becomes the wick, and start and finish become the body. Then the finished scorecard is cut out and placed at two spots on a chart: pale in the middle, highlighted at support. Day 1 was a chocolate bar, ep02 a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial, ep06 a mountain trail, ep07 a house. Tone: informal "तुम्ही", calm, teacher with a pencil.
 

@@ -20,7 +20,7 @@
 - Thumbnail `out/mr.sachinx191_ep08_price_thumbnail.jpg`, cover `out/cover_ep08_price_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- Waiting for the user's OK on the video, the price sound is chosen (A). Not posted: only on the user's word, and only after days 1-7 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md. The quiz answer (gravestone) is never shown.
+- Video APPROVED by the user (26 Dec 2026), price sound A included. Not posted: only on the user's word, and only after days 1-7 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md. The quiz answer (gravestone) is never shown.
 
 ## Next
 - Day 9 "दुसरी Candle कोणाची?" = a new session, Paper Market, start from this reel's paper.js and scenes.js. The end card and the follow page already announce it (hammer + an empty dashed second candle).
