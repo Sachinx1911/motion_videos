@@ -1,0 +1,67 @@
+[
+ [
+  0,
+  5.6,
+  "Two candles"
+ ],
+ [
+  5.6,
+  9.7,
+  "Price action"
+ ],
+ [
+  9.7,
+  17,
+  "Tug of war 100 90 102"
+ ],
+ [
+  17,
+  21.6,
+  "Hammer"
+ ],
+ [
+  21.6,
+  27.7,
+  "Doji"
+ ],
+ [
+  27.7,
+  33.3,
+  "Three doji"
+ ],
+ [
+  33.3,
+  41.7,
+  "Middle or support"
+ ],
+ [
+  41.7,
+  46.3,
+  "Same candle, other place"
+ ],
+ [
+  46.3,
+  52.8,
+  "A hint, not certain"
+ ],
+ [
+  52.8,
+  59.4,
+  "Quiz"
+ ],
+ [
+  59.4,
+  64.4,
+  "Comment"
+ ],
+ [
+  64.4,
+  68.5,
+  "Series"
+ ],
+ [
+  68.5,
+  73.5,
+  "Follow, end card"
+ ]
+]

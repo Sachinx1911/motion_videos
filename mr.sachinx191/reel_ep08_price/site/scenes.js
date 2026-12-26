@@ -320,4 +320,12 @@ ADD(TX(470,1520,'हा सल्ला नाही, फक्त माहि�
 HEAD(0,[[['फक्त',T0+.15]],[['PRICE',T0+.25,'k'],['वाचा',T0+.32,'k']]],226,88);}
 for(let i=SFX.length;i--;)if(SFX[i].t<0)SFX.splice(i,1);   // parts that stand on frame 1 make no sound
 SFX.sort((a,b)=>a.t-b.t);
+// SOUND PLAN (user, 26 Dec 2026: effects did not feel right; there were 238 in 73 s). One clear sound per real event:
+// no scratch for every written word, no made-up creak / wing sounds, page turns use the recorded paper, never two sounds at once.
+{const MAP={page:['paper_rustle',.42],creak:['whoosh_deep',.4],swish:['whoosh_deep',.3],flutter:null,slash:['paper_rustle',.45],sub:null,snip:['snip',.4],pencil:['pencil',.5],
+marker:['marker',.5],tick:['tick',.4],pop_ui:['pop_ui',.5],thock:['thock',.75],step:['step',.65],stamp:['stamp',.7],chime_up:['chime_up',.35],click:['click',.6],impact_bass:['impact_bass',.4],typing:['typing',.4]};
+const RANK=['impact_bass','stamp','click','creak','thock','chime_up','snip','pop_ui','page','pencil','typing','slash','swish','step','marker','tick'];
+const all=SFX.filter(e=>!(e.type==='marker'&&e.vol<.6)&&MAP[e.type]).sort((a,b)=>RANK.indexOf(a.type)-RANK.indexOf(b.type)||a.t-b.t),keep=[];
+for(const e of all){const gap=e.type==='creak'?1.2:e.type==='tick'||e.type==='marker'?.7:.42;if(keep.every(k=>Math.abs(k.t-e.t)>=gap))keep.push(e);}
+SFX.length=0;keep.sort((a,b)=>a.t-b.t).forEach(e=>SFX.push({...e,type:MAP[e.type][0],vol:MAP[e.type][1]}));}
 }

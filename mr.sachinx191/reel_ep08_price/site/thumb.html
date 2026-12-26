@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ep08 thumbnail (?v=thumb, hook) and Instagram cover (?v=cover, same text blocks as ep01: title, DAY, 1 CONCEPT, handle). Art = paper.js. Key text inside the grid-safe band y 240-1680. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(a/Poppins-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M,sans-serif;color:#1d2a33}
+svg.f{position:absolute;inset:0;width:1080px;height:1920px}
+.hl{position:absolute;left:0;width:1080px;text-align:center;font:800 130px/1.2 P,M;white-space:nowrap;letter-spacing:1px}
+.k{padding:0 22px;background:linear-gradient(177deg,transparent 44%,#f7c44a 45%,#f7c44a 90%,transparent 91%)}
+.r{color:#d64545}
+.pill{display:inline-block;font:800 48px/1 P;letter-spacing:3px;padding:20px 36px 16px;border-radius:99px;border:7px solid #1d2a33;background:#fffdf8}
+.lab{position:absolute;left:0;width:1080px;text-align:center;font:800 38px P,M}
+</style></head><body><div id="c"></div>
+<script>const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;</script><script src="data.js"></script><script src="paper.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'thumb',S=h=>PAPER_DEFS+`<svg class="f" viewBox="0 0 1080 1920"><g filter="url(#wob)"><rect width="1080" height="1920" fill="none"/>${h}</g></svg>`;
+// two identical hammer stickers: the left one stands on the support zone and is highlighted, the right one is pale
+const ST=(x,y,s,o,r)=>GG(x,y,s,SHP('h',o),r);
+const PAIR=(y,s,x1=300,x2=780)=>`<rect x="70" y="${y+s*190}" width="${(x1+x2)/2-90}" height="${s*78}" rx="14" fill="${SUPC}"/>`+L(70,y+s*190,(x1+x2)/2-20,y+s*190,6,K.ink,'stroke-dasharray="18 14"')+L(70,y+s*268,(x1+x2)/2-20,y+s*268,6,K.ink,'stroke-dasharray="18 14"')+ST(x1,y,s,{hl:1},-4)+ST(x2,y,s,{f:PALE,op:.55},4);
+document.getElementById('c').innerHTML=v==='thumb'
+?S(PAIR(720,2.2,270,810)+BOY(540,1700,1.05,{mood:'think',r:[[84,-220],[34,-296]]})+TX(540,1010,'?',280,K.red))
+ +`<div class="hl" style="top:210px;font-size:102px">2 सारख्या <span class="r">CANDLES</span></div><div class="hl" style="top:355px;font-size:132px"><span class="k">1 च महत्त्वाची!</span></div>`
+ +`<div class="lab" style="top:1735px;font-size:56px">Hammer आणि Doji सोप्या भाषेत</div><div class="lab" style="top:1825px;font-size:34px">DAY 08/20 · @mr.sachinx191</div>`
+:S([[180,'h','HAMMER',''],[420,'l','LONG','LEGGED'],[660,'d','DRAGON','FLY'],[900,'g','GRAVE','STONE']].map(([x,a,b,c],i)=>SC8(x,860,a,b,c,{s:1,fs:42,r:[-2,1,-1,2][i]})).join(''))
+ +`<div class="hl" style="top:215px;font-size:140px">फक्त<br><span class="k">Price वाचा</span></div>`
+ +`<div class="lab" style="top:1215px"><span class="pill">DAY 08 / 20</span></div><div class="hl" style="top:1335px;font-size:76px">1 दिवस. <span class="k">1 CONCEPT.</span></div>`
+ +`<div class="lab" style="top:1465px">शून्यापासून मार्केट समजेपर्यंत</div><div class="lab" style="top:1590px;font-size:40px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
