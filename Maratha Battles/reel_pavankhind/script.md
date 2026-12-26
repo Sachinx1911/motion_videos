@@ -94,16 +94,29 @@ Description:
 #पावनखिंड #बाजीप्रभूदेशपांडे #शिवाजीमहाराज #विशाळगड #मराठाइतिहास
 Tags: पावनखिंड, pavankhind, बाजीप्रभू देशपांडे, baji prabhu deshpande, विशाळगड, पन्हाळा, सिद्दी जोहर, shivaji maharaj, maratha history, battle simulation
 
-## Instagram caption
-300 मावळे. समोर 3,000 ची फौज. आधी 0 काय झालं? शेवटपर्यंत बघा.
+## Instagram caption (story style, user's sample 26 Dec 2026)
+### English
+3,000 soldiers were chasing them. 300 Mavlas stopped to hold the pass.
 
-जुलै 1660. भर पावसात रात्रभर चालून शिवाजी महाराज विशाळगडाकडे निघाले होते. पहाटे फौजेने गाठलं. बाजीप्रभू देशपांडे निम्मे मावळे घेऊन खिंडीत उभे राहिले आणि महाराज गडावर पोहोचले.
+July 1660. Chhatrapati Shivaji Maharaj slips out of the siege of Panhala at night, in heavy rain, and heads for Vishalgad. By dawn Siddi Jauhar's army has caught up, near Gajapur in today's Kolhapur district.
 
-तुम्ही बाजीप्रभूंच्या जागी असता तर रांग कुठे लावली असती?
-A) खिंडीच्या तोंडाशी
-B) खिंडीच्या आत
-कमेंटमध्ये A किंवा B लिहा.
+Baji Prabhu Deshpande asks Maharaj to go ahead with half the men. He stays back with the other half. For hours, the pass holds. Then the cannons sound from Vishalgad. Maharaj is safe. Baji Prabhu falls.
 
-टीप: हे सिम्युलेशन आहे. 300 हा प्रचलित आकडा आहे, 3,000 चा आधार 1660 चं डच पत्र. तोफेचा आधार: 91 कलमी बखर.
+That is the Battle of Pavankhind. Send it to someone who has done the Panhala to Pavankhind trek.
+
+300 is the popular figure; 3,000 comes from a Dutch letter of 1660. The cannon signal is from the 91 Kalmi Bakhar. Accounts vary. Visuals are a digital simulation.
+
+#Pavankhind #BajiPrabhuDeshpande #ShivajiMaharaj #MarathaHistory #Vishalgad
+
+### Marathi
+3,000 ची फौज पाठलाग करत होती. 300 मावळे खिंडीत थांबले.
+
+जुलै 1660. छत्रपती शिवाजी महाराज रात्री, भर पावसात पन्हाळ्याचा वेढा फोडून विशाळगडाकडे निघतात. पहाटे सिद्दी जोहरची फौज गजापूरजवळ त्यांना गाठते.
+
+बाजीप्रभू देशपांडे महाराजांना निम्मे मावळे घेऊन पुढे जायला सांगतात. उरलेल्यांसह ते स्वतः मागे थांबतात. काही तास खिंड अडवून धरली जाते. मग विशाळगडावर तोफ होते. महाराज सुखरूप पोहोचले. बाजीप्रभू पडले.
+
+ही पावनखिंडची लढाई. पन्हाळा ते पावनखिंड ट्रेक केलेल्या मित्राला हे पाठवा.
+
+300 हा प्रचलित आकडा आहे, 3,000 चा आधार 1660 चं डच पत्र. तोफेचा आधार 91 कलमी बखर. संदर्भांमध्ये फरक आहे. दृश्यं डिजिटल सिम्युलेशन आहेत.
 
 #पावनखिंड #बाजीप्रभूदेशपांडे #शिवाजीमहाराज #विशाळगड #मराठाइतिहास
