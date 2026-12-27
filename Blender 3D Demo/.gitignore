@@ -1,5 +1,4 @@
-# made again by the scripts
-*.blend
+# frames, caches and old copies, made again by the scripts
 *.blend1
 **/final/
 physics_test/out/*/
