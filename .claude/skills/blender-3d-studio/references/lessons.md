@@ -30,6 +30,6 @@
 
 **Computer**
 - EEVEE about 1 s a frame at 1080x1920, Cycles about 12 s and 130 s before the first frame. EEVEE is the default.
-- Homebrew ffmpeg has no `subtitles` filter: captions are pictures laid over the video.
+- Homebrew ffmpeg has no `subtitles` filter: captions are pictures laid over the video. Its `fade` filter needs `0.1`, not `.1`.
 - Always render pictures, then join. A stop costs nothing.
 - One render at a time. Building and checking small things can run side by side.

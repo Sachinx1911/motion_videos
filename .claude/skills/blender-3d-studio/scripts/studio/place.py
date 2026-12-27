@@ -39,14 +39,14 @@ def beach(shore=8., slope=.05, sea_z=-.35, size=260, mat='sand', wave=3.):
         v = []; [v.extend([(x, line(x)+off+w*(1.2+math.sin(x*1.7+k)+.7*math.sin(x*4.1)), 0), (x, line(x)+off-w*(1.2+math.sin(x*2.3+k*2)), 0)]) for x in xs]; o = _far(mesh(v, [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(len(xs)-1)], M('white', '#fff6ea', rough=.9), 'foam', False)); fast_curve(o, 'location', 1, range(1, F(P.end)+1), [.35*math.sin(f/P.fps*1.1+k*2) for f in range(1, F(P.end)+1)]); o.location.z = sea_z+.02+.004*k
     return line
 def boat(length=5., color='#1f6f8b', loc=(0, 0, 0), rot=(0, 0, 0), band='#f2e6cf'):
-    """Open wooden boat, bow towards -Y."""
+    """Open wooden boat, bow towards -Y; z = 0 is the bottom, so put it on the ground, or .05 of its length under the water line."""
     L = length; st = [(-.52, .012, .30, .40), (-.44, .075, .20, .30), (-.30, .135, .15, .225), (-.08, .165, .135, .19), (.15, .16, .135, .19), (.36, .125, .15, .21), (.47, .075, .17, .24)]; n = 14; v = []
-    for y, a, d, r in st: v += [(math.copysign(abs(math.cos(math.pi*i/n))**.75, math.cos(math.pi*i/n))*a*L, y*L+(0 if y > -.4 else -.05*L*(1-math.sin(math.pi*i/n))), (r-d*math.sin(math.pi*i/n)**.8)*L) for i in range(n+1)]
+    for y, a, d, r in st: v += [(math.copysign(abs(math.cos(math.pi*i/n))**.75, math.cos(math.pi*i/n))*a*L, y*L+(0 if y > -.4 else -.05*L*(1-math.sin(math.pi*i/n))), (r-.055-d*math.sin(math.pi*i/n)**.8)*L) for i in range(n+1)]
     def skin(m, nm, k=lambda i: True): return [(j*(n+1)+i, (j+1)*(n+1)+i, (j+1)*(n+1)+i+1, j*(n+1)+i+1) for j in range(len(st)-1) for i in range(n) if k(i)]
     h = mesh(v, skin(0, 0)+[tuple((len(st)-1)*(n+1)+i for i in range(n+1))], M('paint', color), 'hull'); h.data.materials.append(_mat(M('paint', band)))
     for p in h.data.polygons: p.material_index = int(len(p.vertices) == 4 and (p.index % n in (0, n-1)))
     s = h.modifiers.new('thick', 'SOLIDIFY'); s.thickness = .012*L; s.offset = 0; q = h.modifiers.new('s', 'SUBSURF'); q.levels = q.render_levels = 1
-    seats = [box((w*2*L, .05*L, .010*L), 'wood', (0, y*L, .15*L)) for y, w in ((-.28, .118), (0, .148), (.27, .13))]; g = group([h]+seats, name='boat'); g.location = loc; g.rotation_euler = [math.radians(a) for a in rot]; return g
+    seats = [box((w*2*L, .05*L, .010*L), 'wood', (0, y*L, .095*L)) for y, w in ((-.28, .118), (0, .148), (.27, .13))]; g = group([h]+seats, name='boat'); g.location = loc; g.rotation_euler = [math.radians(a) for a in rot]; return g
 # ---- plants
 def _leafy(name, centers, r, count, leaf, mat):
     b = bmesh.new()

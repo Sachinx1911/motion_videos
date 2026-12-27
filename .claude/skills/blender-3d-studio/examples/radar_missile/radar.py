@@ -20,5 +20,5 @@ waves((0, 0, 4.9), 2.8, 6.2, reach=62, speed=40, every=.4, aim=(-20, -72, 39), a
 # ---- camera and words
 shot(0, 2.8, radar, az=35, el=6, move='orbit_left', lens=40, fill=.8); shot(2.8, 6.4, missile, az=62, el=-4, move='orbit', follow=True, lens=50, fill=.62)
 shot(6.4, 9.0, radar, az=165, el=3, dist=24, move='push', lens=28, up=1.0); shot(9.0, 12, radar, az=-28, el=12, move='push', fill=.85)
-label(T('रडार', 'रडार', 'Radar'), dish, .5, 2.7, dx=.16, dy=.16); label(T('क्षेपणास्त्र', 'मिसाइल', 'Missile'), missile, 3.1, 6.3, dx=.10, dy=-.17); label(T('परत येणारी लहर', 'लौटती हुई लहर', 'Returning wave'), (-4, -44, 28), 6.7, 8.9, dx=-.15, dy=.12, color='#ffd27a'); label(T('अंतर', 'दूरी', 'Distance'), None, 9.2, 12, x=.32, y=.83, line=False, size=.026); counter(140, 76, 9.3, 11.4, ' km', x=.32, y=.77, size=.05, steps=12)
+label(T('रडार', 'रडार', 'Radar'), dish, .5, 2.7, dx=.16, dy=.16); label(T('क्षेपणास्त्र', 'मिसाइल', 'Missile'), missile, 3.1, 6.3, dx=.10, dy=-.17); label(T('परत येणारी लहर', 'लौटती हुई लहर', 'Returning wave'), (-4, -44, 28), 6.7, 8.9, dx=.27, dy=-.055, color='#ffd27a'); label(T('अंतर', 'दूरी', 'Distance'), None, 9.2, 12, x=.32, y=.83, line=False, size=.026); counter(140, 76, 9.3, 11.4, ' km', x=.32, y=.77, size=.05, steps=12)
 finish()
