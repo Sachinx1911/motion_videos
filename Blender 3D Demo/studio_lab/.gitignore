@@ -1,0 +1,9 @@
+# rebuilt by the scripts: asset.py, shot.py, panels.py, clip.py
+*.blend
+*.blend1
+clip/
+tex/
+look.jpg
+stills.jpg
+clip_sheet.jpg
+__pycache__/
