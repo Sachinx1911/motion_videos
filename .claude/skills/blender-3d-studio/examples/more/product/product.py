@@ -1,0 +1,7 @@
+"""Product shot: a watch taken apart. 16:9, 5 s."""
+from studio import *
+project(5, '16:9'); mood('studio_white'); studio(M('paper', '#dfe3e6'), 6); st = M('steel')
+case = lathe([(.17, -.05), (.21, -.05), (.225, 0), (.21, .05), (.185, .055), (.18, .02), (.17, .02)], st); dial = cyl(.178, .008, M('gloss', '#12365c'), (0, 0, .012)); marks = group([box((.008, .03, .004), M('gold'), (.15*math.sin(a), .15*math.cos(a), .019), (0, 0, -math.degrees(a)), bev=0) for a in [i*math.tau/12 for i in range(12)]], name='marks')
+hands = group([box((.009, .10, .004), M('white'), (.02, .04, .026), (0, 0, -30), bev=0), box((.006, .14, .004), M('white'), (-.05, .035, .031), (0, 0, 55), bev=0), cyl(.01, .02, 'gold', (0, 0, .03))], name='hands'); glass = lathe([(.183, .05), (.12, .062), (.001, .066)], M('glass')); gears = group([gear(.07, 18, .012, loc=(-.05, .03, -.02), mat='gold'), gear(.05, 14, .012, loc=(.055, -.02, -.02), mat='brass'), gear(.03, 10, .012, loc=(.03, .07, -.02), mat='steel')], name='gears')
+parts = [gears, case, dial, marks, hands, glass]; w = group(parts, name='watch'); w.location = (0, 0, .42); w.rotation_euler = (math.radians(38), math.radians(-52), 0); explode(parts, 1.2, 2.6, 1.5, axis='Z'); rig3(parts, az=0, key=-50, ratio=3)
+label(T('काच', 'काँच', 'Glass'), glass, 2.8, 4.8, dx=.16, dy=.10); label(T('गिअर', 'गियर', 'Gears'), gears, 3.1, 4.8, dx=-.16, dy=-.10); shot(0, 5, parts, az=0, el=12, fill=.85, lens=60, move='orbit', amount=.7, fstop=8); finish()

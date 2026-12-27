@@ -1,0 +1,9 @@
+out/
+out_*/
+__pycache__/
+*.log
+*.blend
+*.blend1
+*.mp4
+*.wav
+all.jpg

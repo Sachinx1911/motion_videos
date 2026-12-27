@@ -67,3 +67,10 @@ Account not decided. Nothing committed.
 - Rebuild: `blender -b --factory-startup -P asset.py`, then `blender -b bird.blend -P shot.py`, then `blender -b shot.blend -P clip.py -- 1 96`.
 - Weak in the sparrow: scarf end flies over the beak for a few frames in the jump, far background is only plain circles, wings hardly seen from the front.
 - NEXT: the user's yes on the skill plan (grow `blender-3d-marathi`, phases A to E, captions on the Mac included). Do not edit the skill before that; auto mode blocked an edit of its make.py earlier today.
+
+## General skill `blender-3d-studio` (27 Dec 2026, Mac)
+- USER: not for one video; one complete skill for any 3D subject (missile, radar, machine, cartoon, character story, film), that decides like an artist with 20 to 25 years of experience, he should not have to say "do this, do that". Videos in Marathi, Hindi AND English.
+- DONE: `.claude/skills/blender-3d-studio/` = SKILL.md (flow, 2 stops), references (artist, recipes, lessons), templates, `scripts/studio/` (tools: shapes, materials, light, camera, movement, places, effects, physics, words, people), `scripts/make.py` (check tools new build look render sound finish test), 8 example scenes. Words by `T(mr, hi, en)` and `--lang`.
+- The build checks by itself: cut heads, blocked view, labels outside the picture, gaps between shots.
+- The old skill `blender-3d-marathi` is unchanged and is only for the lamp-headed village people (Chimni). Its description still says "any 3D video": narrow it when the user agrees.
+- NEXT: the user picks a real topic; new session; use the skill. Later: Chimni version 2.
