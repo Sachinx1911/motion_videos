@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../../reel_ep09_second_candle/site/">
+<!-- Series cover for every day (user, 27 Dec 2026): on the profile people must see at once which video is 1st, 2nd, 3rd.
+Same places on every cover: gold DAY number, topic, ONE picture, 20-step strip. Only DAYS[n] changes. cover.html?day=9
+The Instagram grid shows only the middle 3:4 part (y 240-1680), so everything important sits inside it. -->
+<style>
+@font-face{font-family:P;font-weight:800;src:url(a/Poppins-Black.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(a/paper_bg.jpg);font-family:P,M;font-weight:800;color:#1d2a33}
+svg{position:absolute;inset:0;width:1080px;height:1920px}
+.t{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+</style></head><body><div id="c"></div>
+<script>const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;</script><script src="data.js"></script><script src="paper.js"></script><script>
+const DAYS={
+9:{t:['दुसरी CANDLE','कोणाची?'],s:118,art:()=>GG(-10,345,.9,KD(430,110,100,{w:210})+SLOT(790,CV(110),210,CV(100)-CV(110)).replace('font-size="110"','font-size="260"').replace(/y="1100"/,'y="1155"'))},
+};
+const n=+(new URLSearchParams(location.search).get('day')||9),D=DAYS[n];
+const strip=Array.from({length:20},(_,i)=>`<rect x="${72+i*47.2}" y="1612" width="38" height="38" rx="8" fill="${i<n-1?K.green:i===n-1?K.gold:K.white}" stroke="${K.ink}" stroke-width="5"/>`).join('');
+document.getElementById('c').innerHTML=PAPER_DEFS+`<svg viewBox="0 0 1080 1920"><g filter="url(#wob)"><rect width="1080" height="1920" fill="none"/>`
+ +Rr(72,286,960,330,44,K.ink)+Rr(58,270,960,330,44,K.gold,12)+D.art()+`</g>${strip}</svg>`
+ +`<div class="t" style="top:270px;line-height:352px;font-size:250px;letter-spacing:-2px">DAY ${n}</div>`
+ +`<div class="t" style="top:652px;font-size:${D.s}px;line-height:1.28">${D.t.join('<br>')}</div>`
+ +`<div class="t" style="top:1740px;font-size:44px">@mr.sachinx191</div>`;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
