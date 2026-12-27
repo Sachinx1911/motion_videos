@@ -41,4 +41,4 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - [x] Episode 6 "Trend कसा ओळखायचा?" → `reel_ep06_trend/` rendered 25 Dec 2026 (61.2 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet
 - [x] Episode 7 "Support आणि Resistance" (फरशी आणि छत) → `reel_ep07_support/` rendered 25 Dec 2026 (68.2 s, Paper Market), video APPROVED by the user (25 Dec 2026), not posted yet (days 1-6 go first)
 - [x] Episode 8 "फक्त Price वाचा" (tug of war, one candle at the right place) → `reel_ep08_price/` rendered 26 Dec 2026 (73.5 s, Paper Market), video APPROVED by the user (26 Dec 2026), not posted yet (days 1-7 go first)
-- [ ] Episode 9 "दुसरी Candle कोणाची?" (cover test: how much of the red body does the second candle cover) → `reel_ep09_second_candle/` rendered 27 Dec 2026 (73.9 s, Paper Market), waiting for the user's OK on the video, not posted yet (days 1-8 go first)
+- [x] Episode 9 "दुसरी Candle कोणाची?" (cover test: how much of the red body does the second candle cover) → `reel_ep09_second_candle/` rendered 27 Dec 2026 (73.9 s, Paper Market), video APPROVED by the user (27 Dec 2026), not posted yet (days 1-8 go first)

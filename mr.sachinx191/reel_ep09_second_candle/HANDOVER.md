@@ -16,7 +16,7 @@
 - Thumbnail `out/mr.sachinx191_ep09_second_candle_thumbnail.jpg`, cover `out/cover_ep09_second_candle_1080x1920.jpg` (source `site/thumb.html?v=thumb|cover`).
 
 ## Open
-- Waiting for the user's OK on the video. Not posted: only on the user's word, and only after days 1-8 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md.
+- Video APPROVED by the user (27 Dec 2026). Not posted: only on the user's word, and only after days 1-8 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md.
 
 ## Next
 - Day 10 "खरा की खोटा Breakout?" = a new session, Paper Market, start from this reel's paper.js and scenes.js. The end card and the follow page already announce it (a price line crossing a red dashed resistance line, "?").

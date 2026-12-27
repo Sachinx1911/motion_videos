@@ -1,4 +1,4 @@
-# Ep 09: दुसरी Candle कोणाची? (Day 9 of 20) 27 Dec 2026: script OK (user, 27 Dec 2026), voice in, storyboard OK, video rendered 27 Dec 2026, waiting for the OK
+# Ep 09: दुसरी Candle कोणाची? (Day 9 of 20) 27 Dec 2026: script OK (user, 27 Dec 2026), voice in, storyboard OK, video APPROVED by the user 27 Dec 2026, not posted yet
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = THE COVER TEST: the first red candle stays on the page the whole time (open 110, close 100). The second candle is a cut-out of green tracing paper that slides over it, and a paper ruler reads how much of the red body it covers: a small part inside, more than half, all of it. One red candle, three answers. Day 1 was a chocolate bar, ep02 a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial, ep06 a mountain trail, ep07 a house, ep08 a tug of war. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
