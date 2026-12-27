@@ -230,3 +230,25 @@ const SCIS=(x,y,s,r=0)=>GG(x,y,s,L(0,0,-34,-150,16,'#9fb0b8')+L(0,0,34,-150,16,'
 // the draw: both teams in one row, rope between them. t = tilt of the pull (-1 buyers win .. 1 sellers win)
 const DRAW8=(t=0,y=1240)=>GRD(y+4,90,850)+ROPEH(150,790,y-153)+[[160,0],[310,1]].map(([x,i])=>BUYR(x+t*20,y,.68,i,{l:[[-20,-226],[30,-222]],r:[[96,-250],[110,-226]]})).join('')+[[630,0],[780,1]].map(([x,i])=>SELR(x+t*20,y,.68,i,{l:[[-96,-250],[-110,-226]],r:[[20,-226],[-30,-222]]})).join('')+L(470,y-200,470,y,6,K.grey,'stroke-dasharray="4 18"')+P(`M${470+t*20} ${y-153} l-34 60 h68Z`,K.gold,7);
 const COVXY8=i=>i<5?[192+(i-1)*186,800]:[285+(i-5)*186,1210];   // seven covers
+
+// ---- ep09: the cover test. One red candle (110 -> 100) stays; the green tracing paper of the second candle slides over it. ----
+const CV=v=>1480-(v-96)*46;                                         // price -> y (100 = 1296, 110 = 836, 98 = 1388, 112 = 744)
+const RX9=385,GX9=665,W9=160;                                       // red candle x, second candle x, body width
+const KD=(x,o,c,e={})=>{const w=e.w||W9,u=c>=o,t=CV(Math.max(o,c)),b=CV(Math.min(o,c)),h=CV(e.h??Math.max(o,c)+.9),l=CV(e.l??Math.min(o,c)-.9);return (e.gl?`<path d="M${x} ${h} V${l} M${x-w/2} ${t} H${x+w/2} V${b} H${x-w/2}Z" fill="none" stroke="#f7c44a" stroke-width="44" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`:'')+L(x,h,x,l,12)+Rr(x-w/2,t,w,Math.max(12,b-t),8,e.f||(u?K.green:K.red),9)};
+const TRAC=(x,lo,hi,e={})=>{const w=(e.w||W9)+34,t=CV(hi),h=CV(lo)-t;return `<rect x="${x-w/2}" y="${t}" width="${w}" height="${h}" rx="6" fill="#58c98a" fill-opacity=".72"/><rect x="${x-w/2}" y="${t}" width="${w}" height="${h}" fill="url(#hat)" opacity=".45"/>`+Rr(x-w/2,t,w,h,6,'none',7,'stroke-dasharray="22 14"')};   // tracing paper
+const TAPEM=(x,a=100,b=110,lo=0,hi=0)=>{const t=CV(b),h=CV(a)-t;return Rr(x-34+7,t+7,68,h,8,K.ink,5)+Rr(x-34,t,68,h,8,'#f7d679',7)+(hi>lo?`<rect x="${x-30}" y="${CV(hi)}" width="60" height="${CV(lo)-CV(hi)}" fill="${K.green}" opacity=".75"/>`:'')+Array.from({length:b-a-1},(_,i)=>L(x-34,CV(a+1+i),x-34+(a+1+i===(a+b)/2?52:26),CV(a+1+i),6)).join('')+Rr(x-46,t-16,92,20,6,'#9fb0b8',6)};   // paper tape: green = covered part
+const CLN=(v,x2=845,c=K.grey)=>L(225,CV(v),x2,CV(v),6,c,'stroke-dasharray="4 20"');
+const PRED=(e={})=>CLN(110)+CLN(100)+LTAG(160,CV(110),'110')+LTAG(160,CV(100),'100')+KD(RX9,110,100,e);   // the red candle that never leaves
+const TRIO=(n=3,e={})=>{const up=e.up,y=v=>up?210-v:v,D=[[215,110,100],[455,98.6,97.4],[695,99.6,108]];return D.slice(0,n).map(([x,o,c],i)=>KD(x,y(o),y(c),{w:140,f:i===1?K.white:undefined,gl:e.gl===i})).join('')};
+const PRS={har:[[-50,110,100],[50,102,104]],pie:[[-50,110,100],[50,98,106]],eng:[[-50,110,100],[50,98,112]],star:[[-70,110,100],[0,98.4,97.4],[70,99.4,108]]};
+const PR=(x,y,s,k,e={})=>GG(x,y,s,PRS[k].map(([a,o,c],i)=>{const q=v=>-(v-105)*20*(e.up?-1:1),t=Math.min(q(o),q(c)),h=Math.max(8,Math.abs(q(o)-q(c))),g=(i===0)===!!e.up;return L(a,t-18,a,t+h+18,7)+Rr(a-(k==='star'?25:35),t,k==='star'?50:70,h,5,k==='star'&&i===1?K.white:g?K.green:K.red,7)}).join(''));   // small pattern
+const PCARD=(x,y,k,a,b,s=1)=>GG(x,y,s,CARDP(-112,-250,224,500,PR(0,-60,1,k)+TX(0,b?158:182,a,b?40:44)+(b?TX(0,206,b,40):'')));
+const RISE9=(n=99,x=150,w=78)=>MINI(FALL8.slice(0,n).map(([o,h,l,c])=>[204-o,204-l,204-h,204-c]),x,w,VD,8);
+const FISH=(x,y,s,c,big=1)=>GG(x,y,s,big?P('M-150 0 L-300 -130 Q-262 0 -300 130Z',c,9)+P('M250 -96 Q90 -230 -70 -130 Q-160 -70 -190 0 Q-160 70 -70 130 Q90 230 250 96 L96 6Z',c,9)+C(92,-104,24,K.white,7)+C(98,-104,9,K.ink,2)+P('M-40 -40 Q0 0 -40 44 M-96 -34 Q-60 0 -96 36','none',7):P('M-66 0 L-130 -56 Q-112 0 -130 56Z',c,9)+`<ellipse cx="10" cy="0" rx="86" ry="54" fill="${c}" ${I(9)}/>`+C(50,-14,12,K.white,5)+C(53,-14,4,K.ink,1));
+const NEEDLE=(x,y,s,r=0)=>GG(x,y,s,P('M-250 0 L170 -13 Q212 0 170 13Z','#c9d4d9',7)+`<ellipse cx="140" cy="0" rx="20" ry="5" fill="${K.ink}"/>`+P('M140 0 Q230 -90 300 10 T430 30','none',7),r);
+const STOPS=(x,y,s,t)=>GG(x,y,s,L(0,150,0,620,30)+P('M-82 -198 H82 L198 -82 V82 L82 198 H-82 L-198 82 V-82Z',K.red,11)+P('M-72 -174 H72 L174 -72 V72 L72 174 H-72 L-174 72 V-72Z','none',4).replace(K.ink,'#fff')+TX(0,30,t,96,'#fff'));
+const SEESAW=(tilt=-11)=>GRD(1530,110,840)+P('M470 1250 L390 1526 H550Z',K.gold,9)+GG(470,1250,1,Rr(-330,-16,660,32,10,'#e9bd82',8)+BUYR(-270,-16,.52,0)+BUYR(-130,-16,.52,1)+SELR(262,-16,.44,0),tilt);
+const POWER=(x,y,w,q)=>Rr(x+8,y+9,w,96,20,K.ink)+Rr(x,y,w,96,20,K.white,8)+`<rect x="${x+12}" y="${y+12}" width="${(w-24)*q}" height="72" rx="12" fill="${K.red}"/>`+`<rect x="${x+12}" y="${y+12}" width="${(w-24)*q}" height="72" rx="12" fill="url(#hat)"/>`;
+const STAR9=(x,y,r,c=K.gold)=>P(Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.42:r;return `${i?'L':'M'}${(x+Math.cos(a)*q).toFixed(1)} ${(y+Math.sin(a)*q).toFixed(1)}`}).join('')+'Z',c,7);
+const HILL=(sun,y=1530)=>`<path d="M100 ${y} Q230 ${y-130} 400 ${y-40} T840 ${y-70} V${y}Z" fill="#cfe3c4" ${I(8)}/>`+L(90,y,850,y,8);
+const MOON=(x,y,s)=>GG(x,y,s,P('M20 -90 A92 92 0 1 0 88 40 A74 74 0 1 1 20 -90Z','#f3e3ac',8));

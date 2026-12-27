@@ -1,10 +1,10 @@
-# Ep 09: दुसरी Candle कोणाची? (Day 9 of 20) 27 Dec 2026: script OK (user, 27 Dec 2026), waiting for the voice
+# Ep 09: दुसरी Candle कोणाची? (Day 9 of 20) 27 Dec 2026: script OK (user, 27 Dec 2026), voice in, storyboard waiting for the OK
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea = THE COVER TEST: the first red candle stays on the page the whole time (open 110, close 100). The second candle is a cut-out of green tracing paper that slides over it, and a paper ruler reads how much of the red body it covers: a small part inside, more than half, all of it. One red candle, three answers. Day 1 was a chocolate bar, ep02 a chain, ep03 a left / right page, ep04 one big candle, ep05 two chart sheets + a dial, ep06 a mountain trail, ep07 a house, ep08 a tug of war. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
 Wording (user, 25 Dec 2026): technical words are the main words (body, harami, piercing line, engulfing, morning star, evening star, buyers, sellers). Each word gets its meaning at most once. No talking price character.
 
-"हरामी" is also a swear word in Marathi, so the voice says at once that it is a Japanese word and what it means. If the user does not want it, use the version without it (see "Safer line").
+"हरामी" is also a swear word in Marathi, so the voice says at once that it is a Japanese word and what it means. Approved by the user with the script.
 
 ## ElevenLabs
 ```
@@ -22,11 +22,13 @@ Wording (user, 25 Dec 2026): technical words are the main words (body, harami, p
 शून्यापासून शिकायचंय? वीस दिवसांच्या सिरीजचा आज नववा दिवस. पहिल्या दिवसापासून बघा, आणि पुढच्या भागासाठी फॉलो करा.
 ```
 
-### Safer line (only if the user does not want the "शिवी नाही" line)
-छोटी हिरवी, लाल बॉडीच्या आतच राहिली? ही हरामी. जपानी शब्द आहे, अर्थ गरोदर. सेलर्सचा जोर कमी झालेला असू शकतो.
 
 ## Length
-Words: 162 (counted). By text size (bytes of the block without tags, same voice, after the pause trim): ep07 2349 = 65.1 s, ep08 2503 = 70.5 s; this block is 2587, so about 72-73 s of voice + 3 s end card = about 75-76 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+Words: 162. Voice after the pause trim 70.9 s + 3 s end card = about 73.9 s. Studio QC range 30-90 s. Voice never sped up; only pauses trimmed.
+
+## Voice
+- `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 27 Dec 2026. Raw 81.9 s, pause trim `vo_t.wav` 70.9 s. All 162 script words are there; numbers heard right: 110, 100, 99, 108.
+- Whisper ran on 9 s pieces cut at the pauses; word starts next to a pause were moved to the real sound start (block at the end of `site/cues.js`).
 
 ## End card
 DAY 09/20 · दुसरी Candle कोणाची? · @mr.sachinx191 chip + Follow · COMMENT: Piercing की Engulfing? · उद्या: खरा की खोटा Breakout? · small line: हा सल्ला नाही, फक्त माहिती · Source: NSE Technical Analysis Module, StockCharts
