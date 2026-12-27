@@ -75,3 +75,4 @@ Account not decided. Nothing committed.
 - The old skill `blender-3d-marathi` is unchanged and is only for the lamp-headed village people (Chimni). Its description still says "any 3D video": narrow it when the user agrees.
 - NEXT: the user picks a real topic; new session; use the skill. Later: Chimni version 2.
 - Demo of 6 kinds in one video (46 s, half-size render scaled up): `studio_lab/all_types_demo.mp4` (not in git; single clips are in the skill's `examples/*/`). Preview times on the Mac: 0.4 to 0.6 s a frame, night city with rain 2.5 s. Weak: glass of the watch, wet road looks flat brown, people in the cartoon mostly stand, sound not heard by a person yet.
+- PAUSED (user, 27 Dec 2026, after seeing the demo): "ok ahe, apan ya varti nantar kam karuya". Continue later in a new session with a real topic. Still open: narrow the description of `blender-3d-marathi` to the Chimni people (needs his yes).
