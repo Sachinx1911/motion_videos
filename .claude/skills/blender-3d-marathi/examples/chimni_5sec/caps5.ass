@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Mukta ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00140A05,&H90000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.95,C,,0,0,0,,{\pos(540,1560)\fad(100,80)\fscx88\fscy88\t(0,150,\fscx100\fscy100)}तिने आपली ज्योत {\c&H2FC4FF&}वाटली{\c&HFFFFFF&}...
+Dialogue: 0,0:00:02.10,0:00:02.90,C,,0,0,0,,{\pos(540,1560)\fad(100,80)\fscx88\fscy88\t(0,150,\fscx100\fscy100)}स्वतःची {\c&H2FC4FF&}विझू{\c&HFFFFFF&} लागली...
+Dialogue: 0,0:00:03.00,0:00:04.95,C,,0,0,0,,{\pos(540,1560)\fad(100,80)\fscx88\fscy88\t(0,150,\fscx100\fscy100)}ज्योत वाटली की कमी होत नाही,\N{\c&H2FC4FF&}वाढते!
