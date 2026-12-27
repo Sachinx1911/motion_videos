@@ -15,6 +15,7 @@ Marathi 9:16 reels that teach trading and the stock market from zero, one concep
 - Wording (user, 25 Dec 2026): use the technical words (support, resistance, zone, higher low, buyers, sellers) as the main words; a Marathi comparison (फरशी, छत) comes once to explain the word and is not repeated.
 - Studio names and order (user, 25 Dec 2026): latest day on top, Intro at the bottom. Set `"title": "Day N: Name"` and `"order": N` in each reel's `pipeline.json`. Without them Studio reads "Day N/20" from `topic` and uses the folder name.
 - Voice never sped up; calm motion; thumbnail + vertical cover with every reel; Studio UI in English.
+- Series cover (user chose option 1, 27 Dec 2026): every day's Instagram cover = `brand/series_cover/DAY_NN.jpg` (gold DAY number, topic, one picture, 20-step strip). New day: add a line to `DAYS` in `brand/series_cover/cover.html`, run `python3 make.py NN` there. The older `out/cover_*.jpg` files are not used any more.
 - Images: Google Flow through flow-mcp (images 0 credits; videos cost credits, ask first).
 
 ## Folders

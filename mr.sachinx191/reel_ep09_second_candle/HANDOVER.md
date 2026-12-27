@@ -17,7 +17,7 @@
 
 ## Open
 - Video APPROVED by the user (27 Dec 2026). Not posted: only on the user's word, and only after days 1-8 are on the page (the voice says "पहिल्या दिवसापासून बघा"). Caption + YouTube text are in script.md.
-- Series cover (user, 27 Dec 2026): on the profile people must see which video is 1st, 2nd, 3rd, so every day gets the same cover with a big DAY number: `../brand/series_cover/` (cover.html + make.py). DAY_09.jpg is a sample waiting for the OK; days 1-8 only after that.
+- Series cover: the user chose option 1 (27 Dec 2026). Covers for days 1-9 are ready: `../brand/series_cover/DAY_01.jpg` ... `DAY_09.jpg`, profile view `PROFILE_PREVIEW.jpg`. The user uploads them. Day 10 onward: add the day to `DAYS` in cover.html, run make.py (two-digit numbers checked). The "start from Day 1" pages inside the rendered videos still show the old covers.
 
 ## Next
 - Day 10 "खरा की खोटा Breakout?" = a new session, Paper Market, start from this reel's paper.js and scenes.js. The end card and the follow page already announce it (a price line crossing a red dashed resistance line, "?").
