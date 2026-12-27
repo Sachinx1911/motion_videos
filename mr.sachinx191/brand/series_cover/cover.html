@@ -10,15 +10,26 @@ svg{position:absolute;inset:0;width:1080px;height:1920px}
 .t{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
 </style></head><body><div id="c"></div>
 <script>const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;</script><script src="data.js"></script><script src="paper.js"></script><script>
+// pic(): the one picture of the day, drawn round (0,0), about 520 wide and 600 high; every style places and scales it
 const DAYS={
-9:{t:['दुसरी CANDLE','कोणाची?'],s:118,art:()=>GG(-10,345,.9,KD(430,110,100,{w:210})+SLOT(790,CV(110),210,CV(100)-CV(110)).replace('font-size="110"','font-size="260"').replace(/y="1100"/,'y="1155"'))},
+9:{t:['दुसरी CANDLE','कोणाची?'],s:118,pic:()=>GG(-600,-1066,1,KD(430,110,100,{w:190})+SLOT(770,CV(110),190,CV(100)-CV(110)).replace('font-size="110"','font-size="240"').replace('y="1100"','y="1150"'))},
 };
-const n=+(new URLSearchParams(location.search).get('day')||9),D=DAYS[n];
-const strip=Array.from({length:20},(_,i)=>`<rect x="${72+i*47.2}" y="1612" width="38" height="38" rx="8" fill="${i<n-1?K.green:i===n-1?K.gold:K.white}" stroke="${K.ink}" stroke-width="5"/>`).join('');
-document.getElementById('c').innerHTML=PAPER_DEFS+`<svg viewBox="0 0 1080 1920"><g filter="url(#wob)"><rect width="1080" height="1920" fill="none"/>`
- +Rr(72,286,960,330,44,K.ink)+Rr(58,270,960,330,44,K.gold,12)+D.art()+`</g>${strip}</svg>`
- +`<div class="t" style="top:270px;line-height:352px;font-size:250px;letter-spacing:-2px">DAY ${n}</div>`
- +`<div class="t" style="top:652px;font-size:${D.s}px;line-height:1.28">${D.t.join('<br>')}</div>`
- +`<div class="t" style="top:1740px;font-size:44px">@mr.sachinx191</div>`;
+const Q=new URLSearchParams(location.search),n=+(Q.get('day')||9),ST=Q.get('style')||'a',D=DAYS[n],two=n>9;
+const strip=(y=1612)=>Array.from({length:20},(_,i)=>`<rect x="${72+i*47.2}" y="${y}" width="38" height="38" rx="8" fill="${i<n-1?K.green:i===n-1?K.gold:K.white}" stroke="${K.ink}" stroke-width="5"/>`).join('');
+const Tt=(y,s,c='',ls=1.28)=>`<div class="t" style="top:${y}px;font-size:${s}px;line-height:${ls};${c}">${D.t.join('<br>')}</div>`,AT=(c='')=>`<div class="t" style="top:1740px;font-size:44px;${c}">@mr.sachinx191</div>`;
+const page=(art,top='',bg='')=>PAPER_DEFS+`<svg viewBox="0 0 1080 1920">${bg}<g filter="url(#wob)"><rect width="1080" height="1920" fill="none"/>${art}</g>${top}</svg>`;
+const STY={
+// a: gold DAY board on top (first sample)
+a:()=>page(Rr(72,286,960,330,44,K.ink)+Rr(58,270,960,330,44,K.gold,12)+GG(540,1300,.9,D.pic()),strip())+`<div class="t" style="top:270px;line-height:352px;font-size:${two?222:250}px;letter-spacing:-2px">DAY ${n}</div>`+Tt(652,D.s)+AT(),
+// b: one giant number ringed with a red pencil
+b:()=>page(GG(0,95,1,`<ellipse cx="540" cy="1050" rx="405" ry="385" fill="${K.white}"/><path d="M700 690 C330 560 90 830 135 1110 C180 1420 520 1500 760 1390 C1010 1270 1010 850 760 710 C690 672 600 655 510 662" fill="none" stroke="${K.red}" stroke-width="34" stroke-linecap="round"/>`))+Tt(256,118)+`<div class="t" style="top:${two?935:880}px;line-height:1;font-size:${two?470:600}px;letter-spacing:-12px">${n}</div><div class="t" style="top:640px;font-size:130px;line-height:1.15"><span style="background:#f7c44a;padding:0 50px;border:10px solid #1d2a33;border-radius:30px;display:inline-block">DAY</span></div>`+AT(),
+// c: a wall calendar page
+c:()=>page(Rr(100,330,910,900,46,K.ink)+Rr(80,308,910,900,46,K.white,12)+`<path d="M80 540 V354 Q80 308 126 308 H944 Q990 308 990 354 V540Z" fill="${K.red}" ${I(12)}/>`+[260,535,810].map(x=>Rr(x-19,258,38,120,16,K.ink,5)).join('')+GG(745,880,.74,D.pic()))+`<div class="t" style="top:392px;font-size:128px;line-height:1.1;color:#fff;letter-spacing:10px">DAY</div><div class="t" style="top:${two?700:650}px;left:${two?-245:-235}px;font-size:${two?330:470}px;line-height:1;letter-spacing:-10px">${n}</div>`+Tt(1262,120)+AT(),
+// d: full gold page, white number, topic on a white paper strip
+d:()=>page(`<path d="M-20 1130 L110 1152 L250 1124 L400 1156 L560 1128 L720 1158 L880 1126 L1100 1150 V1960 H-20Z" fill="${K.white}" ${I(12)}/>`+GG(770,790,.78,D.pic()),strip(),`<rect width="1080" height="1920" fill="#f0b429"/><path d="${Array.from({length:14},(_,i)=>`M0 ${i*90} H1080 M${i*90} 0 V1200`).join(' ')}" stroke="#d99a1e" stroke-width="3" opacity=".55"/>`)+`<div class="t" style="top:262px;left:70px;width:auto;font-size:190px;line-height:1;letter-spacing:2px">DAY</div><div class="t" style="top:${two?480:415}px;left:50px;width:auto;font-size:${two?460:720}px;line-height:1;letter-spacing:-14px;color:#fffdf8;-webkit-text-stroke:34px #1d2a33;paint-order:stroke fill">${n}</div>`+Tt(1212,130)+AT(),
+// e: the boy of the series holds up the board of the day
+e:()=>page(GRD(1590,60,1020)+GG(800,1325,.72,D.pic())+BOY(330,1586,1.42,{mood:'smile',l:[[-104,-300],[-150,-420]],r:[[104,-300],[150,-420]]})+Rr(82,284,940,730,44,K.ink)+Rr(64,264,940,730,44,K.white,12)+`<path d="M64 590 V308 Q64 264 108 264 H960 Q1004 264 1004 308 V590Z" fill="${K.green}" ${I(12)}/>`+[[112,1006],[548,1006]].map(([x,y])=>Rr(x-40,y-48,74,64,26,K.skin,8)).join(''))+`<div class="t" style="top:264px;left:-6px;line-height:348px;font-size:${two?216:244}px;color:#fff;letter-spacing:-2px">DAY ${n}</div>`+Tt(640,124,'left:-6px')+AT(),
+};
+document.getElementById('c').innerHTML=STY[ST]();
 document.fonts.ready.then(()=>window.READY=true);
 </script></body></html>
