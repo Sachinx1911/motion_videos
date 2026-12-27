@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -start_number 1 -i out5/final/f_%04d.jpg -i music5.wav -vf "subtitles=caps5.ass:fontsdir=../fonts,format=yuv420p" -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" -c:v h264_nvenc -preset p7 -rc vbr -cq 20 -b:v 0 -c:a aac -b:a 192k -movflags +faststart -t 5 out5/Chimni_5sec.mp4

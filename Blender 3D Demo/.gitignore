@@ -1,0 +1,9 @@
+# made again by the scripts
+*.blend
+*.blend1
+**/final/
+physics_test/out/*/
+test_diya/outc/
+test_diya/outc0/
+__pycache__/
+*.log

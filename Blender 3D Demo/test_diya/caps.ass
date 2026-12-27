@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Mukta ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00140A05,&H90000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:03.12,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}दिव्यांच्या गावात प्रत्येकाच्या\Nडोक्यावर एक {\c&H2FC4FF&}ज्योत{\c&HFFFFFF&} असते.
+Dialogue: 0,0:00:03.32,0:00:05.92,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}ज्याची ज्योत मोठी,\Nत्याचा {\c&H2FC4FF&}मान मोठा{\c&HFFFFFF&}.
+Dialogue: 0,0:00:06.12,0:00:08.52,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}{\c&H2FC4FF&}चिमणीची{\c&HFFFFFF&} ज्योत मात्र\Nसगळ्यात छोटी.
+Dialogue: 0,0:00:08.72,0:00:11.52,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}सगळे तिला {\c&H2FC4FF&}हसायचे{\c&HFFFFFF&}.
+Dialogue: 0,0:00:11.72,0:00:14.12,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}एका रात्री {\c&H2FC4FF&}वादळ{\c&HFFFFFF&} आलं.\Nसगळ्या ज्योती विझल्या.
+Dialogue: 0,0:00:14.32,0:00:17.12,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}उरली फक्त एक...\N{\c&H2FC4FF&}चिमणीची{\c&HFFFFFF&}.
+Dialogue: 0,0:00:17.32,0:00:20.12,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}अंधारात ती आजोबांजवळ गेली.
+Dialogue: 0,0:00:20.32,0:00:23.32,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}तिने आपली ज्योत {\c&H2FC4FF&}वाटली{\c&HFFFFFF&}.\Nएकातून दुसरी पेटली.
+Dialogue: 0,0:00:23.52,0:00:26.92,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}सारं गाव {\c&H2FC4FF&}उजळलं{\c&HFFFFFF&}!
+Dialogue: 0,0:00:27.12,0:00:30.52,C,,0,0,0,,{\pos(540,1520)\fad(120,100)\fscx88\fscy88\t(0,160,\fscx100\fscy100)}ज्योत वाटली की कमी होत नाही,\N{\c&H2FC4FF&}वाढते{\c&HFFFFFF&}.
