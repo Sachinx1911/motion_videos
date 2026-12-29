@@ -1,5 +1,5 @@
 # reel_gift_vs_will: handover
-30 Dec 2026. State: script, voice and look OK by the user. Rendered on the user's word ("Render kar"): out/SRS_Dwell_gift_vs_will.mp4, 67.6 s, 1080x1920, 30 fps, -15.1 LUFS, peak -0.7 dBFS. WAITING for the user's thumbnail choice.
+30 Dec 2026. State: script, voice and look OK by the user. Rendered on the user's word ("Render kar"): out/SRS_Dwell_gift_vs_will.mp4, 67.6 s, 1080x1920, 30 fps, -15.1 LUFS, peak -0.7 dBFS. WAITING for the user's OK on thumbnail v3.
 
 - The user (30 Dec 2026) found the EMI topic and script weak, kept it as backup, and asked for a new second script. Topic chosen here by Claude from our own viral data; the user approved topic and script.
 - script.md: 3 hooks (1 used), ElevenLabs block, beats, HOLD lines, fact table, caption, YouTube text.
@@ -14,6 +14,6 @@
 - People are redrawn every frame (DY in scenes.js); poses, mood, look, talk, walk are parameters of PERSON in art.js.
 - The end card's follow pill has no voice line (one spoken CTA only: comment).
 
-- Thumbnail: the user wants a unique, curiosity one (he thinks the Flat 2027 thumbnail cost clicks). First try "बाबांची 1 चूक" (site/thumb.html) = "अजून बदल हवा". Three new ideas in site/thumb_options.html, sheet out/thumb_options.jpg (1 price tag on the house, 2 torn face, 3 voice behind the door).
+- Thumbnail: 4 ideas rejected (site/thumb_v1_ek_chuk.html, site/thumb_options.html). After research (../research/THUMBNAIL_STUDY_2026-12-30.md) v3 = "या 2 ओळी विसरले, घर गेलं!" in site/thumb.html, rendered with `python3 out/thumb.py`, synced to All videos & thumbnails. Short Instagram caption is in script.md.
 
-Next step: user picks 1 / 2 / 3 -> save it as out/SRS_Dwell_Gift_vs_Will_thumbnail.jpg, run tools/all_videos.py reel_gift_vs_will, commit. Post / schedule only on the user's yes.
+Next step: user's OK on thumbnail v3. Post / schedule only on the user's yes.
