@@ -1,5 +1,5 @@
 # घर घेणाऱ्यांची परीक्षा: 10 प्रश्न (property quiz)
-DRAFT 1, 30 Dec 2026. ON HOLD, not for approval: the user first wants the reference videos analysed (2 more are coming), then the final script. The question list and fact table below are finished and can be reused. The HOLD check (docs/WORKFLOW_MARATHI_REELS.md) is NOT applied to this draft yet.
+RECORDED, 30 Dec 2026: the user recorded this text unchanged (vo.mp3; Whisper check: all lines and numbers match). Do not change the block below.
 Format idea: a Marathi quiz video the user sent (challenge + fixed count, one very easy start, short question, one-word answer, "now the hard ones", score in the comments). Only the format is used; every question and line is our own.
 Overlap check (30 Dec 2026): no earlier SRS Dwell reel is a scored quiz. Three easy answers (carpet, OC, 10%) also appear as definitions in reel_buyer_terms (23 Dec). Women's 1%, possession delay, nominee and open parking each had their own reel in Oct-Dec, so here they are one-line questions only.
 
