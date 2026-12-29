@@ -151,7 +151,7 @@ Whole film, `"look"` beside `"shots"`; a shot may have its own on top. Start wit
 ```json
 "look":{"grain":0.25,"vignette":0.3,"glow":0.2,"tone":"warm"}
 ```
-`grain vignette glow fringe barrel lines` 0 to 1 · `bars` 2.0 = cinema bars (not over words) · `tone`: `warm cold teal old grey night cctv soft strong`. Old memory = `old`+grain .6 · security camera = `cctv`+lines .8+grain .5+high still view · dream = `soft`+glow .6.
+`grain vignette glow fringe barrel lines` 0 to 1 · `split` .3 to .6 = sunlight warmer, shade bluer (morning, evening, snow; not with `tone` cold, night or grey) · `bars` 2.0 = cinema bars (not over words) · `tone`: `warm cold teal old grey night cctv soft strong`. Old memory = `old`+grain .6 · security camera = `cctv`+lines .8+grain .5+high still view · dream = `soft`+glow .6.
 
 One shot, `"effects":[...]`, `at` = second in the shot, `k` = strength, `up stay down` = seconds:
 

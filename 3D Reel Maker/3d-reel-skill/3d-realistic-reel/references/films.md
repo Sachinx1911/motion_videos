@@ -15,6 +15,7 @@ Read the row of the film you make, not the whole page. `more` = `lib/more.py`, `
 | Body, cell, medicine | one process, 3 steps | OWN round shapes, `sss`, `studio()` | say what is simplified; no medical advice |
 | Space, science | one sun, one idea, size comparison | OWN balls, hard light, dark `studio(back='#000000')` | no sound in space, true order of sizes |
 | Lake, river bank, ghat steps, farm at dawn, monsoon green | quiet wide picture, one thing moves, the reason, wide again | `nature`: `Lake Mist wet through`, `ghat` trees and grass, `hills` | `realism.md` ten steps; a flood or rough sea is `Sea` |
+| Snow, ice, mountain road; also desert, mud, dusty track | wide and quiet, the vehicle comes, low beside the wheel, the danger, wide again | `snow`: `snow cover banks Tracks Ice Kick`, `hills`, look `split` .5 | low sun from the side or behind: from the front snow is a white wall |
 | Farming, nature, animals | season, problem, method, result | `ghat` trees and grass, `hills`, ready plants | animals only far, from behind, or as an outline |
 | Money, data | things instead of bars: coins, towers, water level | `count` in story.json, boxes that grow | start at zero, same scale both sides, 5 values at most |
 | Story with people | see "People" | hands, feet, back, shadow, far figure (`Person`) | faces and talk look false: say so before the storyboard |
@@ -42,6 +43,15 @@ All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `wet(M(...),level,height).done()`: dark wet edge, on the ground, stones, posts, a boat, a wall after a flood.
 - `through(material,k)`: on a finished leaf, grass or petal material; only seen with the sun behind the plants.
 - `Mist(size,at,height,k)`: low mist. Seen best with the camera low and something dark behind it.
+
+## Tools in `lib/snow.py` (snow, ice, mud, sand)
+`from snow import *` (brings `nature` with it). Seen as pictures (`snow_tools_test.jpg`, before and after): all good on snow. Mud, sand, dust, moss and ash use the same tools with other colours: not seen yet, make one picture first.
+- `cover(M(...),colour,amount).done()`: snow, dust, moss, ash, wet leaves on every face that looks up. On the car, trees, roofs, stones too: one clean thing in a snow picture looks pasted in.
+- `snow().done()`: deep snow. Thin edges glow warm pink with the sun behind them.
+- `banks(path,off,m,height,width)`: ploughed heap beside a road, `off` minus = left.
+- `TR=Tracks(path,track,w)`, `TR.at(metres)` in the pose: tyre marks with tread, only behind the vehicle. Metres = where the REAR wheels are. Mud: `colour='#4a3a2a'`.
+- `Ice(size,at,cracks,snow_)`: frozen lake. The ground must go below it. Camera low = mirror.
+- `K=Kick(m,n)`, in `fx(t)`: `K.at(t,emit)`: grains thrown by a wheel or foot. `drag`: stone .2, sand 1.5, snow 4, dust 8. Fine cloud between the grains: `Pool`.
 
 ## Order for a film with an opened machine
 Real thing, thin lines show what is inside, cover opens, parts come out one by one with name, one part works slowly, all go back, it runs at full speed. Grey for what is not explained now, colour for the part you talk about.

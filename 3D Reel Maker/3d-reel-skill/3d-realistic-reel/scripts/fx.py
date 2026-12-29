@@ -1,5 +1,5 @@
 """Effects on finished pictures, written in story.json, no new 3D pictures needed: change them and run `reel.py join`.
-whole film  "look":{"grain":.3,"vignette":.3,"glow":.3,"fringe":.2,"barrel":.1,"tone":"warm","bars":2.0}        a shot may have its own "look" on top
+whole film  "look":{"grain":.3,"vignette":.3,"glow":.3,"split":.5,"fringe":.2,"barrel":.1,"tone":"warm","bars":2.0}        a shot may have its own "look" on top
 one shot    "effects":[{"kind":"punch","at":1.2,"k":1.15}, {"kind":"flash","at":2}]
 to the next "into":{"kind":"dissolve","secs":.4}      written in the shot that ENDS
 Guide: references/camera.md"""
@@ -65,6 +65,7 @@ def look(a,L,no):
         k=float(L['barrel'])*.18; X,Y=grid(a); r=X*X*(w/h)**2+Y*Y; r1=1+(w/h)**2; f=(1+k*r)/(1+k*r1); sx,sy=(X*f*.5+.5)*(w-1),(Y*f*.5+.5)*(h-1); x0,y0=np.clip(sx.astype('i4'),0,w-2),np.clip(sy.astype('i4'),0,h-2); u,v=(sx-x0)[...,None],(sy-y0)[...,None]; a=(a[y0,x0]*(1-u)+a[y0,x0+1]*u)*(1-v)+(a[y0+1,x0]*(1-u)+a[y0+1,x0+1]*u)*v
     T=TONES.get(L.get('tone','none'))
     if T: g,s,c=T; a=grey(a,1-s)*np.array(g,'f4'); a=np.clip(a,0,1); a=a+(a*a*(3-2*a)-a)*(c-1)*3.
+    if L.get('split'): k=float(L['split']); m=np.clip(a.mean(2,keepdims=True),0,1); a=a*(1+k*(m*m*np.array([.10,.02,-.12],'f4')+(1-m)**2*np.array([-.16,-.02,.22],'f4')))      # sunlight warmer, shade bluer
     if L.get('glow'): b=np.clip(a-.62,0,1)*1.9; a=1-(1-np.clip(a,0,1))*(1-np.clip(soft(b,w*.022)*.75+soft(b,w*.07)*.45,0,1)*float(L['glow']))
     if L.get('fringe'): k=float(L['fringe'])*.006; a=np.stack([zoom(a,1+k)[...,0],a[...,1],zoom(a,1+k*.5)[...,2]],-1)
     if L.get('vignette'): X,Y=grid(a); a=a*(1-float(L['vignette'])*.75*np.clip((X*X+Y*Y)*.5,0,1)**1.35)[...,None]
