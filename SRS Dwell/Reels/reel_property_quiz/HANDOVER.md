@@ -1,11 +1,11 @@
 # reel_property_quiz: handover
-30 Dec 2026. State: the user picked this script and recorded DRAFT 1 as it was (vo.mp3, 84.8 s). Whisper check: every line of draft 1 is there, all numbers are right. Do not ask for a new recording. The three planned text changes (early loop, second re-hook, last action line) are dropped with it.
+30 Dec 2026. State: DONE, waiting for the user's review. Nothing posted, nothing pushed.
 
-- Looks 1 (salesman + hands) and 2 (3D block tower, three/*.py) are REJECTED. Look 3 = "घर घेण्याचा गेम" (look.md), shown as out/storyboard_game.jpg with out/sound_sample_q1.mp3. WAITING for his OK.
-- After his OK he wants the full video without more gates ("render vagaire kar sarva, tuza tu check kar").
-- Files: game/ = the current look. site/ has engine, fonts and logo; site/art.js, site/look_preview.html and out/look* are the rejected look 1. three/ is kept only as a working Blender set for other reels (needs three/tex.py first).
-- Voice: tools/trim.py done, vo_t.f32 = 73.96 s. Whisper words with times of the trimmed voice: out/vo_t.json. NOT done: guess beats (0.6 s extra silence before each of the 10 answers, about 0.2 s after answers 1-8), then new word timings. Expected total about 85 s with the end card, limit 90 s.
-- Footnotes to show: see "On-screen notes" in script.md.
-- Facts: see the table in script.md (all checked 30 Dec 2026). Not confirmed on an official page dated Dec 2026: GST zero after OC; women's 1% (IGR copy of 31 Jul 2026 is the latest).
+- Final: out/SRS_Dwell_property_quiz.mp4 (84.5 s, 1080x1920, 30 fps, about -15 LUFS). Thumbnail: out/SRS_Dwell_Property_Quiz_thumbnail.jpg (site/thumb.html, out/thumb.py). Caption, YouTube Shorts text and fact table: script.md.
+- Look: "घर घेण्याचा गेम" (look.md), approved. Rejected, do not bring back: salesman + counting hands, 3D block tower (three/), any woman character.
+- Voice: draft 1 as recorded (vo.mp3), speed unchanged. make_voice.py = pauses trimmed, about 0.7 s guess beat before each answer, writes vo_t.f32 and site/cues.js.
+- Sound: make_sound.py = sfx/tk.wav (clock), sfx/tudung.wav (right answer), music.wav (quiet quiz bed). Order: out/marks.py, make_sound.py, `END=84.5 python3 ../tools/audio.py`. Levels: out/levels.py (tudung about 5 dB under the voice, music about 25 dB under). Claude cannot hear: the user should listen once.
+- Render: bash out/final.sh (about 1.5 minutes). Checks: out/check.py A B (overlap, safe area), out/sheet.py (contact sheet).
+- Facts: script.md table, checked 30 Dec 2026. Not confirmed on an official page dated Dec 2026: GST zero after OC; women's 1% (latest IGR copy is of 31 Jul 2026).
 
-Next step: user's OK on the storyboard, then guess beats, timings, scenes, sound, checks, render, thumbnail, caption, Shorts text.
+Next step: the user's notes, else posting (only on his word).
