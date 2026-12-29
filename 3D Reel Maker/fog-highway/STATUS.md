@@ -2,6 +2,12 @@
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
 **Step now: B3, waiting for the user's voice file** (text: `voice_text.txt`). **Script final, user's yes on 29 Dec 2026: do not change a word.**
+**B4 (all 10 shots in words) was shown to the user on 29 Dec 2026; the OK is awaited, no 3D built yet.** Decided in it, unless the user objects:
+- 03 carries "काल्पनिक चित्र". 04 also shows "80 km/h, ओला रस्ता" small (that is what 120 m means) and 50 beside 120.
+- 05: `rush` and `edges` end before `freeze`; the number 15,115 comes only on the frozen picture (camera.md 11: no effect over a number).
+- 09: hazard lights ON once the car stands off the road (source: Cyberabad Police). 10: last 0.6 s = inside the car, hand at the switch, so it loops into 01.
+- India: steering wheel on the right, driving on the left, lay-by on the left.
+
 While the voice is not here: B4 (description of every shot in words, ask for the OK) with the guessed lengths. With the voice: `reel.py voice . FILE`, then B5 board, `camera`, rough. No final render without the user's yes. `scene.py` is still the empty template.
 
 ## Why this topic
