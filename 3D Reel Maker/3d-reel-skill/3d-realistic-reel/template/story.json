@@ -1,0 +1,9 @@
+{
+ "title":"नवीन रील", "language":"Marathi",
+ "music":{"start":"tense","turn":"03","after":"warm"},
+ "shots":[
+  {"id":"01","secs":3,"voice":"पहिलं वाक्य.","view":"Low, coming closer","action":"A ball drops and bounces","caption":"इथे [मजकूर]","sound":[{"kind":"thud","at":0.45}]},
+  {"id":"02","secs":3,"voice":"दुसरं वाक्य.","view":"From the side","action":"The ball rolls past","text":[{"count":[0,12],"unit":" मीटर","y":1400,"size":130}],"sound":[{"kind":"wind"}]},
+  {"id":"03","secs":3,"voice":"शेवटचं वाक्य.","view":"From above, pulling back","action":"The ball stops","caption":"आता [समजलं?]","text":[{"arrow":"ball","label":"हा चेंडू","from":1}],"sound":[{"kind":"whoosh","at":0.2}]}
+ ]
+}

@@ -1,0 +1,25 @@
+"""pictures + words + sound + voice -> video. And the final check."""
+import json,subprocess,re,os,pathlib
+import web,sound
+def ff(a): subprocess.run(['ffmpeg','-v','error','-y']+[str(x) for x in a],check=True)
+def make(prj,s,mode,step,lim,name):
+    out=prj/'out'; FR=out/mode; W=out/'words'; F=[]; S=[]; t=0
+    for x in s['shots']:
+        if lim is not None and t>=lim: break
+        n=int(round(x['secs']*30)); fr=[FR/x['id']/f'{i:04d}.jpg' for i in range(0,n,step)]
+        if lim is not None: fr=fr[:max(0,int((lim-t)*30/step))]
+        F+=fr; t+=n/30; S.append(x)
+    miss=[p for p in F if not p.exists()]
+    if miss: raise SystemExit(f'{len(miss)} pictures are missing, first: {miss[0]}\nRun reel.py {mode} again: it draws only what is missing')
+    mk=FR/'marks.json'; T=web.words(S,step,json.loads(mk.read_text()) if mk.exists() else {},W)[:len(F)]; sec=len(F)*step/30; sound.make(s,out/'sound.wav',S)
+    for nm,L in(('_a.txt',F),('_b.txt',T)): (out/nm).write_text(''.join("file '"+p.as_posix().replace("'","'\\''")+"'\n" for p in L),'utf-8')
+    r=30//step; vo=prj/s.get('voice_file','vo.mp3'); v=vo.exists(); f=out/f'{name}.mp4'; q=('17','medium') if mode=='final' else ('22','veryfast')
+    au='[2:a]volume=.32[m];[3:a]acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,apad[v0];[m][v0]amix=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[s]' if v else '[2:a]loudnorm=I=-16:TP=-1.5[s]'
+    ff(['-r',r,'-f','concat','-safe','0','-i',out/'_a.txt','-r',r,'-f','concat','-safe','0','-i',out/'_b.txt','-i',out/'sound.wav']+(['-i',vo] if v else [])+['-filter_complex',f'[0:v]setpts=N/{r}/TB,scale=1080:1920:flags=lanczos{",unsharp=5:5:.5" if mode!="final" else ""},format=rgb24[p];[1:v]setpts=N/{r}/TB,format=rgba[q];[p][q]overlay=format=rgb,fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];{au}','-map','[v]','-map','[s]','-t',f'{sec:.3f}','-c:v','libx264','-crf',q[0],'-preset',q[1],'-maxrate','16M','-bufsize','32M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',f])
+    print(f,f'{f.stat().st_size/1e6:.1f} MB, {sec:.1f} s','' if v else '(no vo.mp3 yet: only sound effects and music)')
+def check(f,out):
+    p=json.loads(subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(f)],capture_output=True,text=True,check=True).stdout); v=[s for s in p['streams'] if s['codec_type']=='video'][0]; a=[s for s in p['streams'] if s['codec_type']=='audio']; D=float(p['format']['duration'])
+    e=subprocess.run(['ffmpeg','-hide_banner','-i',str(f),'-vf','blackdetect=d=0.1:pix_th=0.06,freezedetect=n=-60dB:d=0.6','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,encoding='utf-8',errors='ignore').stderr
+    L=re.findall(r'I:\s+(-?[\d.]+) LUFS',e); pk=re.findall(r'Peak:\s+(-?[\d.]+) dBFS',e); B=re.findall(r'black_start:([\d.]+)',e); Z=re.findall(r'freeze_start: ([\d.]+)',e); ok=lambda c:'ok   ' if c else 'CHECK'
+    print(ok((v['width'],v['height'])==(1080,1920)),'size',v['width'],'x',v['height']); print(ok(v['r_frame_rate']=='30/1'),'pictures a second',v['r_frame_rate']); print(ok(15<=D<=90),f'length {D:.1f} s'); print(ok(bool(a)),'sound track'); print(ok(L and -17<=float(L[-1])<=-12),'loudness',L[-1] if L else '?','LUFS, peak',pk[-1] if pk else '?'); print(ok(not B),'black parts',B or 'none'); print(ok(not Z),'pictures that stand still at',Z or 'none')
+    ff(['-i',f,'-vf',f'fps={28/D:.4f},scale=200:-1,tile=7x4','-frames:v','1','-q:v','3',out/'sheet.jpg']); print('sheet of 28 pictures:',out/'sheet.jpg')

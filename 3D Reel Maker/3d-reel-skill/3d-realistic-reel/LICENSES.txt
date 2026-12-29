@@ -1,0 +1,4 @@
+Code and texts of this skill: made for free use and change by the person who received it.
+lib/font/Mukta-ExtraBold.ttf: Mukta, Ek Type, SIL Open Font License 1.1, https://openfontlicense.org , source https://github.com/EkType/Mukta
+Photo textures (downloaded separately): Poly Haven, CC0, https://polyhaven.com/license
+Blender (installed separately): GNU GPL, https://www.blender.org/about/license/ . Pictures and videos made with it belong to you.

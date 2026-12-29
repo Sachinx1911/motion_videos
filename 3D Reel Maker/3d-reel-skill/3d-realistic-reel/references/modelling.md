@@ -1,0 +1,35 @@
+# Building the scene (scene.py)
+
+## What works in this look
+Very good: vehicles, machines, roads, hills, stones, water surfaces, buildings, wheels, tools, hands and feet doing one thing, smoke, dust, cut-open views, comparisons on a table.
+Avoid: faces, talking people, running people, animals close up. A person = hands on a wheel, a foot on a pedal, a figure far away or from behind in shadow.
+Everything is made by code from boxes, turned shapes, tubes and numpy meshes. Hero things (close to the camera) get time, far things stay simple.
+
+## Files
+- `lib/kit.py`: `scene box lathe tube mesh big stones empty link` and materials. `M('#colour',rough).photo('texture',metres,'#tint').col('#second',scale,a,b).bump(scale,depth).done()`, `paint('#colour')` = painted metal with dirt.
+- `lib/engine.py` (read its top lines): `cam shake ease ez part lerp nz brake fall mix3 outdoor studio area Pool mark apart temp show shot`.
+- `lib/road.py`: ghat road, truck, cars, gravel bed, smoke, flying stones. `lib/ghat.py` trees, cliff, far hills, grass, sky. `lib/truck.py` truck, cab, hands. `lib/extras.py` car, pedal and shoe, stones.
+- `example/ghat/scene.py`: 14 finished shots. Read two or three before writing your own. Do not read all library files whole: search the function you need.
+
+## Rules of a scene file
+1. World first, then `def p01(t)` for each shot, then `shot('01',p01,setup=s01,fx=f01)`.
+2. **pose(t) is a pure function of t**: same t, same picture. Never add to the last frame. Speed changes by formula: `s=v0*t+.5*a*t*t`, `brake(t,v0,a)`, `fall(t,h)`.
+3. Real metres and seconds: 60 km/h = 16.7 m/s. Wheels turn by distance / radius. Bodies lean when braking and in bends.
+4. The engine makes motion blur by itself. Slow motion: slower t in pose and `shutter=.22`.
+5. Things used in one shot: make them in `setup`, wrap in `temp(...)`, they are removed afterwards.
+6. Two things that must not touch: `apart('05',A,B,'truck and car')`, then `reel.py touch`.
+7. Arrow or word that follows a thing: `mark('ramp',(x,y,z))` in pose, `{"arrow":"ramp","label":"..."}` in story.json.
+
+## Order of work for a hero thing
+Real sizes from the web (length, width, wheel diameter) → big shapes → edges with bevel → 2 or 3 materials, each with a photo texture and dirt → small things that prove it is real (bolts, mirrors, number plate, scratches) → one close picture at full size → repair.
+Hands: joints from a real hand (19 cm), fingers wrapped round the thing, `fist()` in `lib/truck.py` shows how.
+
+## Light and camera
+Low warm sun from the side + cool shadow (`outdoor('evening')`) flatters everything. Table shots: `studio()`. Haze gives depth, it is built in.
+18 to 24 mm inside and for danger, 28 to 35 normal, 50 to 85 for details. Low camera = big and fast, drone = explains the place, straight down = distance. One camera move a shot, soft start and stop (`ez`). Aperture 3 to 5 for close, 8 to 11 for wide. `shake(.003 to .008,t)` for hand-held.
+
+## story.json, one shot
+`{"id":"03","secs":5.3,"voice":"...","view":"Inside the cab","action":"Needle climbs","caption":"पाय दाबलाय, [थांबत नाही]","still":0.5,`
+`"text":[{"text":"किमी/तास","x":540,"y":1475,"size":54,"from":0.4,"to":3},{"count":[40,80],"until":0.92,"curve":"stop","unit":" मीटर","y":1400,"size":190},{"arrow":[800,820,330,820],"label":"..."}],`
+`"sound":[{"kind":"engine","hz":[46,82],"gain":0.16},{"kind":"whoosh","at":1.0}]}`
+`still` = which moment is drawn for the storyboard. Sounds and music: first lines of `scripts/sound.py`. Few effects, music clearly under the voice.

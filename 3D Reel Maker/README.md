@@ -1,6 +1,7 @@
 # 3D Reel Maker (copied 29 Dec 2026 from the Windows laptop)
 Work copy of `D:\website projects\Motion Video\3d-reel-maker` so it can be continued on another computer. The laptop folder is outside git: after working here, copy changes back (or keep working only here).
 - `ghat-sample/` brake-fail escape ramp reel (Blender). Read its HANDOVER.md first. Draft 2 done, final not rendered.
+- `3d-reel-skill/` the way we make these reels as an installable skill for other people (source folder + `3d-realistic-reel.zip`, `HOW_TO_INSTALL.md` in Marathi). After a change in the source make the zip again.
 - `lift-arsa/` lift mirror reel, Chrome (Three.js) version. `lift-blender/` same reel, Blender version.
 - `referance/NOTES.md` what the 4 reference reels do.
 
