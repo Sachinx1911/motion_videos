@@ -1,5 +1,5 @@
 # ताबा मिळेपर्यंत EMI नाही: मग तो भरतं कोण? (subvention scheme)
-Draft 1, 30 Dec 2026. WAITING for the user's OK. No voice, look or animation before that.
+BACKUP. Draft 1, 30 Dec 2026. The user (30 Dec 2026): the script lacks punch and the topic is not special; keep it as a backup. Not approved, do not make it unless the user asks.
 Method: the 9 steps in References/ref_viral_script_breakdown/ANALYSIS.md + the HOLD check (docs/WORKFLOW_MARATHI_REELS.md). Method only; no line, topic or figure of the reference is used.
 Overlap: not done before in SRS Dwell. reel_possession_delay covers RERA s.18 interest, so that stays in the caption only.
 
