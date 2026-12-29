@@ -1,0 +1,35 @@
+<!doctype html><html lang="mr"><meta charset="utf-8"><title>Look preview: दोन दारं, दोन पाट्या</title><style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+body{margin:0;background:#8a8f99;display:grid;grid-template-columns:repeat(3,1080px);gap:30px;padding:30px;width:max-content}svg{display:block}</style><body><script src="art.js"></script><script>
+const HEAD=`<g filter="url(#sh)"><rect x="60" y="84" width="196" height="132" rx="18" fill="#fff"/></g><image href="a/logo_gold.png" x="74" y="92" width="168" height="116"/><rect x="852" y="112" width="168" height="62" rx="31" fill="${C.ink}"/>${T(936,155,36,'उदाहरण','#fff','middle',600)}`;
+const CAP=(a,b)=>`<g filter="url(#sh)"><rect x="60" y="1545" width="790" height="124" rx="26" fill="#fff"/></g><text x="455" y="1626" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="${C.ink}">${a} <tspan fill="${C.blue}">${b}</tspan></text>`;
+const NOTE=t=>T(455,1722,28,t,'#5B6472','middle',600);
+const F=(inner,cap)=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}${inner}${HEAD}${cap}</svg>`;
+document.body.innerHTML=[
+// 1 hook
+F(ROOM(0,1080,'v')+T(540,330,84,'<tspan font-family="P" font-weight="900" fill="'+C.ok+'">200</tspan> रुपयांच्या स्टॅम्प ड्युटीत')+N(540,480,150,'₹1 <tspan font-family="M" font-weight="800">कोटीचं घर</tspan>',C.blueD)
+ +G(690,1430,1.5,HOME())+G(690,1092,.86,PLATE('मुलगा','#2A8C82',300))+G(262,1458,1.2,VIN({mood:1,L:[-100,-312,-84,-250],R:[104,-318,84,-250],Lb:1,over:G(0,-250,.62,DEED())})),CAP('मुलाच्या','नावावर')+NOTE('नोंदणी फी आणि काही शहरांत अधिभार वेगळा')),
+// 2 old-age home
+F(ROOM(0,1080,'v')+T(540,340,88,'आज तेच वडील')+T(540,485,142,'वृद्धाश्रमात',C.red)
+ +`<g filter="url(#sh)"><rect x="430" y="640" width="430" height="104" rx="16" fill="${C.blueD}"/></g>`+T(645,712,62,'वृद्धाश्रम','#fff')+G(645,1430,1,DOOR(0))
+ +G(300,1456,1.2,VIN({mood:-1}))+G(150,1462,1.05,BAG())+G(985,1440,1.2,PLANT()),CAP('आज तेच वडील','वृद्धाश्रमात')),
+// 3 split: who stands in the doorway owns the house
+F(ROOM(0,540,'v')+ROOM(540,540,'p')+'<rect x="534" y="0" width="12" height="1920" fill="#fff"/>'
+ +T(270,350,64,'एकाने')+T(270,452,92,'घर दिलं',C.blueD)+T(810,350,64,'दुसऱ्याने फक्त')+T(810,452,92,'शब्द दिला',C.halD)
+ +G(210,1430,.98,DOOR(1))+G(740,1430,.98,DOOR(1))+G(210,726,.92,PLATE('मुलगा','#2A8C82'))+G(740,726,.92,PLATE('प्रकाशराव',C.hal))
+ +G(182,1426,.98,SON1({mood:1}))+G(424,1462,.92,VIN({mood:-1,L:[-92,-310,-52,-262],R:[92,-310,54,-262],Lb:1,over:G(0,-272,.42,DEED())}))
+ +G(740,1426,1,PRA({mood:1,L:[-96,-312,-50,-268],R:[96,-312,52,-268],Lb:1,over:G(0,-272,.42,WILL())}))+G(990,1440,1.15,PLANT()),CAP('दुसऱ्याने फक्त शब्द','दिला.')),
+// 4 the fight
+F(ROOM(0,1080,'v')+T(540,330,76,'दोन वर्षांनी')+G(320,1430,1.12,DOOR(1))+G(320,622,1.02,PLATE('मुलगा','#2A8C82'))
+ +G(322,1426,1.1,SON1({mood:-1,R:[128,-330,206,-352]}))+G(690,1462,1.12,VIN({mood:-1}))+G(985,1440,1.2,PLANT())
+ +SAY(530,385,480,232,['घर आता','माझं आहे'],84,'#fff',416,872,C.red),CAP('घर आता','माझं आहे.')),
+// 5 Prakashrao stays
+F(ROOM(0,1080,'p')+T(540,330,80,'भांडण झालं, तरी घरातच')+T(540,470,120,'मालक तेच होते',C.halD)
+ +G(420,1430,1.12,DOOR(1))+G(420,640,1.1,PLATE('प्रकाशराव',C.hal))+G(420,1426,1.12,PRA({mood:1,R:[120,-340,112,-452],L:[-96,-312,-88,-222]}))
+ +G(730,1462,1.05,SON2({mood:-1,L:[-70,-318,34,-300],R:[96,-330,-34,-326]}))+G(990,1440,1.2,PLANT())+TICK(640,640,44),CAP('कारण मालक','तेच होते.')),
+// 6 what to write
+F(ROOM(0,1080,'v')+T(540,330,76,'गिफ्ट डीडमध्ये')+T(540,455,116,'2 गोष्टी लिहा',C.ok)
+ +`<g filter="url(#sh)"><rect x="80" y="540" width="770" height="940" rx="20" fill="#F3F8E9"/></g><rect x="108" y="568" width="714" height="170" rx="12" fill="#CFE6C6"/><g transform="translate(190 653)">${ROS(56,C.ok)}</g><g transform="translate(740 653)">${ROS(56,C.ok)}</g>`+T(465,680,84,'गिफ्ट डीड')
+ +[['आम्ही शेवटपर्यंत','इथेच राहणार',800,VIN({mood:1})],['आमचा सांभाळ','मुलगा करणार',1130,SON1({mood:1})]].map(([a,b,y,p],i)=>`<rect x="108" y="${y}" width="714" height="272" rx="20" fill="#fff"/>${TICK(170,y+70,36)}${T(228,y+92,60,a,C.ink,'start')}${T(228,y+178,68,b,C.ok,'start')}<svg x="620" y="${y+10}" width="200" height="262" viewBox="-100 -610 200 262" style="overflow:hidden">${p}</svg>`).join(''),CAP('इथेच','राहणार.'))
+].join('');
+</script></body></html>
