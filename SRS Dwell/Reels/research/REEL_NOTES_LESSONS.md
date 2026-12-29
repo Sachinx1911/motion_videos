@@ -87,4 +87,4 @@ Claude (chat or Studio "Send to Claude") appends to this file after fixing notes
 ## 30 Dec 2026 · reel_gift_vs_will (look stage)
 - "Flow kadun images banvu nako, motion graphics type banvaycha ahe": people stories too are drawn in code by default. Never start Flow images unless the user asks for photos in that reel.
 - Thumbnail: the user thinks reel_flat_2027 got few clicks because of its thumbnail -> no tidy "topic question + illustration" thumbnails. Make a unique one that opens a question: 2-4 big words, one big face, one object that shows something went wrong, dark scene with one warm light, answer never shown.
-- Thumbnail again: 4 ideas rejected as "not curious". Research first (THUMBNAIL_STUDY_2026-12-30.md): show the result, hide the cause, point at the hidden thing, and let the reel reveal it. v3 waits for the user's verdict.
+- Thumbnail again: 4 ideas rejected as "not curious". Research first (THUMBNAIL_STUDY_2026-12-30.md): show the result, hide the cause, point at the hidden thing, and let the reel reveal it. v3 = OK by the user.

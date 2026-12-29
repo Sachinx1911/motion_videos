@@ -1,5 +1,5 @@
 # reel_gift_vs_will: handover
-30 Dec 2026. State: script, voice and look OK by the user. Rendered on the user's word ("Render kar"): out/SRS_Dwell_gift_vs_will.mp4, 67.6 s, 1080x1920, 30 fps, -15.1 LUFS, peak -0.7 dBFS. WAITING for the user's OK on thumbnail v3.
+30 Dec 2026. State: script, voice and look OK by the user. Rendered on the user's word ("Render kar"): out/SRS_Dwell_gift_vs_will.mp4, 67.6 s, 1080x1920, 30 fps, -15.1 LUFS, peak -0.7 dBFS. Reel and thumbnail v3 OK by the user (30 Dec 2026).
 
 - The user (30 Dec 2026) found the EMI topic and script weak, kept it as backup, and asked for a new second script. Topic chosen here by Claude from our own viral data; the user approved topic and script.
 - script.md: 3 hooks (1 used), ElevenLabs block, beats, HOLD lines, fact table, caption, YouTube text.
@@ -16,4 +16,4 @@
 
 - Thumbnail: 4 ideas rejected (site/thumb_v1_ek_chuk.html, site/thumb_options.html). After research (../research/THUMBNAIL_STUDY_2026-12-30.md) v3 = "या 2 ओळी विसरले, घर गेलं!" in site/thumb.html, rendered with `python3 out/thumb.py`, synced to All videos & thumbnails. Short Instagram caption is in script.md.
 
-Next step: user's OK on thumbnail v3. Post / schedule only on the user's yes.
+Next step: reel is finished. Post / schedule only on the user's yes.
