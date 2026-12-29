@@ -1,6 +1,6 @@
 """Submarine reel v3, realistic: one picture per run.  blender -b -P story.py -- 6    (PC=30 SPP=24 DRAFT=1 for a quick look)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from props import *
+from props import *; import real
 N = int(sys.argv[-1]); T0 = time.time(); scene(int(os.environ.get('SPP', 48)), int(os.environ.get('PC', 50))); LR = (('Left', 1), ('Right', -1))
 def arms(h, L, R, poleL=(1, .1, -.7), poleR=(-1, .1, -.7), curl=18, cr=None): HU.reach(h, 'Left', L, poleL); HU.reach(h, 'Right', R, poleR); HU.fingers(h, 'Left', curl); HU.fingers(h, 'Right', cr or curl)
 head = lambda h, p=0, y=0, r=0: HU.turn(h, 'Head', p, y, r)
@@ -85,15 +85,18 @@ def shot14():
     h = stand(JOY, lambda h: (arms(h, (.30, -.20, 1.10), (-.42, -.24, 1.62), curl=30, cr=6), head(h, 0, 4)), (-.72, 1.92, z-.80), 4); h.rig.scale = (.85,)*3; [bpy.data.objects.remove(c) for c in list(ts.children) if c.name.startswith('ball') and c.location.x < -1.7]; goat((.93, 1.86, z-.62), 8, nod=0, scale=.92, n=70000); bubbles((2.75, 1.6, z), (.6, .4, .5), 160, .01, .06, 14)
     [fish((a, .9, z+b), (0, 0, r), s, kd) for a, b, r, s, kd in ((-1.75, 1.8, -75, 1.2, 0), (-1.45, 2.15, -80, .9, 0), (1.65, -2.0, 85, 1.1, 1), (1.4, 2.0, -70, 1.1, 1), (-1.6, -2.2, 80, 1.0, 2))]; rays((-3, -1, 1, 2.6), -.2, -8, 3.4, .4, 1.2, .05); area((-2, -4.5, z+2.5), (0, 1.6, z), 260, 2., '#fff6e6'); area((-.6, 1.45, z+.72), (-.72, 1.95, z), 11, .3, '#ffdcae'); area((.95, 1.45, z+.45), (.92, 1.9, z+.1), 9, .2, '#ffdcae'); S((0, 1.6, z+.35), el=3, dist=10.8); soak(**s_)
 TP = {}
-def truckpaint(m):
+def truckpaint(m, old=False):
     k = m.get('col', '#d0c8b8'); c = lin(k)
-    if k not in TP: TP[k] = paintplate({'#ff6a13': '#c95a1c', '#d11f3a': '#8f1f26', '#0f8f4d': '#1d6b43', '#ffd023': '#d3a21f'}.get(k, k), 1.4)
+    if k not in TP: TP[k] = paintplate({'#ff6a13': '#c95a1c', '#d11f3a': '#8f1f26', '#0f8f4d': '#1d6b43', '#ffd023': '#d3a21f'}.get(k, k), 1.4, **(dict(age=1.) if old else {}))
     return TP[k]
-def shot15():
-    sky(rot=60, power=.8); s_ = sea(-9, 15, .10, cut=False, floor=False, L=16., near='#3a9fb0', deep='#063246', netsize=.7); z = -4.; wall = paintplate('#c8561f', 1.2, (.9, .74), (0, 1)); R = .56; hl = SH.lathe([(R, -.16), (R, .0), (R+.02, .01), (4, .01), (4, -.02), (R+.02, -.16)], wall, (0, 0, z), (90, 0, 0), seg=128, name='wall'); br = solid('#a87a34', .36, .55, .2, .5); SH.ring(R+.055, .052, br, (0, -.035, z), (90, 0, 0)); [SH.cyl(.024, .035, br, ((R+.055)*math.cos(a), -.10, z+(R+.055)*math.sin(a)), (90, 0, 0)) for a in [k*math.tau/16+.1 for k in range(16)]]; [SH.ball(.018, wall, (x_, .0, z+s*.93)) for s in (1, -1) for x_ in [-1.2+.12*k for k in range(21)]]
+def cabin(z, R=.56):
+    """Round window in the painted hull, the room behind it."""
+    wall = paintplate('#c8561f', 1.2, (.9, .74), (0, 1)); hl = SH.lathe([(R, -.16), (R, .0), (R+.02, .01), (4, .01), (4, -.02), (R+.02, -.16)], wall, (0, 0, z), (90, 0, 0), seg=128, name='wall'); br = solid('#a87a34', .36, .55, .2, .5); SH.ring(R+.055, .052, br, (0, -.035, z), (90, 0, 0)); [SH.cyl(.024, .035, br, ((R+.055)*math.cos(a), -.10, z+(R+.055)*math.sin(a)), (90, 0, 0)) for a in [k*math.tau/16+.1 for k in range(16)]]; [SH.ball(.018, wall, (x_, .0, z+s*.93)) for s in (1, -1) for x_ in [-1.2+.12*k for k in range(21)]]
     p = SH.lathe([(R, 0), (R*.8, .055), (R*.45, .085), (.001, .095)], glass('#fbffff', 1.35, 0, .06, .0, .85), (0, -.02, z), (90, 0, 0)); p.visible_shadow = False; ins = photo('metal_plate_02', 1.1, '#8f9a8c', .004, rough=.5); PT.box((3, .05, 3), ins, (0, 1.75, z)); cu = solid('#b06a3f', .28, 1, 0, .4); [SH.tube([(-1.4, 1.62, z+b), (.35, 1.62, z+b), (.42, 1.62, z+b+.06), (.42, 1.62, z+1.2)], .032, cu) for b in (.22, .33)]
     for a, b in ((-.34, .02), (.30, -.12)): SH.cyl(.10, .05, br, (a, 1.58, z+b), (90, 0, 0)); SH.cyl(.085, .055, solid('#efe9d8', .4), (a, 1.575, z+b), (90, 0, 0)); PT.box((.008, .008, .065), solid('#8f1a1a', .4), (a+.012, 1.54, z+b+.02), (0, 35, 0), bev=0)
     SH.ring(.10, .014, solid('#b3282a', .35, 0, .3), (.46, .22, z+.02), (90, 0, 0)); [SH.tube([(.46, .22, z+.02), (.46+.10*math.cos(a), .22, z+.02+.10*math.sin(a))], .009, solid('#b3282a', .35, 0, .3)) for a in (.5, 2.6, 4.7)]; SH.cyl(.02, .16, br, (.46, .14, z+.02), (90, 0, 0))
+def shot15():
+    sky(rot=60, power=.8); s_ = sea(-9, 15, .10, cut=False, floor=False, L=16., near='#3a9fb0', deep='#063246', netsize=.7); z = -4.; cabin(z)
     h = stand(dict(pucker=.35, browin=.9, browup=.5, blink=.25, open=.25), lambda h: (HU.reach(h, 'Left', (.38, -.34, 1.50), (1, .1, -.8)), HU.aim(h, 'RightArm', (-.35, -.05, -1)), HU.fingers(h, 'Left', 60), head(h, 2, 14, 3)), (.12, .44, z-1.50), 0); sweat(h); goat((-.29, .74, z-.88), 12, nod=2, turn=8, mouth=.25, n=120000)
     a = area((.25, .55, z+.62), (.05, .42, z), 15, .25, '#ffce94'); area((-.35, .30, z+.42), (-.05, .55, z), 7, .2, '#ffe0b8'); area((-.6, 1.2, z+.5), (.2, 1.7, z), 26, .3, '#ffd9a8'); area((-1., -2.6, z+1.2), (0, 0, z), 60, 1.2, '#e6f8ff'); [fish((a, -.42, z+b), (0, 0, r), s, kd) for a, b, r, s, kd in ((-.41, -.76, 62, .80, 0), (.42, -.82, -58, .84, 0), (-.40, .82, 66, .72, 1), (.40, .87, -62, .74, 2))]
     wd = photo('wood_peeling_paint_weathered', .9, '#c9a878', .002); nb = group([PT.box((.46, .022, .20), wd, bev=.006), PT.text('नको!', .125, photo('wood_peeling_paint_weathered', .4, '#8f1a18', .001), (0, -.0125, 0), depth=.02, bev=0)], name='board'); nb.location = (.0, -.44, z-.74); nb.rotation_euler.y = math.radians(-4); bubbles((0, -.35, z+1.0), (.9, .2, .5), 50, .005, .025, 15); S((0, 0, z), el=0, dist=3.35, f=6.3, focus=(0, .1, z)); soak(**s_)
@@ -103,5 +106,5 @@ def sweat(h):
     for _ in range(34):
         a, b = q.uniform(-.062, .062), q.choice((q.uniform(.035, .075), q.uniform(-.06, -.01))); p0 = hd @ rest.inverted() @ V((a, e[1]-.25, e[2]+b)); p1 = hd @ rest.inverted() @ V((a, e[1]+.1, e[2]+b)); o_ = inv @ p0; d_ = (inv @ p1-o_).normalized(); ok, lo, no, _i = ev.ray_cast(o_, d_, distance=.4)
         if ok: r = q.uniform(.0013, .0030); b_ = SH.ball((r, r*.7, r*1.4), w, tuple(ev.matrix_world @ lo), seg=16); b_.visible_shadow = False
-import cProfile, pstats; PR = cProfile.Profile() if os.environ.get('PROF') else None; PR and PR.enable()
-globals()[f'shot{N}'](); PR and (PR.disable(), pstats.Stats(PR).sort_stats('cumtime').print_stats(22)); print('BUILD', N, round(time.time()-T0, 1)); finish(N)
+import cProfile, pstats; PR = cProfile.Profile() if os.environ.get('PROF') and __name__ == '__main__' else None; PR and PR.enable()
+if __name__ == '__main__': globals()[f'shot{N}'](); PR and (PR.disable(), pstats.Stats(PR).sort_stats('cumtime').print_stats(22)); print('BUILD', N, round(time.time()-T0, 1)); finish(N)

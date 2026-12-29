@@ -43,7 +43,7 @@ def village(near=5., dense=1., treeat=((3.4, 6.2, 5.6, 40), (-7.5, 13, 7.5, 160)
         x, y = q.uniform(-near, near), q.uniform(.03, near*1.5)**1.0
         if math.hypot(x, y) > RW+.42 and fbm(x, y, .8) > -.12: pts.append((x, y, ground(x, y)-.01))
     leaves_scatter(masters('shrub_03'), [(x, y, ground(x, y)-.02) for x, y in [(q.uniform(-14, 14), q.uniform(9, 24)) for _ in range(60)] if math.hypot(x, y) > 3.2], .9, 2.0, 5)
-    for x, y, h, r in treeat: model('jacaranda_light', (x, y, ground(x, y)-.05), r, height=h)
+    for x, y, h, r in treeat: tr = model('jacaranda_light', (x, y, ground(x, y)-.05), r, height=h); on(lambda t, o=tr, k=x: (setattr(o.rotation_euler, 'x', .006*math.sin(1.3*t+k)+.003*math.sin(3.1*t)), setattr(o.rotation_euler, 'y', .006*math.sin(1.05*t+2*k))))
     [grid(-320, 320, y, y+90, 260, 24, lambda X, Y, y=y, h=h, s=s: h*(.45+.9*fbm(X, s, .011)+.10*fbm(X, s+Y*.02, .05))*math.sin(math.pi*min(1, (Y-y)/90*.5+.02))**.7, hazy(c), 'hill') for y, h, s, c in ((150, 24, 3, '#4c5f3c'), (240, 44, 8, '#6a7f86'), (340, 58, 15, '#8ba0ae'))]
     if house: cottage((-2.6, 5.4, 0), 8)
 def hazy(c):
@@ -72,20 +72,42 @@ def well(depth=7.4, wide=9., net=1., front=True):
         for i in range(n+1):
             x, y = -RW-.08+(2*RW+.16)*i/n, (RW+.08)*j/k
             ix[i, j] = len(pts); pts.append((x, y, WL+.006*math.sin(x*9+y*5)+.005*math.sin(x*4-y*11)))
-    F = [(ix[i, j], ix[i+1, j], ix[i+1, j+1], ix[i, j+1]) for j in range(k) for i in range(n)]; surface((pts, F), 'wellwater', net=net, netsize=.42); face(-RW-.02, RW+.02, -depth, WL, lambda x: WL+.006*math.sin(x*9)+.005*math.sin(x*4))
+    F = [(ix[i, j], ix[i+1, j], ix[i+1, j+1], ix[i, j+1]) for j in range(k) for i in range(n)]; flow(surface((pts, F), 'wellwater', net=net, netsize=.42), ripple, 0); fc = face(-RW-.02, RW+.02, -depth, WL, lambda x: WL+(0 if FILM else .006*math.sin(x*9)+.005*math.sin(x*4))); flow(fc, ripple, 1, lambda z: z > WL-.1, WL); flow(bpy.data.objects[fc['lip']], ripple, 1, None, WL)
+WAVE = dict(a=1., rings=[])                                               # height of the well's ripples; rings: (x, y, start, height) thrown up by a splash
+def ripple(x, y, t):
+    """Height of the well water at time t."""
+    a = WAVE['a'](t) if callable(WAVE['a']) else WAVE['a']; z = a*(.006*np.sin(x*9+y*5+2.6*t)+.005*np.sin(x*4-y*11-2.1*t)+.004*np.sin(-x*13+y*3+3.4*t))
+    for cx, cy, t0, h in WAVE['rings']:
+        if t > t0: r = np.hypot(x-cx, y-cy); s = t-t0; z = z+h*np.exp(-1.3*s)*np.sin(9*r-11*s)*np.exp(-((r-1.1*s)/.75)**2)
+    return z
+def flow(o, fn, keep=1., pick=None, base=None):
+    """The water skin moves: z = its own shape * keep + fn(x, y, t). pick(z): only these points. base: middle height of the shape."""
+    if not FILM: return o
+    me = o.data; X = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', X); X = X.reshape(-1, 3); k = np.ones(len(X), bool) if pick is None else pick(X[:, 2]); b = np.median(X[k, 2]) if base is None else base; Z = b+(X[k, 2]-b)*keep
+    def f(t): Y = X.copy(); Y[k, 2] = Z+fn(X[k, 0], X[k, 1], t); me.vertices.foreach_set('co', Y.ravel()); me.update()
+    on(f, False); return o
+def rise(obs, lo, hi, v=1., drift=(0, 0, 0), wob=.010):
+    """Bubbles go up, wobble, end at hi and start again at lo."""
+    P0 = np.array([o.location for o in obs]); R = np.array([o.scale[0] for o in obs]); sq = np.array([o.scale[2]/o.scale[0] for o in obs]); vel = v*np.minimum(.42, .10+9*R); ph = np.arange(len(obs))*2.4; H = hi-lo; D_ = np.array(drift)
+    def f(t):
+        z = (P0[:, 2]-lo+vel*t) % H; w = .5+.5*np.sin(ph); X = P0+D_*t; X = X+np.c_[np.sin(3.1*t*(1+.4*w)+ph)*wob, np.cos(2.7*t+ph)*wob, 0*ph]; X[:, 2] = lo+z; e = np.clip(z/.12, 0, 1)*np.clip((H-z)/.04, 0, 1)*R
+        for o, p, s, q in zip(obs, X, e, sq): o.location = p; o.scale = (s, s, s*q*(1+.08*math.sin(9*t+p[0]*50)))
+    on(f); return obs
 def face(x0, x1, z0, z1, top, n=80, tint='#e2f4f0', y=0):
     """The cut face of the water: clear, with a small bright lip."""
-    VV = [(x0+(x1-x0)*i/n, y, z) for z in (0, 1) for i in range(n+1)]; VV = [(x, yy, z0 if z == 0 else top(x)) for x, yy, z in VV]; o = SH.mesh(VV, [(i, i+1, n+2+i, n+1+i) for i in range(n)], glass(tint, 1.12, .0, 0, .004), 'waterface'); o.visible_shadow = False; l = SH.tube([(x0+(x1-x0)*i/n, y-.004, top(x0+(x1-x0)*i/n)-.004) for i in range(n+1)], .0075, solidwater('#eafaf6', .001), 'lip'); l.visible_shadow = False; return o
+    VV = [(x0+(x1-x0)*i/n, y, z) for z in (0, 1) for i in range(n+1)]; VV = [(x, yy, z0 if z == 0 else top(x)) for x, yy, z in VV]; o = SH.mesh(VV, [(i, i+1, n+2+i, n+1+i) for i in range(n)], glass(tint, 1.12, .0, 0, .004), 'waterface'); o.visible_shadow = False; l = SH.tube([(x0+(x1-x0)*i/n, y-.004, top(x0+(x1-x0)*i/n)-.004) for i in range(n+1)], .0075, solidwater('#eafaf6', .001), 'lip'); l.visible_shadow = False; o['lip'] = l.name; return o
 def rays(xs, z1, z0, y=.9, w=.16, drift=.6, p=.10):
     """Soft shafts of sunlight in the water, fading at the sides and downwards."""
-    m = Mat('ray'); f = m.n('ShaderNodeAttribute', attribute_name='fade').outputs['Fac']; e = m.n('ShaderNodeEmission'); e.inputs[0].default_value = lin('#d9fff2'); m.l(m.math('MULTIPLY', f, p), e.inputs[1]); t = m.n('ShaderNodeBsdfTransparent'); q = m.n('ShaderNodeAddShader'); m.l(e.outputs[0], q.inputs[0]); m.l(t.outputs[0], q.inputs[1]); m = m.done(q.outputs[0], True); nx, nz = 12, 12
+    m = Mat('ray'); f = m.n('ShaderNodeAttribute', attribute_name='fade').outputs['Fac']; e = m.n('ShaderNodeEmission'); e.inputs[0].default_value = lin('#d9fff2'); m.l(m.math('MULTIPLY', m.math('MULTIPLY', f, m.math('ADD', .45, m.math('MULTIPLY', 1.1, m.noise(.45, 2, .5, flow=.5)))) if FILM else f, p), e.inputs[1]); t = m.n('ShaderNodeBsdfTransparent'); q = m.n('ShaderNodeAddShader'); m.l(e.outputs[0], q.inputs[0]); m.l(t.outputs[0], q.inputs[1]); m = m.done(q.outputs[0], True); nx, nz = 12, 12
     for i, x in enumerate(xs):
         ww = w*(1+.6*(i % 3)); VV, A = [], []
         for k in range(nz+1):
             v = k/nz
             for j in range(nx+1): u = j/nx; VV.append((x+drift*v+ww*(1+.8*v)*(2*u-1), y-.25*v, z1+(z0-z1)*v)); A.append(math.sin(math.pi*u)**2*(1-v)**1.4*min(1, v*6+.3))
         o = SH.mesh(VV, [(k*(nx+1)+j, k*(nx+1)+j+1, (k+1)*(nx+1)+j+1, (k+1)*(nx+1)+j) for k in range(nz) for j in range(nx)], m, 'ray'); a = o.data.attributes.new('fade', 'FLOAT', 'POINT'); a.data.foreach_set('value', A); o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False
-def bubbles(c, spread, n, r0=.008, r1=.03, seed=1):
-    q = random.Random(seed); b = SH.ball(1, bubble_mat(), seg=20); me = b.data; bpy.data.objects.remove(b)
-    for i in range(n): o = link(bpy.data.objects.new('bub', me)); r = r0+(r1-r0)*q.random()**2.2; o.location = [c[k]+q.gauss(0, spread[k]*.5) for k in range(3)]; o.scale = (r, r, r*(.75 if r > .02 else 1)); o.visible_shadow = False
+def bubbles(c, spread, n, r0=.008, r1=.03, seed=1, top=None, lo=None, v=1., move=True, wob=.010):
+    q = random.Random(seed); b = SH.ball(1, bubble_mat(), seg=20); me = b.data; bpy.data.objects.remove(b); out = []
+    for i in range(n): o = link(bpy.data.objects.new('bub', me)); r = r0+(r1-r0)*q.random()**2.2; o.location = [c[k]+q.gauss(0, spread[k]*.5) for k in range(3)]; o.scale = (r, r, r*(.75 if r > .02 else 1)); o.visible_shadow = False; out.append(o)
+    if FILM and move: rise(out, lo if lo is not None else c[2]-spread[2], top if top is not None else c[2]+spread[2], v, wob=wob)
+    return out
 def bubble_mat(): m = Mat('bubble'); lw = m.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; t = m.n('ShaderNodeBsdfTransparent'); g = m.n('ShaderNodeEmission'); g.inputs[0].default_value = lin('#d3f3ee'); g.inputs[1].default_value = .75; x = m.n('ShaderNodeMixShader'); m.l(m.math('ADD', .03, m.math('POWER', lw.outputs['Facing'], 3.), clamp=True), x.inputs[0]); m.l(t.outputs[0], x.inputs[1]); m.l(g.outputs[0], x.inputs[2]); return m.done(x.outputs[0], True)

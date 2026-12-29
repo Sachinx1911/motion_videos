@@ -6,6 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(HERE, 'lib
 import studio.shape as SH, studio.core as CO, studio.mats as MA
 from studio.core import col, link, P, group, copy, empty, flat
 def lin(c): return (*col(c), 1)
+FILM = bool(os.environ.get('FILM'))                                       # moving version: film.py sets it
+ANIM, CLOCK, CAMY = [], [], []                                            # functions f(t) run before every frame | value nodes that carry the time | value nodes with the camera's y
+def on(f, sub=True): FILM and ANIM.append((f, sub)); return f             # sub: also between two frames (for motion blur)
 SUN = V((-.55, -.62, .78)).normalized()                                   # where the sun stands
 
 def scene(spp=48, pc=45):
@@ -28,9 +31,14 @@ class Mat:
         x = s.t.nodes.new(t); [setattr(x, a, v) for a, v in k.items()]; return x
     def l(s, a, b): s.t.links.new(a, b)
     def put(s, sock, v): s.l(v, sock) if isinstance(v, bpy.types.NodeSocket) else setattr(sock, 'default_value', v)
+    def clock(s, speed=1.):
+        x = s.n('ShaderNodeValue').outputs[0]; x.default_value = 0; CLOCK.append((x, speed)); return x
     def math(s, op, a, b=0., c=0., clamp=False):
         x = s.n('ShaderNodeMath', operation=op, use_clamp=clamp); [s.put(x.inputs[i], v) for i, v in enumerate((a, b, c))]; return x.outputs[0]
-    def noise(s, size, det=5, rough=.55, vec=None, dist=0): x = s.n('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = 1/size; x.inputs['Detail'].default_value = det; x.inputs['Roughness'].default_value = rough; x.inputs['Distortion'].default_value = dist; s.l(vec or s.tc, x.inputs['Vector']); return x.outputs[0]
+    def noise(s, size, det=5, rough=.55, vec=None, dist=0, flow=0.):
+        x = s.n('ShaderNodeTexNoise')
+        if FILM and flow: x.noise_dimensions = '4D'; s.l(s.clock(flow*size), x.inputs['W'])
+        x.inputs['Scale'].default_value = 1/size; x.inputs['Detail'].default_value = det; x.inputs['Roughness'].default_value = rough; x.inputs['Distortion'].default_value = dist; s.l(vec or s.tc, x.inputs['Vector']); return x.outputs[0]
     def step(s, v, a, b, lo=0., hi=1.): r = s.n('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); [s.put(r.inputs[i], q) for i, q in enumerate((v, a, b, lo, hi))]; return r.outputs[0]
     def mix(s, f, a, b, how='MIX'): x = s.n('ShaderNodeMix', data_type='RGBA', blend_type=how); s.put(x.inputs[0], f); s.put(x.inputs[6], a); s.put(x.inputs[7], b); return x.outputs[2]
     def img(s, name, size, k='c', vec=None, rnd=False):
@@ -87,12 +95,12 @@ def emit(c, s=2.): m = Mat('emit'); e = m.n('ShaderNodeEmission'); e.inputs[0].d
 # ------------------------------------------------------------------ water
 def surface(pts_grid, name='surface', tint='#cdeee9', net=1., netsize=.55, chop=.05):
     """Water skin. It mirrors the sky, and for sunlight it is a net of bright lines (caustics)."""
-    m = Mat('skin'); ps = m.n('ShaderNodeNewGeometry').outputs['Position']; no = m.bump(m.noise(.7, 5, .55, ps), chop, .7); lp = m.n('ShaderNodeLightPath'); fs = m.n('ShaderNodeLayerWeight'); fs.inputs[0].default_value = .5; m.l(no, fs.inputs[1]); f = m.math('MINIMUM', .8, m.math('ADD', .02, m.math('MULTIPLY', .98, m.math('POWER', fs.outputs['Facing'], 5.)))).node; gl = m.n('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03; m.l(no, gl.inputs['Normal']); t = m.n('ShaderNodeBsdfTransparent')
+    m = Mat('skin'); ps = m.n('ShaderNodeNewGeometry').outputs['Position']; no = m.bump(m.noise(.7, 5, .55, ps, flow=.55), chop, .7); lp = m.n('ShaderNodeLightPath'); fs = m.n('ShaderNodeLayerWeight'); fs.inputs[0].default_value = .5; m.l(no, fs.inputs[1]); f = m.math('MINIMUM', .8, m.math('ADD', .02, m.math('MULTIPLY', .98, m.math('POWER', fs.outputs['Facing'], 5.)))).node; gl = m.n('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03; m.l(no, gl.inputs['Normal']); t = m.n('ShaderNodeBsdfTransparent')
     w = m.n('ShaderNodeVectorMath', operation='ADD'); m.l(ps, w.inputs[0]); q = m.n('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = 1.1/netsize; m.l(ps, q.inputs['Vector']); z = m.n('ShaderNodeVectorMath', operation='SCALE'); m.l(q.outputs['Color'], z.inputs[0]); z.inputs['Scale'].default_value = netsize*.9; m.l(z.outputs[0], w.inputs[1]); net_ = 0
     vals = []
-    for sc_, rnd in ((1/netsize, 1.), (1.63/netsize, 1.)): v = m.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); v.inputs['Scale'].default_value = sc_; m.l(w.outputs[0], v.inputs['Vector']); vals.append(m.math('POWER', m.step(v.outputs[0], .0, .32, 1., .0), 2.4))
+    for sc_, rnd in ((1/netsize, 1.), (1.63/netsize, 1.)): v = m.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); v.inputs['Scale'].default_value = sc_; m.l(w.outputs[0], v.inputs['Vector']); FILM and (setattr(v, 'voronoi_dimensions', '4D'), m.l(m.clock(.42/sc_), v.inputs['W'])); vals.append(m.math('POWER', m.step(v.outputs[0], .0, .32, 1., .0), 2.4))
     k = m.math('ADD', .62, m.math('MULTIPLY', m.math('ADD', vals[0], vals[1]), 1.5*net)); c = m.n('ShaderNodeVectorMath', operation='SCALE'); c.inputs[0].default_value = lin(tint)[:3]; m.l(k, c.inputs['Scale']); m.put(t.inputs[0], m.mix(lp.outputs['Is Shadow Ray'], lin(tint), c.outputs[0]))
-    x = m.n('ShaderNodeMixShader'); m.l(m.math('MULTIPLY', f.outputs[0], m.math('SUBTRACT', 1, lp.outputs['Is Shadow Ray'])), x.inputs[0]); m.l(t.outputs[0], x.inputs[1]); m.l(gl.outputs[0], x.inputs[2]); VV, FF = pts_grid; me = bpy.data.meshes.new(name); me.from_pydata([tuple(a) for a in VV], [], FF); me.materials.append(m.done(x.outputs[0], True)); me.shade_smooth(); return link(bpy.data.objects.new(name, me))
+    x = m.n('ShaderNodeMixShader'); m.l(m.math('MULTIPLY', m.math('MULTIPLY', f.outputs[0], m.step(m.n('ShaderNodeCameraData').outputs['View Distance'], 26, 48, 1., .0)) if FILM else f.outputs[0], m.math('SUBTRACT', 1, lp.outputs['Is Shadow Ray'])), x.inputs[0]); m.l(t.outputs[0], x.inputs[1]); m.l(gl.outputs[0], x.inputs[2]); VV, FF = pts_grid; me = bpy.data.meshes.new(name); me.from_pydata([tuple(a) for a in VV], [], FF); me.materials.append(m.done(x.outputs[0], True)); me.shade_smooth(); return link(bpy.data.objects.new(name, me))
 def soak(level, y0=None, near='#3f9c96', deep='#04222c', L=5., depth=6., night=0.):
     """Everything under the water line gets the colour of the water between it and the camera. y0 = the cut face of the water (None: the camera is in the water)."""
     cy = bpy.context.scene.camera.location.y
@@ -100,8 +108,10 @@ def soak(level, y0=None, near='#3f9c96', deep='#04222c', L=5., depth=6., night=0
         if not mt.use_nodes or mt.get('dry'): continue
         t = mt.node_tree; out = next((n for n in t.nodes if n.bl_idname == 'ShaderNodeOutputMaterial' and n.inputs[0].is_linked), None)
         if not out: continue
-        s = Mat.__new__(Mat); s.m, s.t = mt, t; sh = out.inputs[0].links[0].from_socket; g = s.n('ShaderNodeNewGeometry'); sp = s.n('ShaderNodeSeparateXYZ'); s.l(g.outputs['Position'], sp.inputs[0]); cd = s.n('ShaderNodeCameraData'); lp = s.n('ShaderNodeLightPath'); d = cd.outputs['View Distance']
-        if y0 is not None: d = s.math('MULTIPLY', d, s.math('DIVIDE', s.math('SUBTRACT', sp.outputs[1], y0), s.math('SUBTRACT', sp.outputs[1], cy), clamp=True)); d = s.math('MAXIMUM', d, 0)
+        s = Mat.__new__(Mat); s.m, s.t = mt, t; sh = out.inputs[0].links[0].from_socket; g = s.n('ShaderNodeNewGeometry'); sp = s.n('ShaderNodeSeparateXYZ'); s.l(g.outputs['Position'], sp.inputs[0]); cd = s.n('ShaderNodeCameraData'); cy_ = cy
+        if FILM and y0 is not None: cy_ = s.n('ShaderNodeValue').outputs[0]; cy_.default_value = cy; CAMY.append(cy_)
+        lp = s.n('ShaderNodeLightPath'); d = cd.outputs['View Distance']
+        if y0 is not None: d = s.math('MULTIPLY', d, s.math('DIVIDE', s.math('SUBTRACT', sp.outputs[1], y0), s.math('SUBTRACT', sp.outputs[1], cy_), clamp=True)); d = s.math('MAXIMUM', d, 0)
         under = s.math('LESS_THAN', sp.outputs[2], level); fog = s.math('MULTIPLY', s.math('SUBTRACT', 1, s.math('EXPONENT', s.math('DIVIDE', d, -L))), s.math('MULTIPLY', under, lp.outputs['Is Camera Ray'])); z = s.step(sp.outputs[2], level-depth, level) if y0 is not None else s.math('SUBTRACT', 1, s.step(s.up(g), -.55, .50)); em = s.n('ShaderNodeEmission'); s.put(em.inputs[0], s.mix(z, lin(deep), lin(near))); x = s.n('ShaderNodeMixShader'); s.l(fog, x.inputs[0]); s.l(sh, x.inputs[1]); s.l(em.outputs[0], x.inputs[2]); s.l(x.outputs[0], out.inputs[0])
 
 # ------------------------------------------------------------------ downloaded models
@@ -122,7 +132,7 @@ def wait_gpu():
     """One heavy picture job at a time on this Mac: our own runs queue on a lock file, then other sessions finish first."""
     import fcntl; global LOCK; LOCK = open('/tmp/v3_real_gpu.lock', 'w'); fcntl.flock(LOCK, fcntl.LOCK_EX); t = time.time()
     while time.time()-t < 1500:
-        a = [l for l in subprocess.run(['pgrep', '-fl', 'Contents/MacOS/Blender'], capture_output=True, text=True).stdout.splitlines() if ' -b' in l and '/bin/zsh' not in l and 'caffeinate' not in l and 'story.py' not in l and ' t_' not in l and not cpujob(l.split()[0])]
+        a = [l for l in subprocess.run(['pgrep', '-fl', 'Contents/MacOS/Blender'], capture_output=True, text=True).stdout.splitlines() if ' -b' in l and '/bin/zsh' not in l and 'caffeinate' not in l and 'story.py' not in l and 'film.py' not in l and ' t_' not in l and not cpujob(l.split()[0])]
         if not a: return
         time.sleep(1.5)
 LOCK = None
