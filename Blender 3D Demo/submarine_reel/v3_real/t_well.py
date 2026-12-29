@@ -1,0 +1,5 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sets import *; t = time.time()
+scene(32, 40); sky(rot=120); well(); village(dense=.6, treeat=()); rays((-.7, -.1, .6), WL, -5.2)
+q = PT.drum()+PT.querns(); g = group(q, name='c'); g.location = (0, .72, -4.2); g.rotation_euler.y = -.1; bubbles((0, .7, -2.6), (.5, .3, 1.6), 160)
+cam((0, -12.4, -1.9), (0, .4, -2.6), 50, 11); soak(WL, 0., L=4.2, depth=6.2); print('BUILD', round(time.time()-t, 1)); render(os.path.abspath('out/t_well.png'))

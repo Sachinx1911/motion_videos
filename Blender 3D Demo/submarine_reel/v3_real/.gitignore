@@ -1,0 +1,6 @@
+lib/
+out/
+__pycache__/
+stills/*.png
+[0-9]/
+1[0-9]/

@@ -1,19 +1,22 @@
-# Submarine reel: hand-over (29 Dec 2026, evening, Mac)
-User, 29 Dec 2026: the first storyboard (Windows PC) followed the reference too closely. He asked for our own unique storyboard for the same script, with free things only.
-**Status: new storyboard `v2_vihir/storyboard_v2.jpg` made, waiting for his OK. No video render before that (hard rule).**
+# Submarine reel: hand-over (29 Dec 2026, night, Mac)
+User, 29 Dec 2026: (1) the first storyboard (Windows PC) followed the reference too closely, make our own unique one with free things only; (2) the second one (`v2_vihir/`) was the right idea but looked like a cartoon: make it realistic, with the same things as the ghat truck video.
+**Status: realistic storyboard `v3_real/storyboard_v3.jpg` made, waiting for his OK. No video render before that (hard rule).**
 
 ## The idea ("Vihir")
-A village well cut open like a cake, so earth and water are seen. Ganya is a school boy, his partner is a white goat (Sangamneri). His submarine is a blue house drum "गण्या 1" with things from home: grinding stones (weight), 20 litre water jars (tanks), cycle pump (pressure), table fan (propeller), cricket bats (fins). Water pressure = blue water elephants standing on it: the drum is crushed, the thick steel ball is not. The real submarine is painted like an Indian truck. End: goat and fish, board "नको!".
+A village well cut open, so earth and water are seen. Ganya is a young man of about 25 in a checked cotton shirt (v2: school boy; changed on purpose: no realistic child in danger). His partner is a goat. His submarine is a blue plastic drum "गण्या 1" with things from home: grinding stones (weight), water jars (tanks), cycle pump (pressure), table fan (propeller), cricket bats (fins). Pressure = elephants made of water: the drum is crushed, the thick steel ball is not. The real submarine is painted like an Indian truck. End: Ganya sweats at the window, fish and a board "नको!".
 Script lines are the same as in the first storyboard (taken from the old `sheet.py`; the full prompt file is only on the Windows PC).
 
-## Files in `v2_vihir/`
-- `parts.py` all models, own code, on top of the skill `blender-3d-studio`. `story.py` 15 pictures, one a second, sets 40 m apart. `sheet.py` makes the sheet from `stills/`. `test.py` model sheet.
-- `SK=.claude/skills/blender-3d-studio/scripts/make.py`; `ONLY="7 11" python3 $SK build story.py` builds just these pictures (about 10 s, all 15 about 25 s); `python3 $SK look out/story.blend 6.5 10.5` renders them (picture n is at n-0.5 s; all 15 about 35 s); copy `out/look/s_NN.jpg` to `stills/`, then `python3 sheet.py`.
-- Nothing downloaded, nothing paid, MPFB not needed. Runs on the Mac with Blender 5.2.2. `out/` is not in git.
+## How it is made (same method as the ghat reel)
+Cycles on the graphics chip (Metal), real metres, Poly Haven photo textures and models (CC0), photo sky + sun, AgX. New here: people from MPFB 2.0.18 (free, extensions.blender.org) with MakeHuman CC0 skin and eyes; hair, brows, moustache, goat coat and grass are single strands; shirt and trousers are our own cut and fall by cloth physics; water with a light net on the walls and fog by depth.
+
+## Files in `v3_real/`
+- `story.py` one function a shot; `run.sh 4 7 15` renders these into `stills/` (`DRAFT=1 PC=30 SPP=20 ./run.sh 4` = quick look into `out/`). Build 5 to 25 s and 3 to 20 s a picture. Pictures queue on a lock and also wait for Blender jobs of other sessions.
+- `real.py` materials, water, camera, model loader. `sets.py` well, village, house. `props.py` drum, dome, stones, jars, sea, fish, grass, hull paint. `human.py` Ganya: `human(face={...})`, `reach aim leg turn fingers`, `settle` (cloth). `animal.py` the goat. `sheet.py` makes the sheet. `t_*.py` single tests.
+- `lib/` (900 MB, not in git). To get it again: `python3 getassets.py` (Poly Haven), `python3 getmh.py <patterns>` (MakeHuman, slow server), `blender -b -P lighttree.py` (lighter tree), MPFB zip unpacked to `lib/mpfb_x`. Blender must run with `BLENDER_USER_RESOURCES=$PWD/lib/bl` (run.sh does it), so the user's own Blender is not touched.
 
 ## For the moving version
-Elephants need softer joints (ear and body overlap shows), shot 5 needs clearer yellow air inside the drum, Ganya does not tilt with the drum yet (shots 4, 6, 10), people hold nothing really (shot 15 handle is only near his hand), water column in shot 10 is one smooth piece. Video time per frame not measured.
+Not built yet: every picture is one still. Needed: walk and swim movement for man and goat, cloth over time, moving water surface and bubbles, water jet in shot 10 (now one frozen shape), hair following the head. The time of one full-size frame has not been measured.
 
 ## Open decisions (user)
 1 storyboard OK, 2 voice (repo uses ElevenLabs "Bunty", he gives `vo.mp3`), 3 reword the script or not (it is someone else's; advice: yes, before the voice).
-The old version (`board.py`, `hero.py`, `kit.py`, `storyboard.jpg`) stays as it was, not used.
+Older versions stay as they were, not used: `v2_vihir/` and `board.py`, `hero.py`, `kit.py`, `storyboard.jpg`.
