@@ -1,14 +1,16 @@
 # Fog on the highway: high beam or low beam (Marathi, 9:16, about 40 s)
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
-**Step now: B3, waiting for the user's voice file** (text: `voice_text.txt`). **Script final, user's yes on 29 Dec 2026: do not change a word.**
+**Step now: B4, waiting for the user's OK on the shot description.** B3 done on 29 Dec 2026: `vo.mp3` (42.6 s, ElevenLabs, not sped up), film 43.8 s. **Script final: do not change a word.**
+Voice compared with the text: every paragraph is there in the right order (large-v3-turbo on the CPU; the user should still listen for pronunciation).
+Seconds in the voice: high beam 0.5, लावला 1.0, गायब 3.2 | आणि पुढे 9.2 | 120 at 14.3, फक्त पन्नास 17.0 | ब्रेक 18.8, धडक 19.9 | हाय बीम बंद 22.7, लो बीम 24.2, फॉग लॅम्प 25.1 | चाळीस 28.6 | हॅझर्ड 30.9 | पूर्ण बाहेर 38.1 | हाय की लो 41.5.
 **B4 (all 10 shots in words) was shown to the user on 29 Dec 2026; the OK is awaited, no 3D built yet.** Decided in it, unless the user objects:
 - 03 carries "काल्पनिक चित्र". 04 also shows "80 km/h, ओला रस्ता" small (that is what 120 m means) and 50 beside 120.
 - 05: `rush` and `edges` end before `freeze`; the number 15,115 comes only on the frozen picture (camera.md 11: no effect over a number).
 - 09: hazard lights ON once the car stands off the road (source: Cyberabad Police). 10: last 0.6 s = inside the car, hand at the switch, so it loops into 01.
 - India: steering wheel on the right, driving on the left, lay-by on the left.
 
-While the voice is not here: B4 (description of every shot in words, ask for the OK) with the guessed lengths. With the voice: `reel.py voice . FILE`, then B5 board, `camera`, rough. No final render without the user's yes. `scene.py` is still the empty template.
+After the OK: B5 board, `camera`, rough. No final render without the user's yes. `scene.py` is still the empty template.
 
 ## Why this topic
 In the news now: 23 Dec 2026, 17 to 20 vehicles on the Delhi-Dehradun Expressway, Baghpat. Similar shorts exist (hazard lights in 3D by @imagine_how, high beam in Hindi); no Marathi one was found. View numbers were not found.
@@ -40,3 +42,7 @@ Left out on purpose: "in fog you feel slower than you are" (studies disagree).
 | 10 | `view([a,b])` front, slow push | - | ends like 01 begins |
 Not every effect is used: too many would spoil the film. Before board: `angles`, `turn`, `lamps`; before rough: `touch`, `camera`.
 Imagined scene: write "काल्पनिक चित्र" small on shot 03 or 05. No real place, no real accident, no blow shown.
+
+## What the skill lacked or did wrong (repair in the skill at the end)
+1. `voice`: border 02/03 was one phrase late (10.09 instead of 9.07 s): "आणि पुढे," fell into shot 02, because the base model hears Marathi badly. Corrected here by hand. Wanted: use a larger model when it is already on the computer, and print a warning when the heard words of a shot do not fit its text.
+2. `voice`: the large model skipped 15 to 29 s when it got the whole file at once; heard well in a piece of 18 s. Wanted: give it pieces cut at pauses.
