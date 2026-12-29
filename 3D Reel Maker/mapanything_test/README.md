@@ -1,4 +1,6 @@
 # MapAnything test (29 Dec 2026)
+**Closed 29 Dec 2026: not used for our videos (its pictures are torn and blurred). The program and model in `~/mapanything-test` were deleted; to run this again they must be downloaded anew (4.8 GB).**
+
 Photos of a real place -> 3D in about real metres. Program and model live outside the repo in `~/mapanything-test` (4.9 GB). Model: `facebook/map-anything-apache` (commercial use allowed; never use `facebook/map-anything`, it is non-commercial). Repo commit b9e220c.
 
 Run: put photos in `~/mapanything-test/JOB/img/*.jpg`, then in `~/mapanything-test`:
