@@ -19,6 +19,7 @@ video     rough FOLDER [--shots ..] small quick video with voice, words and soun
           redo FOLDER 03,05         forget the pictures of these shots (after a change)
           join FOLDER rough|final   only words, sound, effects, passages and joining again
           check FOLDER [file]       length, size, loudness, black or frozen parts, sheet of pictures
+          judge FOLDER [file]       light, sound and pace: dark, flat, burnt, silent hits, dead seconds, shots that look alike
           cover FOLDER 01:0.5 "TEXT [yellow]"    cover picture 1080x1920"""
 import sys,os,re,json,pathlib,subprocess,shutil,time
 H=pathlib.Path(__file__).resolve().parent; K=H.parent; sys.path.insert(0,str(H)); sys.dont_write_bytecode=True
@@ -108,6 +109,7 @@ def main():
         return
     if c=='join': import join; m=sys.argv[3]; join.make(prj,s,m,Q[m][4],None,name=m); return
     if c=='check': import join; f=pathlib.Path(sys.argv[3]).expanduser() if len(sys.argv)>3 else out/'final.mp4'; f=next((x for x in(f,prj/f,out/f) if x.exists()),None) or die(f'{f} not found'); join.check(f,out,[sum(float(y['secs']) for y in S[:i]) for i in range(1,len(S))]); return
+    if c=='judge': import judge; F=[pathlib.Path(sys.argv[3]).expanduser()] if len(sys.argv)>3 else [out/'final.mp4',out/'rough.mp4']; f=next((y for x in F for y in(x,prj/x,out/x) if y.exists()),None); f or print('no video yet: only the plan is read'); judge.judge(f,S,s.get('music')!='none'); return
     if c=='cover':
         n,a=sys.argv[3].split(':'); x=[y for y in S if y['id']==n][0]; i=int(nfr(x)*float(a)); f=out/'one'/f'{n}_cover.jpg'; render(prj,'board',[(n,[i],f.name)],out/'one',(1080,1920,48,False,1)); import web; web.cover(f,sys.argv[4],out/'cover.jpg'); return
     die('unknown command '+c)

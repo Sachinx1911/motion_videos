@@ -10,6 +10,8 @@
 | Traffic that keeps distance, brakes, starts at a signal | `q=Queue(8,12,14,lead=lambda t:14 if t<3 else 0)`, place vehicle i by `q.at(i,t)[0]` on a `Path`; `q.min` = smallest gap |
 | Machine opens and shows its parts | `x=Opened([(cover,(0,0,.6)),(fan,(0,.4,0)),...])`, `x.at(ease((t-1)/3))` |
 | People at a distance: walk, run, stand | `a=Person(at=(2,0,0),turn=pi/2,shirt='#4f6a80',head='turban',long=True)`, `a.walk(t,1.3)` and move `a.o` 1.3*t metres to its front; feet do not slide on a straight way. At most a fifth of the picture height, no close view; other `seed` = other step and look |
+| One big action with weight: goes back, moves, lands | `act(t,start,secs,pull=.10,land="heavy")`, lands at start+secs |
+| Cable, tag, mirror, ear that follows it | `g=trail(lambda t:act(t,1,1.2),hz=1.5)`, add `g(t)` to its angle |
 | Falling, braking, flicker | `fall brake nz` in `engine.py` |
 
 ## How long things take (seconds)

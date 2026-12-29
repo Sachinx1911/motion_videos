@@ -33,5 +33,27 @@ Change ONE thing, look again. Three tries on the same fault without success: cha
 - **City at night**: different colours of lamps, a third of the windows dark, wet ground doubles the lights.
 - **People**: weight on one leg, never two arms alike, nobody looks at the camera, clothes of the place and season. Far away or from behind.
 
+## Outdoor picture: ten steps, in this order
+One step, one picture, look, then the next. Do not add plants to a hill that is still smooth.
+| # | Step | With what | It is right when |
+|---|---|---|---|
+| 1 | Ground with real form | `hills`, `cliff`, `fbm` mesh, points denser near the camera; a wall or cliff is its own mesh | ridges and gullies, no smooth bump |
+| 2 | Material by slope and height | `ground_mat`, `cliff_mat` do it; own ground: normal z = steep is rock, flat is soil and grass, 3 sizes of noise | no sharp border, no single green |
+| 3 | Leaves as leaves | `tree_mesh`, `grass`; never cones or balls | the edge against the sky is ragged |
+| 4 | Many copies | the same mesh data again, each turned, sized, tinted; 3 or 4 different ones | no two neighbours alike |
+| 5 | Shade | one low sun; shade cool, not black | big things throw a shadow on small ones |
+| 6 | Light through leaves | sun behind the plants, `through(leaf_material)` | grass glows at the edge of the shade |
+| 7 | Water is a mirror | `Lake`: camera low = mirror, from above = dark bed | the far shore stands in the water |
+| 8 | Water moves | `Lake.at(t)`, `falls=` stronger near a waterfall or boat | the mirror is broken, not blurred |
+| 9 | Air | haze is built in; `Mist` low over water; near things stay clear and dark | far hills paler, front not milky |
+| 10 | Small lights | window or lamp `emit` 4 to 9 + a real `area`; `"look":{"glow":.2}` | only the lamps glow, not the sky |
+Last check: nothing floats, no tree in the water or on a steep wall, stones and posts at the waterline are `wet`.
+| The user says | Do |
+|---|---|
+| "looks like a game" | finer noise in material and bump, more ridges |
+| "grey, milky" | less mist near the camera, darker shade, `tone` strong |
+| "water looks like plastic" | camera lower, `ripple` .5 to .8, darker `colour`, something on the far shore to mirror |
+| "trees look false" | one tree alone with `turn`, smaller and more leaves |
+
 ## Lamps
 A glowing surface (screen, bulb, hot iron) shows itself but gives noisy light. Glow 2 to 4 in the material, and a real `area` lamp in front of it for the light it throws. Lamps behind the scene must not be seen by the camera.

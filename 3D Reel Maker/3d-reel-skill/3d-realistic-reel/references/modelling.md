@@ -10,7 +10,7 @@ Everything is made by code from boxes, turned shapes, tubes and numpy meshes. He
 - `lib/camera.py`: everything about the camera, guide `camera.md`.
 - `lib/engine.py` (read its top lines): `cam shake ease ez part lerp nz brake fall mix3 outdoor studio area Pool mark apart temp show shot`.
 - `lib/road.py`: ghat road, truck, cars, gravel bed, smoke, flying stones. `lib/ghat.py` trees, cliff, far hills, grass, sky. `lib/truck.py` truck, cab, hands. `lib/extras.py` car, pedal and shoe, stones.
-- `lib/more.py`: `Sea Rain Flag Shatter bake_gas Gas hills streets model skyphoto` (how: `references/films.md`). `lib/motion.py`: `tempo Spring Path Queue Opened Person` (how: `references/motion.md`).
+- `lib/more.py`: `Sea Rain Flag Shatter bake_gas Gas hills streets model skyphoto` (how: `references/films.md`). `lib/nature.py`: `Lake Mist wet through` (calm water, mist, wet edge, light through leaves). `lib/motion.py`: `tempo Spring Path Queue Opened Person` (how: `references/motion.md`).
 - `example/ghat/scene.py`: 14 finished shots. Read two or three before writing your own. Do not read all library files whole: search the function you need.
 
 ## Rules of a scene file

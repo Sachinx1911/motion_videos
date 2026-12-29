@@ -14,6 +14,7 @@ Read the row of the film you make, not the whole page. `more` = `lib/more.py`, `
 | Product, advertisement | outline in rim light, detail, whole with name | `studio()`, lens 85, one accent colour | only the owner's own logo |
 | Body, cell, medicine | one process, 3 steps | OWN round shapes, `sss`, `studio()` | say what is simplified; no medical advice |
 | Space, science | one sun, one idea, size comparison | OWN balls, hard light, dark `studio(back='#000000')` | no sound in space, true order of sizes |
+| Lake, river bank, ghat steps, farm at dawn, monsoon green | quiet wide picture, one thing moves, the reason, wide again | `nature`: `Lake Mist wet through`, `ghat` trees and grass, `hills` | `realism.md` ten steps; a flood or rough sea is `Sea` |
 | Farming, nature, animals | season, problem, method, result | `ghat` trees and grass, `hills`, ready plants | animals only far, from behind, or as an outline |
 | Money, data | things instead of bars: coins, towers, water level | `count` in story.json, boxes that grow | start at zero, same scale both sides, 5 values at most |
 | Story with people | see "People" | hands, feet, back, shadow, far figure (`Person`) | faces and talk look false: say so before the storyboard |
@@ -34,6 +35,13 @@ All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `hills(file,lat,lon,km)`: real ground. File: 1 degree of land, about 13 MB, `https://s3.amazonaws.com/elevation-tiles-prod/skadi/N18/N18E073.hgt.gz` (unpack it). 30 m a point: good for drone views from 300 m up, too rough for close ground. Credit the data source (terrain tiles, docs/attribution.md of tilezen/joerd).
 - `streets(file,lat,lon)`: real houses of a place as plain blocks. File from overpass-turbo.eu: `[out:json];way["building"](south,west,north,east);out geom;` Small villages are often empty on the map: look first. Credit on the screen: © OpenStreetMap contributors.
 - `model(file,length)`: a ready model, put on the ground in the right size. `skyphoto(file)`: light from a 360 photo.
+
+## Tools in `lib/nature.py` (calm water and green)
+`from nature import *`. Seen as pictures: lake, mirror, moving ripples and mist are good; `through` is strong on grass, weak on trees with thick leaves; `wet` is quiet, use `dark=.3` near the camera. Not tried yet: `falls`.
+- `Lake(size,at,ripple,falls=(x,y,metres))`: still water. The ground must go below the water height and come up at the shore. `.at(t)` in the pose.
+- `wet(M(...),level,height).done()`: dark wet edge, on the ground, stones, posts, a boat, a wall after a flood.
+- `through(material,k)`: on a finished leaf, grass or petal material; only seen with the sun behind the plants.
+- `Mist(size,at,height,k)`: low mist. Seen best with the camera low and something dark behind it.
 
 ## Order for a film with an opened machine
 Real thing, thin lines show what is inside, cover opens, parts come out one by one with name, one part works slowly, all go back, it runs at full speed. Grey for what is not explained now, colour for the part you talk about.

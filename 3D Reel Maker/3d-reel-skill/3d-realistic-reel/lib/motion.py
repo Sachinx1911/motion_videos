@@ -97,3 +97,16 @@ class Person:
     def run(s,t,v=3.6): s._gait(t,v,.36,1.15*s.k*math.sqrt(v/3.6),.20,.10,.85,.06,.75,1.45,.20)
     def stand(s,t):
         k=s.k; w=nz(t*.25,s.seed+3); h=.075*k; s._pose(Vector((.03*k*w,0,(sum(s.L)*.992+h+.02*k)+.002*math.sin(t*1.6))),.05*w,-.05*w,.02,{x:(.03*x*k,h,0) for x in(-1,1)},{x:(.04+.03*nz(t*.4,s.seed+x),.18) for x in(-1,1)},.5*nz(t*.3,s.seed+9))
+# ---- weight: go back a little, move, land, and what hangs on it comes to rest later
+def act(t,start,secs,pull=.10,land='soft',wind=.34):
+    """one clear action, 0 -> 1. First it goes back a little (pull = share of the way, 0 = none), then it moves. It touches down exactly at start+secs: put the sound there ("at" in story.json).
+    land: soft (door, hand, lid) · heavy (gathers speed, stops hard, small return after) · light (quick start, drifts to rest: paper, leaf, cloth) · drop (full speed at the end, stays)"""
+    u=(t-start)/secs; w=wind if pull else 0.
+    if u<=0: return 0.
+    if u<w: return -pull*ease(u/w)
+    if u>=1: return 1-.035*math.exp(-(t-start-secs)/.09)*abs(math.sin((t-start-secs)*19)) if land=='heavy' else 1.
+    x=(u-w)/(1-w); return lerp(-pull,1,dict(soft=lambda:x*x*x*(x*(x*6-15)+10),heavy=lambda:x**2.4,light=lambda:1-(1-1.12*x*x/(x+.12))**2.6 if x<1 else 1.,drop=lambda:x*x)[land]())
+def trail(f,hz=1.5,damp=.2,k=1.):
+    """what hangs loosely on a moving thing: cable, tag, mirror, ear, tail, water in a glass. f(time) = the movement of the thing (metres or angle). Gives g(t) to ADD to the loose part: 0 at rest, stays behind while the thing moves, swings past, comes to rest. hz: heavy .8, light 2.5. damp: .1 long, .4 short"""
+    w=2*pi*hz; d=w*math.sqrt(1-damp*damp); T=min(4.,5/(damp*w)); x=(np.arange(140)+.5)/140*T; h=np.exp(-damp*w*x)*np.sin(d*x); h/=h.sum()
+    return lambda t:k*(float(sum(a*f(t-b) for a,b in zip(h,x)))-f(t))
