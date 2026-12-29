@@ -1,8 +1,8 @@
 # Fog on the highway: high beam or low beam (Marathi, 9:16, about 40 s)
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
-**Step now: B3, waiting for the user's voice file** (text: `voice_text.txt`, script shown 29 Dec 2026, user may still change it).
-Next: `reel.py voice . FILE`, then B4 description, B5 board, `camera`, rough. No final render without the user's yes. `scene.py` is still the empty template.
+**Step now: B3, waiting for the user's voice file** (text: `voice_text.txt`). **Script final, user's yes on 29 Dec 2026: do not change a word.**
+While the voice is not here: B4 (description of every shot in words, ask for the OK) with the guessed lengths. With the voice: `reel.py voice . FILE`, then B5 board, `camera`, rough. No final render without the user's yes. `scene.py` is still the empty template.
 
 ## Why this topic
 In the news now: 23 Dec 2026, 17 to 20 vehicles on the Delhi-Dehradun Expressway, Baghpat. Similar shorts exist (hazard lights in 3D by @imagine_how, high beam in Hindi); no Marathi one was found. View numbers were not found.
