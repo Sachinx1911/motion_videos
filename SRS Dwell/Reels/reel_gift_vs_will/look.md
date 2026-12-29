@@ -1,5 +1,5 @@
 # look.md: reel_gift_vs_will = "दोन दारं, दोन पाट्या" (two doors, two nameplates)
-Status: PROPOSED 30 Dec 2026, waiting for the user's OK. Preview: site/look_preview.html, out/look_preview.jpg (6 frames).
+Status: APPROVED by the user 30 Dec 2026 ("Look OK"). Preview: site/look_preview.html, out/look_preview.jpg (6 frames).
 User, 30 Dec 2026: no Flow images in this reel, motion graphics drawn in code. The photo look was stopped before anyone saw it.
 
 - Idea: the brass nameplate over a door always names the owner. Gift deed registered = the plate flips to मुलगा. Will = the plate stays प्रकाशराव. Whoever stands in the doorway owns the house.
