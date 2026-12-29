@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#000}#t{display:flex;width:3240px}svg{display:block}
+</style></head><body><div id="t"></div><script src="art.js"></script><script>
+// three thumbnail ideas (user, 30 Dec 2026: "ajun badal hava"). A = price tag on the house, B = torn face, C = the voice behind the door.
+const LG=(id,st,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const RG=(id,cx,cy,r,st)=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r}">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const DS='<filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter><filter id="bl"><feGaussianBlur stdDeviation="30"/></filter>';
+const LOGO=(f,y=70)=>`<image href="a/${f}" x="450" y="${y}" width="180" height="124"/>`;
+const W=(d,h)=>`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}<defs>${DS}${d}</defs>${h}</svg>`;
+// ---------- A: a one crore house with a 200 rupee tag ----------
+const winA=(x,y)=>`<rect x="${x}" y="${y}" width="120" height="126" rx="8" fill="#7A3F1E"/><rect x="${x+10}" y="${y+10}" width="100" height="106" rx="4" fill="url(#aw)"/><path d="M${x+60} ${y+10} v106 M${x+10} ${y+60} h100" stroke="#7A3F1E" stroke-width="8"/>`;
+const TA=W(LG('ab',[[0,'#FFD53D'],[1,'#FFB400']])+LG('ar',[[0,'#E2453B'],[1,'#A81E1E']])+LG('af',[[0,'#FFFFFF'],[1,'#F1E6D0']])+LG('as',[[0,'#D9C7A6'],[1,'#BFA97F']])+LG('aw',[[0,'#BFE6FF'],[1,'#6FB4E0']])+LG('ad',[[0,'#8A4B24'],[1,'#5E2F14']])+RG('ag',540,1150,760,[[0,'#FFF6CF',.95],[1,'#FFF6CF',0]]),
+`<rect width="1080" height="1920" fill="url(#ab)"/><rect width="1080" height="1920" fill="url(#ag)"/>${[...Array(18)].map((_,i)=>`<path d="M540 1180 L${540+1900*Math.cos(i*Math.PI/9)} ${1180+1900*Math.sin(i*Math.PI/9)} L${540+1900*Math.cos(i*Math.PI/9+.17)} ${1180+1900*Math.sin(i*Math.PI/9+.17)}z" fill="#fff" opacity=".13"/>`).join('')}
+<g filter="url(#sh)"><rect x="434" y="62" width="212" height="140" rx="22" fill="#fff"/></g>${LOGO('logo_gold.png')}
+${T(540,400,150,'₹1 कोटीचं घर',C.ink).replace('₹1','<tspan font-family="M">₹</tspan><tspan font-family="P" font-weight="900" font-size="146">1</tspan>')}
+<g filter="url(#ds)"><path d="M190 1640 V1010 H640 V1640z" fill="url(#af)"/><path d="M640 1010 H900 V1640 H640z" fill="url(#as)"/><path d="M120 1030 L400 700 H770 L960 1030z" fill="url(#ar)"/><path d="M400 700 L690 1030 H960 L770 700z" fill="#000" opacity=".16"/><rect x="120" y="1018" width="840" height="30" rx="8" fill="#7E1616"/></g>
+${winA(240,1110)}${winA(700,1110)}<rect x="450" y="1300" width="150" height="340" rx="8" fill="url(#ad)"/><circle cx="572" cy="1480" r="10" fill="${C.brassL}"/><rect y="1640" width="1080" height="280" fill="#D99300" opacity=".55"/><rect x="0" y="1638" width="1080" height="10" fill="#B87900" opacity=".5"/>
+<path d="M400 702 C 250 860 220 1080 352 1290" fill="none" stroke="#5E2F14" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(610 1290) rotate(-9)" filter="url(#ds)"><path d="M-330 -90 L-240 -180 H330 a26 26 0 0 1 26 26 V154 a26 26 0 0 1 -26 26 H-240 L-330 90z" fill="#fff"/><path d="M-306 -80 L-230 -156 H326 V156 H-230 L-306 80z" fill="none" stroke="${C.red}" stroke-width="8"/><circle cx="-258" cy="0" r="26" fill="#FFC21E" stroke="#5E2F14" stroke-width="8"/>${N(52,68,216,'₹200',C.red)}${T(52,128,54,'स्टॅम्प ड्युटी',C.ink)}</g>
+${T(540,590,170,'मुलाला दिलं<tspan font-family="P" font-weight="900" fill="'+C.red+'">!</tspan>',C.red)}`);
+// ---------- B: one face, two endings, torn in the middle ----------
+const Z=[...Array(25)].map((_,i)=>[540+(i%2?26:-26)+((i*37)%19-9),i*80]);
+const path=(s)=>s==='l'?`M0 0 L${Z.map(p=>p.join(' ')).join(' L')} L0 1920z`:`M1080 0 L${Z.map(p=>p.join(' ')).join(' L')} L1080 1920z`;
+const TB=W(LG('bl1',[[0,'#0C1A38'],[1,'#27457C']])+LG('br1',[[0,'#FFE08A'],[1,'#F5A800']])+`<clipPath id="cl"><path d="${path('l')}"/></clipPath><clipPath id="cr"><path d="${path('r')}"/></clipPath>`+RG('bd',300,1150,700,[[0,'#0C1A38',0],[1,'#0C1A38',.55]])+RG('bs',820,900,700,[[0,'#FFF7D6',.8],[1,'#FFF7D6',0]]),
+`<g clip-path="url(#cl)"><rect width="1080" height="1920" fill="url(#bl1)"/>${[...Array(46)].map((_,i)=>`<path d="M${(i*97)%560} ${(i*211)%1900} l-14 74" stroke="#9FC0EE" stroke-width="4" opacity=".35" stroke-linecap="round"/>`).join('')}${G(540,2960,3.55,VIN({mood:-1,look:0}))}<rect width="1080" height="1920" fill="url(#bd)"/></g>
+<g clip-path="url(#cr)"><rect width="1080" height="1920" fill="url(#br1)"/><rect width="1080" height="1920" fill="url(#bs)"/>${G(540,2960,3.55,PRA({mood:1,look:0}))}</g>
+<path d="M${Z.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" filter="url(#ds)"/>
+<g filter="url(#ds)"><rect x="110" y="262" width="860" height="330" rx="40" fill="#fff"/></g>${T(540,400,132,'दोघांचं घर,',C.ink)}${T(540,550,132,'<tspan fill="'+C.red+'">1 कागद</tspan> वेगळा',C.ink)}
+<g filter="url(#ds)"><g transform="rotate(-4 270 1560)"><rect x="40" y="1490" width="450" height="140" rx="24" fill="${C.red}"/>${T(265,1590,92,'वृद्धाश्रमात','#fff')}</g><g transform="rotate(4 820 1560)"><rect x="610" y="1490" width="420" height="140" rx="24" fill="${C.ok}"/>${T(820,1590,92,'घरातच','#fff')}</g></g>${LOGO('logo_white.png',80).replace('x="450"','x="130"')}`);
+// ---------- C: a voice from behind the closed door ----------
+const TC=W(LG('cw',[[0,'#3B0D12'],[1,'#7A1A1F']])+LG('cd',[[0,'#C98A4E'],[.5,'#A9683A'],[1,'#7C4726']],1,0)+RG('cg',540,1000,820,[[0,'#FF9F5A',.55],[1,'#FF9F5A',0]])+LG('cf',[[0,'#4A1216'],[1,'#1E0709']]),
+`<rect width="1080" height="1920" fill="url(#cw)"/><rect width="1080" height="1920" fill="url(#cg)"/><rect y="1600" width="1080" height="320" fill="url(#cf)"/>
+<g filter="url(#ds)"><rect x="230" y="700" width="620" height="910" rx="14" fill="#4A2812"/><rect x="266" y="736" width="548" height="874" rx="6" fill="url(#cd)"/></g>${[[306,776],[560,776],[306,1190],[560,1190]].map(([x,y])=>`<rect x="${x}" y="${y}" width="214" height="${y<900?374:380}" rx="12" fill="#000" opacity=".16"/><rect x="${x+16}" y="${y+16}" width="182" height="${y<900?342:348}" rx="8" fill="#fff" opacity=".07"/>`).join('')}
+<rect x="266" y="1598" width="548" height="14" fill="#FFD46B"/><path d="M266 1612 H814 L930 1720 H150z" fill="#FFD46B" opacity=".35" filter="url(#bl)"/>
+<g transform="translate(748 1190)"><rect x="-22" y="-60" width="44" height="150" rx="14" fill="url(#brass)"/><circle r="26" fill="${C.brassL}"/><circle r="12" cy="58" fill="#3A2A10"/></g>
+<g transform="translate(540 2070) scale(1.95)">${PERSON({top:'#4C8BD0',topD:'#3A74B4',bot:'#77818F',hair:'#EDEFF2',col:'#4C8BD0',L:[-96,-310,-104,-222],R:[96,-310,104,-222],over:`<path d="M-54 -528 q0 -52 54 -52 q54 0 54 52 q0 78 -54 78 q-54 0 -54 -78z" fill="#D9A074"/><path d="M-56 -520 q-8 -78 56 -78 q64 0 56 78 q0 36 -14 58 q-16 -8 -42 -8 q-26 0 -42 8 q-14 -22 -14 -58z" fill="#EDEFF2"/><path d="M-30 -560 q30 -22 60 0" stroke="#D5DAE2" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-22 -438 h44 v-22 h-44z" fill="#C48A5E"/>`,held:G(-104,-92,.86,BAG())})}</g>
+<g filter="url(#ds)"><path d="M470 640 L540 850 L640 640z" fill="#fff"/><rect x="60" y="262" width="960" height="400" rx="60" fill="#fff"/></g>${T(540,430,158,'“बाबा, घर',C.ink)}${T(540,610,176,'आता माझं!”',C.red)}${LOGO('logo_white.png')}`);
+document.getElementById('t').innerHTML=TA+TB+TC;
+Promise.all([document.fonts.load('800 50px M','अ'),document.fonts.load('600 50px M','अ'),document.fonts.load('900 50px P')]).then(()=>{window.READY=true});
+</script></body></html>

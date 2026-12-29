@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#000}svg{display:block}
+</style></head><body><div id="t"></div><script src="art.js"></script><script>
+// thumbnail (user, 30 Dec 2026: unique, must create curiosity): the father outside in the dark, his name plate hanging by one nail, somebody else in the lit doorway.
+// Text and faces inside y 240-1680 (3:4 grid crop).
+const LG=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const son=SON1({mood:0,R:[104,-318,60,-250],L:[-104,-318,-60,-250]});
+document.getElementById('t').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}<defs>${LG('wall','#0B1730','#1C3260')}${LG('lit','#FFF3C4','#FFC24A')}${LG('fl','#33415F','#141F38')}
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD46B" stop-opacity=".75"/><stop offset="1" stop-color="#FFD46B" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm" gradientUnits="userSpaceOnUse" cx="800" cy="1250" r="760"><stop offset="0" stop-color="#FFC24A" stop-opacity=".55"/><stop offset="1" stop-color="#0B1730" stop-opacity=".25"/></radialGradient>
+<filter id="sil" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .09  0 0 0 0 .11  0 0 0 0 .20  0 0 0 1 0"/></filter><filter id="b"><feGaussianBlur stdDeviation="26"/></filter><filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+<mask id="fm"><g transform="translate(300 2290) scale(2.35)">${VIN({mood:-1,look:.9,tilt:3}).replace(/#[0-9A-Fa-f]{6}/g,'#ffffff').replace(/#fff(?![0-9a-f])/g,'#ffffff').replace(/opacity="[^"]*"/g,'')}</g></mask></defs>
+<rect width="1080" height="1920" fill="url(#wall)"/><rect y="1560" width="1080" height="360" fill="url(#fl)"/><ellipse cx="800" cy="1230" rx="620" ry="760" fill="url(#glow)"/>
+<path d="M660 1590 H950 L1130 1920 H330z" fill="#FFC95C" opacity=".55" filter="url(#b)"/>
+<g transform="translate(805 1590)"><rect x="-182" y="-700" width="364" height="700" rx="8" fill="#5B3520"/><rect x="-156" y="-674" width="312" height="674" fill="url(#lit)"/><g filter="url(#sil)" transform="translate(6 0) scale(1.06)">${son}</g></g>
+<g transform="translate(812 832) scale(1.06)">${PLATE('मुलगा','#2A8C82',300)}</g>
+<g transform="translate(800 1572) rotate(-7) scale(1.12)" filter="url(#ds)"><g>${PLATE('विनायकराव',C.blue,350)}</g><path d="M96 -50 L78 -14 L100 6 L82 50" fill="none" stroke="#3A2A10" stroke-width="5" stroke-linejoin="round"/></g>
+<g transform="translate(296 2290) scale(2.35)">${VIN({mood:-1,look:.9,tilt:3})}</g>
+<rect width="1080" height="1920" fill="url(#warm)" mask="url(#fm)" style="mix-blend-mode:soft-light"/><rect width="1080" height="1920" fill="#0B1730" opacity=".04" mask="url(#fm)"/>
+<g filter="url(#ds)">${T(540,425,196,'बाबांची','#fff')}${T(540,672,268,'1 चूक',C.hal).replace('1 चूक','<tspan font-family="P" font-weight="900" font-size="250">1</tspan> चूक')}</g>
+<image href="a/logo_white.png" x="450" y="70" width="180" height="124" opacity=".95"/></svg>`;
+Promise.all([document.fonts.load('800 50px M','अ'),document.fonts.load('600 50px M','अ'),document.fonts.load('900 50px P')]).then(()=>{window.READY=true});
+</script></body></html>
