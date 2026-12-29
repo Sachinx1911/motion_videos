@@ -35,9 +35,6 @@ Change ONE thing, look again. Three tries on the same fault without success: cha
 
 - **Snow and ice**: snow is never pure white: blue in the shade, warm in the sun, soft pink at thin edges. It lies on everything that looks up. A wheel leaves tread and throws grains that slow down in the air.
 
-## How rough is it (the second number of `M`)
-Wet ground, clear ice .05 to .1 · car paint, glazed tile .25 to .35 · old ice, polished wood .2 to .4 · plastic .4 to .5 · worn metal .35 to .6 · painted wall, concrete .8 · loose snow, cloth, dry earth .9 · tyre .95. Two materials side by side with the same number look like plastic: keep .3 between them. A big surface needs patches of another number (`Ice` does it: smooth ice, rough snow on it).
-
 ## Which part makes it real: switch one off
 The picture looks false and you do not know why: make the same frame again with ONE thing off or on, side by side: small bumps, different roughness, sky photo, soft edge of the shade (sun size), contact darkness, mirror, light through thin things, grains, mist, blur, colour look. Soft shade, contact darkness, true mirrors and movement blur are always there in this renderer; the others are your work. The same comparison is also a film: "same scene, one thing added each time" (one switch every 3 to 4 seconds, camera still, name of the thing on the screen).
 

@@ -1,4 +1,5 @@
 # Other kinds of films: what each needs, and what to be careful of
+How to think about a topic that has no row here: `choose.md`.
 Read the row of the film you make, not the whole page. `more` = `lib/more.py`, `motion` = `lib/motion.py` (tested tools, no add-on). OWN = model it in the scene file.
 
 | Film | Shape that works | Things and tools | Careful |
@@ -45,11 +46,11 @@ All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `Mist(size,at,height,k)`: low mist. Seen best with the camera low and something dark behind it.
 
 ## Tools in `lib/snow.py` (snow, ice, mud, sand)
-`from snow import *` (brings `nature` with it). Seen as pictures (`snow_tools_test.jpg`, before and after): all good on snow. Mud, sand, dust, moss and ash use the same tools with other colours: not seen yet, make one picture first.
-- `cover(M(...),colour,amount).done()`: snow, dust, moss, ash, wet leaves on every face that looks up. On the car, trees, roofs, stones too: one clean thing in a snow picture looks pasted in.
+`from snow import *` (brings `nature` with it). Seen as pictures (`snow_tools_test.jpg`, before and after): all good on snow; also seen on mud and sand (tracks, grains, earth banks), moss on a wall and dust on wood (`reuse_test.jpg`). Ash and wet leaves: not seen yet.
+- `cover(M(...),colour,amount).done()`: snow, dust, moss, ash, wet leaves on every face that looks up; `amount` 1.0 and more = patches on upright walls too (moss). On the car, trees, roofs, stones too: one clean thing in a snow picture looks pasted in.
 - `snow().done()`: deep snow. Thin edges glow warm pink with the sun behind them.
 - `banks(path,off,m,height,width)`: ploughed heap beside a road, `off` minus = left.
-- `TR=Tracks(path,track,w)`, `TR.at(metres)` in the pose: tyre marks with tread, only behind the vehicle. Metres = where the REAR wheels are. Mud: `colour='#4a3a2a'`.
+- `TR=Tracks(path,track,w)`, `TR.at(metres)` in the pose: tyre marks with tread, only behind the vehicle. Metres = where the REAR wheels are. Mud `colour='#4b3522',rough=.4,deep=.035`, sand `'#b98c56',rough=.92`: always a little darker than the ground.
 - `Ice(size,at,cracks,snow_)`: frozen lake. The ground must go below it. Camera low = mirror.
 - `K=Kick(m,n)`, in `fx(t)`: `K.at(t,emit)`: grains thrown by a wheel or foot. `drag`: stone .2, sand 1.5, snow 4, dust 8. Fine cloud between the grains: `Pool`.
 

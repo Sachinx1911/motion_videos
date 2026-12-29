@@ -62,16 +62,16 @@ Say: "सगळं install झालं, तुमचा computer तयार �
 | 9 | Delivery | video, cover, texts | Next topic? |
 
 ### B1. Topic
-Ask: do you have a topic, or shall I suggest? Suggest 5, each one line: the question it answers + why people stop + what is seen. Good for this tool: machines, vehicles, roads, water, buildings, nature, "what happens if", "how does it work", safety. Weak: famous faces, talking people, crowds of real humans, real brands (say so, and turn the topic to things, hands, vehicles, places). Read `references/modelling.md` "What works"; for anything that is not a road film also the row in `references/films.md`.
+Ask: do you have a topic, or shall I suggest? Suggest 5, each one line: the question it answers + why people stop + what is seen. Good for this tool: machines, vehicles, roads, water, buildings, nature, "what happens if", "how does it work", safety. Weak: famous faces, talking people, crowds of real humans, real brands (say so, and turn the topic to things, hands, vehicles, places). Read `references/modelling.md` "What works"; for anything that is not a road film also the row in `references/films.md`. When the topic is chosen, answer the eight questions of `references/choose.md` part 1 for yourself and write them in STATUS.md: they decide what this film shows that a normal video cannot.
 
 ### B2. Script
-Research first: every number and claim from 2 good sources; write them with links in STATUS.md. Unsure = leave out or say "about". Own calculation = say so on the screen. Then write with `references/script.md` (first two seconds: `references/motion.md`): 45 to 65 s, one idea in each paragraph, one paragraph = one shot. Show it as a numbered list. Change until they say final. Then put it in `story.json`.
+Research first: every number and claim from 2 good sources; write them with links in STATUS.md. Unsure = leave out or say "about". Own calculation = say so on the screen. Then choose one of the three shapes in `references/script.md` and write (first two seconds: `references/motion.md`): 45 to 65 s, one idea in each paragraph, one paragraph = one shot. Show it as a numbered list. Change until they say final. Then put it in `story.json`.
 
 ### B3. Voice
 Give ONE clean block to paste (no numbers, no headings, numbers written as words, English words in the script of the language). Tell them how: `references/script.md` "Voice". They put the file in the project folder and say its name. `reel.py voice FOLDER file.mp3` sets every shot's length. Compare "heard" with the text line by line; correct wrong borders. Never speed the voice up. No voice yet: go on with guessed lengths, the final waits for it.
 
 ### B4. Description in words
-First fill the direction sheet for yourself (`references/direction.md`: movement, light, camera, sound of every shot), then tell it.
+First choose the tools for THIS topic (`references/choose.md`: go by what a thing does, not by the film a tool came from; one main tool a shot, `"tools"` in story.json), then fill the direction sheet for yourself (`references/direction.md`: movement, light, camera, sound of every shot), then tell it.
 Before any 3D, tell the video like a film, one or two lines a shot: where the camera is, what moves, what is around, what the viewer feels, which words are on the screen. Example: "1. कॅमेरा ट्रकच्या मागे, रस्त्याला लागून. ट्रक वेगाने घाट उतरतो, टायरमधून धूर. डावीकडे लाल डोंगर, झाडं. 2. चालकाचा पाय ब्रेकवर, तीन वेळा दाबतो..." Mix the views: drone, behind, front, side, inside, very close, from above; never the same view twice in a row. For every shot say what the viewer sees at its end, how the camera gets there and how the next shot begins (`references/camera.md`, parts 1, 12 and 14). Ask for changes, update, ask again until OK. Then fill `view`, `action`, `caption`, `sound` in `story.json`.
 
 ### B5. Storyboard
@@ -88,7 +88,7 @@ Only after a clear yes. Before a long render tell them: hours, plug in the charg
 Too slow here (more than about a night): offer fewer samples (`--spp 20`), a shorter reel, or a rented online GPU. Renting costs money: the user decides, makes the account and pays; you never do.
 
 ### B9. Delivery
-`out/final.mp4`, `reel.py cover FOLDER 01:0.5 "ब्रेक फेल|[आता काय?]"`, Instagram caption with a question + 5 hashtags, YouTube Shorts title, description, tags. "Imagined picture" on the first shot when it looks like a real accident. Write in STATUS.md what was learned. Then: **"पुढचा topic देता, की मी सुचवू?"** and back to B1 (a new session for the new reel is cheaper and cleaner).
+`out/final.mp4`, `reel.py cover FOLDER 01:0.5 "ब्रेक फेल|[आता काय?]"`, Instagram caption with a question + 5 hashtags, YouTube Shorts title, description, tags. "Imagined picture" on the first shot when it looks like a real accident. Write in STATUS.md what was learned; what helps every film goes into `references/choose.md`, `lessons.md` or `lib/` (choose.md parts 4 and 6), with the user's yes. Then: **"पुढचा topic देता, की मी सुचवू?"** and back to B1 (a new session for the new reel is cheaper and cleaner).
 
 ---
 ## Rules that are never broken
@@ -98,3 +98,4 @@ Too slow here (more than about a night): offer fewer samples (`--spp 20`), a sho
 4. Look at your own pictures at full size before showing them. Do not show a picture whose fault you can see without naming it.
 5. After every change render the smallest thing that proves it: one picture, one shot, never the whole film.
 6. Real sizes in metres, real speeds, real gravity.
+7. Think before building: every film uses the whole toolbox as a choice, not as a list. No tool because it is there, none forgotten because it came from another topic.

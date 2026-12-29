@@ -15,6 +15,8 @@ def sheet(S,music=True):
             if not any(e['kind'] in LOUD and abs(float(e.get('at',0))-t)<.12 for e in q): out.append(f'{n}: the camera is hit at {t} s, but nothing heavy is heard then (thud, boom, clang ... at the same "at")')
         for e in x.get('effects',[]):
             if e.get('kind') in('flash','punch','shake') and not any(abs(float(k.get('at',0))-float(e.get('at',0)))<.15 for k in q): out.append(f"{n}: effect {e['kind']} at {e.get('at',0)} s without a sound")
+    no=[x['id'] for x in S if not x.get('tools')]
+    if no: out.append(f"film: {'no shot says' if len(no)==len(S) else ', '.join(no)+' do not say'} which tools it uses and why (\"tools\" in story.json, references/choose.md)")
     if len(S)>4 and not any('hush' in x for x in S) and music: out.append('film: the music never rests. A short "hush" just before the strongest moment makes it bigger')
     return out
 def spans(bad,t,least):

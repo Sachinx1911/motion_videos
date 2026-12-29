@@ -23,7 +23,7 @@ Every light needs a reason in the scene. Dark hero on dark ground: light from be
 Door 2.1 x 0.9 m, room 2.7 to 3.1 m high, floor to floor 3 to 3.3 m, chair seat 0.45, table 0.75, car 1.45 high, truck 2.5 wide, road lane 3.5, brick 23 x 11 x 7.5 cm (India), hand 19 cm, person 1.65 m. One known thing in each wide picture shows the size.
 
 ## Material numbers (roughness; metal 1 or 0, never between)
-Chrome .05, polished steel .2, brushed .45, rusty .85 (metal 0 where the rust is), car paint .25 + coat, old paint .55, glass 0 to .05, wet road .1 to .2, dry road .9, concrete .9, wood .55, cloth .85, rubber .8, skin .5. Colours never full black or full white. Gold `#ffe29d`, copper `#fad1c0`, both metal 1.
+Chrome .05, polished steel .2, brushed .45, rusty .85 (metal 0 where the rust is), car paint .25 + coat, old paint .55, glass 0 to .05, wet road .1 to .2, dry road .9, concrete .9, wood .55, cloth .85, rubber .8, tyre .95, skin .5, clear ice .1, wet mud .35 to .6, loose snow, dry sand and earth .9. Two materials side by side with the same number look like plastic: keep .3 between them. A big surface needs patches of another number. Colours never full black or full white. Gold `#ffe29d`, copper `#fad1c0`, both metal 1.
 Dirt goes where water and hands go: in corners, at the bottom, under edges; worn bright on edges that are touched.
 
 ## Fire, smoke, breaking

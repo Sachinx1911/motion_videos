@@ -16,6 +16,8 @@
 - Give full output paths. A relative path once wrote pictures to another drive.
 - The computer went to sleep, or a second render ran beside it: one render at a time, charger in.
 - No place name unless a source proves the thing is really there.
+- A whole picture was black: a second car that was not used yet still stood at 0,0,0 and the camera was inside it. Everything that a shot does not use is parked far away in the first line of each pose or `setup`, or the picture depends on which shot was made before.
+- A tool made for one film had that film's colour fixed inside (bluish tyre marks in sand). Try every new tool on a second, different topic.
 - A lamp added inside the cab changed almost nothing: `reel.py lamps` showed it. Look before adding a second one.
 - Good advice from the web was wrong for our scene (measured: no gain). Measure on your own shot before changing settings.
 Add your own line here in STATUS.md after every reel.
