@@ -2,3 +2,5 @@ Code and texts of this skill: made for free use and change by the person who rec
 lib/font/Mukta-ExtraBold.ttf: Mukta, Ek Type, SIL Open Font License 1.1, https://openfontlicense.org , source https://github.com/EkType/Mukta
 Photo textures (downloaded separately): Poly Haven, CC0, https://polyhaven.com/license
 Blender (installed separately): GNU GPL, https://www.blender.org/about/license/ . Pictures and videos made with it belong to you.
+Some advice in references/look.md and references/films.md was learned from blender-skills by arjun988 (MIT License, https://github.com/arjun988/blender-skills) and written again in our own words. No file of it is included.
+Real places, only if you download them: OpenStreetMap, ODbL, credit "(c) OpenStreetMap contributors", https://www.openstreetmap.org/copyright ; terrain tiles, credits at https://github.com/tilezen/joerd/blob/master/docs/attribution.md
