@@ -25,6 +25,16 @@ A laptop often has two: the built-in one and the NVIDIA/AMD one. Blender takes t
 
 Change samples with `--spp 24` on `first`, `time` and `final` (the same number for the whole film). 32 looked nearly the same as 64 in our test.
 
+## Night too long? First try fewer samples (measured on shots 01, 03, 09 of the truck film, small pictures on the processor)
+| Samples | Time | Difference from a very fine picture (128) |
+|---|---|---|
+| 32 | 1 | 1.2 to 2.0 of 255 |
+| 16 | half to two thirds | 1.6 to 2.4 of 255, by eye the same |
+| 12 | about half (every point gets all 12) | 1.8 to 2.6 of 255 |
+
+A single picture cannot show flicker. So: `first FOLDER 3 --spp 16`, look at the moving film and at 3 neighbouring pictures at full size (dark corners, smoke, thin wires). Calm = use 16 to 20 for the whole film. On a graphics card the saving is smaller than half, because preparing each picture takes its time too: trust only `time FOLDER --spp 16`.
+More things that save time: fewer see-through leaves and puffs close to the camera, smaller photo textures for far things, one bump instead of three. Tried without any gain here: switching the haze off as a lamp.
+
 ## Measured with the truck film (a heavy scene, 1080x1920, 32 samples)
 - RTX 3050 laptop 4 GB: 13 to 16 s a picture, 61 s of film = 1842 pictures = 6 to 8 hours.
 - Apple M4, 10 cores: about 30 s for the picture inside the cab (other shots not measured), so roughly double that.

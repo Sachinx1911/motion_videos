@@ -9,7 +9,7 @@ Everything is made by code from boxes, turned shapes, tubes and numpy meshes. He
 - `lib/kit.py`: `scene box lathe tube mesh big stones empty link` and materials. `M('#colour',rough).photo('texture',metres,'#tint').col('#second',scale,a,b).bump(scale,depth).done()`, `paint('#colour')` = painted metal with dirt.
 - `lib/engine.py` (read its top lines): `cam shake ease ez part lerp nz brake fall mix3 outdoor studio area Pool mark apart temp show shot`.
 - `lib/road.py`: ghat road, truck, cars, gravel bed, smoke, flying stones. `lib/ghat.py` trees, cliff, far hills, grass, sky. `lib/truck.py` truck, cab, hands. `lib/extras.py` car, pedal and shoe, stones.
-- `lib/more.py`: `Sea Rain Flag Shatter bake_gas Gas hills streets model skyphoto` (how: `references/films.md`).
+- `lib/more.py`: `Sea Rain Flag Shatter bake_gas Gas hills streets model skyphoto` (how: `references/films.md`). `lib/motion.py`: `tempo Spring Path Queue Opened Person` (how: `references/motion.md`).
 - `example/ghat/scene.py`: 14 finished shots. Read two or three before writing your own. Do not read all library files whole: search the function you need.
 
 ## Rules of a scene file
@@ -22,7 +22,8 @@ Everything is made by code from boxes, turned shapes, tubes and numpy meshes. He
 7. Arrow or word that follows a thing: `mark('ramp',(x,y,z))` in pose, `{"arrow":"ramp","label":"..."}` in story.json.
 
 ## Order of work for a hero thing
-Real sizes from the web (length, width, wheel diameter) → big shapes → edges with bevel → 2 or 3 materials, each with a photo texture and dirt → small things that prove it is real (bolts, mirrors, number plate, scratches) → one close picture at full size → repair.
+Real sizes from the web (length, width, wheel diameter) → big shapes → edges with bevel → 2 or 3 materials, each with a photo texture and dirt → small things that prove it is real (bolts, mirrors, number plate, scratches) → `reel.py turn` (six sides, grey) → one close picture at full size → repair.
+Work from a drawing or photos of the real thing: front, side, top. Mirror only what is really equal left and right. Small parts sit ON the surface and are turned with it. After a change of size measure the neighbours again.
 Hands: joints from a real hand (19 cm), fingers wrapped round the thing, `fist()` in `lib/truck.py` shows how.
 
 ## Light and camera

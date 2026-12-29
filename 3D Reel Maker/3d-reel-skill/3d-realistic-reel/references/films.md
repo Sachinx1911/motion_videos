@@ -1,22 +1,22 @@
 # Other kinds of films: what each needs, and what to be careful of
-Read the row of the film you make, not the whole page. `more` = `lib/more.py` (tested tools, no add-on). OWN = model it in the scene file.
+Read the row of the film you make, not the whole page. `more` = `lib/more.py`, `motion` = `lib/motion.py` (tested tools, no add-on). OWN = model it in the scene file.
 
 | Film | Shape that works | Things and tools | Careful |
 |---|---|---|---|
-| Vehicle, accident, road safety | danger, why, solution, question | `road ghat truck extras` | no real accident, no real people |
-| Machine, how it works | closed thing, cut open, each part, all running | `studio()`, `lathe box tube`, move by the real formula | cut only the cover, never the moving part; slow it down |
+| Vehicle, accident, road safety | danger, why, solution, question | `road ghat truck extras`, other roads: `Path Queue Spring` | no real accident, no real people |
+| Machine, how it works | closed thing, cut open, each part, all running | `studio()`, `lathe box tube`, `Opened` (parts come out), move by the real formula | cut only the cover, never the moving part; slow it down |
 | Building, home, real estate | place from above, floor by floor, inside, evening lights | OWN from the plan in metres, `streets`, `hills`, `skyphoto` | areas, prices, permissions only from papers; walls exactly upright in the picture |
-| City, metro, bridge, dam | real place, what is hidden, number | `streets hills`, OWN, `Sea` for flat water | say "not to scale" when it is not |
+| City, metro, bridge, dam | real place, what is hidden, number | `streets hills`, OWN, `Path Queue` traffic, `Sea` for flat water | say "not to scale" when it is not |
 | Rain, flood, cyclone, sea, ship | calm, change, force, how to stay safe | `Sea Rain`, `outdoor('cloudy')`, splashes as `Pool` | big splashes and water filling a room are hard: cut away before them |
 | Fire, gas, blast, safety | small cause, how it grows, what to do | `bake_gas Gas Shatter Pool` | no instructions that help to make something dangerous; no hurt people |
 | Earthquake, falling wall, glass, helmet test | whole, hit, slow motion, comparison | `Shatter`, `fall`, `shake`, `shutter=.22` | pieces fly by formula: they do not push each other |
-| Fort, history, battle | map or drone, the men's view, the turn, today | `hills`, OWN walls, `Flag`, `Pool` dust, far figures | dates, dress, weapons of that time; respectful; checked by 2 sources |
+| Fort, history, battle | map or drone, the men's view, the turn, today | `hills`, OWN walls, `Flag`, `Pool` dust, `Person` far figures | dates, dress, weapons of that time; respectful; checked by 2 sources |
 | Product, advertisement | outline in rim light, detail, whole with name | `studio()`, lens 85, one accent colour | only the owner's own logo |
 | Body, cell, medicine | one process, 3 steps | OWN round shapes, `sss`, `studio()` | say what is simplified; no medical advice |
 | Space, science | one sun, one idea, size comparison | OWN balls, hard light, dark `studio(back='#000000')` | no sound in space, true order of sizes |
 | Farming, nature, animals | season, problem, method, result | `ghat` trees and grass, `hills`, ready plants | animals only far, from behind, or as an outline |
 | Money, data | things instead of bars: coins, towers, water level | `count` in story.json, boxes that grow | start at zero, same scale both sides, 5 values at most |
-| Story with people | see "People" | hands, feet, back, shadow, far figure | faces and talk look false: say so before the storyboard |
+| Story with people | see "People" | hands, feet, back, shadow, far figure (`Person`) | faces and talk look false: say so before the storyboard |
 
 ## Before you say yes to a topic
 1. Which 3 shots are the hardest? Make those first as single pictures (`one`). If one fails after 3 tries, change the shot, not the time.
@@ -24,7 +24,7 @@ Read the row of the film you make, not the whole page. `more` = `lib/more.py` (t
 3. New tool that other films can use: put it in `lib/more.py` with one line of help.
 
 ## Tools in `lib/more.py`
-Seen as pictures and good: sea, rain, flag, breaking wall, fire. Only checked by numbers so far: `hills`, `streets`, `model`. Not tried yet: `skyphoto`, `bake_gas` kinds smoke and blast. Test those first with `one`.
+Seen as pictures and good: sea, rain, flag, breaking wall, fire. Only checked by numbers so far: `hills`, `streets`, `model`. In `lib/motion.py` seen as pictures and good: `Path Queue Opened Person`; checked by numbers: `tempo Spring`. Not tried yet: `skyphoto`, `bake_gas` kinds smoke and blast. Test those first with `one`.
 All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `Sea(size,wind,wave)`: ocean with foam. Float a ship: put it at the height of the wave by eye, slow `nz` for roll.
 - `Rain(at)`: streaks round the camera place. Rain needs a light from behind, a wet floor (roughness .1) and dark sky.
@@ -34,6 +34,9 @@ All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `hills(file,lat,lon,km)`: real ground. File: 1 degree of land, about 13 MB, `https://s3.amazonaws.com/elevation-tiles-prod/skadi/N18/N18E073.hgt.gz` (unpack it). 30 m a point: good for drone views from 300 m up, too rough for close ground. Credit the data source (terrain tiles, docs/attribution.md of tilezen/joerd).
 - `streets(file,lat,lon)`: real houses of a place as plain blocks. File from overpass-turbo.eu: `[out:json];way["building"](south,west,north,east);out geom;` Small villages are often empty on the map: look first. Credit on the screen: © OpenStreetMap contributors.
 - `model(file,length)`: a ready model, put on the ground in the right size. `skyphoto(file)`: light from a 360 photo.
+
+## Order for a film with an opened machine
+Real thing, thin lines show what is inside, cover opens, parts come out one by one with name, one part works slowly, all go back, it runs at full speed. Grey for what is not explained now, colour for the part you talk about.
 
 ## Ready models, only when making it takes too long
 Poly Haven (CC0: about 520 models, 1000 sky photos; furniture, tools, rocks, plants, a fort kit, a flats front, a cannon, a small ship). It has NO people, animals or moving vehicles. Other sites: every file has its own licence: CC0 or CC-BY only, write name, maker, link in STATUS.md, credit CC-BY in the description. Trees there are heavy (80 to 210 MB each): one near the camera, our own trees behind. Ask before every download, with size.
@@ -49,4 +52,5 @@ None is needed for all of the above. Only with the user's yes, only from extensi
 - Middle distance walk, 30 pictures a second: one full walk (2 steps) about 30 pictures, brisk 24, run 18 to 20. Body lowest just after the foot lands, highest as the other leg passes. Arms go against the legs. The standing foot must not slide: move by step length, not by eye. A grown person is 7.5 heads high.
 - A hit: slow back-swing, very quick blow (2 to 4 pictures), long follow-through.
 - Four-legged animals: the "knee" of the front leg is the wrist, the backward bend of the hind leg is the heel. Horse: long legs, long neck. Wrong joints are seen at once, so keep animals small in the picture.
+- `Person` in `lib/motion.py` walks, runs and stands by these rules, up to a fifth of the picture height. Nearer than that: MPFB, or hands and backs only.
 - Crowd: 5 to 8 different figures in front, simple copies behind, every copy with another start time, height and turn.

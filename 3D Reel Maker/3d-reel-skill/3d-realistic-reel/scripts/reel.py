@@ -6,7 +6,9 @@ project   new FOLDER                empty project: story.json, scene.py, STATUS.
           example FOLDER            copy of the finished truck reel, to look at or to try
           voice FOLDER vo.mp3       set the length of every shot from the voice
 storyboard board FOLDER [--shots 03,05]     one real picture a shot + sheet out/storyboard.jpg
-          one FOLDER 03:0.5 [--full]        a single picture: shot 03, half way
+          one FOLDER 03:0.5 [--full] [--clay]   a single picture: shot 03, half way. clay = plain grey, to judge shape and light
+          turn FOLDER NAME          one thing of scene.py alone, from six sides: out/turn_NAME.jpg
+          lamps FOLDER 03:0.5       the same picture once with every lamp alone: which lamp makes that spot
           touch FOLDER              things that must not run into each other
 video     rough FOLDER [--shots ..] small quick video with voice, words and sound: out/rough.mp4
           time FOLDER               how long will the final take here (draws a few final pictures, they are kept)
@@ -16,7 +18,7 @@ video     rough FOLDER [--shots ..] small quick video with voice, words and soun
           join FOLDER rough|final   only words, sound and joining again
           check FOLDER [file]       length, size, loudness, black or frozen parts, sheet of pictures
           cover FOLDER 01:0.5 "TEXT [yellow]"    cover picture 1080x1920"""
-import sys,os,json,pathlib,subprocess,shutil,time
+import sys,os,re,json,pathlib,subprocess,shutil,time
 H=pathlib.Path(__file__).resolve().parent; K=H.parent; sys.path.insert(0,str(H)); sys.dont_write_bytecode=True
 import doctor
 FPS=30; Q=dict(board=(540,960,24,False,1),rough=(540,960,14,True,2),final=(1080,1920,32,True,1))      # width, height, samples, blur, every n-th picture
@@ -42,8 +44,8 @@ def blender(script,args,log=None):
         if l and not any(q in l for q in('Fra:','Saved:','| Time','Blender quit','Deprecat','use_nodes','HIPEW')) and not l.startswith(('Time:','Blender ','  ')) or 'Error' in l: print(l,flush=True)
     if p.wait(): print('\n'.join(L[-25:])); die('Blender stopped with an error (above)')
     return L
-def render(prj,mode,jobs,out,q=None,times=None,quiet=False):
-    w,h,s,b,_=q or Q[mode]; out.mkdir(parents=True,exist_ok=True); s=int(opt('--spp',s)); blender('run.py',[prj,mode,json.dumps(dict(w=w,h=h,spp=s,blur=b,out=str(out),jobs=jobs,times=str(times) if times else None))])
+def render(prj,mode,jobs,out,q=None,times=None,clay=False):
+    w,h,s,b,_=q or Q[mode]; out.mkdir(parents=True,exist_ok=True); s=int(opt('--spp',s)); blender('run.py',[prj,mode,json.dumps(dict(w=w,h=h,spp=s,blur=b,out=str(out),jobs=jobs,times=str(times) if times else None,clay=clay))])
 def pickshots(s):
     o=opt('--shots'); return [x for x in s['shots'] if not o or x['id'] in o.split(',')]
 def stamp(prj,out):      # the final pictures belong to one version of scene.py
@@ -69,8 +71,13 @@ def main():
     if c=='touch': blender('run.py',[prj,'touch',json.dumps(dict(w=540,h=960,spp=1,blur=False))]); return
     if c=='board':
         import web; J=[(x['id'],[int(nfr(x)*float(x.get('still',.5)))],x['id']+'.jpg') for x in pickshots(s)]; render(prj,'board',J,out/'board'); web.board(prj,s); return
+    if c in('turn','lamps'):
+        d=out/'_look'; shutil.rmtree(d,ignore_errors=True); a=sys.argv[3]; o=dict(w=480,h=480,spp=20,blur=False,out=str(d))
+        if c=='turn': o['name']=a
+        else: n,k=a.split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); o.update(shot=n,at=nfr(x[0])*float(k)/FPS)
+        blender('run.py',[prj,c,json.dumps(o)]); k=len(list(d.glob('*.jpg'))); f=out/f"{c}_{re.sub(r'[^A-Za-z0-9.]+','_',a)}.jpg"; subprocess.run(['ffmpeg','-v','error','-y','-i',str(d/'%02d.jpg'),'-vf',f'scale=360:-1,tile=6x{-(-k//6)}:padding=6:color=white','-frames:v','1','-q:v','3',str(f)],check=True); print(f); return
     if c=='one':
-        n,a=sys.argv[3].split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); q=Q['final'] if '--full' in sys.argv else Q['board']; render(prj,'board',[(n,[min(nfr(x[0])-1,int(nfr(x[0])*float(a)))],f'{n}_{a}.jpg')],out/'one',(*q[:3],True,1)); print(out/'one'/f'{n}_{a}.jpg'); return
+        n,a=sys.argv[3].split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); q=Q['final'] if '--full' in sys.argv else Q['board']; render(prj,'board',[(n,[min(nfr(x[0])-1,int(nfr(x[0])*float(a)))],f'{n}_{a}.jpg')],out/'one',(*q[:3],'--clay' not in sys.argv,1),clay='--clay' in sys.argv); print(out/'one'/f'{n}_{a}.jpg'); return
     if c=='time':
         P=S[::max(1,len(S)//5)][:5]; f=out/'time.json'; stamp(prj,out/'final'); todo=[]
         for x in P:
@@ -91,7 +98,7 @@ def main():
                 if d.exists(): shutil.rmtree(d); print('cleared',m,n)
         return
     if c=='join': import join; m=sys.argv[3]; join.make(prj,s,m,Q[m][4],None,name=m); return
-    if c=='check': import join; join.check(pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else out/'final.mp4',out); return
+    if c=='check': import join; f=pathlib.Path(sys.argv[3]).expanduser() if len(sys.argv)>3 else out/'final.mp4'; f=next((x for x in(f,prj/f,out/f) if x.exists()),None) or die(f'{f} not found'); join.check(f,out,[sum(float(y['secs']) for y in S[:i]) for i in range(1,len(S))]); return
     if c=='cover':
         n,a=sys.argv[3].split(':'); x=[y for y in S if y['id']==n][0]; i=int(nfr(x)*float(a)); f=out/'one'/f'{n}_cover.jpg'; render(prj,'board',[(n,[i],f.name)],out/'one',(1080,1920,48,False,1)); import web; web.cover(f,sys.argv[4],out/'cover.jpg'); return
     die('unknown command '+c)

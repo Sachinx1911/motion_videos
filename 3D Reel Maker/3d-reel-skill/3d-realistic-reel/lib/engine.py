@@ -121,3 +121,23 @@ def touch(step=4):
             mn=min([mn]+[b.find_nearest(v)[3] for v in V[::max(1,len(V)//400)]])
         _end(); ok&=not bad; print('TOUCH',n,name,'touches at frames '+str(bad) if bad else 'never touches',f'smallest gap {mn:.3f} m',flush=True)
     return ok
+
+# ---- pictures for checking, not for the film
+def _pic(fp,w,h,spp): r=sc.render; r.resolution_x,r.resolution_y=w,h; sc.cycles.samples=spp; r.use_motion_blur=False; r.filepath=fp; bpy.ops.render.render(write_still=True)
+def clay(): m=M('#a8a49c',.7).done(); m.cycles.emission_sampling='NONE'; bpy.context.view_layer.material_override=m; [setattr(o,'hide_render',True) for o in bpy.data.objects if 'fx' in o]
+def lamps(n,t,out):
+    """the same picture once with every lamp alone: shows which lamp makes a wrong spot, a flat face or a hard shadow"""
+    os.makedirs(out,exist_ok=True); pose,fx=_begin(n); pose(t); fx(t); L=sorted([o for o in bpy.data.objects if o.type=='LIGHT' and not o.hide_render],key=lambda o:-o.data.energy*(1 if o.data.type!='SUN' else 1e4))[:10]; W=sc.world; off=bpy.data.worlds.new('off'); off.use_nodes=True; off.node_tree.nodes['Background'].inputs[1].default_value=0
+    J=[('all',None),('sky',None)]+[(f'{o.data.type.lower()} {o.name}',o) for o in L]; R=[]
+    for k,(nm,o) in enumerate(J):
+        for q in L: q.hide_render=not(k==0 or q is o)
+        sc.world=W if k<2 else off; f=os.path.join(out,f'{k:02d}.jpg'); _pic(f,360,640,24); R.append(f); print('LAMP',k+1,nm,flush=True)
+    return R
+def turn(o,out,both=True):
+    """one thing alone from six sides, with its colours and in plain grey: wrong shapes are seen here, not in the film"""
+    os.makedirs(out,exist_ok=True); K=set(kids(o)); [setattr(q,'hide_render',q not in K) for q in bpy.data.objects]; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); B=np.array([q.matrix_world@Vector(c) for q in K if q.type in('MESH','CURVE') for c in q.evaluated_get(dg).bound_box]); a,b=B.min(0),B.max(0); c=Vector((a+b)/2); r=float(np.linalg.norm(b-a))/2; print('SIZE',o.name,'x y z in metres:',(b-a).round(3).tolist(),'lowest point z',round(float(a[2]),3),flush=True)
+    w=bpy.data.worlds.new('w'); w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.42,.44,.48,1); w.node_tree.nodes['Background'].inputs[1].default_value=.9; sc.world=w; [area(c+Vector(p)*r,c,e*r*r,'#ffffff',1.6*r) for p,e in(((-3,3.2,3.2),260),((3.4,1,1.5),70),((0,-3.6,3),160))]; co.data.dof.use_dof=False; R=[]
+    for g in((0,1) if both else (0,)):
+        if g: clay()
+        for k,d in enumerate(((0,1,.12),(1,0,.12),(0,-1,.12),(.75,.8,.45),(0,.02,1),(.6,.7,-.6))): d=Vector(d).normalized(); cam(c+d*r*5,c,85,22); f=os.path.join(out,f'{len(R):02d}.jpg'); _pic(f,480,480,20); R.append(f)
+    return R

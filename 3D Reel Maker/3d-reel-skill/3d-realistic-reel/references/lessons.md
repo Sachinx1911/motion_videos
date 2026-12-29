@@ -15,4 +15,6 @@
 - Give full output paths. A relative path once wrote pictures to another drive.
 - The computer went to sleep, or a second render ran beside it: one render at a time, charger in.
 - No place name unless a source proves the thing is really there.
+- A lamp added inside the cab changed almost nothing: `reel.py lamps` showed it. Look before adding a second one.
+- Good advice from the web was wrong for our scene (measured: no gain). Measure on your own shot before changing settings.
 Add your own line here in STATUS.md after every reel.
