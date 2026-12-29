@@ -1,7 +1,9 @@
 # Fog on the highway: high beam or low beam (Marathi, 9:16, about 40 s)
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
-**Step now: B4, waiting for the user's OK on the shot description.** B3 done on 29 Dec 2026: `vo.mp3` (42.6 s, ElevenLabs, not sped up), film 43.8 s. **Script final: do not change a word.**
+**Step now: B5, storyboard shown, waiting for the user's OK.** B4 approved 29 Dec 2026. Voice `vo.mp3` 42.6 s, not sped up; film 43.8 s, 11 shots (05 freezes over the question, 11 = 0.6 s without voice so that the film runs into its beginning). **Script final: do not change a word.** Next: B6 `rough` + `time`, stop for OK; B7 first seconds, stop; B8 final only after a clear yes with the hours told; B9 cover, texts, then the skill repairs below and its ZIP.
+
+Own tools made here: `fog.py` (fog, glow, beams), `car.py` (car outside and inside), `hands.py` + `handrig/` (real hand with 22 bones, grips found by `solve.py` and `pinch.py`), `scene.py` (the film).
 Voice compared with the text: every paragraph is there in the right order (large-v3-turbo on the CPU; the user should still listen for pronunciation).
 Seconds in the voice: high beam 0.5, लावला 1.0, गायब 3.2 | आणि पुढे 9.2 | 120 at 14.3, फक्त पन्नास 17.0 | ब्रेक 18.8, धडक 19.9 | हाय बीम बंद 22.7, लो बीम 24.2, फॉग लॅम्प 25.1 | चाळीस 28.6 | हॅझर्ड 30.9 | पूर्ण बाहेर 38.1 | हाय की लो 41.5.
 **B4 (all 10 shots in words) was shown to the user on 29 Dec 2026; the OK is awaited, no 3D built yet.** Decided in it, unless the user objects:
@@ -46,3 +48,11 @@ Imagined scene: write "काल्पनिक चित्र" small on shot 0
 ## What the skill lacked or did wrong (repair in the skill at the end)
 1. `voice`: border 02/03 was one phrase late (10.09 instead of 9.07 s): "आणि पुढे," fell into shot 02, because the base model hears Marathi badly. Corrected here by hand. Wanted: use a larger model when it is already on the computer, and print a warning when the heard words of a shot do not fit its text.
 2. `voice`: the large model skipped 15 to 29 s when it got the whole file at once; heard well in a piece of 18 s. Wanted: give it pieces cut at pauses.
+3. No dense fog: made `fog.py` (by formula, no volume, no noise). Take it into `lib/`, with `Glow` and `Beam`.
+4. No car that may be seen close or from inside: made `car.py`. Take it into `lib/`.
+5. Hands (`fist`) are tubes, not anatomy; the user saw it at once ("crooked"). Made `hands.py`: MakeHuman base mesh, weights and skin (CC0), bones, grip solved so that the pads touch and nothing goes in. Take it into `lib/`, replace `fist`, name the source in LICENSES.txt.
+6. `turn` counted light cones as part of the thing (picture far too small). `touch` did the same: it called two cars far apart 'touching' because a light cone reached the other one. Both repaired in `lib/engine.py` (things marked `fx` are left out).
+7. A light card at the lamp is cut by the bonnet and by the road (dark patch, hard line). Repaired in `fog.py`: the card stands well in front of the lamp, `.fwd` for a big glow over a road.
+8. `view()` with a `side` or `size` that changes every frame makes small jumps: guide must say fixed view + `.orbit()` / `.push()`.
+9. `camera` and `angles` empty the same `_look` folder: two runs at once destroy each other. `camera` is slow on a whole film; guide: `--shots`.
+10. `stones()` cannot make round drops. No cut inside a shot. A freeze with a number needs its reading time planned in B4.

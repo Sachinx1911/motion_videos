@@ -110,7 +110,7 @@ def _tree(o):
     from mathutils.bvhtree import BVHTree
     dg=bpy.context.evaluated_depsgraph_get(); V=[];P=[]
     for q in kids(o):
-        if q.type not in('MESH','CURVE') or q.hide_render: continue
+        if q.type not in('MESH','CURVE') or q.hide_render or 'fx' in q: continue   # light cones and glows are not solid
         e=q.evaluated_get(dg); m=e.to_mesh(); b=len(V); V+=[e.matrix_world@v.co for v in m.vertices]; P+=[tuple(b+i for i in p.vertices) for p in m.polygons]; e.to_mesh_clear()
     return BVHTree.FromPolygons(V,P),V
 def touch(step=4):
@@ -137,7 +137,7 @@ def lamps(n,t,out):
     return R
 def turn(o,out,both=True):
     """one thing alone from six sides, with its colours and in plain grey: wrong shapes are seen here, not in the film"""
-    os.makedirs(out,exist_ok=True); K=set(kids(o)); [setattr(q,'hide_render',q not in K) for q in bpy.data.objects]; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); B=np.array([q.matrix_world@Vector(c) for q in K if q.type in('MESH','CURVE') for c in q.evaluated_get(dg).bound_box]); a,b=B.min(0),B.max(0); c=Vector((a+b)/2); r=float(np.linalg.norm(b-a))/2; print('SIZE',o.name,'x y z in metres:',(b-a).round(3).tolist(),'lowest point z',round(float(a[2]),3),flush=True)
+    os.makedirs(out,exist_ok=True); K={q for q in kids(o) if 'fx' not in q}; [setattr(q,'hide_render',q not in K) for q in bpy.data.objects]; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); B=np.array([q.matrix_world@Vector(c) for q in K if q.type in('MESH','CURVE') for c in q.evaluated_get(dg).bound_box]); a,b=B.min(0),B.max(0); c=Vector((a+b)/2); r=float(np.linalg.norm(b-a))/2; print('SIZE',o.name,'x y z in metres:',(b-a).round(3).tolist(),'lowest point z',round(float(a[2]),3),flush=True)
     w=bpy.data.worlds.new('w'); w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.42,.44,.48,1); w.node_tree.nodes['Background'].inputs[1].default_value=.9; sc.world=w; [area(c+Vector(p)*r,c,e*r*r,'#ffffff',1.6*r) for p,e in(((-3,3.2,3.2),260),((3.4,1,1.5),70),((0,-3.6,3),160))]; co.data.dof.use_dof=False; R=[]
     for g in((0,1) if both else (0,)):
         if g: clay()
