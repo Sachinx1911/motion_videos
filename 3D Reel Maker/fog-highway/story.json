@@ -1,0 +1,106 @@
+{
+ "title": "धुक्यात हाय बीम",
+ "language": "Marathi",
+ "look": {
+  "vignette": 0.25,
+  "grain": 0.2,
+  "glow": 0.25
+ },
+ "music": {
+  "start": "tense",
+  "turn": "06",
+  "after": "warm"
+ },
+ "shots": [
+  {
+   "id": "01",
+   "secs": 3.8,
+   "voice": "धुक्यात हाय बीम लावला... आणि समोरचा रस्ताच गायब झाला!",
+   "view": "Driver's eyes, inside the car",
+   "action": "High beam is switched on: the road disappears in a white wall",
+   "caption": "धुक्यात [हाय बीम?]"
+  },
+  {
+   "id": "02",
+   "secs": 4.2,
+   "voice": "कारण धुक्यातले पाण्याचे थेंब, तो प्रकाश परत तुमच्याच डोळ्यांवर फेकतात.",
+   "view": "Flight out of the headlight into the fog, very close, time nearly stands",
+   "action": "Drops hang in the beam, light comes back from each of them",
+   "caption": "प्रकाश [परत येतो]"
+  },
+  {
+   "id": "03",
+   "secs": 2.6,
+   "voice": "आणि पुढे, एक ट्रक बंद पडलाय.",
+   "view": "Drone, then down behind a truck",
+   "action": "A dark truck stands on the lane in the fog"
+  },
+  {
+   "id": "04",
+   "secs": 5.5,
+   "voice": "ऐंशीच्या स्पीडला गाडी थांबायला, साधारण एकशे वीस मीटर लागतात. तुम्हाला दिसतात फक्त पन्नास.",
+   "view": "From the side up to straight down",
+   "action": "The way the car needs is drawn on the road, the seen part is much shorter",
+   "text": [
+    {
+     "count": [
+      0,
+      120
+     ],
+     "unit": " मीटर",
+     "until": 0.55,
+     "y": 1400,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "secs": 2.6,
+   "voice": "म्हणजे ब्रेक दाबला, तरी धडक होणारच.",
+   "view": "Low, front wheel, then the truck's back rushes nearer",
+   "action": "Slow motion, wheels locked, picture stops just before the blow",
+   "caption": "[2024:] धुक्यात 15,115 मृत्यू"
+  },
+  {
+   "id": "06",
+   "secs": 5.0,
+   "voice": "मग वाचायचं कसं? हाय बीम बंद. लो बीम आणि फॉग लॅम्प चालू.",
+   "view": "Inside again, hand on the switch, focus goes to the road",
+   "action": "White wall goes, white line and road appear",
+   "caption": "लो बीम + [फॉग लॅम्प]"
+  },
+  {
+   "id": "07",
+   "secs": 3.4,
+   "voice": "पन्नास मीटर दिसत असेल, तर स्पीड चाळीसच्या आत.",
+   "view": "Low behind the car, camera with weight",
+   "action": "Car goes slowly, needle under 40",
+   "caption": "50 मीटर दिसतं = [40 च्या आत]"
+  },
+  {
+   "id": "08",
+   "secs": 3.8,
+   "voice": "चालत्या गाडीत हॅझर्ड लाईट नको. मागच्याला वाटतं, तुम्ही थांबलाय.",
+   "view": "Through the eyes of the driver behind",
+   "action": "Both lamps of the car in front blink, he cannot tell if it stands",
+   "caption": "चालताना हॅझर्ड [नको]"
+  },
+  {
+   "id": "09",
+   "secs": 5.0,
+   "voice": "काहीच दिसत नसेल, तर रस्त्यावर थांबू नका. गाडी रस्त्याच्या पूर्ण बाहेर घ्या.",
+   "view": "Half circle and up",
+   "action": "Car leaves the road into a lay-by, people stand behind the rail",
+   "caption": "रस्त्याच्या [पूर्ण बाहेर]"
+  },
+  {
+   "id": "10",
+   "secs": 3.4,
+   "voice": "तुम्ही धुक्यात कोणता लाईट लावता? हाय की लो?",
+   "view": "From the front, two cars side by side",
+   "action": "Left one high beam, right one low beam, then the first picture again",
+   "caption": "हाय की [लो?]"
+  }
+ ]
+}
