@@ -1,7 +1,7 @@
 # Fog on the highway: high beam or low beam (Marathi, 9:16, about 40 s)
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
-**Step now: B5, storyboard shown, waiting for the user's OK.** B4 approved 29 Dec 2026. Voice `vo.mp3` 42.6 s, not sped up; film 43.8 s, 11 shots (05 freezes over the question, 11 = 0.6 s without voice so that the film runs into its beginning). **Script final: do not change a word.** Next: B6 `rough` + `time`, stop for OK; B7 first seconds, stop; B8 final only after a clear yes with the hours told; B9 cover, texts, then the skill repairs below and its ZIP.
+**Step now: B6. Storyboard approved by the user on 30 Dec 2026; the user asked to go on the next day.** B4 approved 29 Dec 2026. Voice `vo.mp3` 42.6 s, not sped up; film 43.8 s, 11 shots (05 freezes over the question, 11 = 0.6 s without voice so that the film runs into its beginning). **Script final: do not change a word.** Next: B6 `rough` + `time`, stop for OK; B7 first seconds, stop; B8 final only after a clear yes with the hours told; B9 cover, texts, then the skill repairs below and its ZIP.
 
 Own tools made here: `fog.py` (fog, glow, beams), `car.py` (car outside and inside), `hands.py` + `handrig/` (real hand with 22 bones, grips found by `solve.py` and `pinch.py`), `scene.py` (the film).
 Voice compared with the text: every paragraph is there in the right order (large-v3-turbo on the CPU; the user should still listen for pronunciation).
@@ -60,3 +60,6 @@ Imagined scene: write "काल्पनिक चित्र" small on shot 0
 ## To remember (from the Main session, 30 Dec 2026)
 - B6: `reel.py judge` found shot 11 without sound and music that never rests: give 11 a sound, put a `"hush"` on the freeze in 05. Its "tools" line per shot may be ignored for this film.
 - At the end, in the skill: make Fog, Glow and Beam general (free colour, size, density, no film names), try them on one second topic, add their rows to table 2 in `references/choose.md`, rebuild the ZIP (still the one of 29 Dec).
+- First steps of B6: sound notes above; `reel.py time .` (measures the real time of the final; told so far only as an estimate: 4 to 7 hours), `reel.py rough .`, `reel.py join`, look at all of it, show, STOP for OK. No final without a clear yes with the hours told.
+- Told to the user about the hands: both stay on the wheel except in 01, 06, 11, where the right hand is at the lamp switch (the story needs it). `hands.py` finds its data in `handrig/`.
+- Camera check on 30 Dec: 04 fast background and 08 stepped zoom are on purpose; 07 only the whip at its end; `touch`: nothing touches (05: 1.06 m, 09: 2.98 m).
