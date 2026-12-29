@@ -1,0 +1,17 @@
+# MapAnything test (29 Dec 2026)
+Photos of a real place -> 3D in about real metres. Program and model live outside the repo in `~/mapanything-test` (4.9 GB). Model: `facebook/map-anything-apache` (commercial use allowed; never use `facebook/map-anything`, it is non-commercial). Repo commit b9e220c.
+
+Run: put photos in `~/mapanything-test/JOB/img/*.jpg`, then in `~/mapanything-test`:
+`MM=26 DEV=cpu env/bin/python run.py JOB 8` (MM = lens as 35 mm equivalent, from the photo's data; DEV=mps uses the graphics chip: not tried yet; last number = how many photos)
+Gives `JOB/scene8mm.glb` (opens in Blender) and `pred8mm.npz` (camera places, lens, depth). `view.py` draws it from four sides in Blender.
+`load.py` loads the model with 4 GB instead of about 9 (16 GB Mac began to swap with the normal way).
+
+Measured on 4 pictures of our own truck scene, where every size is known (not on real photos yet):
+| | lens unknown | lens given |
+|---|---|---|
+| lens found (true 30 mm) | 38 | 30 |
+| sizes, raw | 30 % too small | 26 to 28 % too small |
+| after correcting with ONE known length | sizes within 4 %, distances about 30 % off | sizes and distances within about 3 % |
+| camera direction error | 2.6 degrees | 1.6 degrees |
+| time, 4 pictures, M4 processor | 417 s | 427 s |
+Rules: always give the lens, always correct with one length measured on the spot, never quote an area from it. Unseen sides are holes. Not for the final picture; good for placing a 3D building on a real plot, for proportions, for far background.

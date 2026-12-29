@@ -1,0 +1,7 @@
+# compares with the truth of the Blender scene: camera places, lens, truck size
+import numpy as np,json,sys,os; S=os.path.expanduser(sys.argv[1]); X=np.load(S+'/'+sys.argv[2]); T=json.load(open(S+'/truth.json')); n=len(X['cam']); C=np.array(T['cam'])[:n]; F=np.diag([1,-1,-1,1.]); G=C@F; P=X['cam']      # blender camera -> opencv
+a,b=G[:,:3,3],P[:,:3,3]; ma,mb=a.mean(0),b.mean(0); U,D,V=np.linalg.svd((a-ma).T@(b-mb)); s=np.eye(3); s[2,2]=np.sign(np.linalg.det(U@V)); R=U@s@V; k=(D*np.diag(s)).sum()/((b-mb)**2).sum(); e=np.linalg.norm((k*(R@(b-mb).T).T+ma)-a,axis=1)
+print('views',n,'| size correction needed x',round(k,3),'(1 = true metres) | camera place error after that, m: mean',e.mean().round(2),'max',e.max().round(2),'| way of cameras',np.linalg.norm(np.diff(a,axis=0),axis=1).sum().round(1),'m')
+r=[np.degrees(np.arccos(np.clip((np.trace((R@P[i,:3,:3]).T@G[i,:3,:3])-1)/2,-1,1))) for i in range(n)]; print('camera turn error, degrees: mean',np.mean(r).round(2),'max',np.max(r).round(2)); W=X['mask'].shape[2]; print('lens mm found',(X['K'][:,0,0]/W*36).round(1).tolist(),'true',T['mm'])
+# truck: points inside its box (after alignment)
+w=(k*(R@(X['pts'][X['mask']]-mb).T).T+ma); M=np.linalg.inv(np.array(T['T'])); q=w@M[:3,:3].T+M[:3,3]; lo,hi=np.array(T['truck']); i=np.all((q>lo-[.6,.8,-.5])&(q<hi+[.6,.8,.5]),1); t=q[i]; print('truck true size',(hi-lo).round(2),'measured (1-99%)',(np.percentile(t,99,0)-np.percentile(t,1,0)).round(2),'points',i.sum(),'| wrong by x without correction',round(1/k,3)); print('valid part of picture',X['mask'].mean().round(2))
