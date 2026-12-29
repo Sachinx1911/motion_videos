@@ -7,6 +7,7 @@ Everything is made by code from boxes, turned shapes, tubes and numpy meshes. He
 
 ## Files
 - `lib/kit.py`: `scene box lathe tube mesh big stones empty link` and materials. `M('#colour',rough).photo('texture',metres,'#tint').col('#second',scale,a,b).bump(scale,depth).done()`, `paint('#colour')` = painted metal with dirt.
+- `lib/camera.py`: everything about the camera, guide `camera.md`.
 - `lib/engine.py` (read its top lines): `cam shake ease ez part lerp nz brake fall mix3 outdoor studio area Pool mark apart temp show shot`.
 - `lib/road.py`: ghat road, truck, cars, gravel bed, smoke, flying stones. `lib/ghat.py` trees, cliff, far hills, grass, sky. `lib/truck.py` truck, cab, hands. `lib/extras.py` car, pedal and shoe, stones.
 - `lib/more.py`: `Sea Rain Flag Shatter bake_gas Gas hills streets model skyphoto` (how: `references/films.md`). `lib/motion.py`: `tempo Spring Path Queue Opened Person` (how: `references/motion.md`).
@@ -28,7 +29,7 @@ Hands: joints from a real hand (19 cm), fingers wrapped round the thing, `fist()
 
 ## Light and camera
 Low warm sun from the side + cool shadow (`outdoor('evening')`) flatters everything. Table shots: `studio()`. Haze gives depth, it is built in.
-18 to 24 mm inside and for danger, 28 to 35 normal, 50 to 85 for details. Low camera = big and fast, drone = explains the place, straight down = distance. One camera move a shot, soft start and stop (`ez`). Aperture 3 to 5 for close, 8 to 11 for wide. `shake(.003 to .008,t)` for hand-held.
+Camera: `references/camera.md`. Short form: low = big and fast, drone = explains the place, straight down = distance; one main move a shot, `glide` for start and landing, `hand` for life.
 
 ## story.json, one shot
 `{"id":"03","secs":5.3,"voice":"...","view":"Inside the cab","action":"Needle climbs","caption":"पाय दाबलाय, [थांबत नाही]","still":0.5,`

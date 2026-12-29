@@ -48,3 +48,19 @@ def board(prj,s):
 def cover(img,text,f):
     t=re.sub(r'\[([^\]]*)\]',r'<b>\1</b>',html.escape(text)).replace('|','<br>')
     shoot(f"<!doctype html><meta charset=utf-8><style>{FACE}body{{margin:0;width:1080px;height:1920px;background:url('{img.resolve().as_uri()}') center/cover}}div{{position:absolute;left:60px;right:60px;top:430px;text-align:center;font:800 128px/1.18 M;color:#fff;text-shadow:0 4px 26px #000,0 2px 6px #000}}b{{color:#ffd23c}}</style><div>{t}</div>",f,1080,1920,False); print(f)
+CSS="*{box-sizing:border-box;margin:0}body{font:17px/1.35 -apple-system,'Segoe UI','Nirmala UI','Kohinoor Devanagari',sans-serif;background:#f4f1ea;color:#1c1c1e;padding:28px}img{display:block;width:100%;border-radius:8px}b{display:block;margin-top:6px}small{color:#666}"
+def sheet(d,names,f,cols):
+    """numbered pictures d/00.jpg ... with a name and a line under each"""
+    C=''.join(f"<div><img src='{(d/f'{i:02d}.jpg').as_uri()}'><b>{i+1}. {html.escape(a)}</b><small>{html.escape(b)}</small></div>" for i,(a,b) in enumerate(names))
+    shoot(f"<!doctype html><meta charset=utf-8><style>{CSS}.g{{display:grid;grid-template-columns:repeat({cols},1fr);gap:20px 14px}}</style><div class=g>{C}</div>",f,cols*216+60); print(f)
+def camera(d,s,f):
+    """begin, middle, end of every shot with thirds, the zone of the words and buttons, the frame of the main thing, and what the checker says"""
+    R=json.loads((d/'camera.json').read_text('utf-8')); V={x['id']:x for x in s['shots']}; C=[]
+    for r in R:
+        P=''
+        for k in range(3):
+            p=d/f"{r['id']}_{k}.jpg"; b=r.get('box',[None]*3)[k] if len(r.get('box',[]))==3 else None; q=''
+            if b: l,t=max(0,b[0]),max(0,b[2]); q=f"<i style='left:{l*100}%;top:{t*100}%;width:{(min(1,b[1])-l)*100}%;height:{(min(1,b[3])-t)*100}%'></i>"
+            if p.exists(): P+=f"<div class=p><img src='{p.as_uri()}'><s></s><u></u>{q}</div>"
+        N=r['notes']; C.append(f"<div class=c><div class=r>{P}</div><b>{r['id']} · {html.escape(V[r['id']].get('view',''))}</b><small>lens {r['lens'][0]} → {r['lens'][1]} mm · way {r['metres']} m · picture speed {max(r['speed'] or [0])}"+(f" · fills {r['fills'][0]} → {r['fills'][1]}" if 'fills' in r else '')+f"</small>{''.join(f'<p>{html.escape(n)}</p>' for n in N) or '<p class=ok>ok</p>'}</div>")
+    shoot(f"<!doctype html><meta charset=utf-8><style>{CSS}.g{{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 24px}}.r{{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}}.p{{position:relative;overflow:hidden;border-radius:8px}}s{{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,#fff8 33.2% 33.6%,transparent 33.6% 66.4%,#fff8 66.4% 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,#fff8 33.2% 33.5%,transparent 33.5% 66.5%,#fff8 66.5% 66.8%,transparent 66.8%)}}u{{position:absolute;left:0;right:0;top:70%;bottom:0;background:#0003;border-top:1px dashed #fff}}i{{position:absolute;border:2px solid #ffd23c}}p{{margin-top:4px;color:#a32a12}}.ok{{color:#2c7a3f}}</style><div class=g>{''.join(C)}</div>",f,1500); print(f)

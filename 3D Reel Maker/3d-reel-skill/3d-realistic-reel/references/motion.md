@@ -6,7 +6,7 @@
 |---|---|
 | Slow motion in the middle of a shot | `c=tempo([(0,1),(1,1),(1.3,.15),(2.2,.15),(2.6,1)])`, then `r=c(t)` and everything by r; `shutter=.22` |
 | Loose thing swings after a brake or bump | `s=Spring(lambda t:-6 if 1<t<2 else 0, 4, hz=1.3)`, `body.rotation_euler.x=s.at(t)` |
-| Any road, river, rail, drone or aeroplane way | `p=Path([(0,0,0),(0,80,0),(40,150,5)],lean=1,v=15)`, `o.location,o.rotation_euler=p.at(v*t)`; second lane `side=3.5`; `p.ribbon(7,material)` draws the road; camera: `cam(p.at(d-12,z=4)[0],p.at(d)[0])` |
+| Any road, river, rail, drone or aeroplane way | `p=Path([(0,0,0),(0,80,0),(40,150,5)],lean=1,v=15)`, `o.location,o.rotation_euler=p.at(v*t)`; second lane `side=3.5`; `p.ribbon(7,material)` draws the road; camera with weight behind it: `view(car,...).lag(lambda s:p.at(v*s)[0],t,.3)` |
 | Traffic that keeps distance, brakes, starts at a signal | `q=Queue(8,12,14,lead=lambda t:14 if t<3 else 0)`, place vehicle i by `q.at(i,t)[0]` on a `Path`; `q.min` = smallest gap |
 | Machine opens and shows its parts | `x=Opened([(cover,(0,0,.6)),(fan,(0,.4,0)),...])`, `x.at(ease((t-1)/3))` |
 | People at a distance: walk, run, stand | `a=Person(at=(2,0,0),turn=pi/2,shirt='#4f6a80',head='turban',long=True)`, `a.walk(t,1.3)` and move `a.o` 1.3*t metres to its front; feet do not slide on a straight way. At most a fifth of the picture height, no close view; other `seed` = other step and look |
@@ -20,13 +20,8 @@ Turning things: add up the angle by formula, never let the program guess between
 ## Words need time
 .8 s + .4 s for each word before it goes. A number that runs: .5 s of rest on the last value. Never a new caption in the same moment as the main action.
 
-## From one shot to the next (choose for a reason, 2 or 3 kinds in a film)
-- hard cut on the strongest moment of a movement; the next shot goes on with the same direction
-- same shape in the same place (wheel to clock, headlight to sun)
-- something passes close before the camera (truck, pillar, smoke)
-- go in: camera enters the thing, next shot is inside
-- sound first: the next sound begins .3 s before the picture
-No turning, zooming, flying passages without a reason. Same direction of travel through the whole film, or show the turn.
+## From one shot to the next
+`references/camera.md`, part 12. Same direction of travel through the whole film, or show the turn.
 
 ## First two seconds
 - Picture 1 already shows the danger, the odd thing or the big number, large and moving. No title, no logo, no empty road first.

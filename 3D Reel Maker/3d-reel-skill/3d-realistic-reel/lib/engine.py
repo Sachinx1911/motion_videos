@@ -31,7 +31,7 @@ def fall(t,h,bounce=.3,g=9.81):                                             # he
         if t<2*v/g: return v*t-.5*g*t*t
         t-=2*v/g; v*=bounce
     return 0.
-# ---- camera. mm: 18-24 wide, 28-35 normal, 50-85 close. f: small number = blurred background. foc: focus distance, else the target
+# ---- camera, the simple way (everything else about it: lib/camera.py). mm: 18-24 wide, 28-35 normal, 50-85 close. f: small number = blurred background. foc: focus distance, else the target
 def cam(p,q,mm=30,f=8,foc=None): p,q=Vector(p),Vector(q); co.location=p; co.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); co.data.lens=mm; co.data.dof.aperture_fstop=f; co.data.dof.focus_distance=foc or (q-p).length
 def shake(a,t): co.rotation_euler=(co.rotation_euler.to_quaternion()@Euler((a*nz(t*7,5),a*nz(t*6,6),a*.6*nz(t*5,7))).to_quaternion()).to_euler()      # a .003 calm, .006 car, .012 hard
 def mix3(A,B,e): return tuple(Vector(a).lerp(Vector(b),e) if hasattr(a,'__len__') else lerp(a,b,e) for a,b in zip(A,B))      # between two camera places (p,q,mm)
@@ -82,13 +82,15 @@ def frame(n,t,fp,pose,fx):
     _mk.clear(); pose(t); fx(t); mk={}; mv=[]
     if _mk: bpy.context.view_layer.update(); mk={k:[round((q:=w2c(sc,co,p)).x*1080),round((1-q.y)*1920)] for k,p in _mk.items()}
     if sc.render.use_motion_blur:
-        pose(t-DT); a=_snap(); pose(t+DT); b=_snap(); eq=lambda u,v:all(abs(x-y)<1e-7 for x,y in zip(u,v))
+        pose(t-DT); a=_snap(); m0=co.data.lens; pose(t+DT); b=_snap(); m1=co.data.lens; eq=lambda u,v:all(abs(x-y)<1e-7 for x,y in zip(u,v))
         for k in a:
             if k in b and not all(eq(u,v) for u,v in zip(a[k],b[k])):
                 o=bpy.data.objects[k]; mv.append(o); r=b[k][1].copy(); r.make_compatible(a[k][1]); s=not eq(a[k][2],b[k][2])
                 for (l,ro,sz),f in((a[k],9.5),((b[k][0],r,b[k][2]),10.5)): o.location=l; o.rotation_euler=ro; o.scale=sz; key(o,f,sc=s)
+        if abs(m1-m0)>1e-4:                                                     # a quick zoom is blurred too
+            for m,f in((m0,9.5),(m1,10.5)): co.data.lens=m; co.data.keyframe_insert('lens',frame=f)
     sc.frame_set(10); sc.render.filepath=fp; bpy.ops.render.render(write_still=True)
-    for o in mv: o.animation_data_clear()
+    for o in mv+[co.data]: o.animation_data_clear()
     return mk
 def go(jobs,out):
     """jobs: [(shot, [frame numbers], name of the picture file or None)]"""

@@ -1,6 +1,6 @@
 """pictures + words + sound + voice -> video. And the final check."""
 import json,subprocess,re,os,pathlib
-import web,sound
+import web,sound,fx
 def ff(a): subprocess.run(['ffmpeg','-v','error','-y']+[str(x) for x in a],check=True)
 def make(prj,s,mode,step,lim,name):
     out=prj/'out'; FR=out/mode; W=out/'words'; F=[]; S=[]; t=0
@@ -11,7 +11,7 @@ def make(prj,s,mode,step,lim,name):
         F+=fr; t+=n/30; S.append(x)
     miss=[p for p in F if not p.exists()]
     if miss: raise SystemExit(f'{len(miss)} pictures are missing, first: {miss[0]}\nRun reel.py {mode} again: it draws only what is missing')
-    mk=FR/'marks.json'; T=web.words(S,step,json.loads(mk.read_text()) if mk.exists() else {},W)[:len(F)]; sec=len(F)*step/30; sound.make(s,out/'sound.wav',S)
+    F=fx.apply(prj,s,S,mode,step,F); mk=FR/'marks.json'; T=web.words(S,step,json.loads(mk.read_text()) if mk.exists() else {},W)[:len(F)]; sec=len(F)*step/30; sound.make(s,out/'sound.wav',S)
     for nm,L in(('_a.txt',F),('_b.txt',T)): (out/nm).write_text(''.join("file '"+p.as_posix().replace("'","'\\''")+"'\n" for p in L),'utf-8')
     r=30//step; vo=prj/s.get('voice_file','vo.mp3'); v=vo.exists(); f=out/f'{name}.mp4'; q=('17','medium') if mode=='final' else ('22','veryfast')
     au='[2:a]volume=.32[m];[3:a]acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,apad[v0];[m][v0]amix=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[s]' if v else '[2:a]loudnorm=I=-16:TP=-1.5[s]'

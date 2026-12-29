@@ -16,7 +16,7 @@
 | Rain | grey sky, light from behind the drops |
 Every light needs a reason in the scene. Dark hero on dark ground: light from behind is a must. Squint: the most important place must be the brightest or have the strongest contrast.
 
-## Lens
+## Lens (all about the camera: `camera.md`)
 18 to 28 place and inside of a car, 24 to 35 rooms, 35 to 50 story, 85 to 135 product and detail, 150 and more: far things look near. Eye height is 1.5 to 1.7 m. Buildings: camera level, so walls stay upright; move the camera up, do not tilt it.
 
 ## Real sizes to check by

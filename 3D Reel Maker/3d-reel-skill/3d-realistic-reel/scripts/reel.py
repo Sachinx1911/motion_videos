@@ -9,13 +9,15 @@ storyboard board FOLDER [--shots 03,05]     one real picture a shot + sheet out/
           one FOLDER 03:0.5 [--full] [--clay]   a single picture: shot 03, half way. clay = plain grey, to judge shape and light
           turn FOLDER NAME          one thing of scene.py alone, from six sides: out/turn_NAME.jpg
           lamps FOLDER 03:0.5       the same picture once with every lamp alone: which lamp makes that spot
+          angles FOLDER NAME [03:0.5]   one thing from 14 camera places, to choose from: out/angles_NAME.jpg
+          camera FOLDER [--shots ..]    looks for camera faults in every shot and cut, without drawing the film: out/camera.jpg
           touch FOLDER              things that must not run into each other
 video     rough FOLDER [--shots ..] small quick video with voice, words and sound: out/rough.mp4
           time FOLDER               how long will the final take here (draws a few final pictures, they are kept)
           first FOLDER [10]         the first 10 seconds in final quality: out/first.mp4
           final FOLDER [--shots ..] everything, 1080x1920, 30 pictures a second: out/final.mp4. After a stop: same command again, it continues
           redo FOLDER 03,05         forget the pictures of these shots (after a change)
-          join FOLDER rough|final   only words, sound and joining again
+          join FOLDER rough|final   only words, sound, effects, passages and joining again
           check FOLDER [file]       length, size, loudness, black or frozen parts, sheet of pictures
           cover FOLDER 01:0.5 "TEXT [yellow]"    cover picture 1080x1920"""
 import sys,os,re,json,pathlib,subprocess,shutil,time
@@ -49,8 +51,8 @@ def render(prj,mode,jobs,out,q=None,times=None,clay=False):
 def pickshots(s):
     o=opt('--shots'); return [x for x in s['shots'] if not o or x['id'] in o.split(',')]
 def stamp(prj,out):      # the final pictures belong to one version of scene.py
-    f=out/'version.txt'; import hashlib; v=hashlib.md5((prj/'scene.py').read_bytes()).hexdigest()[:10]
-    if f.exists() and f.read_text()!=v: print('NOTE: scene.py was changed after some of these pictures were made. Shots that changed: reel.py redo FOLDER 03,05')
+    f=out/'version.txt'; import hashlib; v=hashlib.md5((prj/'scene.py').read_bytes()+json.dumps([x.get('camera') for x in story(prj)['shots'] if x.get('camera')]).encode()).hexdigest()[:10]
+    if f.exists() and f.read_text()!=v: print('NOTE: scene.py or a camera in story.json was changed after some of these pictures were made. Shots that changed: reel.py redo FOLDER 03,05')
     out.mkdir(parents=True,exist_ok=True); f.write_text(v)
 def main():
     if len(sys.argv)<2 or sys.argv[1] in('-h','--help','help'): print(__doc__); return
@@ -71,6 +73,12 @@ def main():
     if c=='touch': blender('run.py',[prj,'touch',json.dumps(dict(w=540,h=960,spp=1,blur=False))]); return
     if c=='board':
         import web; J=[(x['id'],[int(nfr(x)*float(x.get('still',.5)))],x['id']+'.jpg') for x in pickshots(s)]; render(prj,'board',J,out/'board'); web.board(prj,s); return
+    if c in('angles','camera'):
+        import web; d=out/'_look'; shutil.rmtree(d,ignore_errors=True)
+        if c=='angles':
+            a=sys.argv[3]; n,k=(sys.argv[4] if len(sys.argv)>4 else S[0]['id']+':0.5').split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); blender('run.py',[prj,c,json.dumps(dict(w=540,h=960,spp=16,blur=False,out=str(d),name=a,shot=n,at=nfr(x[0])*float(k)/FPS))]); web.sheet(d,json.loads((d/'names.json').read_text('utf-8')),out/f"angles_{re.sub(r'[^A-Za-z0-9]+','_',a)}.jpg",7)
+        else: blender('run.py',[prj,c,json.dumps(dict(w=540,h=960,spp=10,blur=False,out=str(d),shots=[x['id'] for x in pickshots(s)],pictures='--fast' not in sys.argv))]); web.camera(d,s,out/'camera.jpg')
+        return
     if c in('turn','lamps'):
         d=out/'_look'; shutil.rmtree(d,ignore_errors=True); a=sys.argv[3]; o=dict(w=480,h=480,spp=20,blur=False,out=str(d))
         if c=='turn': o['name']=a
@@ -86,9 +94,10 @@ def main():
         print('seconds a picture:',{k:round(v,1) for k,v in T.items()},f'\nmiddle {a:.1f} s, {N-have} of {N} pictures left: about {left/3600:.1f} hours ({left/60:.0f} minutes)'); return
     if c in('rough','final','first'):
         m='rough' if c=='rough' else 'final'; st=Q[m][4]; J=[]; t=0; lim=float(sys.argv[3]) if c=='first' and len(sys.argv)>3 and sys.argv[3][0].isdigit() else 10 if c=='first' else 1e9
+        import fx
         for x in (S if c=='first' else pickshots(s)):
             n=nfr(x) if t+nfr(x)/FPS<=lim else int((lim-t)*FPS); t+=nfr(x)/FPS
-            if n>0: J.append((x['id'],list(range(0,n,st)),None))
+            if n>0: J.append((x['id'],list(range(0,n+(fx.tail(x,x is S[-1]) if n==nfr(x) else 0),st)),None))
         if m=='final': stamp(prj,out/m)
         render(prj,m,J,out/m); import join; join.make(prj,s,m,st,None if c!='first' else lim,name=c); return
     if c=='redo':
