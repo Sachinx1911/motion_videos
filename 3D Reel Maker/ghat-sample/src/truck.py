@@ -77,23 +77,36 @@ def truck():
     box(B,(.5,1.1,.42),(1.0,2.35,.72),ch,.09); box(B,(.42,.62,.40),(-1.0,2.2,.74),dk,.04); return T,B,w
 SP=None
 def fist(par,wheel_m,ang,mir,skin,cloth):
-    """closed hand on the rim. Local frame at the grip: r = outwards, up = along the rim, z = towards the driver. Sizes from a real 19 cm hand"""
-    R,t=.235,.017; c=Vector((R*math.cos(ang),R*math.sin(ang),0)); r=Vector((math.cos(ang),math.sin(ang),0)); u=Vector((-math.sin(ang),math.cos(ang),0)); up=u if u.y>0 else -u; z=Vector((0,0,1)); S=[]
-    q=lambda f:r*math.cos(f)+z*math.sin(f); chain=lambda pts,n:[(Vector(a[0]).lerp(b[0],k/n),a[1]+(b[1]-a[1])*k/n) for a,b in zip(pts,pts[1:]) for k in range(n)]+[pts[-1]]
-    wr=c+r*.034+z*.105-up*.040; A=math.radians
-    for i,(ln,rad) in enumerate(((.86,.0080),(.97,.0089),(1.0,.0093),(.95,.0090))):      # little .. index
-        o=c+up*(-.036+.0245*i); k=t+.0125; K=o+q(A(24))*(k+.013)
-        S+=chain([(K,rad*1.25),(o+q(A(-12))*(k+.007),rad*1.02),(o+q(A(-42))*(k+.005),rad*1.12),(o+q(A(-85))*k,rad*.95),(o+q(A(-125))*k,rad*1.0),(o+q(A(-172*ln))*k,rad*.86)],7)
-        S+=chain([(K,rad*1.25),(K.lerp(wr,.5)+r*.004,.0128),(wr+up*(-.014+.0095*i)+r*.003,.0165)],8)          # back of the hand
-        S+=chain([(o+q(A(50))*(t+.012),.0105),((o+z*.05+r*.012).lerp(wr,.4),.0135)],6)                          # palm
-    S+=chain([(wr+up*.012-r*.004,.0175),(c+up*.018+z*.058+r*.002,.0165),(c+up*.034+z*(t+.018)-r*.004,.0122),(c+up*.056+z*(t+.0115)-r*.007,.0104),(c+up*.076+z*(t+.0085)-r*.008,.0088)],8)
-    S+=chain([(wr,.0235),(wr+(z*.05-up*.035+r*.012),.0245)],6)
+    """hand closed around the rim. s = along the rim (+ = thumb side), e = across it, outwards, n = off it, towards the driver. Sizes from a real 19 cm hand"""
+    R,t,TI,BE=.235,.017,math.radians(20),math.tan(math.radians(25)); sg=1 if math.cos(ang)<0 else -1; Z=Vector((0,0,1)); S=[]      # sg: the rim angle falls towards the thumb on the left hand
+    def P(s,e,n):
+        a=ang-sg*(s+BE*e)/R; r=Vector((math.cos(a),math.sin(a),0)); return r*(R+e*math.cos(TI)+n*math.sin(TI))+Z*(n*math.cos(TI)-e*math.sin(TI))
+    def ch(pts,d=.0022):
+        for (p,a),(q,b) in zip(pts,pts[1:]):
+            k=max(1,int((q-p).length/d)); S.extend((p.lerp(q,i/k),a+(b-a)*i/k) for i in range(k))
+        S.append(pts[-1])
+    def curve(pts,m=6):      # round the joints a little
+        p=[pts[0]]+pts+[pts[-1]]; o=[]
+        for i in range(1,len(p)-2):
+            for k in range(m): u=k/m; f=lambda a,b,c,d:a*(-.5*u+u*u-.5*u**3)+b*(1-2.5*u*u+1.5*u**3)+c*(.5*u+2*u*u-1.5*u**3)+d*(-.5*u*u+.5*u**3); g=lambda j:Vector((*p[j][0],p[j][1])); q=f(g(i-1),g(i),g(i+1),g(i+2)); o.append((q.x,q.y,q.z,q.w))
+        q=pts[-1]; o.append((*q[0],q[1])); return [(P(*q[:3]),q[3]) for q in o]
+    W=(-.004,-.064,.044)
+    for i,(s,de,dn,ln,rad) in enumerate(((-.0345,-.007,-.003,.86,.0083),(-.0120,-.001,0,.97,.0092),(.0110,.003,.0015,1.0,.0097),(.0345,.000,0,.96,.0095))):      # little .. index
+        K=(s,.021+de,.034+dn); w=(W[0]+(i-1.5)*.0085,W[1],W[2]-.002*abs(i-1.5))
+        ch(curve([(K,rad*1.22),((s,.0315+de*.5,.016),rad*1.02),((s,.0315+de*.3,-.008),rad*1.10),((s,.022,-.0225),rad*.96),((s,.009,-.0282),rad*1.0),((s,-.006*ln,-.0275),rad*.94),((s,-.0165*ln,-.0215*ln),rad*.80)]))
+        ch(curve([(w,.0135),((s*.62+w[0]*.38,-.030,.0405),.0118),(K,rad*1.22)]))                                   # bone to the knuckle
+        ch([(P(s*.55+w[0]*.45,-.046,.031),.0150),(P(s*.8,-.018,.0325),.0135),(P(s,.006,.0300),.0110)])          # palm
+    for a,b in zip((-.0345,-.0120,.0110),(-.0120,.0110,.0345)): ch([(P((a+b)/2,.010,.033),.0102),(P((a+b)/2,.024,.020),.0072)])      # skin between the knuckles
+    T=[((W[0]+.012,-.054,.036),.0165),((.024,-.044,.0325),.0168),((.041,-.033,.0270),.0138),((.056,-.0285,.0135),.0112),((.067,-.0270,-.0010),.0116),((.076,-.0215,-.0135),.0102),((.081,-.0125,-.0225),.0082)]
+    ch(curve(T)); ch([(P(.022,-.030,.033),.0140),(P(.034,-.012,.031),.0105),(P(.038,.004,.030),.0095)])          # thumb, and the web to the index finger
+    wr=P(*W); el=wr+Vector((-sg*.12,-.44,.50)); f=(el-wr).normalized(); lat=(P(.02,*W[1:])-P(-.02,*W[1:])).normalized()
+    for x in(-.0125,-.004,.004,.0125): ch([(P(W[0]+x*1.2,-.058,.042),.0165),(wr+lat*x+f*.018,.0175),(wr+lat*x*1.1+f*.075,.0200)])
     b=bmesh.new()
     for p,rad in S: bmesh.ops.create_icosphere(b,subdivisions=2,radius=rad,matrix=Matrix.Translation(p))
-    d=bpy.data.meshes.new('h'); b.to_mesh(d); b.free(); d.materials.append(skin); o=link(bpy.data.objects.new('hand',d),par); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; m.voxel_size=.0022; m.use_smooth_shade=True; m=o.modifiers.new('s','SMOOTH'); m.factor=.5; m.iterations=4
-    nail=paint('#d9a588',.3,0,.4,0)
-    p=c-r*.008+z*(t+.0168)+up*.075; n=lathe(par,[(0,.0018),(.0045,.0012),(.0062,0)],nail,p,16,'Z'); n.scale=(1,1.35,1); n.rotation_euler=(0,0,math.atan2(up.y,up.x)-pi/2)
-    el=wr+Vector((r.x*.10,-.40,.56)); f=(el-wr).normalized(); tube(par,[wr+f*.045,wr+f*.10,wr+f*.22,el],.043,cloth); tube(par,[wr+f*.040,wr+f*.055,wr+f*.072],.0465,cloth); return o
+    d=bpy.data.meshes.new('h'); b.to_mesh(d); b.free(); d.materials.append(skin); o=link(bpy.data.objects.new('hand',d),par); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; m.voxel_size=.0016; m.use_smooth_shade=True; m=o.modifiers.new('s','SMOOTH'); m.factor=.5; m.iterations=7
+    nail=paint('#d9a588',.3,0,.4,0); a,c=P(*T[-3][0]),P(*T[-1][0]); ax=(c-a).normalized(); mid=P(.0765,-.0205,-.0145); no=(P(.0765,-.034,-.0165)-mid); no=(no-ax*no.dot(ax)).normalized()
+    n=lathe(par,[(0,.0014),(.0040,.0009),(.0058,-.0006)],nail,mid+no*.0092,16,'Z'); x=ax.cross(no); n.rotation_euler=Matrix((x,ax,no)).transposed().to_euler(); n.scale=(1,1.35,1)
+    [setattr(q.data,'bevel_resolution',10) for q in(tube(par,[wr+f*.050,wr+f*.10,wr+f*.22,el],.040,cloth),tube(par,[wr+f*.045,wr+f*.060,wr+f*.077],.0432,cloth))]; return o
 def flower(par,m,at,seed):
     r=random.Random(seed); V=[];F=[]
     for k in range(70):
@@ -113,8 +126,8 @@ def interior(par):
     W=empty(I,(.52,4.80,1.70)); W.rotation_euler=(math.radians(56),0,0); S=empty(W)
     lathe(S,[(.235+.017*math.cos(a),.017*math.sin(a)) for a in np.linspace(0,2*pi,17)],blk,seg=80,axis='Z'); lathe(S,[(0,.012),(.05,.012),(.068,-.005),(.07,-.04)],blk,seg=40,axis='Z')
     for a in(math.radians(200),math.radians(-20),math.radians(270)): tube(S,[(.05*math.cos(a),.05*math.sin(a),-.01),(.15*math.cos(a),.15*math.sin(a),-.018),(.232*math.cos(a),.232*math.sin(a),0)],.0135,mt)
-    skin=M('#a86a48',.48,sss=.25).col('#8a5438',28,.45,.7,.6).bump(220,.0008,.5).bump(45,.0015,.35).done(); cl=M('#cfc5ae',.92).photo('denim_fabric',.45,'#cbbfa4',.0008,.6,con=1.15).bump(11,.012,.8,stretch=(1,1,3)).done()
-    fist(S,None,math.radians(148),-1,skin,cl); fist(S,None,math.radians(32),1,skin,cl)
+    skin=M('#86604a',.50,sss=.10).col('#6b4633',28,.45,.7,.6).bump(220,.0008,.5).bump(45,.0015,.35).done(); cl=M('#cfc5ae',.92).photo('denim_fabric',.45,'#cbbfa4',.0008,.6,con=1.15).bump(11,.012,.8,stretch=(1,1,3)).done()
+    fist(S,None,math.radians(138),-1,skin,cl); fist(S,None,math.radians(42),1,skin,cl)
     # marigold garland and lemon-chilli
     for i in range(41): u=i/40; x=-.98+1.96*u; z=2.60-.20*(1-(2*u-1)**2)-.02*math.sin(u*40); flower(I,gd if i%5 else rd,(x,5.50,z),i)
     H=empty(I,(-.10,5.46,2.40)); lathe(H,[(0,.035),(.022,.02),(.027,0),(.022,-.02),(0,-.035)],paint('#e8cf3a',.4,0,.4,0),(0,0,-.10),14,'Z'); [tube(H,[(0,0,-.05-.03*i),(.02*(-1)**i,0,-.07-.03*i),(.055*(-1)**i,.01,-.10-.03*i)],.007,gr) for i in range(1,5)]; tube(H,[(0,0,.05),(0,0,-.1),(0,0,-.2)],.002,blk)

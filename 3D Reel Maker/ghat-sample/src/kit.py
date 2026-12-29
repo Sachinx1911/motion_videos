@@ -1,5 +1,5 @@
 """Real-scale toolkit (metres, z up). All materials carry distance haze."""
-import bpy, bmesh, math, random, os, numpy as np
+import bpy, bmesh, math, random, os, sys, numpy as np
 from mathutils import Vector, Matrix, Euler
 pi=math.pi; HERE=os.path.dirname(os.path.abspath(__file__)); SUN=Vector((.62,-.60,.50)).normalized()
 def lin(h): c=[int(h.lstrip('#')[i:i+2],16)/255 for i in(0,2,4)]; return tuple(x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in c)+(1,)
@@ -11,9 +11,9 @@ def noise(x,y):
 def fbm(x,y,o=5,g=.5): return sum(noise(np.asarray(x)*2**k+17*k,np.asarray(y)*2**k-9*k)*g**k for k in range(o))
 def scene(spp=64,w=720,h=1280):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; r=sc.render; r.engine='CYCLES'; r.resolution_x,r.resolution_y=w,h; r.fps=30
-    p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='OPTIX'; p.refresh_devices()
-    for d in p.devices: d.use=d.type=='OPTIX'
-    c=sc.cycles; c.device='GPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPTIX'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
+    p=bpy.context.preferences.addons['cycles'].preferences; dev='METAL' if sys.platform=='darwin' else 'OPTIX'; p.compute_device_type=dev; p.refresh_devices()
+    for d in p.devices: d.use=d.type==dev
+    c=sc.cycles; c.device='GPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPTIX' if dev=='OPTIX' else 'OPENIMAGEDENOISE'; c.denoising_use_gpu=True; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
     c.max_bounces=5; c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=3; c.transparent_max_bounces=96; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False
     r.use_persistent_data=True; r.use_motion_blur=True; r.motion_blur_shutter=.5; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.22; r.image_settings.file_format='PNG'; return sc
 CUR=[None]; _mc={}
