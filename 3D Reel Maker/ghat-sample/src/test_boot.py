@@ -1,0 +1,6 @@
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from extras import *
+sc=scene(24,540,960); sc.cycles.device='CPU'; sc.cycles.denoiser='OPENIMAGEDENOISE'; sc.render.use_motion_blur=False; sc.render.threads_mode='FIXED'; sc.render.threads=8; coll('x'); g,pb=pedal(None); W=bpy.data.worlds.new('w'); sc.world=W; W.use_nodes=True; W.node_tree.nodes['Background'].inputs[0].default_value=(.5,.6,.7,1); W.node_tree.nodes['Background'].inputs[1].default_value=.5
+def area(p,e,c_,s_): l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=s_; l.color=lin(c_)[:3]; o=link(bpy.data.objects.new('a',l)); o.location=p; o.rotation_euler=(-Vector(p)).to_track_quat('-Z','Y').to_euler()
+area((-.7,-.35,.9),26,'#ffd9ab',.5); area((.7,.3,.7),7,'#9cc4e8',.4); l=bpy.data.lights.new('s','SUN'); l.energy=3; o=link(bpy.data.objects.new('s',l)); o.rotation_euler=(-SUN).to_track_quat('-Z','Y').to_euler()
+c=bpy.data.cameras.new('c'); co=link(bpy.data.objects.new('c',c)); sc.camera=co; c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=36; c.clip_start=.02; p=Vector((-.50,-.40,.35)); co.location=p; co.rotation_euler=(Vector((.02,.13,.165))-p).to_track_quat('-Z','Y').to_euler(); sc.render.filepath=sys.argv[-1]; bpy.ops.render.render(write_still=True)
