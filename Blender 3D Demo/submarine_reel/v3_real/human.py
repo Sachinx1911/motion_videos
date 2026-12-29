@@ -205,7 +205,9 @@ def act(h, pose, dur, face=None, pants=True, pre=26, tag='x', fps=24, key=None):
     for o in vis: o.hide_viewport = o == h.pants and not pants
     def setp(q, l):
         for i, b in enumerate(PB): b.rotation_quaternion = q[i]; b.location = l[i]
-    key = hashlib.md5(np.round(np.c_[Q.reshape(nf, -1), L.reshape(nf, -1)], 3).tobytes()+f'{pre}{len(h.shirt.data.vertices)}'.encode()).hexdigest()[:10]; os.makedirs(os.path.join(HERE, 'out/cache'), exist_ok=True); fn = os.path.join(HERE, 'out/cache', f'cloth_{tag}_{key}.npz')
+    key = hashlib.md5(np.round(np.c_[Q.reshape(nf, -1), L.reshape(nf, -1)], 3).tobytes()+f'{pre}{len(h.shirt.data.vertices)}'.encode()).hexdigest()[:10]; os.makedirs(os.path.join(HERE, 'out/cache'), exist_ok=True); fn = os.path.join(HERE, 'out/cache', f'cloth2_{tag}_{key}.npz')
+    def rest(q): a = np.empty(len(q.data.vertices)*3, 'f4'); q.data.vertices.foreach_get('co', a); return a.reshape(-1, 3)
+    RS = {n: rest(q) for n, q in (('shirt', h.shirt), ('pants', h.pants))}
     if not os.path.exists(fn):
         import time; T0 = time.time(); h.col.modifiers.new('col', 'COLLISION'); h.col.collision.thickness_outer = .004; h.col.collision.cloth_friction = 12; sc.frame_start, sc.frame_end = 1, pre+nf; sc.gravity = (0, 0, -9.8); I = np.zeros((len(PB), 4)); I[:, 0] = 1
         for q in G_:
@@ -217,8 +219,15 @@ def act(h, pose, dur, face=None, pants=True, pre=26, tag='x', fps=24, key=None):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
             if f > pre:
                 for q in G_: m = q.evaluated_get(dg).to_mesh(); c, n = np.empty(len(m.vertices)*3, 'f4'), np.empty(len(m.vertices)*3, 'f4'); m.vertices.foreach_get('co', c); m.vertices.foreach_get('normal', n); rec[q.name].append((c, n)); q.evaluated_get(dg).to_mesh_clear()
-        np.savez(fn, **{('shirt' if q == h.shirt else 'pants')+k: np.array([r[i] for r in rec[q.name]], 'f4') for q in G_ for i, k in enumerate('cn')}); print('CLOTH', nf, 'frames', round(time.time()-T0, 1), 's')
-    Z = np.load(fn); SC, SN = Z['shirtc'].reshape(nf, -1, 3), Z['shirtn'].reshape(nf, -1, 3); PC = None
+        np.savez(fn, shirtr=RS['shirt'], pantsr=RS['pants'], **{('shirt' if q == h.shirt else 'pants')+k: np.array([r[i] for r in rec[q.name]], 'f4') for q in G_ for i, k in enumerate('cn')}); print('CLOTH', nf, 'frames', round(time.time()-T0, 1), 's')
+    Z = dict(np.load(fn))
+    for n in ('shirt', 'pants'):                                            # the points of a garment come in another order in every run: match them by their place on the cut cloth
+        if n+'c' not in Z: continue
+        from mathutils.kdtree import KDTree
+        kd = KDTree(len(Z[n+'r'])); [kd.insert(p, i) for i, p in enumerate(Z[n+'r'])]; kd.balance(); ix = [kd.find(p) for p in RS[n]]; far = max(x[2] for x in ix); ix = [x[1] for x in ix]
+        if far > 5e-4 or len(set(ix)) != len(ix): print('CLOTH does not fit', n, far, len(ix)-len(set(ix)))
+        for k in 'cn': Z[n+k] = Z[n+k].reshape(nf, -1, 3)[:, ix]
+    SC, SN = Z['shirtc'].reshape(nf, -1, 3), Z['shirtn'].reshape(nf, -1, 3); PC = None
     if pants: rr = np.empty(len(h.pants.data.vertices)*3, 'f4'); h.pants.data.attributes['rest'].data.foreach_get('vector', rr); w = sm(rr.reshape(-1, 3)[:, 2], h.J('Hips')[2]-.20, h.J('Hips')[2]-.10); PC = Z['pantsc'].reshape(nf, -1, 3)-Z['pantsn'].reshape(nf, -1, 3)*w[None, :, None]*.020
     [setattr(o, 'hide_viewport', False) for o in others]; bpy.data.objects.remove(h.col)
     for q in (h.shirt, h.pants): q.modifiers.clear(); s = q.modifiers.new('sol', 'SOLIDIFY'); s.thickness = .0022; s.offset = 0; s = q.modifiers.new('sub', 'SUBSURF'); s.levels = s.render_levels = 1

@@ -71,13 +71,19 @@ def goat(loc=(0, 0, 0), yaw=0, nod=0, turn=0, tilt=0, mouth=0., scale=1., legs=(
         WB = weights(X, pt); HS_ = []
         for q, (i, u_, v_) in zip(hairs, roots): c = np.empty(len(q.data.points)*3, 'f4'); q.data.position_data.foreach_get('vector', c); c = c.reshape(-1, 3); s_ = len(c)//len(i); w = weights(c[::s_], pt[tv[i, 0]]); HS_.append((q, c, {a: np.repeat(b, s_) for a, b in w.items()}))
         bpy.context.view_layer.update(); RG = [(o, o.matrix_basis.copy()) for o in O[1+len(hairs):]]; act = act or (lambda t: idle(t, seed))
+        LID = {}
+        for o, m0 in RG:
+            if o.get('bone') == 'lid': C_ = np.array([v.co for v in o.data.vertices]); r_ = np.linalg.norm(C_, axis=1); LID[o.name] = (r_, np.arccos(np.clip(C_[:, 2]/r_, -1, 1)), np.arctan2(C_[:, 1], C_[:, 0]))
+        def shut(o, b):
+            """The lid is a cap over the eye: closing, its edge runs down all round."""
+            r_, th, ph = LID[o.name]; th = th*(1+b*(math.radians(152)/th.max()-1)); o.data.vertices.foreach_set('co', np.c_[r_*np.sin(th)*np.cos(ph), r_*np.sin(th)*np.sin(ph), r_*np.cos(th)].astype('f4').ravel()); o.data.update()
         def at4(c, R): return Matrix.Translation(c) @ R.to_4x4() @ Matrix.Translation(-V(c))
         def play(t):
             q = act(t); Jn = joints(q); D_ = {a: at4(c, R) for a, c, R in Jn}; Y = bend(X, WB, Jn, q.get('breath', 0)); me.vertices.foreach_set('co', Y.astype('f4').ravel()); me.update(); hdm = D_['neck'] @ D_['head']
             for o_, c, w in HS_: o_.data.position_data.foreach_set('vector', bend(c, w, Jn, q.get('breath', 0)).astype('f4').ravel()); o_.data.update_tag()
             for o, m0 in RG:
                 b = o.get('bone', 'head'); m = hdm @ m0
-                if b == 'lid': m = m @ Matrix.Rotation(math.radians(84*min(1, q.get('blink', 0))*o['s']), 4, 'Y')
+                if b == 'lid': shut(o, min(1, max(0, q.get('blink', 0))))
                 if b == 'jaw': m = hdm @ D_['jaw'] @ m0
                 if b == 'leg': m = D_[f"leg{o['s']}"] @ m0
                 if b == 'collar': m = at4(NB, RX(.85*q.get("neck", 0)) @ RZ(.85*q.get('sway', 0))) @ m0

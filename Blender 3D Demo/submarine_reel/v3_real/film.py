@@ -1,9 +1,16 @@
 """Submarine reel, moving version. A shot is built once, then its pictures are made in the same Blender run.
 blender -b -P film.py -- 6      (film.sh does it)   PC = size in % of 1080x1920, SPP = samples, OUT = folder, FR = 1-10 or 1,30,60 (only these), BLUR = 0 off"""
 import os, sys; os.environ['FILM'] = '1'; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story import *; from times import CUT, FPS; from human import K, wob, blinks; from animal import idle
+from story import *; from times import CUT, FPS, warp; import times; from human import K, wob, blinks; from animal import idle
 A_, B_ = CUT[N-1]; DUR = B_-A_
-PLAN = [2, 4, 3, 2, 4, 5, 4, 6, 4, 2, 4, 4, 2, 4, 7][N-1]                  # length for which the movement below is written; another length only stretches it
+PLAN = times.PLAN[N-1]                                                     # length for which the movement below is written; times.WARP lays it on the voice
+REAL = [0.]                                                                 # second of the shot as heard (not stretched)
+def loud():
+    """How loud the voice is, 0 to 1, 48 values a second: opens the mouth."""
+    p = os.path.join(HERE, 'vo.mp3')
+    if not os.path.exists(p): return lambda s: 0.
+    a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '12000', '-f', 'f32le', '-'], capture_output=True).stdout, 'f4'); a = a[:len(a)//250*250].reshape(-1, 250); e = np.sqrt((a**2).mean(1)); e = np.convolve(e, [.25, .5, .25], 'same'); e = np.clip(e/np.percentile(e, 92), 0, 1)
+    return lambda s: float(np.interp((A_+s)*48, np.arange(len(e)), e))
 def put(o, loc=None, rot=None, scale=None):
     """Move a thing: loc(t) in metres, rot(t) in degrees, scale(t)."""
     def f(t):
@@ -114,7 +121,7 @@ def f4():
     m = man(face, pose, drop=.18); wellset(frame=False); c = craft((0, .4, 1), (6, 27, 0), [], m); put(c, lambda t: (cur(t, (0, 1.24), (.12, 1.20), (.5, .60), (1., .05), (1.3, -.05), (2.5, .0)), .42, zc(t)), lambda t: (6*math.sin(2.2*t+.5), K(t, (0, -7), (.12, -10), (.55, 27), (1.2, 6), (1.45, -9), (1.8, 6), (2.2, 0)), 14*t))
     goat((-1.50, .50, .47), 88, nod=30, neck=34, legs=(-26, -10, 24, 14), n=80000, act=lambda t: dict(idle(t, 3, .2), nod=K(t, (0, -34), (.5, -40), (1.2, 4), (1.45, -14), (2, 0)), neck=K(t, (0, -20), (.5, -26), (1.15, 4), (1.4, -22), (2, -6)), earl=40*pulse(t, 1.2, 1.8), earr=40*pulse(t, 1.22, 1.8), blink=pulse(t, 1.28, 1.6, .08)))
     WAVE['rings'] = [(0, .42, T1, .17), (0, .42, T1+.42, .10)]; stream(640, lambda t: (.0, .42, WL), (0, 0, 3.5), ((.75, .45, .1), (2.1, 1.1, 2.6)), 1.0, .003, .021, 11, acc=G9, mat=foam(), burst=(T1-.02, .16), stretch=.5); stream(260, lambda t: (0, .42, WL-.35), (0, 0, -1.5), ((.8, .5, .3), (1.2, .6, 1.)), 1.1, .010, .05, 12, acc=(0, 0, .8), drag=3, burst=(T1, .2), top=WL-.02, wobble=.02)
-    shoot(lambda t: dict(look=(K(t, (0, .0), (1., -.28)), .4, cur(t, (0, .95), (.5, .92), (1.15, .25), (1.6, -.15), (2.4, -.2))+.03*hit(t, T1, 7, 6)), el=5, dist=7.3)); soak(WL, 0., **WELL)
+    shoot(lambda t: dict(look=(K(t, (0, .16), (.45, .16), (1.1, -.26)), .4, cur(t, (0, .95), (.5, .92), (1.15, .25), (1.6, -.15), (2.4, -.2))+.03*hit(t, T1, 7, 6)), el=5, dist=7.3)); soak(WL, 0., **WELL)
     q4 = random.Random(8); an4 = [(k*math.tau/11+q4.uniform(-.2, .2), q4.uniform(.7, 1.2)) for k in range(11)]
     def crown(t):
         s = t-T1
@@ -200,12 +207,12 @@ def drift(c, n):
     def f(t): X = P0+np.array([.05, 0, -.03])*t; X[:, 0] += .03*np.sin(.7*t+ph); X[:, 2] += .03*np.cos(.6*t+ph); [setattr(o, 'location', x) for o, x in zip(obs, X)]
     on(f)
 def f13():
-    z = -6.0; T_ = (.42, .98, 1.55); kn = lambda t: sum(hit(t, a, 3, 7) for a in T_); zc = lambda t: z-.018*kn(t)+.012*math.sin(1.4*t)
+    z = -6.0; T_ = (.55, 1.25, 2.05, 3.25); kn = lambda t: sum(hit(t, a, 3, 7) for a in T_); zc = lambda t: z-.018*kn(t)+.012*math.sin(1.4*t)
     def pose(h, t): kk = .045*max(0, math.sin(15*t))*pulse(t, .1, 1.); arms(h, (.30, -.24, 1.06), K(t, (0, (-.34+kk, -.30, 1.32)), (.95, (-.34+kk, -.30, 1.32)), (1.25, (-.27, -.38, 1.44)), (2, (-.27, -.38, 1.46))), curl=30, cr=K(t, (0, 60), (.95, 60), (1.25, 62))); HU.fingers(h, 'Right', 62, Thumb=K(t, (.9, 40), (1.2, -20))); head(h, K(t, (0, 2), (.9, -8), (1.3, 0)), K(t, (0, -26), (.7, -22), (1.05, 0))+wob(t, 1, 3), 5+3*math.sin(3*t))
     face = lambda t: dict(smile=1., open=.2+.25*pulse(t, .9, 1.9), squint=.35, browup=.3+.4*pulse(t, .9, 1.7), blink=blinks(t, (.85, 1.7)), lookx=K(t, (0, -.5), (.8, -.3), (1.05, 0)))
     m = man(face, pose, drop=.42, hidelegs=False); s_ = deepset(); g = group(steelball()+[m], name='ball'); m.location = (0, .12, -1.36); put(g, lambda t: (0, 1.5, zc(t)), lambda t: (0, 1.2*math.sin(1.2*t), 0)); w = watery(); up = lambda t, i: sum(.17*max(0, math.sin(math.pi*(t-a+.40+.0*i)/.40)) if a-.40 < t < a else 0 for a in T_)*(1+.45*i)
     for i, (a, b, c_, r, hh) in enumerate(((.02, .97, 0, 28, 1.10), (.0, 2.02, 4, -32, .95), (.05, 2.92, -4, 24, .80))): e = elephant((a, 1.5, z+b), (0, c_, r), hh, w); s0 = e.scale[0]; put(e, lambda t, a=a, b=b, i=i: (a, 1.5, z+b+up(t, i)+zc(t)-z), lambda t, c_=c_, r=r, i=i: (2*math.sin(1.7*t+i), c_+3*math.sin(2.2*t+2*i), r), lambda t, s0=s0: (lambda k: (s0*(1+.09*k), s0*(1+.09*k), s0*(1-.15*k)))(max(-.5, kn(t))))
-    bubbles((0, 1., z+.4), (2.6, .4, 2.2), 60, .006, .03, 12, top=z+5, lo=z-3); drift((0, 0, z+2), 260); [stream(60, lambda t: (0, 1.4, z+1.), (0, 0, .15), ((1., .4, .05), (1.2, .5, .2)), 1.1, .005, .024, 30+i, acc=(0, 0, .5), drag=2.5, burst=(a, .08), wobble=.02) for i, a in enumerate(T_)]; area((0, .95, z+.45), (0, 1.55, z+.1), 34, .3, '#ffdcae'); area((-1.6, -3.6, z+3.), (0, 1.3, z+.6), 190, 1.6, '#eef6ff'); shoot(lambda t: dict(look=(0, 1.2, z+1.05+.02*kn(t)), el=1, dist=K(t, (0, 7.5), (2, 7.0)))); soak(**s_)
+    bubbles((0, 1., z+.4), (2.6, .4, 2.2), 60, .006, .03, 12, top=z+5, lo=z-3); drift((0, 0, z+2), 260); [stream(60, lambda t: (0, 1.4, z+1.), (0, 0, .15), ((1., .4, .05), (1.2, .5, .2)), 1.1, .005, .024, 30+i, acc=(0, 0, .5), drag=2.5, burst=(a, .08), wobble=.02) for i, a in enumerate(T_)]; area((0, .95, z+.45), (0, 1.55, z+.1), 34, .3, '#ffdcae'); area((-1.6, -3.6, z+3.), (0, 1.3, z+.6), 190, 1.6, '#eef6ff'); shoot(lambda t: dict(look=(0, 1.2, z+1.05+.02*kn(t)), el=1, dist=K(t, (0, 7.5), (4, 6.6)))); soak(**s_)
 def f14():
     z = -2.9; X = lambda t: cur(t, (0, 2.6), (1, 1.55), (2.5, .35), (4, -.45)); bob = lambda t: .05*math.sin(1.3*t)
     def pose(h, t): w = math.sin(9*t); arms(h, K(t, (0, (.30, -.20, 1.10)), (2.6, (.30, -.20, 1.10)), (3, (.34, -.28, 1.30))), (-.42+.07*w, -.24, 1.66), curl=30, cr=6); HU.aim(h, 'LeftUpLeg', (.10, -.03, -1)); HU.aim(h, 'RightUpLeg', (-.10, .02, -1)); head(h, wob(t, 1, 5), 4+K(t, (0, -14), (2, 6), (4, 12)), 6*math.sin(2.1*t))
@@ -234,13 +241,13 @@ def f15():
     z = -4.; R = .56
     def pose(h, t):
         e = pulse(t, 1.1, 2.7, .4); w = .045*math.sin(7*t)*e; HU.reach(h, 'Left', K(t, (0, (.38, -.34, 1.50)), (3.0, (.38, -.34, 1.50)), (3.4, (.24, -.52, 1.54)), (4.4, (.24, -.54, 1.54)), (4.9, (.38, -.34, 1.50))), (1, .1, -.8)); HU.fingers(h, 'Left', K(t, (0, 60), (3.0, 60), (3.4, 12), (4.4, 12), (4.9, 60)), Index=K(t, (3.0, 60), (3.4, 2), (4.4, 2), (4.9, 60)))
-        HU.reach(h, 'Right', K(t, (0, (-.36, -.12, 1.02)), (.9, (-.36, -.12, 1.02)), (1.4, (-.115+w, h.eye[1]-.055, h.eye[2]-.035)), (2.4, (-.115+w, h.eye[1]-.055, h.eye[2]-.035)), (2.9, (-.36, -.12, 1.02))), (-1, -.1, -.7)); HU.fingers(h, 'Right', 14); head(h, K(t, (0, 4), (1.2, 10), (2.6, 4), (3.2, -2), (5, 0), (5.4, 8), (7, 10))+wob(t, 1, 3), K(t, (0, 14), (1, 8), (2.8, 10), (3.3, 0), (4.5, -4), (5., 10), (5.6, 4), (6.2, -12), (7, -10))+wob(t, 2, 3), K(t, (0, 3), (3.3, -8), (4.6, -8), (5.2, 4))+wob(t, 3, 3))
-    talk = lambda t: abs(math.sin(8.3*t))*(.6+.4*math.sin(3.1*t))
-    face = lambda t: dict(pucker=.35*(1-pulse(t, 3.1, 4.6)), browin=.9, browup=K(t, (0, .4), (3.2, .9), (4.8, .9), (5.4, .3)), blink=max(.22, blinks(t, (.7, 2.75, 3.3, 5.0, 6.2)), .9*pulse(t, 1.5, 2.4, .2)), open=.18+.55*talk(t)*(pulse(t, .2, 1.1)+pulse(t, 3.1, 4.6))+.35*ease(t, 5.3, 5.7)*(1-ease(t, 6.2, 6.6)), smile=.5*pulse(t, 3.2, 4.7)+.3*ease(t, 6.2, 6.8), frown=.5*pulse(t, 5.2, 6.4), lookx=K(t, (0, .2), (3.2, 0), (4.7, 0), (5.2, .1), (6, -.5)), looky=K(t, (0, 0), (4.8, 0), (5.2, .7), (6, .3)))
+        HU.reach(h, 'Right', K(t, (0, (-.25, -.17, 1.02)), (.9, (-.25, -.17, 1.02)), (1.4, (-.115+w, h.eye[1]-.055, h.eye[2]-.035)), (2.4, (-.115+w, h.eye[1]-.055, h.eye[2]-.035)), (2.9, (-.25, -.17, 1.02))), (-.35, -.55, -.8)); HU.fingers(h, 'Right', 14); head(h, K(t, (0, 4), (1.2, 10), (2.6, 4), (3.2, -2), (5, 0), (5.4, 8), (7, 10))+wob(t, 1, 3), K(t, (0, 14), (1, 8), (2.8, 10), (3.3, 0), (4.5, -4), (5., 10), (5.6, 4), (6.2, -12), (7, -10))+wob(t, 2, 3), K(t, (0, 3), (3.3, -8), (4.6, -8), (5.2, 4))+wob(t, 3, 3))
+    VO = loud()
+    face = lambda t: dict(pucker=.35*(1-pulse(t, 3.1, 4.6)), browin=.9, browup=K(t, (0, .4), (3.2, .9), (4.8, .9), (5.4, .3)), blink=max(.22, blinks(t, (.7, 2.75, 3.3, 5.0, 6.2)), .9*pulse(t, 1.5, 2.4, .2)), open=.10+.75*VO(REAL[0]), smile=.5*pulse(t, 3.2, 4.7)+.3*ease(t, 6.2, 6.8), frown=.5*pulse(t, 5.2, 6.4), lookx=K(t, (0, .2), (3.2, 0), (4.7, 0), (5.2, .1), (6, -.5)), looky=K(t, (0, 0), (4.8, 0), (5.2, .7), (6, .3)))
     h = person(face, pose, (.12, .44, z-1.50), 0, pants=True); sky(rot=60, power=.8); s_ = sea(-9, 15, .10, cut=False, floor=False, L=16., near='#3a9fb0', deep='#063246', netsize=.7); cabin(z, R); sweat(h); area((.25, .55, z+.62), (.05, .42, z), 15, .25, '#ffce94'); area((-.35, .30, z+.42), (-.05, .55, z), 7, .2, '#ffe0b8'); area((-.6, 1.2, z+.5), (.2, 1.7, z), 26, .3, '#ffd9a8'); area((-1., -2.6, z+1.2), (0, 0, z), 60, 1.2, '#e6f8ff')
     bpy.context.view_layer.update(); hb = h.rig.pose.bones[h.mx+'Head']; HM_ = h.rig.matrix_world @ hb.matrix; W_ = [(o, HM_.inverted() @ o.matrix_world) for o in bpy.data.objects if o.name.startswith('ball') and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('bodywater') and o.dimensions.length < .02]; print('SWEAT', len(W_))
     on(lambda t: [setattr(o, 'matrix_world', (h.rig.matrix_world @ hb.matrix) @ m) for o, m in W_], False); fall = [(o, V((q, .28, z+.02)), t0) for o, q, t0 in ()]
-    goat((-.29, .74, z-.88), 12, nod=2, turn=8, mouth=.25, n=120000, act=lambda t: dict(idle(t, 9, .4), turn=K(t, (0, 0), (2.9, 0), (3.4, 16), (4.7, 16), (5.2, -6))+wob(t, 1, 3), jaw=5+5*math.sin(5.5*t), nod=K(t, (0, 4), (3, 4), (3.4, -4), (5.4, 6)), blink=max(.25, blinks(t, (1.3, 3.8, 5.6)))))
+    goat((-.35, .92, z-.88), 12, nod=2, turn=8, mouth=.25, n=120000, act=lambda t: dict(idle(t, 9, .4), turn=K(t, (0, -4), (.8, -4), (1.3, -16), (2.6, -16), (3.4, 16), (4.7, 16), (5.2, -6))+wob(t, 1, 3), jaw=5+5*math.sin(5.5*t), nod=K(t, (0, 4), (3, 4), (3.4, -4), (5.4, 6)), blink=max(.25, blinks(t, (1.3, 3.8, 5.6)))))
     sh = lambda t, a: 15*math.sin(13*t)*pulse(t, a, a+1.3, .2); way = lambda p, r, t0, off: (lambda t: (V(p)+V(off)*(1-ease(t, t0, t0+1.3))+V((0, .0, .012*math.sin(2.2*t+p[0]*9))), r+sh(t, 5.0)))
     [nemo((a, -.42, z+b), (0, 0, r), s, kd, 0, way((a, -.42, z+b), r, t0, off)) for a, b, r, s, kd, t0, off in ((-.41, -.76, 62, .80, 0, 3.0, (-.9, 0, -.3)), (.42, -.82, -58, .84, 0, 3.15, (.9, 0, -.3)), (-.40, .82, 66, .72, 1, .1, (-.5, 0, .1)), (.40, .87, -62, .74, 2, .8, (.6, 0, .1)))]
     wd = photo('wood_peeling_paint_weathered', .9, '#c9a878', .002); nb = group([PT.box((.46, .022, .20), wd, bev=.006), PT.text('नको!', .125, photo('wood_peeling_paint_weathered', .4, '#8f1a18', .001), (0, -.0125, 0), depth=.02, bev=0)], name='board'); put(nb, lambda t: (0, -.44, z-.74-.65*(1-ease(t, 3.9, 4.8))+.012*math.sin(2.4*t)), lambda t: (0, -4+5*math.sin(2*t)*.4+7*math.sin(13*t)*pulse(t, 5., 6.3, .2), 0)); bubbles((0, -.35, z+.2), (1.3, .2, 1.2), 44, .004, .022, 15, top=z+1.4, lo=z-1.4); shoot(lambda t: dict(look=(0, 0, z+K(t, (0, .03), (3, .0), (7, -.02))), el=0, dist=K(t, (0, 2.95), (2.6, 2.85), (4.4, 3.35), (7, 3.25)), f=6.3, focus=(0, .1, z))); soak(**s_)
@@ -249,11 +256,11 @@ def step(t, whole=True):
     try: [f(t) for f, sub in ANIM if sub or whole]
     except Exception: import traceback; traceback.print_exc(); sys.stdout.flush(); os._exit(1)          # a broken movement must not give still pictures
 def main():
-    globals()[f'f{N}'](); [setattr(m.cycles, 'emission_sampling', 'NONE') for m in bpy.data.materials]; sc = bpy.context.scene; r = sc.render; r.use_persistent_data = True; r.use_motion_blur = os.environ.get('BLUR', '1') == '1'; r.motion_blur_shutter = .45; sc.frame_step = 1; nf = max(1, round(DUR*FPS)); last = [None]
+    globals()[f'f{N}'](); [setattr(m.cycles, 'emission_sampling', 'NONE') for m in bpy.data.materials]; sc = bpy.context.scene; r = sc.render; r.use_persistent_data = True; r.use_motion_blur = os.environ.get('BLUR', '1') == '1'; r.motion_blur_shutter = .45; sc.frame_step = 1; nf = round(B_*FPS)-round(A_*FPS); last = [None]
     def go(s, dg=None):
         x = s.frame_current+s.frame_subframe
         if x == last[0]: return
-        whole = abs(x-round(x)) < 1e-6; last[0] = x; t = (x-1)/FPS*PLAN/DUR; step(t, whole)
+        whole = abs(x-round(x)) < 1e-6; last[0] = x; REAL[0] = (x-1)/FPS; t = warp(N, REAL[0]); step(t, whole)
         for k, v in CLOCK: k.default_value = 20+t*v
     bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(go); fr = os.environ.get('FR', f'1-{nf}'); fr = range(int(fr.split('-')[0]), min(nf, int(fr.split('-')[1]))+1) if '-' in fr else [int(x) for x in fr.split(',')]; out = os.path.join(HERE, 'out', os.environ.get('OUT', 'pv'), f'{N:02d}'); os.makedirs(out, exist_ok=True); r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; print('BUILD', N, round(time.time()-T0, 1), 'frames', nf, flush=True); os.environ.get('DRY') or wait_gpu(); t0 = time.time(); TT = []
     if os.environ.get('DRY'): [step(PLAN*i/12) for i in range(13)]; print('DRY OK', N, len(ANIM), flush=True); return        # only try every movement once
