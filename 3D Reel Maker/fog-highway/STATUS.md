@@ -56,3 +56,7 @@ Imagined scene: write "काल्पनिक चित्र" small on shot 0
 8. `view()` with a `side` or `size` that changes every frame makes small jumps: guide must say fixed view + `.orbit()` / `.push()`.
 9. `camera` and `angles` empty the same `_look` folder: two runs at once destroy each other. `camera` is slow on a whole film; guide: `--shots`.
 10. `stones()` cannot make round drops. No cut inside a shot. A freeze with a number needs its reading time planned in B4.
+
+## To remember (from the Main session, 30 Dec 2026)
+- B6: `reel.py judge` found shot 11 without sound and music that never rests: give 11 a sound, put a `"hush"` on the freeze in 05. Its "tools" line per shot may be ignored for this film.
+- At the end, in the skill: make Fog, Glow and Beam general (free colour, size, density, no film names), try them on one second topic, add their rows to table 2 in `references/choose.md`, rebuild the ZIP (still the one of 29 Dec).
