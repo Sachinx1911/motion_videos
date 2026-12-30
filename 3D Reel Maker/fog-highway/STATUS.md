@@ -64,3 +64,12 @@ Imagined scene: write "काल्पनिक चित्र" small on shot 0
 - First steps of B6: sound notes above; `reel.py time .` (measures the real time of the final; told so far only as an estimate: 4 to 7 hours), `reel.py rough .`, `reel.py join`, look at all of it, show, STOP for OK. No final without a clear yes with the hours told.
 - Told to the user about the hands: both stay on the wheel except in 01, 06, 11, where the right hand is at the lamp switch (the story needs it). `hands.py` finds its data in `handrig/`.
 - Camera check on 30 Dec: 04 fast background and 08 stepped zoom are on purpose; 07 only the whip at its end; `touch`: nothing touches (05: 1.06 m, 09: 2.98 m).
+
+## On the Windows laptop (30 Dec 2026)
+- RTX 3050 4 GB, Blender 5.3.1, OPTIX: `doctor` READY, `gpu` test picture 3.6 s. No repair in the skill was needed up to here.
+- Textures: the 19 were already on this laptop (`3d-reel-maker/ghat-sample/src/ph`), copied to `~/.3d-reel/ph`, nothing downloaded.
+- Shot 06 at 0.93 (the `still` of the storyboard, not 0.5) looks the same as on the Mac.
+- `time`: 01 15.5 s, 03 9.4, 05 17.0, 07 14.5, 09 9.8 a picture; middle 13.2 s, 1313 pictures = **about 4.8 hours**. 10 final pictures are kept in `out/final`.
+- Sound: 05 has `"hush":[1.2,1.8]` around the freeze, 11 has the engine as in 01.
+- Harmless line at every start: "HIPEW initialization failed" (Blender looks for an AMD card).
+- `out/final`, `out/rough`, `out/one` are not ignored by git: add exact paths only.
