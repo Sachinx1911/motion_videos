@@ -118,7 +118,7 @@ def apply(prj,s,S,mode,step,F):
             if pin.get('kind') in TWO:
                 T=tail(A)
                 if j<T:
-                    old=FR/A['id']/f"{int(round(A['secs']*FPS))+j:04d}.jpg"
+                    e=int(round(A['secs']*FPS)); old=FR/A['id']/f"{min(-(-(e+j)//step),(e+T-1)//step)*step:04d}.jpg"      # rough draws every 2nd picture: a shot of odd length must take the next drawn one
                     if not old.exists(): raise SystemExit(f"the passage {A['id']} to {x['id']} needs pictures after the end of shot {A['id']}: run reel.py {mode} again, it draws only what is missing")
                     ops.insert(0,('pass',old,pin,(j+step/2)/T))
             for q,s_,dist in((pin,1,j+step/2),(pout,-1,N-j-step/2)):

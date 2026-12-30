@@ -1,7 +1,7 @@
 # Fog on the highway: high beam or low beam (Marathi, 9:16, about 40 s)
 Trial film for the skill `3d-realistic-reel`: it should use nearly every tool once. After it the skill is made final.
 
-**Step now: B6. Storyboard approved by the user on 30 Dec 2026; the user asked to go on the next day.** B4 approved 29 Dec 2026. Voice `vo.mp3` 42.6 s, not sped up; film 43.8 s, 11 shots (05 freezes over the question, 11 = 0.6 s without voice so that the film runs into its beginning). **Script final: do not change a word.** Next: B6 `rough` + `time`, stop for OK; B7 first seconds, stop; B8 final only after a clear yes with the hours told; B9 cover, texts, then the skill repairs below and its ZIP.
+**Step now: rough shown to the user on 30 Dec 2026 (Windows laptop), waiting for the OK. No final without it; the final takes about 4.8 hours there.** Before that: B6. Storyboard approved by the user on 30 Dec 2026; the user asked to go on the next day. B4 approved 29 Dec 2026. Voice `vo.mp3` 42.6 s, not sped up; film 43.8 s, 11 shots (05 freezes over the question, 11 = 0.6 s without voice so that the film runs into its beginning). **Script final: do not change a word.** Next: B6 `rough` + `time`, stop for OK; B7 first seconds, stop; B8 final only after a clear yes with the hours told; B9 cover, texts, then the skill repairs below and its ZIP.
 
 Own tools made here: `fog.py` (fog, glow, beams), `car.py` (car outside and inside), `hands.py` + `handrig/` (real hand with 22 bones, grips found by `solve.py` and `pinch.py`), `scene.py` (the film).
 Voice compared with the text: every paragraph is there in the right order (large-v3-turbo on the CPU; the user should still listen for pronunciation).
@@ -73,3 +73,7 @@ Imagined scene: write "काल्पनिक चित्र" small on shot 0
 - Sound: 05 has `"hush":[1.2,1.8]` around the freeze, 11 has the engine as in 01.
 - Harmless line at every start: "HIPEW initialization failed" (Blender looks for an AMD card).
 - `out/final`, `out/rough`, `out/one` are not ignored by git: add exact paths only.
+- `rough`: 679 pictures in 38 minutes (3 to 4 s each), joined in 1 minute: `out/rough.mp4`, 44.0 s, -14.7 LUFS.
+- FAULT, repaired in the skill (`scripts/fx.py`, not a Windows matter): `rough` stopped at "the passage 01 to 02 needs pictures after the end of shot 01". Rough draws every 2nd picture; a shot with an odd number of pictures (01 = 125) made the passage look for number 0125, never drawn. It now takes the next drawn one; final is unchanged. The skill ZIP still has to be rebuilt.
+- `check`, `judge`: the places named at 30.1 s (whip), 35.1 s (red car comes in below) and 43.5 s were looked at, no fault. 9.2 to 10.4 s (start of 03) is dark and flat; 20.4 to 22.0 s is the freeze, on purpose.
+- Seen in 04 from above: a straight edge across the field where the fog begins (about 15 to 17 s). Ask the user whether to soften it before the final.
