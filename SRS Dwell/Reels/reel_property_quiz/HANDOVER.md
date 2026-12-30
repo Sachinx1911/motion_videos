@@ -1,5 +1,5 @@
 # reel_property_quiz: handover
-30 Dec 2026. State: DONE, waiting for the user's review. Nothing posted, nothing pushed.
+30 Dec 2026. State: DONE, final video APPROVED by the user 30 Dec 2026. Nothing posted, nothing pushed.
 
 - Final: out/SRS_Dwell_property_quiz.mp4 (84.5 s, 1080x1920, 30 fps, about -15 LUFS). Thumbnail: out/SRS_Dwell_Property_Quiz_thumbnail.jpg (site/thumb.html, out/thumb.py). Caption, YouTube Shorts text and fact table: script.md.
 - Look: "घर घेण्याचा गेम" (look.md), approved. Rejected, do not bring back: salesman + counting hands, 3D block tower (three/), any woman character.
@@ -8,4 +8,4 @@
 - Render: bash out/final.sh (about 1.5 minutes). Checks: out/check.py A B (overlap, safe area), out/sheet.py (contact sheet).
 - Facts: script.md table, checked 30 Dec 2026. Not confirmed on an official page dated Dec 2026: GST zero after OC; women's 1% (latest IGR copy is of 31 Jul 2026).
 
-Next step: the user's notes, else posting (only on his word).
+Next step: posting and git push, only on his word.
