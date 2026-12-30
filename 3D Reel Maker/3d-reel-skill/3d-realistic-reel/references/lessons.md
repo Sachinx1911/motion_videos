@@ -26,6 +26,7 @@
 - The glow of a lamp was cut by bonnet and road: the light card must stand well in front of the lamp (`fwd`).
 - One thin fin turned black for some pictures, only in the long render: `check` looks for it. Thickness cured it.
 - Light that only the camera sees (haze, fog) counted as thousands of lamps: 15 to 25 % of the time for nothing. Own glowing material that lights nothing: `mat.cycles.emission_sampling='NONE'`.
+- A thing faded out with a see-through material still shows as a pale shape with a straight edge: the haze is added after its surface. Mix the see-through part in last, OUTSIDE the haze, or hide the thing until it is needed.
 - The small speech model hears Marathi badly, the big one left out 14 seconds when it got everything at once: `voice` now takes the best one on the computer, in pieces, and names badly heard shots.
 - Two or more Blender runs at the same time: each three times slower. One.
 Add your own line here in STATUS.md after every reel.
