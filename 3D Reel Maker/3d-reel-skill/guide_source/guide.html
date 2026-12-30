@@ -1,0 +1,103 @@
+<!doctype html><html lang="mr"><meta charset="utf-8"><title>3D Reel Skill: मार्गदर्शक</title>
+<style>
+@page{size:A4;margin:15mm 15mm 16mm}
+*{box-sizing:border-box}body{margin:0;font:11.2pt/1.62 "Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif;color:#20242a}
+h1{font-size:31pt;line-height:1.25;margin:0 0 3mm}h2{font-size:18pt;line-height:1.35;margin:0 0 3mm;padding-top:1mm;break-after:avoid}h3{font-size:12.6pt;margin:5mm 0 1.2mm;break-after:avoid}
+p{margin:0 0 2.6mm}section{break-before:page}section.first{break-before:auto}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin:0 0 1.3mm}
+table{border-collapse:collapse;width:100%;margin:1mm 0 4mm;font-size:10.3pt;line-height:1.5}th{text-align:left;font-weight:600;border-bottom:1.4px solid #20242a;padding:1.4mm 2mm}td{border-bottom:.6px solid #cfd3d8;padding:1.7mm 2mm;vertical-align:top}tr{break-inside:avoid}
+.n{white-space:nowrap;font-weight:600}.say{color:#a8420c;font-weight:600}.lead{font-size:13pt;line-height:1.6;color:#3d444d}
+img{display:block;width:100%;margin:2mm 0 1.5mm;break-inside:avoid}.cap{font-size:9.3pt;color:#5a626c;margin:0 0 4mm}
+.note{background:#f3efe6;padding:3mm 4mm;margin:2mm 0 4mm;break-inside:avoid}.note p:last-child{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}code{font:9.6pt Menlo,Consolas,monospace;background:#f1f2f4;padding:0 1mm}
+a{color:#1d4f91;text-decoration:none}
+</style><body>
+<section class="first"><h1>3D Reel Skill<br>मार्गदर्शक</h1>
+<p class="lead">रिकाम्या computer पासून तयार 3D video पर्यंत. Blender यायची गरज नाही, coding यायची गरज नाही. तुम्ही मराठीत सांगता, Claude बनवतो, आणि प्रत्येक पायरीवर तुम्हाला विचारतो.</p>
+<img src="cover.jpg"><p class="cap">या skill ने बनवलेली चित्रं: घाट, पाण्याखालचं दृश्य, हात, धुक्यातला रस्ता, दगडांचा उतार</p>
+<div class="two"><div><h3>काय मिळतं</h3><ul><li>9:16 reel, 1080 x 1920, आवाज आणि शब्दांसह</li><li>मराठी, हिंदी किंवा English</li><li>Cover चित्र, Instagram caption, YouTube title, description, tags</li></ul></div>
+<div><h3>काय लागतं</h3><ul><li>Windows (NVIDIA, AMD RX 5000 किंवा नवीन, Intel Arc) किंवा Mac (M1 किंवा नवीन)</li><li>8 GB memory किमान, 16 GB चांगली</li><li>15 GB मोकळी जागा</li><li>Claude desktop app (Code tab साठी paid plan लागू शकतो)</li></ul></div></div>
+<div class="note"><p>बाकीचे सगळे programs मोफत आहेत. Blender चं एकही plugin लागत नाही. Intel Mac वर skill चालत नाही. Version 1.0 ही Mac वर तपासलेली आहे, Windows वर अजून नाही.</p></div></section>
+
+<section><h2>1. Install आणि पहिली सुरुवात</h2>
+<ol><li>Claude चं desktop app घ्या: <a href="https://claude.com/download">claude.com/download</a>. तुमच्या account ने login करा. Phone वर हे काम होत नाही.</li>
+<li>Settings &gt; Capabilities मध्ये "Code execution and file creation" चालू करा.</li>
+<li>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill. तिथे <code>3d-realistic-reel.zip</code> द्या. ZIP उघडू नका, तशीच द्या. नव्या app मध्ये हीच जागा Plugins &gt; Add &gt; Upload plugin अशी असू शकते.</li>
+<li>Skill चालू (on) करा.</li>
+<li>Code हा tab उघडा आणि एक नवीन रिकामं folder निवडा, उदाहरणार्थ "3D Reels".</li>
+<li>लिहा: <span class="say">3D reel setup kar</span></li></ol>
+<p>Skill दिसत नसेल तर ZIP त्याच folder मध्ये ठेवा आणि लिहा: <span class="say">ही ZIP माझ्या computer वर ~/.claude/skills मध्ये install कर आणि त्यानुसार काम कर</span></p>
+<h3>Setup मध्ये काय होतं (एका computer वर एकदाच)</h3>
+<table><tr><th>Claude काय करतो</th><th>तुम्ही काय करता</th></tr>
+<tr><td>Computer, graphics card, memory आणि जागा तपासतो. चालेल, हळू चालेल की चालणार नाही ते आधीच सांगतो</td><td>काही नाही</td></tr>
+<tr><td>जे नाही फक्त त्याची यादी देतो, links सह: Blender, Python, ffmpeg, Chrome</td><td>स्वतः install करा, किंवा <span class="say">तूच install कर</span></td></tr>
+<tr><td>खरंच install झालं का ते पुन्हा तपासतो. राहिलं असेल तर कारण सांगतो</td><td><span class="say">झालं</span></td></tr>
+<tr><td>रस्ता, दगड, लाकूड यांचे मोफत फोटो घेतो (144 MB)</td><td><span class="say">हो</span></td></tr>
+<tr><td>Graphics card ची चाचणी घेतो. पहिल्यांदा 2 ते 10 मिनिटं लागतात</td><td>थांबा, app बंद करू नका</td></tr></table>
+<p>"सगळं install झालं, तुमचा computer तयार आहे" असं आलं की पहिला video सुरू करा.</p></section>
+
+<section><h2>2. एक video, 9 पायऱ्या</h2>
+<p>प्रत्येक पायरीनंतर Claude थांबतो. तुमचा OK मिळाल्याशिवाय पुढे जात नाही.</p>
+<table><tr><th>पायरी</th><th>तुम्हाला काय मिळतं</th><th>तुम्ही काय सांगता</th></tr>
+<tr><td class="n">1. Topic</td><td>तुमचा topic, किंवा Claude शोधून सुचवतो</td><td class="say">या विषयावर video बनव / topic सुचव</td></tr>
+<tr><td class="n">2. Script</td><td>Hook, तपासलेली माहिती, शेवटी प्रश्न</td><td class="say">Script final / ही ओळ बदल</td></tr>
+<tr><td class="n">3. Voice</td><td>एकाच वेळी paste करायचा स्वच्छ text</td><td>Voice file folder मध्ये ठेवा आणि नाव सांगा</td></tr>
+<tr><td class="n">4. वर्णन</td><td>पूर्ण video शब्दांत: कुठला shot, camera कुठे, काय हलतं</td><td class="say">OK / shot 3 वेगळा कर</td></tr>
+<tr><td class="n">5. Storyboard</td><td>प्रत्येक shot चं खरं 3D चित्र</td><td class="say">Storyboard OK / shot 5 वरून दाखव</td></tr>
+<tr><td class="n">6. Rough video</td><td>पूर्ण video, लहान आणि दाणेदार, पण आवाज, शब्द, हालचालीसह</td><td>सगळे बदल एकदम, क्रमांक देऊन</td></tr>
+<tr><td class="n">7. पहिले सेकंद</td><td>सुरुवातीचे 5 ते 10 सेकंद final quality मध्ये</td><td class="say">असंच हवं / थेट final कर</td></tr>
+<tr><td class="n">8. Final</td><td>पूर्ण video. आधी किती तास लागतील ते सांगतो</td><td class="say">हो, final कर</td></tr>
+<tr><td class="n">9. Delivery</td><td>Video, cover, caption, YouTube text</td><td class="say">पुढचा topic</td></tr></table>
+<img src="board.jpg"><p class="cap">Storyboard असा दिसतो: चित्र, camera, काय घडतं, voice ची ओळ आणि वेळ</p></section>
+
+<section><h2>3. चांगला video येण्यासाठी</h2>
+<h3>Script</h3><ul><li>Script final म्हणण्याआधी ती मोठ्याने वाचून बघा. नंतर शब्द बदलला तर voice पुन्हा करावी लागते.</li><li>एखादा आकडा किंवा दावा पटत नसेल तर विचारा: <span class="say">याचा source काय?</span></li></ul>
+<h3>Voice</h3><ul><li><a href="https://elevenlabs.io">elevenlabs.io</a> वर पूर्ण text एकाच वेळी paste करा आणि एकच MP3 घ्या. स्वतःचा आवाज phone वर शांत खोलीत record केला तरी चालतो.</li><li>Speed वाढवू नका.</li><li>पहिल्यांदा voice तपासताना शब्द ओळखणारं model एकदाच download होतं (480 MB, मोफत). मराठी नीट ओळखली जात नसेल तर मोठं model (1.6 GB) मागा.</li><li>Claude ला ऐकू येत नाही. उच्चार आणि शब्द तुम्ही स्वतः ऐकून तपासा.</li></ul>
+<h3>Storyboard आणि rough</h3><ul><li>मोठे बदल storyboard मध्येच सांगा: camera, वस्तू, जागा. तिथे एक चित्र बदलणं स्वस्त आहे, final मध्ये महाग.</li><li>Rough video दोनदा बघा: एकदा आवाजासह, एकदा आवाज बंद करून. दोन्ही वेळा गोष्ट कळली पाहिजे.</li><li>Rough मधले दाणे आणि कमी स्पष्टता मुद्दाम आहे. गोष्ट, हालचाल, शब्द आणि आवाज बघा.</li></ul>
+<h3>Final सुरू करण्याआधी</h3><ul><li>Laptop चा charger लावा. Games आणि video editor बंद करा. एका वेळी एकच render.</li><li>मध्येच बंद पडलं तरी काम वाया जात नाही. <span class="say">final पुढे चालू कर</span> म्हणा, ते तिथूनच सुरू होतं.</li><li>Final नंतर फक्त शब्द, आवाज, effect किंवा रंग बदलायचा असेल तर साधारण 1 मिनिट लागतो. वस्तू किंवा camera बदलला तर तेवढा shot पुन्हा render होतो.</li></ul>
+<div class="note"><p><b>दुसऱ्या दिवशी पुढे चालू करायचं असेल तर</b> त्याच folder मध्ये नवीन session उघडा आणि लिहा: <span class="say">STATUS.md वाचून पुढे चालू कर</span>. प्रत्येक video साठी वेगळं folder आणि वेगळं session ठेवा.</p></div></section>
+
+<section><h2>4. बदल कसे सांगायचे</h2>
+<p>तांत्रिक शब्दांची गरज नाही. Shot चा क्रमांक आणि काय हवं ते सांगा: <span class="say">shot 4 अजून जवळून, आणि हळू</span></p>
+<table><tr><th>तुम्ही म्हणा</th><th>काय होतं</th></tr>
+<tr><td class="say">अजून जवळ / लांबून / पूर्ण दिसू दे</td><td>Shot चा आकार बदलतो</td></tr>
+<tr><td class="say">वरून / drone</td><td>Camera उंच जातो</td></tr>
+<tr><td class="say">खालून, मोठा वाटू दे</td><td>Camera जमिनीजवळ, रुंद lens</td></tr>
+<tr><td class="say">गोल फिरव</td><td>Camera वस्तूभोवती फिरतो</td></tr>
+<tr><td class="say">हळू, smooth कर</td><td>कमी अंतर, हलकी सुरुवात आणि थांबणं</td></tr>
+<tr><td class="say">फिल्मी वाटू दे</td><td>खालचा camera, जवळ एखादी वस्तू, लांब थांबणं</td></tr>
+<tr><td class="say">खरं वाटू दे</td><td>डोळ्यांच्या उंचीवर, हातात धरल्यासारखा camera, effects नाहीत</td></tr>
+<tr><td class="say">थरार हवा</td><td>हलता camera, लहान shots, एखादा धक्का</td></tr>
+<tr><td class="say">वेगवेगळे angles दाखव</td><td>एकाच वस्तूची 14 चित्रं, त्यातून निवडा</td></tr></table>
+<img src="angles.jpg"><p class="cap">14 angles चा नमुना. क्रमांक सांगितला तरी पुरे: "shot 6 साठी angle 12"</p></section>
+
+<section><h2>5. Skill मध्ये काय काय तयार आहे</h2>
+<h3>हात</h3><img src="hands.jpg"><p class="cap">दांडा, दोरी, steering, switch किंवा किल्ली धरणे, बोट दाखवणे, मूठ</p>
+<h3>हवामान आणि घटना</h3><img src="weather.jpg"><p class="cap">समुद्र, पाऊस, झेंडा, तुटणारी भिंत, आग. शिवाय धुकं, धूर, तलाव, पाण्याखालचं दृश्य</p>
+<h3>जमीन</h3><img src="ground.jpg"><p class="cap">चिखल, वाळू, शेवाळ आणि धूळ, बर्फ. चाकांच्या खुणा आणि उडणारे कण</p>
+<h3>माणसं, लांबून</h3><img src="people.jpg"><p class="cap">चालणारी, धावणारी, उभी माणसं. चित्राच्या एक पंचमांश उंचीपर्यंतच चांगली दिसतात</p></section>
+
+<section><h3 style="margin-top:0">Effects आणि एका shot मधून दुसऱ्यात जाणं</h3><img src="effects.jpg"><p class="cap">16 effects, 12 प्रकारचे बदल आणि रंगांच्या छटा. यासाठी 3D पुन्हा render करावं लागत नाही</p>
+<p>शिवाय: truck, car (आतूनही), रस्ता, घाट, डोंगर, झाडं, खऱ्या जागेची घरं आणि टेकड्या, उघडून दाखवता येणारी machine, traffic, slow motion, 29 प्रकारचे आवाज आणि music.</p>
+<h2 style="margin-top:7mm">6. कोणते विषय चांगले जमतात</h2>
+<div class="two"><div><h3>छान जमतं</h3><ul><li>रस्ता सुरक्षा, वाहनं</li><li>Machine आतून कशी चालते</li><li>इमारत, पूल, धरण, metro</li><li>पाऊस, पूर, धुकं, आग यापासून बचाव</li><li>दोन गोष्टींची तुलना</li><li>किल्ला, इतिहास (लांबून)</li><li>एखादी वस्तू किंवा product</li></ul></div>
+<div><h3>टाळा</h3><ul><li>बोलणारे किंवा जवळून दिसणारे चेहरे</li><li>जवळून प्राणी</li><li>नाचणं, मारामारी</li><li>खोलीत भरणारं पाणी, फार मोठ्या लाटा जवळून</li><li>खऱ्या व्यक्तीचा खरा अपघात</li></ul></div></div>
+<p>वेगळा विषय असेल तरी विचारा. Claude आधी सर्वात कठीण shot चं एक चित्र बनवून बघतो, मग हो म्हणतो.</p></section>
+
+<section><h2>7. किती वेळ लागतो</h2>
+<p>सगळ्यात जास्त वेळ final render ला लागतो. खरा वेळ तुमच्या computer वर मोजूनच कळतो, आणि Claude तो final आधी सांगतो.</p>
+<table><tr><th>Computer</th><th>61 सेकंदांचा truck video, final</th></tr><tr><td>NVIDIA RTX 3050 laptop, 4 GB</td><td>6 ते 8 तास</td></tr><tr><td>Apple M4</td><td>साधारण दुप्पट (एकाच चित्रावरून काढलेला अंदाज)</td></tr></table>
+<p>हे आकडे version 1.0 च्या आधीचे आहेत. 1.0 मध्ये प्रत्येक चित्र 13 ते 26 % लवकर बनतं (Mac वर 3 चित्रांवर मोजलं).</p>
+<p>फार वेळ लागत असेल तर: <span class="say">कमी samples ने किती वेळ लागेल ते मोज</span>, किंवा video लहान करा.</p>
+<h2 style="margin-top:7mm">8. अडचण आली तर</h2>
+<table><tr><th>काय दिसतं</th><th>काय करायचं</th></tr>
+<tr><td>Install केलं, तरी MISSING दाखवतं</td><td>Claude app पूर्ण बंद करून पुन्हा उघडा. मग <span class="say">पुन्हा तपास</span></td></tr>
+<tr><td>Blender ला card दिसत नाही (CPU दाखवतं)</td><td>Driver card बनवणाऱ्याच्या site वरून घ्या, Windows Update वरून नाही. Restart करा</td></tr>
+<tr><td>पहिलं चित्र खूप वेळ घेतं</td><td>Install किंवा driver बदलल्यावर हे एकदाच होतं. थांबा</td></tr>
+<tr><td>Memory संपली, program बंद पडला</td><td>इतर programs बंद करा आणि Claude ला सांगा. तो फोटो लहान करतो</td></tr>
+<tr><td>वस्तू खेळण्यासारखी दिसते</td><td><span class="say">shot 3 खोटा वाटतो, कारण शोध</span></td></tr>
+<tr><td>Voice आणि चित्र जुळत नाही</td><td>Shot चा क्रमांक आणि तिथे ऐकू येणारा शब्द सांगा</td></tr>
+<tr><td>Claude ने पायरी वगळली</td><td><span class="say">SKILL.md प्रमाणे, एक एक पायरी</span></td></tr></table>
+<h2 style="margin-top:7mm">9. लक्षात ठेवा</h2>
+<ul><li>Voice, music किंवा बाहेरचा photo वापरून कमाई करणार असाल तर त्या site चे नियम वाचा.</li><li>कल्पनेतला अपघात दाखवत असाल तर पहिल्या shot वर "काल्पनिक चित्र" लिहा.</li><li>Online GPU भाड्याने घेणं पैसे खर्च करतं. Claude तुमच्या वतीने account काढत नाही आणि पैसे भरत नाही.</li><li>Video पूर्ण झाल्यावर विचारा: <span class="say">यातून काय शिकलो ते skill मध्ये टाक</span>. पुढचा video त्यामुळे आणखी चांगला होतो.</li></ul></section>
+</body></html>

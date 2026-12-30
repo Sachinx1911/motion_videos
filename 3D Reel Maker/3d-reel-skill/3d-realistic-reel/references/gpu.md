@@ -33,7 +33,7 @@ Change samples with `--spp 24` on `first`, `time` and `final` (the same number f
 | 12 | about half (every point gets all 12) | 1.8 to 2.6 of 255 |
 
 A single picture cannot show flicker. So: `first FOLDER 3 --spp 16`, look at the moving film and at 3 neighbouring pictures at full size (dark corners, smoke, thin wires). Calm = use 16 to 20 for the whole film. On a graphics card the saving is smaller than half, because preparing each picture takes its time too: trust only `time FOLDER --spp 16`.
-More things that save time: fewer see-through leaves and puffs close to the camera, smaller photo textures for far things, one bump instead of three. Tried without any gain here: switching the haze off as a lamp.
+More things that save time: fewer see-through leaves and puffs close to the camera, smaller photo textures for far things, one bump instead of three. The haze is no longer counted as a lamp (built in since 1.0): 13 to 26 % quicker on a graphics card, measured on three pictures; the times below are from before that.
 
 ## Measured with the truck film (a heavy scene, 1080x1920, 32 samples)
 - RTX 3050 laptop 4 GB: 13 to 16 s a picture, 61 s of film = 1842 pictures = 6 to 8 hours.
