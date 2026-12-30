@@ -75,13 +75,13 @@ def main():
     if c=='board':
         import web; J=[(x['id'],[int(nfr(x)*float(x.get('still',.5)))],x['id']+'.jpg') for x in pickshots(s)]; render(prj,'board',J,out/'board'); web.board(prj,s); return
     if c in('angles','camera'):
-        import web; d=out/'_look'; shutil.rmtree(d,ignore_errors=True)
+        import web; d=out/('_look_'+c); shutil.rmtree(d,ignore_errors=True)
         if c=='angles':
             a=sys.argv[3]; n,k=(sys.argv[4] if len(sys.argv)>4 else S[0]['id']+':0.5').split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); blender('run.py',[prj,c,json.dumps(dict(w=540,h=960,spp=16,blur=False,out=str(d),name=a,shot=n,at=nfr(x[0])*float(k)/FPS))]); web.sheet(d,json.loads((d/'names.json').read_text('utf-8')),out/f"angles_{re.sub(r'[^A-Za-z0-9]+','_',a)}.jpg",7)
         else: blender('run.py',[prj,c,json.dumps(dict(w=540,h=960,spp=10,blur=False,out=str(d),shots=[x['id'] for x in pickshots(s)],pictures='--fast' not in sys.argv))]); web.camera(d,s,out/'camera.jpg')
         return
     if c in('turn','lamps'):
-        d=out/'_look'; shutil.rmtree(d,ignore_errors=True); a=sys.argv[3]; o=dict(w=480,h=480,spp=20,blur=False,out=str(d))
+        d=out/('_look_'+c); shutil.rmtree(d,ignore_errors=True); a=sys.argv[3]; o=dict(w=480,h=480,spp=20,blur=False,out=str(d))
         if c=='turn': o['name']=a
         else: n,k=a.split(':'); x=[y for y in S if y['id']==n] or die('no shot '+n); o.update(shot=n,at=nfr(x[0])*float(k)/FPS)
         blender('run.py',[prj,c,json.dumps(o)]); k=len(list(d.glob('*.jpg'))); f=out/f"{c}_{re.sub(r'[^A-Za-z0-9.]+','_',a)}.jpg"; subprocess.run(['ffmpeg','-v','error','-y','-i',str(d/'%02d.jpg'),'-vf',f'scale=360:-1,tile=6x{-(-k//6)}:padding=6:color=white','-frames:v','1','-q:v','3',str(f)],check=True); print(f); return

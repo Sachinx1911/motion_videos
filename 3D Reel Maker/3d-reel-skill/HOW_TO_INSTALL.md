@@ -16,5 +16,6 @@ Skill दिसत नसेल तर: त्याच folder मध्ये Z
 - Windows (NVIDIA, AMD RX 5000 किंवा नवीन, Intel Arc) किंवा Mac (M1 किंवा नवीन). Intel Mac चालत नाही.
 - 8 GB memory किमान, 16 GB चांगली. 15 GB मोकळी जागा.
 - सगळे programs मोफत आहेत. Blender चं कोणतंही plugin लागत नाही.
+- पहिल्यांदा voice तपासताना शब्द ओळखणारं model एकदाच download होतं (480 MB, मोफत). त्याआधी Claude विचारेल.
 - आवाजासाठी ElevenLabs किंवा तुमचा स्वतःचा recorded आवाज.
 - Claude चा paid plan लागू शकतो (Code tab साठी).

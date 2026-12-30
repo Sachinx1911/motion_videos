@@ -24,7 +24,10 @@ A question without an answer = a part of the film that will look empty.
 | was under water, or gets damp | `wet` | posts, stones seen. Flood line on a house, damp wall, boat, well |
 | mirrors | `Lake`, `Ice`, floor with roughness .05 to .1 | lake, frozen lake seen. Flooded street, rice field, tank, dam |
 | is thin with light behind it | `through`, `snow(glow)`, material `sss` | grass, snow edge seen. Leaves, curtain, paper lamp |
-| is air you can see | `Mist`, haze, `Pool`, `Rain` | morning, cold store, steam over water |
+| is air you can see, or hides what is far | dense: `Fog`; low: `Mist`; a cloud: `Pool`; thin: `haze` | road fog, sea seen. Dust storm, smoke in a hall, dirty river, factory |
+| is a lamp in the dark, or light that points | `Glow`, `Beam` + a real lamp | car, torch in the sea, candle seen. Lighthouse, projector, welding, sun through a roof hole |
+| is held, pulled, pressed, switched by a hand | `Hand` + `close` | steering wheel, switch, rope, wooden bar, valve seen. Tool, key, phone, gate, tap |
+| is round and small, many of it | `drops` | beads seen. Bubbles, dew, medicine, berries, ball bearings |
 | burns, blows | `Gas`, `Pool`, then `cover` with ash | fire safety, kiln, engine |
 | breaks | `Shatter` + `Pool` | wall, glass, stone, ice sheet |
 | is heavy and moves once | `act` | box lid seen. Lever, gate, crane hook, stamp on a paper, switch |

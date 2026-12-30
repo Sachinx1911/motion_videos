@@ -20,4 +20,12 @@
 - A tool made for one film had that film's colour fixed inside (bluish tyre marks in sand). Try every new tool on a second, different topic.
 - A lamp added inside the cab changed almost nothing: `reel.py lamps` showed it. Look before adding a second one.
 - Good advice from the web was wrong for our scene (measured: no gain). Measure on your own shot before changing settings.
+- Hands made of tubes were seen as wrong at once. Use `Hand`. A thumb straight along the thing is right on a steering wheel, wrong on a rope or handle: it closes over the fingers there.
+- Skin came through the sleeve, a sleeve ended in a black hole: look at an arm from the shot's camera, not only at the fingers.
+- A number on a frozen picture was too short to read: 1.2 s at least. Plan the freeze in B4, it makes the shot longer than its sentence.
+- The glow of a lamp was cut by bonnet and road: the light card must stand well in front of the lamp (`fwd`).
+- One thin fin turned black for some pictures, only in the long render: `check` looks for it. Thickness cured it.
+- Light that only the camera sees (haze, fog) counted as thousands of lamps: 15 to 25 % of the time for nothing. Own glowing material that lights nothing: `mat.cycles.emission_sampling='NONE'`.
+- The small speech model hears Marathi badly, the big one left out 14 seconds when it got everything at once: `voice` now takes the best one on the computer, in pieces, and names badly heard shots.
+- Two or more Blender runs at the same time: each three times slower. One.
 Add your own line here in STATUS.md after every reel.

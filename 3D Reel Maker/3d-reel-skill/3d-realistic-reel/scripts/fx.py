@@ -98,10 +98,10 @@ def draw(j):
             elif g=='glitch': a=glitch(a,k,no)
             else: a=streak(np.roll(a,int(-sg*s*k*k*.45*a.shape[ax]),ax),k*a.shape[ax]*.30,ax)      # whip: old picture leaves, new one arrives, the same way
         elif o[0]=='look': a=look(a,*o[1:])
-    t=pathlib.Path(str(out)+'.part'); _im(a).save(t,'JPEG',quality=95,subsampling=0); os.replace(t,out); return 1
+    t=pathlib.Path(str(out)+'.part'); _im(a).save(t,'JPEG',quality=95,subsampling=2,dpi=(72,72)); os.replace(t,out); return 1
 def apply(prj,s,S,mode,step,F):
     """F = list of the pictures of the whole film (every step-th). Gives the list with effects"""
-    G=s.get('look') or {}; FR=prj/'out'/mode; d=prj/'out'/'_fx'/mode; J=[]; R=list(F); n0=0; use=set(); st=lambda p:(str(p),p.stat().st_mtime_ns)
+    G=s.get('look') or {}; FR=prj/'out'/mode; d=prj/'out'/'_fx'/mode; J=[]; R=list(F); n0=0; use=set(); todo=set(); st=lambda p:(str(p),p.stat().st_mtime_ns)
     for i,x in enumerate(S):
         N=int(round(x['secs']*FPS)); L={**G,**(x.get('look') or {})}; L={k:v for k,v in L.items() if v and v!='none'}; E=x.get('effects') or []; A=S[i-1] if i else {}; pin=(A.get('into') or {}); pout=(x.get('into') or {}) if i<len(S)-1 else {}
         for q in E:
@@ -127,9 +127,9 @@ def apply(prj,s,S,mode,step,F):
                     if q['kind']=='flash' and s_<0: h=max(1,h*.3)
                     if dist<h: ops.append(('near',q,round((1-dist/h)**(1 if q['kind']!='flash' else 1.6),4),s_,k))
             if L: ops.append(('look',L,k))
-            if not ops and src==F[k]: continue
+            if not ops: R[k]=src; continue                                                     # untouched, or simply the frozen picture
             key=hashlib.md5(repr([st(src)]+[(o[0],st(o[1]),o[2:]) if o[0]=='pass' else o for o in ops]).encode()).hexdigest()[:20]; out=d/f'{key}.jpg'; use.add(out.name); R[k]=out
-            if not out.exists(): J.append((src,ops,out))
+            if not out.exists() and out.name not in todo: todo.add(out.name); J.append((src,ops,out))      # two equal pictures are drawn once
         n0+=len(range(0,N,step))
     if not use: shutil.rmtree(d,ignore_errors=True); return R
     d.mkdir(parents=True,exist_ok=True); [p.unlink() for p in d.iterdir() if p.name not in use]

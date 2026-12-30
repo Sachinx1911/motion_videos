@@ -17,6 +17,9 @@ Read the row of the film you make, not the whole page. `more` = `lib/more.py`, `
 | Space, science | one sun, one idea, size comparison | OWN balls, hard light, dark `studio(back='#000000')` | no sound in space, true order of sizes |
 | Lake, river bank, ghat steps, farm at dawn, monsoon green | quiet wide picture, one thing moves, the reason, wide again | `nature`: `Lake Mist wet through`, `ghat` trees and grass, `hills` | `realism.md` ten steps; a flood or rough sea is `Sea` |
 | Snow, ice, mountain road; also desert, mud, dusty track | wide and quiet, the vehicle comes, low beside the wheel, the danger, wide again | `snow`: `snow cover banks Tracks Ice Kick`, `hills`, look `split` .5 | low sun from the side or behind: from the front snow is a white wall |
+| Fog, smoke, dust storm, night drive | what the driver sees, why, how far he can see, what to do | `fog`: `Fog Glow Beam`, `car`: `Car`, `Path Queue` | numbers from the police or weather office; mark an imagined accident |
+| Under water, diving, well, wreck | light above, going down, what is there, back up | `Fog` in sea colours, `Beam` torch, `hills`, `drops` as bubbles | no swimming faces; the deeper, the less red |
+| Repair, craft, how to use a thing | hand comes, holds, turns, result | `hands`: `Hand`, `studio()`, `act`, sounds of the material | one hand, one action a shot |
 | Farming, nature, animals | season, problem, method, result | `ghat` trees and grass, `hills`, ready plants | animals only far, from behind, or as an outline |
 | Money, data | things instead of bars: coins, towers, water level | `count` in story.json, boxes that grow | start at zero, same scale both sides, 5 values at most |
 | Story with people | see "People" | hands, feet, back, shadow, far figure (`Person`) | faces and talk look false: say so before the storyboard |
@@ -38,11 +41,24 @@ All: make in the world part or in `setup`, call `.at(t)` in the pose.
 - `streets(file,lat,lon)`: real houses of a place as plain blocks. File from overpass-turbo.eu: `[out:json];way["building"](south,west,north,east);out geom;` Small villages are often empty on the map: look first. Credit on the screen: © OpenStreetMap contributors.
 - `model(file,length)`: a ready model, put on the ground in the right size. `skyphoto(file)`: light from a 360 photo.
 
+## Tools in `lib/fog.py` (air you can see, lamps, light beams)
+`from fog import *`, `FOG=Fog(...)` as the FIRST line after the imports, before any material. Seen as pictures: road fog, a car's beams, sea with a torch, candle, lamp beam in a dark room (`hands_fog_menu.jpg`). By formula: no noise, about as quick as a clear picture.
+- `Fog(see,colour,up)`: fog, dust storm, smoke in a room, sea, dirty river: colours and numbers in the first lines of the file. `FOG.set(see=...)` may change during a shot: fog comes, clears.
+- `Glow(par,place,colour,size)`: soft light round a lamp, candle, spark. `Beam(par,place,length=,wide=,high=)`: cone of a torch, projector, lighthouse, headlamp. Both need no Fog. They are pictures of light, not lamps: add a real `SPOT` or `area` lamp so that things become bright too.
+- Only thin haze, another colour or hour: `haze(see,low,high)` in `kit.py`. Night, indoors, space: always set it, the built-in one is warm evening.
+
+## Tools in `lib/hands.py` (a real hand) and `lib/car.py`
+- `Hand(par,'bar',r=.016)` handle, rope, rail, tool, lever. `'grip'` steering wheel, valve. `'pinch'` switch, key, pen, coin. `'open' 'relaxed' 'point' 'fist'` hold nothing. `left=True`, `skin=`, `cloth=` (None = bare arm). `h.close(e)` closes the hand in the pose, `h.to('point',e)` changes it.
+- Always `reel.py turn` or one full-size picture of the hand from the shot's own camera. The arm ends 40 cm behind the wrist: keep that end outside the picture. Move the parent of the hand AND the thing together, so the hand never slides.
+- Other thickness: `python3 lib/handrig/grips.py bar NAME r` (needs scipy), look at "deepest": up to 2 mm is soft skin, more is a fault.
+- `Car(colour,inside=True)`: small modern car, seen close and from the driver's place, own lamps, hazard, brake light, speedometer, right-hand drive. `c.on()` in setup, `c.lamps(low=1)`, `c.roll(metres,steer)`, `c.speed(kmh)`. Far traffic: the simple `car()` in `extras.py`.
+
 ## Tools in `lib/nature.py` (calm water and green)
 `from nature import *`. Seen as pictures: lake, mirror, moving ripples and mist are good; `through` is strong on grass, weak on trees with thick leaves; `wet` is quiet, use `dark=.3` near the camera. Not tried yet: `falls`.
 - `Lake(size,at,ripple,falls=(x,y,metres))`: still water. The ground must go below the water height and come up at the shore. `.at(t)` in the pose.
 - `wet(M(...),level,height).done()`: dark wet edge, on the ground, stones, posts, a boat, a wall after a flood.
 - `through(material,k)`: on a finished leaf, grass or petal material; only seen with the sun behind the plants.
+- `drops(places,radii,m,sag)`: round drops, beads, bubbles, balls.
 - `Mist(size,at,height,k)`: low mist. Seen best with the camera low and something dark behind it.
 
 ## Tools in `lib/snow.py` (snow, ice, mud, sand)

@@ -11,6 +11,9 @@ Give only what `doctor` calls MISSING, in this order. One line why, the link, th
 | 5 | Google Chrome | draws Marathi and Hindi letters | https://www.google.com/chrome/ | `brew install --cask google-chrome` | `winget install --id Google.Chrome -e` |
 | 6 | Python packages | sound, pictures, letters | https://pypi.org | `python3 -m pip install numpy pillow playwright faster-whisper` | `python -m pip install numpy pillow playwright faster-whisper` |
 | 7 | Photo textures, 144 MB | real rock, road, rust | https://polyhaven.com/textures (CC0) | `reel.py textures` | `reel.py textures` |
+| 8 | Speech model, 480 MB, once | finds the words in the voice | comes by itself from https://huggingface.co/Systran/faster-whisper-small | first `reel.py voice` | the same |
+
+Marathi or Hindi heard badly: the big model (1.6 GB) hears much better: set `R3D_WHISPER=large-v3-turbo` once before `reel.py voice`; from then on it is found by itself. Say the size and ask before either download.
 
 **Blender plugins: none.** Nothing to add inside Blender, no settings to change in it.
 Space: about 2 GB for everything, plus 2 to 5 GB for each reel. 15 GB free is comfortable.

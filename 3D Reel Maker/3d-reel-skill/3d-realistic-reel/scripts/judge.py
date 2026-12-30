@@ -14,6 +14,9 @@ def sheet(S,music=True):
             t=c['hit'][0] if isinstance(c['hit'],list) else c['hit']
             if not any(e['kind'] in LOUD and abs(float(e.get('at',0))-t)<.12 for e in q): out.append(f'{n}: the camera is hit at {t} s, but nothing heavy is heard then (thud, boom, clang ... at the same "at")')
         for e in x.get('effects',[]):
+            if e.get('kind')=='freeze' and x.get('text'):
+                a=float(e.get('at',0)); b=min(float(x['secs']),a+float(e.get('secs',99))); late=[w for w in x['text'] if ('text' in w or 'count' in w) and a<=float(w.get('from',0))]
+                if late and b-max(float(w.get('from',0)) for w in late)<1.2: out.append(f'{n}: words or a number appear on the frozen picture and have less than 1.2 s to be read. Freeze earlier or give the shot more time')
             if e.get('kind') in('flash','punch','shake') and not any(abs(float(k.get('at',0))-float(e.get('at',0)))<.15 for k in q): out.append(f"{n}: effect {e['kind']} at {e.get('at',0)} s without a sound")
     no=[x['id'] for x in S if not x.get('tools')]
     if no: out.append(f"film: {'no shot says' if len(no)==len(S) else ', '.join(no)+' do not say'} which tools it uses and why (\"tools\" in story.json, references/choose.md)")

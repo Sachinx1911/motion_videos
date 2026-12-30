@@ -5,7 +5,7 @@ import sys,os,json,time
 from kit import *
 from ghat import sm,sky
 from extras import dustm,puff
-FPS=30; DT=1/60; PRJ=MODE=None; sc=co=None; SEC={}; SHOTS={}; RESET=[]; _tmp=[]; _mk={}; _guard=[]
+FPS=30; DT=1/60; PRJ=MODE=None; sc=co=None; SEC={}; SHOTS={}; RESET=[]; CUTS={}; _tmp=[]; _mk={}; _guard=[]
 def start(prj,mode,w,h,spp,blur):
     """called by run.py before the scene file"""
     global PRJ,MODE,sc,co,SEC
@@ -68,7 +68,9 @@ class Pool:
                 pos,r,al=q; o=s.o[k%s.n]; o.location=pos; o.scale=(r,)*3; o.color=(1,1,1,al*min(1,a/life*14)*(1-a/life)); d=co.location-Vector(pos); o.rotation_euler=(d.to_track_quat('Z','Y')@Euler((0,0,k*1.7+a*.25)).to_quaternion()).to_euler(); o.hide_render=d.length<r*1.1
 def mark(name,place): _mk[name]=Vector(place)                               # call in pose or fx: an arrow or word in story.json can follow this place
 def apart(shot_id,A,B,name=''): _guard.append((shot_id,A,B,name))           # A and B (objects, or functions that give one) must never touch: `reel.py touch`
-def shot(id_,pose,setup=None,fx=None,shutter=.5): assert id_ in SEC,f'{id_} is not in story.json'; SHOTS[id_]=(pose,setup,fx,shutter)
+def shot(id_,pose,setup=None,fx=None,shutter=.5,cuts=()):
+    """cuts=(1.4,2.6): at these seconds pose(t) jumps to another camera or place on purpose (two or three views under one sentence). No blur across them, and the checks do not call them a fault"""
+    assert id_ in SEC,f'{id_} is not in story.json'; SHOTS[id_]=(pose,setup,fx,shutter); CUTS[id_]=tuple(cuts)
 # ---- render
 def _begin(n):
     pose,setup,fx,sh=SHOTS[n]; sc.render.motion_blur_shutter=sh; [f() for f in RESET]; (setup() if setup else None); return pose,fx or (lambda t:None)
@@ -79,10 +81,12 @@ def _end():
 def _snap(): return {o.name:(o.location.copy(),o.rotation_euler.copy(),o.scale.copy()) for o in bpy.data.objects if 'fx' not in o}
 def frame(n,t,fp,pose,fx):
     from bpy_extras.object_utils import world_to_camera_view as w2c
-    _mk.clear(); pose(t); fx(t); mk={}; mv=[]
+    _mk.clear(); pose(t); fx(t); mk={}; mv=[]; a_,b_=t-DT,t+DT
+    getattr(sys.modules.get('fog'),'glows',lambda:None)()
+    for c in CUTS.get(n,()): a_,b_=(max(a_,c) if t>=c-1e-6 else a_),(min(b_,c-1e-4) if t<c-1e-6 else b_)      # never blur over a cut
     if _mk: bpy.context.view_layer.update(); mk={k:[round((q:=w2c(sc,co,p)).x*1080),round((1-q.y)*1920)] for k,p in _mk.items()}
     if sc.render.use_motion_blur:
-        pose(t-DT); a=_snap(); m0=co.data.lens; pose(t+DT); b=_snap(); m1=co.data.lens; eq=lambda u,v:all(abs(x-y)<1e-7 for x,y in zip(u,v))
+        pose(a_); a=_snap(); m0=co.data.lens; pose(b_); b=_snap(); m1=co.data.lens; eq=lambda u,v:all(abs(x-y)<1e-7 for x,y in zip(u,v))
         for k in a:
             if k in b and not all(eq(u,v) for u,v in zip(a[k],b[k])):
                 o=bpy.data.objects[k]; mv.append(o); r=b[k][1].copy(); r.make_compatible(a[k][1]); s=not eq(a[k][2],b[k][2])

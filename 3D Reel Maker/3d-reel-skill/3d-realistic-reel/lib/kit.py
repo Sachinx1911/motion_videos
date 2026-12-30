@@ -35,10 +35,15 @@ def link(o,par=None): CUR[0].objects.link(o); o.parent=par; return o
 def empty(par=None,at=(0,0,0)): o=link(bpy.data.objects.new('e',None),par); o.location=at; return o
 def _haze():
     g=bpy.data.node_groups.new('HAZE','ShaderNodeTree'); g.interface.new_socket('S',in_out='INPUT',socket_type='NodeSocketShader'); g.interface.new_socket('S',in_out='OUTPUT',socket_type='NodeSocketShader'); n=g.nodes; L=g.links
-    i,o=n.new('NodeGroupInput'),n.new('NodeGroupOutput'); cd=n.new('ShaderNodeCameraData'); m=n.new('ShaderNodeMath'); m.operation='DIVIDE'; m.inputs[1].default_value=-1150; L.new(cd.outputs['View Distance'],m.inputs[0]); e=n.new('ShaderNodeMath'); e.operation='EXPONENT'; L.new(m.outputs[0],e.inputs[0]); s=n.new('ShaderNodeMath'); s.operation='SUBTRACT'; s.inputs[0].default_value=1; L.new(e.outputs[0],s.inputs[1])
+    i,o=n.new('NodeGroupInput'),n.new('NodeGroupOutput'); cd=n.new('ShaderNodeCameraData'); m=n.new('ShaderNodeMath'); m.name='see'; m.operation='DIVIDE'; m.inputs[1].default_value=-1150; L.new(cd.outputs['View Distance'],m.inputs[0]); e=n.new('ShaderNodeMath'); e.operation='EXPONENT'; L.new(m.outputs[0],e.inputs[0]); s=n.new('ShaderNodeMath'); s.operation='SUBTRACT'; s.inputs[0].default_value=1; L.new(e.outputs[0],s.inputs[1])
     lp=n.new('ShaderNodeLightPath'); k=n.new('ShaderNodeMath'); k.operation='MULTIPLY'; L.new(s.outputs[0],k.inputs[0]); L.new(lp.outputs['Is Camera Ray'],k.inputs[1])
-    ge=n.new('ShaderNodeNewGeometry'); sp=n.new('ShaderNodeSeparateXYZ'); L.new(ge.outputs['Position'],sp.inputs[0]); mr=n.new('ShaderNodeMapRange'); mr.inputs[1].default_value=-150; mr.inputs[2].default_value=220; L.new(sp.outputs[2],mr.inputs[0]); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(mr.outputs[0],mx.inputs[0]); mx.inputs[6].default_value=lin('#e6cfae'); mx.inputs[7].default_value=lin('#a9c0cf')
-    em=n.new('ShaderNodeEmission'); em.inputs[1].default_value=.72; L.new(mx.outputs[2],em.inputs[0]); ms=n.new('ShaderNodeMixShader'); L.new(k.outputs[0],ms.inputs[0]); L.new(i.outputs[0],ms.inputs[1]); L.new(em.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],o.inputs[0]); return g
+    ge=n.new('ShaderNodeNewGeometry'); sp=n.new('ShaderNodeSeparateXYZ'); L.new(ge.outputs['Position'],sp.inputs[0]); mr=n.new('ShaderNodeMapRange'); mr.inputs[1].default_value=-150; mr.inputs[2].default_value=220; L.new(sp.outputs[2],mr.inputs[0]); mx=n.new('ShaderNodeMix'); mx.name='col'; mx.data_type='RGBA'; L.new(mr.outputs[0],mx.inputs[0]); mx.inputs[6].default_value=lin('#e6cfae'); mx.inputs[7].default_value=lin('#a9c0cf')
+    em=n.new('ShaderNodeEmission'); em.name='light'; em.inputs[1].default_value=.72; L.new(mx.outputs[2],em.inputs[0]); ms=n.new('ShaderNodeMixShader'); L.new(k.outputs[0],ms.inputs[0]); L.new(i.outputs[0],ms.inputs[1]); L.new(em.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],o.inputs[0]); return g
+def haze(see=1150,low='#e6cfae',high='#a9c0cf',light=.72):
+    """the thin haze that lies in every material: warm evening at first. Call it for another hour or place, any time: noon haze(1800,'#d5dde2','#a9c0cf'), cold morning haze(700,'#cfd9e2','#b4c4d4'), night haze(900,'#0c1220','#141d33',.5), inside or in space haze(1e6). Dense fog: lib/fog.py"""
+    g=bpy.data.node_groups.get('HAZE') or _haze(); n=g.nodes
+    if 'see' not in n: print('haze(): this film uses Fog, change it there'); return
+    n['see'].inputs[1].default_value=-see; n['col'].inputs[6].default_value=lin(low); n['col'].inputs[7].default_value=lin(high); n['light'].inputs[1].default_value=light
 class M:
     """small shader builder: col() mixes colours by noise, bump(), then done()"""
     def __init__(s,color=None,rough=.6,metal=0,spec=.4,coat=0,img=None,emit=0,sss=0,world=False,uv=False):
@@ -91,7 +96,9 @@ class M:
         s.l(s.c,s.b.inputs['Base Color'])
         if s.emit: s.l(s.c,s.b.inputs['Emission Color']); s.b.inputs['Emission Strength'].default_value=s.emit
         if s.nr: s.l(s.nr,s.b.inputs['Normal'])
-        g=bpy.data.node_groups.get('HAZE') or _haze(); h=s.n('ShaderNodeGroup'); h.node_tree=g; s.l(s.b.outputs[0],h.inputs[0]); s.l(h.outputs[0],s.o.inputs[0]); return s.m
+        g=bpy.data.node_groups.get('HAZE') or _haze(); h=s.n('ShaderNodeGroup'); h.node_tree=g; s.l(s.b.outputs[0],h.inputs[0]); s.l(h.outputs[0],s.o.inputs[0])
+        if not s.emit: s.m.cycles.emission_sampling='NONE'       # the haze is light only for the camera: without this line every triangle of the film counts as a lamp (much slower)
+        return s.m
 _c={}
 def paint(c,rough=.42,metal=0,coat=.25,dirt=.5,emit=0):
     k=(c,rough,metal,coat,dirt,emit)

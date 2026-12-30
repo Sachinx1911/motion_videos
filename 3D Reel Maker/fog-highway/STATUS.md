@@ -46,6 +46,7 @@ Not every effect is used: too many would spoil the film. Before board: `angles`,
 Imagined scene: write "काल्पनिक चित्र" small on shot 03 or 05. No real place, no real accident, no blow shown.
 
 ## What the skill lacked or did wrong (repair in the skill at the end)
+**All ten are done in the skill, version 1.0, 30 Dec 2026** (`lib/fog.py car.py hands.py`, `voice`, `cuts=`, `drops`, `haze`, guide lines), tried on other topics (sea with a torch, workshop, candle). Also repaired there: `freeze` stopped `join`; a film with effects on only some pictures lost the rest of its picture track without a word; every picture is 15 to 25 % quicker. This film keeps its own copies in this folder: do not replace them now. After this film only new findings go into the skill.
 1. `voice`: border 02/03 was one phrase late (10.09 instead of 9.07 s): "आणि पुढे," fell into shot 02, because the base model hears Marathi badly. Corrected here by hand. Wanted: use a larger model when it is already on the computer, and print a warning when the heard words of a shot do not fit its text.
 2. `voice`: the large model skipped 15 to 29 s when it got the whole file at once; heard well in a piece of 18 s. Wanted: give it pieces cut at pauses.
 3. No dense fog: made `fog.py` (by formula, no volume, no noise). Take it into `lib/`, with `Glow` and `Beam`.

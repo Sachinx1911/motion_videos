@@ -227,6 +227,8 @@ Looks at every shot and every cut without drawing the film and writes `out/camer
 | crossed the line | same side, or a picture from front or behind between |
 | horizon leans | `level()`, or on purpose |
 | does not move at all | on purpose? `hand(t,'tripod')` |
+| small jumps all the time | `view()` was given a `side` or `size` that changes every frame: it measures the thing anew each time. Keep `view()` fixed and move with `.orbit()` `.push()` |
+On a whole film it takes minutes: after a change look only at the changed shot and its neighbours, `--shots 04,05,06`.
 It does not judge taste: look at the sheet yourself, then watch `rough` once only for the camera: does the eye always know where to look?
 
 Speeds: pan over a sharp background, one picture width in about 6 s is perfectly smooth, 3 s is usual in reels, quicker trembles. Slow swinging (one swing in 2 to 5 s) makes people sick: only `boat`, short.

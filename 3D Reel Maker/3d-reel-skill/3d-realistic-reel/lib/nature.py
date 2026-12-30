@@ -37,6 +37,10 @@ def through(mat,k=.45,tint=(1.35,1.25,.42)):
     t.links.new(q.outputs[0],T.inputs[0]); t.links.new(b.outputs[0],X.inputs[1]); t.links.new(T.outputs[0],X.inputs[2])
     for s in to: t.links.new(X.outputs[0],s)
     return mat
+def drops(P,R,m,sag=.25,seed=1,name='drops',par=None):
+    """round drops, beads, pearls, balls: P places, R radii, sag 0 = ball, .25 = drop hanging or lying a little flat. Water: M('#ffffff',.03,spec=.6) with transmission or a clear bright dot; juice, oil, paint: any colour with rough .1"""
+    v,f=ico(3); n=len(P); r=np.random.default_rng(seed); k=np.stack([np.ones(n),np.ones(n),1-sag*r.uniform(.5,1,n)],1)*np.asarray(R,'f8')[:,None]; V=v[None]*k[:,None]+np.asarray(P,'f8')[:,None]
+    return big(V.reshape(-1,3),(f[None]+np.arange(n)[:,None,None]*len(v)).reshape(-1,3),m,True,name=name,par=par)
 class Mist:
     """thin mist lying on water or a field: a stack of soft sheets, quick to render. height = metres, k = .2 a breath, .5 clear mist, 1 thick. Keep it away from the camera (near=metres that stay clear)"""
     def __init__(s,size=200,at=(0,0,0),height=1.6,k=.5,colour='#f3dcc0',near=12.,n=9,seed=1):
