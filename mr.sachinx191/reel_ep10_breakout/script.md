@@ -1,4 +1,4 @@
-# Ep 10: खरा की खोटा Breakout? (Day 10 of 20) 2 Jan 2027: script draft 1, waiting for the user's OK
+# Ep 10: खरा की खोटा Breakout? (Day 10 of 20) 2 Jan 2027: script OK (user, 2 Jan 2027), waiting for the voice
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea (proposal, decided at the storyboard) = THE FOLDED STRIP: the bottom of the chart sheet is folded up, so at first only the price is seen. The fold opens and the volume bars appear under the candles. The same price chart comes twice; only the bars at the bottom differ. Earlier days: day 1 chocolate bar, ep02 chain, ep03 left / right page, ep04 one big candle, ep05 two sheets + dial, ep06 mountain trail, ep07 house, ep08 tug of war, ep09 cover test. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
