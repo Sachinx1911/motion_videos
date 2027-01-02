@@ -1,0 +1,62 @@
+[
+ [
+  0,
+  8.01,
+  "Breakout fails in two days"
+ ],
+ [
+  8.01,
+  15.77,
+  "Range 100 to 120, close 124"
+ ],
+ [
+  15.77,
+  19.87,
+  "The strip opens"
+ ],
+ [
+  19.87,
+  24.68,
+  "100 sold, 100 bought"
+ ],
+ [
+  24.68,
+  31.78,
+  "Average 20, breakout 50"
+ ],
+ [
+  31.78,
+  34.15,
+  "First breakout: only 12"
+ ],
+ [
+  34.15,
+  39.07,
+  "No new buyers"
+ ],
+ [
+  39.07,
+  44.91,
+  "False breakout, big volume too"
+ ],
+ [
+  44.91,
+  49.71,
+  "Volume and next candles"
+ ],
+ [
+  49.71,
+  55.87,
+  "Quiz"
+ ],
+ [
+  55.87,
+  59.57,
+  "Series"
+ ],
+ [
+  59.57,
+  64.4,
+  "Follow, end card"
+ ]
+]
