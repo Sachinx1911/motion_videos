@@ -40,3 +40,38 @@ Screen: society A on top, society B below, same size and spot. On-screen only: "
 
 ## Caption must say
 Freehold साठी CIDCO ची वेगळी योजना आणि fee आहे; deemed conveyance ने ते आपोआप होत नाही. Re-check the scheme on the posting day.
+
+## Short caption
+बिल्डर सही करत नाही, मग जमीन सोसायटीच्या नावावर होणार कशी? 👇
+◾ कन्व्हेयन्स: बिल्डर स्वतः सही करून जमीन आणि इमारतीचा हक्क सोसायटीला देतो
+◾ मुदत (करारात वेगळी नसेल तर): MOFA मध्ये सोसायटी नोंदणीनंतर 4 महिने, RERA मध्ये OC नंतर 3 महिने
+◾ डीम्ड कन्व्हेयन्स: बिल्डर सही करत नसेल, तर सोसायटी जिल्हा उपनिबंधकांकडे अर्ज करते (MOFA कलम 11)
+◾ नवी मुंबई: सिडकोच्या लीजच्या जमिनीवर सोसायटीला लीजचा हक्क मिळतो
+फ्रीहोल्डसाठी सिडकोची वेगळी योजना आणि fee आहे. डीम्ड कन्व्हेयन्सने जमीन आपोआप फ्रीहोल्ड होत नाही. सध्याची fee आणि प्रक्रिया सिडकोकडूनच तपासा.
+तुमच्या सोसायटीचं कन्व्हेयन्स झालंय का? हो / नाही / माहीत नाही, कमेंट करा.
+हा video सोसायटीच्या ग्रुपवर पाठवा.
+* महाराष्ट्रासाठी, माहिती 2 जाने 2027 पर्यंत. उदाहरण काल्पनिक आहे. कायदेशीर सल्ला नाही.
+#DeemedConveyance #HousingSociety #NaviMumbai #MarathiReels #SRSDwell
+
+## YouTube
+### Title
+बिल्डर सही करत नाही? Conveyance आणि Deemed Conveyance मधला फरक | Navi Mumbai #Shorts
+### Description
+दोन सोसायट्या, दोन्ही इमारती 20 वर्षं जुन्या, पण जमीन अजून बिल्डरच्या नावावर. एका बिल्डरने सही केली, दुसऱ्याने नकार दिला. तरीही दोघींना जमिनीचा हक्क कसा मिळू शकतो, ते या व्हिडिओत.
+
+◾ कन्व्हेयन्स: बिल्डर स्वतः सही करून हक्क सोसायटीला देतो
+◾ मुदत (करारात वेगळी नसेल तर): MOFA मध्ये सोसायटी नोंदणीनंतर 4 महिने, RERA मध्ये OC नंतर 3 महिने
+◾ डीम्ड कन्व्हेयन्स: बिल्डर सही करत नसेल, तर जिल्हा उपनिबंधकांकडे अर्ज. कागदपत्रं तपासून आणि बिल्डरची बाजू ऐकून निर्णय
+◾ नवी मुंबई: सिडकोच्या लीजच्या जमिनीवर सोसायटीला लीजचा हक्क मिळतो, जमीन आपोआप फ्रीहोल्ड होत नाही
+◾ फ्रीहोल्डसाठी सिडकोची वेगळी योजना आणि fee आहे. सध्याची माहिती सिडकोकडूनच तपासा
+
+तुमच्या सोसायटीचं कन्व्हेयन्स झालंय का? कमेंटमध्ये लिहा.
+
+* महाराष्ट्रासाठी. उदाहरण काल्पनिक आहे. माहिती 2 जानेवारी 2027 पर्यंत. कायदेशीर सल्ला नाही.
+
+#DeemedConveyance #HousingSociety #NaviMumbai #MarathiReels #SRSDwell
+### Tags
+deemed conveyance, conveyance deed, deemed conveyance Maharashtra, conveyance vs deemed conveyance, डीम्ड कन्व्हेयन्स, कन्व्हेयन्स डीड, housing society Maharashtra, society land builder name, MOFA section 11, RERA conveyance, district deputy registrar, जिल्हा उपनिबंधक, CIDCO lease, CIDCO freehold, Navi Mumbai society, सोसायटी जमीन, real estate Marathi, SRS Dwell
+
+## Freehold re-check (2 Jan 2027, web search summary only, no CIDCO document opened)
+Scheme announced July 2025, voluntary, only where the lease deed is executed. Fee linked to the ready reckoner rate, but sources disagree: one guide found no notice, fee or form. So the caption gives no figure and sends people to CIDCO. Re-check on the posting day.

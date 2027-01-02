@@ -35,10 +35,14 @@ site/cues.js made (150 words, 2 interpolated). Look "जमिनीची द�
 
 ## Animation (2 Jan 2027, look approved "Look OK, बनव")
 - site/scenes.js: one SVG redrawn from t; scene list SC = two, conv, months, refuse, office, order, cidco, phone, then endc. Length 67.6 s (voice 64.4 s + end card). All 150 script words are in the captions.
-- Checked: frames of every beat, text overlap + safe area every 0.1 s (`python out/check.py 0 17` in parts; what it still lists is hidden behind masks, the phone header or the follow button), 49-61 fps in the browser, out/mix.m4a = -14.9 LUFS. NOT done: nobody has listened to the mix, no render.
+- Checked: frames of every beat, text overlap + safe area every 0.1 s (`python out/check.py 0 17` in parts; what it still lists is hidden behind masks, the phone header or the follow button), 49-61 fps in the browser, out/mix.m4a = -14.9 LUFS. Nobody has listened to the mix.
 - RERA (3 months) is the top card and MOFA (4) the bottom one, because the voice says तीन first.
 - End card also says "फ्रीहोल्डसाठी सिडकोची वेगळी योजना आहे".
 - Helpers in out/: sheet.py, check.py, clips_json.py, speed.py, final.sh (render).
 
+## Render (2 Jan 2027, "Render कर")
+out/SRS_Dwell_conveyance_vs_deemed.mp4: 67.6 s, 1080x1920, 30 fps, -14.9 LUFS, peak -0.6 dBFS. Frames checked. Re-render: `bash out/final.sh` (about 2 min).
+Instagram caption, YouTube title / description / tags: script.md (drafts, not approved yet). Freehold scheme: web sources disagree on fee and forms, so no figure is given; re-check on the posting day.
+
 ## Next step
-User reviews in Studio (Review tab). Fix notes, then on "render kar": `bash out/final.sh`. Then thumbnail, Instagram caption (freehold = separate CIDCO scheme, re-check it), YouTube title / description / tags.
+User picks a thumbnail (out/thumb_options.jpg, 1-4; drawn in site/thumb_options.html, `python out/thumb_options.py`). Save the chosen one as out/SRS_Dwell_Conveyance_vs_Deemed_thumbnail.jpg (pattern: ../reel_flat_property_card/out/thumb.py), sync with tools/all_videos.py. User watches the video once with sound. Push / post only on the user's word.
