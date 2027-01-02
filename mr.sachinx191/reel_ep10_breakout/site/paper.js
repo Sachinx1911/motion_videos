@@ -265,7 +265,7 @@ const TAGS10=()=>LTAG(132,PY(120),'120')+LTAG(132,PY(100),'100');
 // o: n = range candles shown, bo, back = 0..2, gl = glowing breakout candle
 const PRICE=(o={})=>R10.slice(0,o.n??10).map((d,i)=>CN10(i,d)).join('')+(o.bo===0?'':CN10(10,BO,o.gl))+BACK.slice(0,o.back||0).map((d,i)=>CN10(11+i,d)).join('');
 const BAR=(i,v,f='#a9c3d1',h=1)=>Rr(X10(i)-18,VB-v*VK*h,36,v*VK*h,5,f,6)+`<rect x="${X10(i)+2}" y="${VB-v*VK*h+5}" width="13" height="${Math.max(0,v*VK*h-10)}" fill="url(#hat)" opacity=".4"/>`;
-const BARS=(n=10)=>V10.slice(0,n).map((v,i)=>BAR(i,v)).join('');
+const VBARS=(n=10)=>V10.slice(0,n).map((v,i)=>BAR(i,v)).join('');
 const AVG=(t='सरासरी 20 हजार')=>L(205,VB-20*VK,845,VB-20*VK,7,K.gd,'stroke-dasharray="20 14"')+(t?Rr(100,VB+38,t.length*19+40,66,16,K.gold,6)+TX(100+(t.length*19+40)/2,VB+84,t,36):'');
 const STRIP=(h='')=>Rr(84,1136,770,362,14,K.ink)+Rr(74,1126,770,362,14,'#fffaf0',7)+TX(96,1172,'VOLUME',34,K.grey,'start')+h;      // open strip
 const FLAP=(q=0)=>`<path d="M74 1126 H844 L${826-q*26} ${1236+q*70} H${92+q*26}Z" fill="${K.ink}" transform="translate(9 11)"/>`+P(`M74 1126 H844 L${826-q*26} ${1236+q*70} H${92+q*26}Z`,'#e9dcc0',8)+`<path d="M74 1126 H844 L838 1158 H80Z" fill="url(#hat)" opacity=".7"/>`+L(74,1126,844,1126,7,K.grey,'stroke-dasharray="16 12"');   // folded shut, q = how far the edge lifts
