@@ -1,5 +1,5 @@
 # Conveyance आणि Deemed Conveyance मध्ये फरक काय? (t0212x)
-STATUS: draft 1, 2 Jan 2027, waiting for the user's approval. Written in the planning session on the user's word ("script de").
+RECORDED 2 Jan 2027: approved by the user (script + hook 1). Voice = this text (vo.mp3, Bunty); Whisper heard every line. Do not change the ElevenLabs block without the user's word.
 
 ## Hook options
 1. (in the script) दोन सोसायट्या, दोघींची जमीन बिल्डरच्या नावावर. एका बिल्डरने सही केली, दुसऱ्याने नकार दिला.
@@ -32,11 +32,11 @@ Screen: society A on top, society B below, same size and spot. On-screen only: "
 | RERA: 3 months from OC where no local law sets a period | same Statement, para 2 (read); single building, if no agreed period: rule 9(2)(ii), mondaq via search summary | firm / summary |
 | Builder fails → society applies to the Competent Authority, s.11(3) | same Statement (read) | firm |
 | Authority = District Deputy Registrar | S&R Associates note on Chambers, 26 Jun 2026 (read by subagent) | good |
-| Documents verified, promoter heard, then certificate; limit 6 months in s.11(4) | search summary of the Act text, NOT read in the Act; 6 months kept out of the voice | check India Code |
+| Documents verified, promoter heard, then certificate; limit 6 months in s.11(4) | search summary quoting the Act; Bombay HC judgment of 9 Jun 2026 (B.K. Corporation, read) shows the s.11(4) certificate, the deed executed by the Competent Authority and its registration. The Act page itself did not open. 6 months is not in the voice | good |
 | Sub-Registrar can register without the promoter's signature | Chambers note | good |
 | Also for RERA projects: s.11A | Bill 108 (read). Bill passed / in force: search summary of the JSA note only; kept out of the voice | check gazette |
-| CIDCO plot stays leasehold, not freehold | CIDCO statement, DNA 2014 (read by subagent); "society gets the lease right" fits Bombay HC assignment-of-lease cases (search summary) | old source, check CIDCO today |
+| CIDCO plot stays leasehold, not freehold | CIDCO statement, DNA 2014 (read by subagent); two FAQs say the society gets only leasehold rights (search summary, old). Freehold is a SEPARATE CIDCO scheme with a fee (reel_cidco_lease: since 2 Jul 2025). Put this in the caption so nobody hears "never freehold" | good |
 "वीस वर्षं" and the two societies are an example, not a real case. Say उदाहरण on screen.
 
-## Before the voice
-Read s.11(3)-(5) on India Code and a current CIDCO page for the lease line.
+## Caption must say
+Freehold साठी CIDCO ची वेगळी योजना आणि fee आहे; deemed conveyance ने ते आपोआप होत नाही. Re-check the scheme on the posting day.
