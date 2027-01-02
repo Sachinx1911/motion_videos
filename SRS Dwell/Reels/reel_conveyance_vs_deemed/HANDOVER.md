@@ -44,5 +44,8 @@ site/cues.js made (150 words, 2 interpolated). Look "जमिनीची द�
 out/SRS_Dwell_conveyance_vs_deemed.mp4: 67.6 s, 1080x1920, 30 fps, -14.9 LUFS, peak -0.6 dBFS. Frames checked. Re-render: `bash out/final.sh` (about 2 min).
 Instagram caption, YouTube title / description / tags: script.md (drafts, not approved yet). Freehold scheme: web sources disagree on fee and forms, so no figure is given; re-check on the posting day.
 
+## Thumbnail (2 Jan 2027)
+User chose idea 4 "तुमची जमीन कोणाच्या हातात?" ("4 number final") -> out/SRS_Dwell_Conveyance_vs_Deemed_thumbnail.jpg (`python out/thumb.py`). Video + thumbnail synced to All videos & thumbnails.
+
 ## Next step
-User picks a thumbnail (out/thumb_options.jpg, 1-4; drawn in site/thumb_options.html, `python out/thumb_options.py`). Save the chosen one as out/SRS_Dwell_Conveyance_vs_Deemed_thumbnail.jpg (pattern: ../reel_flat_property_card/out/thumb.py), sync with tools/all_videos.py. User watches the video once with sound. Push / post only on the user's word.
+User watches once with sound and OKs the post texts (script.md). Before posting: re-check the CIDCO freehold scheme. Push / post only on the user's word.
