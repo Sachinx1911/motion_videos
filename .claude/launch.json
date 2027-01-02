@@ -22,6 +22,18 @@
       "port": 4546
     },
     {
+      "name": "sachinx191-studio-windows",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "SRS Dwell/Reels/tools/studio.py",
+        "--port",
+        "4549",
+        "--root",
+        "mr.sachinx191"
+      ],
+      "port": 4549
+    },
+    {
       "name": "sachinx191-studio-mac",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
