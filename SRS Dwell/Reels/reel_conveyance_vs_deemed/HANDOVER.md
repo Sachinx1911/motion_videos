@@ -48,4 +48,4 @@ Instagram caption, YouTube title / description / tags: script.md (drafts, not ap
 User chose idea 4 "तुमची जमीन कोणाच्या हातात?" ("4 number final") -> out/SRS_Dwell_Conveyance_vs_Deemed_thumbnail.jpg (`python out/thumb.py`). Video + thumbnail synced to All videos & thumbnails.
 
 ## Next step
-User watches once with sound and OKs the post texts (script.md). Before posting: re-check the CIDCO freehold scheme. Push / post only on the user's word.
+Video and post texts approved by the user ("OK, push कर", 2 Jan 2027); pushed to GitHub. Before posting: re-check the CIDCO freehold scheme. Post only on the user's word.
