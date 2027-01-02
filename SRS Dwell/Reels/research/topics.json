@@ -112,12 +112,13 @@
  },
  {
   "id": "t0212x",
-  "slug": "deemed_conveyance",
+  "slug": "conveyance_vs_deemed",
   "type": "हक्क · MOFA 11(3)",
-  "title": "Builder conveyance करत नाही? Society स्वतः जमीन नावावर करू शकते",
+  "title": "Conveyance आणि Deemed Conveyance मध्ये फरक काय?",
   "hook": "Building 20 वर्षं जुनी, पण जमीन अजून builder च्या नावावर. Redevelopment अडकेल.",
   "why": "MOFA कलम 11(3) / Maharashtra Ownership Flats: deemed conveyance, जिल्हा उपनिबंधक (DDR) कडे अर्ज; redevelopment साठी जमीन society च्या नावावर लागते. Script आधी कागदपत्रांची यादी आणि वेळ तपासणे. Look: जमिनीच्या 7/12 सारख्या कागदावर नाव builder → society बदलतं.",
-  "status": "new"
+  "status": "picked",
+  "reel": "reel_conveyance_vs_deemed"
  },
  {
   "id": "t0212y",

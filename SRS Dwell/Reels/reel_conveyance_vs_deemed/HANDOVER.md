@@ -1,0 +1,30 @@
+# reel_conveyance_vs_deemed (topic t0212x) - planning handover, 2 Jan 2027
+User decision: reel on the DIFFERENCE between conveyance and deemed conveyance (not only "builder conveyance करत नाही").
+Done: topic picked, first web research. Nothing scripted yet.
+
+## Working title / hook (draft, not approved)
+- Title: Conveyance आणि Deemed Conveyance मध्ये फरक काय?
+- Hook idea: two societies, same age, same problem (land still in the builder's name). One builder signs, the other refuses. Both can end up with the land.
+- One lesson: conveyance = builder signs; deemed conveyance = builder does not sign, so the society gets it through the Competent Authority (DDR).
+
+## Comparison (draft; K = from general knowledge, S = seen in a search summary; verify ALL before the script)
+| | Conveyance | Deemed conveyance |
+|---|---|---|
+| Who moves it | builder executes the deed (K) | society applies to DDR, the Competent Authority, MOFA s.11(3) (S) |
+| When | MOFA rule 9: 4 months after society registration; RERA s.17: 3 months after OC (K, NOT confirmed by search) | when the builder does not do it in time (S) |
+| Document | conveyance deed, registered (K) | DDR order + certificate of unilateral deemed conveyance, then registration (K) |
+| Form | - | Form 7 / VII (S, 2014 news) |
+| Time | - | 6 months (K, not confirmed); 2023 GR: 30 days for self-redevelopment (S) |
+| Result | land in the society's name | same |
+
+## Must check in primary sources
+1. MOFA (Amendment and Validation) Act, 2025, new s.11A: deemed conveyance also for RERA projects. Is it in force, from which date, what period after OC. https://prsindia.org/files/bills_acts/bills_states/maharashtra/2025/Bill108of2025MH.pdf and the JSA Feb 2026 note https://www.jsalaw.com/wp-content/uploads/2026/02/JSA-Prism-Real-Estate-February-2026-MOFA-Amendment.Final_.pdf
+2. Time limits above, document list, whether OC is needed, current portal (PRATYAY MahaBhumi since 26 May 2025, per search).
+3. Navi Mumbai / CIDCO: land is LEASEHOLD. Deemed conveyance gives the society the lease rights, it does not make the plot freehold (CIDCO official, DNA 2014). Say this right, the audience is Navi Mumbai. https://www.dnaindia.com/mumbai/report-cidco-starts-deemed-conveyance-process-in-navi-mumbai-2010629/amp
+4. Redevelopment link: what the 30 Sep 2026 GR says (research/gr_30sep2026_redev.txt). Do not claim "no conveyance = no redevelopment" unless a source says so.
+
+## Rules to remember
+A vs B layout: A on top, B below, same size and spot. One lesson, no list of terms. No purple. No legal advice; end card "माहितीसाठी, कायदेशीर सल्ला नाही".
+
+## Next step
+Check the facts, then give the script for approval (docs/WORKFLOW_SIMPLE.md).
