@@ -24,6 +24,7 @@ const DAYS={
 7:{t:['SUPPORT आणि','RESISTANCE'],s:120,pic:()=>GG(-470*.78,-1060*.78+8,.78,ROOMX([[165,1060],[270,1326],[400,794],[540,1326],[680,794],[762,1010]],5))},
 8:{t:['फक्त PRICE','वाचा'],s:134,pic:()=>`<rect x="-460" y="90" width="470" height="115" rx="14" fill="${SUPC}"/>`+L(-460,90,10,90,7,K.ink,'stroke-dasharray="18 14"')+L(-460,205,10,205,7,K.ink,'stroke-dasharray="18 14"')+HAM(-225,-222,1.45,{hl:1},-4)+HAM(270,-222,1.45,{f:PALE,op:.55},4)},
 9:{t:['दुसरी CANDLE','कोणाची?'],s:128,pic:()=>GG(-600,-1066,1,KD(430,110,100,{w:190})+SLOT(770,CV(110),190,CV(100)-CV(110)).replace('font-size="110"','font-size="240"').replace('y="1100"','y="1150"'))},
+10:{t:['खरा की खोटा','BREAKOUT?'],s:128,pic:()=>{const c=(x,a,b,h,l,f)=>L(x,h,x,l,11)+Rr(x-46,a,92,b-a,9,f,10);return GG(0,45,.94,`<rect x="52" y="-345" width="156" height="450" rx="38" fill="#f7c44a" opacity=".85"/>`+L(-450,-70,450,-70,15,K.red,'stroke-dasharray="40 26"')+c(-370,110,235,75,275,K.green)+c(-225,20,150,-20,200,K.red)+c(-65,-25,130,-58,175,K.green)+c(130,-270,50,-318,85,K.green)+TX(345,-130,'?',260,K.red))}},
 };
 const Q=new URLSearchParams(location.search),n=+(Q.get('day')||9),ST=Q.get('style')||'a',D=DAYS[n],two=n>9;
 const strip=(y=1612)=>Array.from({length:20},(_,i)=>`<rect x="${72+i*47.2}" y="${y}" width="38" height="38" rx="8" fill="${i<n-1?K.green:i===n-1?K.gold:K.white}" stroke="${K.ink}" stroke-width="5"/>`).join('');
