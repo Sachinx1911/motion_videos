@@ -33,5 +33,12 @@ whisper_win.py skipped 28-55 s on this voice, so the words come from whisper_chu
 ## Look (2 Jan 2027)
 site/cues.js made (150 words, 2 interpolated). Look "जमिनीची दोरी" + storyboard in look.md, frames in out/look_preview.jpg, art in site/art.js (own world) + site/people.js (shared people).
 
+## Animation (2 Jan 2027, look approved "Look OK, बनव")
+- site/scenes.js: one SVG redrawn from t; scene list SC = two, conv, months, refuse, office, order, cidco, phone, then endc. Length 67.6 s (voice 64.4 s + end card). All 150 script words are in the captions.
+- Checked: frames of every beat, text overlap + safe area every 0.1 s (`python out/check.py 0 17` in parts; what it still lists is hidden behind masks, the phone header or the follow button), 49-61 fps in the browser, out/mix.m4a = -14.9 LUFS. NOT done: nobody has listened to the mix, no render.
+- RERA (3 months) is the top card and MOFA (4) the bottom one, because the voice says तीन first.
+- End card also says "फ्रीहोल्डसाठी सिडकोची वेगळी योजना आहे".
+- Helpers in out/: sheet.py, check.py, clips_json.py, speed.py, final.sh (render).
+
 ## Next step
-Wait for the user's OK on the look and storyboard. Then animation: site/scenes.js, pattern = reel_flat_property_card/site (engine.js, lib.js, scenes.js, index.html) and its out/ helpers.
+User reviews in Studio (Review tab). Fix notes, then on "render kar": `bash out/final.sh`. Then thumbnail, Instagram caption (freehold = separate CIDCO scheme, re-check it), YouTube title / description / tags.

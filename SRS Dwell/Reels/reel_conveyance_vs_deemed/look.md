@@ -1,5 +1,5 @@
 # look.md: reel_conveyance_vs_deemed = "जमिनीची दोरी" (the rope of the land)
-Status: PROPOSED 2 Jan 2027, waiting for the user's OK. Preview: site/look_preview.html, out/look_preview.jpg (9 frames; rebuild with `python out/preview.py`).
+Status: APPROVED by the user 2 Jan 2027 ("Look OK, बनव"). Preview: site/look_preview.html, out/look_preview.jpg (9 frames; rebuild with `python out/preview.py`).
 
 - Idea: each old building stands on its own block of land. A rope is tied to the land; whoever holds the rope has the right to it. Conveyance = the builder signs and hands the rope over. Deemed = the builder will not let go, the registrar's order gives the rope to the society.
 - World: house page (white + dot grid), daylight sky bands, drawn in code. Colours = COLOR_COMBOS #23 Land Rope.
