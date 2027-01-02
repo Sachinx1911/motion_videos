@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(a/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(a/Mukta-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(a/Poppins-Black.ttf)}
+html,body{margin:0;background:#000}svg{display:block}
+</style></head><body><div id="t"></div><script src="people.js"></script><script src="art.js"></script><script>
+// thumbnail: the land record hides the name (blur + red circle), the flat owner is shocked. The reel answers it at 5-7 s. Text and faces inside y 240-1680.
+const FACE=`<g transform="rotate(-4 0 -455)"><rect x="-44" y="-545" width="88" height="52" fill="#D9A074"/><rect x="-32" y="-486" width="64" height="30" rx="14" fill="#D9A074"/><g fill="#fff"><ellipse cx="-22" cy="-516" rx="15" ry="16"/><ellipse cx="22" cy="-516" rx="15" ry="16"/></g><circle cx="-29" cy="-512" r="8" fill="#14213D"/><circle cx="15" cy="-512" r="8" fill="#14213D"/><circle cx="-26" cy="-515" r="2.4" fill="#fff"/><circle cx="18" cy="-515" r="2.4" fill="#fff"/>
+<path d="M-40 -544 q14 -14 30 -4 M40 -544 q-14 -14 -30 -4" stroke="#33261E" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 -506 q9 14 -2 18" stroke="#C48A5E" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-470" rx="14" ry="13" fill="#5B1F1A"/><path d="M-10 -478 h20 v5 h-20z" fill="#fff"/><path d="M58 -546 q11 16 0 22 q-11 -6 0 -22z" fill="#8FD0F5"/></g>`;
+const ARM=`<path d="M66 -396 L104 -312" stroke="#64814A" stroke-width="44" stroke-linecap="round"/><path d="M104 -312 L66 -440" stroke="#C48A5E" stroke-width="28" stroke-linecap="round"/><path d="M70 -436 L54 -482 M62 -434 L40 -470 M76 -440 L68 -488" stroke="#D9A074" stroke-width="13" stroke-linecap="round"/><circle cx="67" cy="-440" r="19" fill="#D9A074"/>`;
+document.getElementById('t').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}${DEF2}<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08243F"/><stop offset=".55" stop-color="#1565A8"/><stop offset="1" stop-color="#061A2E"/></linearGradient><radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="620" cy="1060" r="760"><stop offset="0" stop-color="#FFD36B" stop-opacity=".6"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient>
+<filter id="hide" x="-15%" y="-60%" width="130%" height="220%"><feGaussianBlur stdDeviation="15 9"/></filter><filter id="ds" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".5"/></filter></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/><rect width="1080" height="1920" fill="url(#gl)"/>
+<image href="a/logo_white.png" x="450" y="80" width="180" height="124"/>
+<g filter="url(#ds)">${T(540,440,176,'फ्लॅट तुमचा,','#fff')}${T(540,640,190,'नाव कोणाचं?','#FFD53D')}</g>
+<g filter="url(#ds)" transform="translate(790 2210) scale(2.42)">${SON2({mood:-1,tilt:-4,L:[-88,-318,-60,-290],R:[104,-312,66,-440]})}${FACE}${ARM}</g>
+<g transform="translate(350 1230) rotate(-6)" filter="url(#ds)"><rect x="-290" y="-400" width="580" height="800" rx="16" fill="#FFFBEF"/><path d="M-290 -210 V-384 a16 16 0 0 1 16 -16 H274 a16 16 0 0 1 16 16 V-210z" fill="${K.soil}"/>${T(0,-322,56,'जमिनीची','#F0D9BE','middle',600)}${T(0,-242,80,'सरकारी नोंद','#fff')}
+${LINES(-236,-160,[472,430,300],'#D5CDBB',36)}${T(-236,26,60,'नाव:',K.ink,'start')}<rect x="-90" y="-36" width="336" height="88" rx="12" fill="#FFE46B"/><g filter="url(#hide)">${T(78,32,68,'सोसायटी','#14213D')}</g>
+<path d="M-120 14 C-132 -74 -20 -90 90 -86 C220 -82 282 -50 272 16 C262 92 160 104 60 102 C-50 100 -116 84 -122 4" fill="none" stroke="${K.red}" stroke-width="15" stroke-linecap="round"/>${LINES(-236,160,[472,420,450],'#D5CDBB',38)}
+<g transform="translate(-130 318)"><path d="M-70 40 V-16 L0 -62 L70 -16 V40z" fill="${K.soilL}"/><rect x="-16" y="-4" width="32" height="44" fill="#FFFBEF"/></g></g></svg>`;
+Promise.all([document.fonts.load('800 50px M','अ'),document.fonts.load('600 50px M','अ')]).then(()=>document.fonts.ready).then(()=>{window.READY=true});
+</script></body></html>

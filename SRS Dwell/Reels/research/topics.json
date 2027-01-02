@@ -632,5 +632,15 @@
   "why": "User pasted another creator's transcript and asked for our own reel on it. Angle: sales falling is not prices falling; costlier loans cancel a 5% price fall; the discount is at the negotiation table (Mumbai H1 2020). No prediction. Not a repeat of flat_price_why or rent_vs_buy.",
   "status": "picked",
   "reel": "reel_flat_2027"
+ },
+ {
+  "id": "t0201a",
+  "slug": "flat_property_card",
+  "type": "बातमी · महसूल विभाग मसुदा नियम (2 Jan 2027)",
+  "title": "तुमच्या flat चं स्वतःचं Property Card येणार",
+  "hook": "Flat तुमचा, पण जमिनीच्या कागदावर नाव कोणाचं?",
+  "why": "Fresh: draft rules announced 26 Nov 2026, objections closed 26 Dec 2026, pilot expected in January 2027. Touches every flat owner, like Redevelopment 7 नवे नियम (5.67 lakh views). Still a draft: say प्रस्तावित. Not a repeat of index2 or property_docs.",
+  "status": "picked",
+  "reel": "reel_flat_property_card"
  }
 ]
