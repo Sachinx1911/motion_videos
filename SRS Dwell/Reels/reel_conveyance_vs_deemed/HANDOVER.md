@@ -30,5 +30,8 @@ A vs B layout: A on top, B below, same size and spot. One lesson, no list of ter
 vo.mp3 = Bunty, 71.8 s; after trim.py 64.35 s, 150 words, 2.33 words/s: no speed change. cue_words.json + transcript.txt are on the TRIMMED voice.
 whisper_win.py skipped 28-55 s on this voice, so the words come from whisper_chunks.py (GPU, short chunks; run it inside this folder). vo_t.wav / vo_t.f32 may be missing on another computer: run ../tools/trim.py again.
 
+## Look (2 Jan 2027)
+site/cues.js made (150 words, 2 interpolated). Look "जमिनीची दोरी" + storyboard in look.md, frames in out/look_preview.jpg, art in site/art.js (own world) + site/people.js (shared people).
+
 ## Next step
-Script and voice are approved / final. Now: cues.js, then look.md + storyboard for the user's OK, then animation (docs/WORKFLOW_SIMPLE.md).
+Wait for the user's OK on the look and storyboard. Then animation: site/scenes.js, pattern = reel_flat_property_card/site (engine.js, lib.js, scenes.js, index.html) and its out/ helpers.

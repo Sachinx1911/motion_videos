@@ -1,0 +1,39 @@
+// reel_conveyance_vs_deemed art: "जमिनीची दोरी" (the building stands on a block of land; whoever holds the rope has the right to the land).
+const K={sky:'#CFE8F7',skyL:'#F4FAFE',soil:'#A8683F',soilD:'#7E4A2B',soilL:'#C58758',grass:'#79B96A',grassD:'#5C9C50',rope:'#D2A55A',ropeD:'#9A7233',bld:'#2457A6',bldD:'#1A4484',soc:'#0E7C66',socD:'#0A5F4E',socL:'#D8F0EA',
+  sun:'#FFC53D',red:'#D92D2D',ink:'#14213D',mute:'#5B6472',cream:'#FFFBEF',sid:'#E06A1B',sidL:'#FFE7D3',glass:'#7FB4D6',glassD:'#5A93B8'};
+const DEF2=`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.sky}"/><stop offset="1" stop-color="${K.skyL}"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.soilL}"/><stop offset=".4" stop-color="${K.soil}"/><stop offset="1" stop-color="${K.soilD}"/></linearGradient>
+<linearGradient id="soilS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.soil}"/><stop offset="1" stop-color="#5F361E"/></linearGradient>
+<linearGradient id="sid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E3"/><stop offset="1" stop-color="#FFD7B5"/></linearGradient>
+<linearGradient id="gls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9D2EA"/><stop offset="1" stop-color="${K.glassD}"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A55"/><stop offset="1" stop-color="#8F5730"/></linearGradient>
+<pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.4" fill="#B9C6D6" opacity=".55"/></pattern>
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#14213D" flood-opacity=".26"/></filter></defs>`;
+const rn=i=>{const x=Math.sin(i*91.7+3.1)*43758.5453;return x-Math.floor(x)};
+const PAGE=`<rect width="1080" height="1920" fill="#fff"/><rect width="1080" height="1920" fill="url(#dots)"/>`;
+// one sky band with far city, top y, height h
+const BAND=(y,h)=>`<svg x="0" y="${y}" width="1080" height="${h}" viewBox="0 0 1080 ${h}"><rect width="1080" height="${h}" fill="url(#sky)"/>${CLOUD(190,70,.55)}${CLOUD(930,110,.7)}${[...Array(14)].map((_,i)=>{const hh=60+rn(i+4)*110;return `<rect x="${i*82-20}" y="${h-90-hh}" width="${54+rn(i)*24}" height="${hh+90}" fill="#B4D3E6" opacity=".6"/>`}).join('')}<path d="M0 ${h-96} Q270 ${h-130} 540 ${h-100} T1080 ${h-110} V${h} H0z" fill="#DCEBD6"/></svg>`;
+const TREE=(x,y,s)=>G(x,y,s,`<rect x="-7" y="-70" width="14" height="70" fill="#7C4726"/><circle cx="0" cy="-108" r="54" fill="#3E8E57"/><circle cx="-34" cy="-82" r="36" fill="#347D4B"/><circle cx="32" cy="-84" r="36" fill="#4BA267"/><circle cx="-12" cy="-126" r="24" fill="#74C08A" opacity=".7"/>`);
+// land block: top front edge at y 0, w wide, d = depth shift, h = thickness
+const SLAB=(w,h=120,d=54)=>`<ellipse cx="${w/2+20}" cy="${h+6}" rx="${w*.56}" ry="18" fill="${K.ink}" opacity=".16"/><path d="M0 0 L${d} ${-d} H${w+d} L${w} 0z" fill="${K.grass}"/><path d="M${w} 0 l${d} ${-d} v${h} l${-d} ${d}z" fill="url(#soilS)"/><rect width="${w}" height="${h}" fill="url(#soil)"/><path d="M0 0 H${w} v12 q-${w/16} 14 -${w/8} 2 t-${w/8} 2 t-${w/8} -2 t-${w/8} 2 t-${w/8} -2 t-${w/8} 2 t-${w/8} -2 t-${w/8} 0z" fill="${K.grassD}"/>${[...Array(16)].map((_,i)=>`<ellipse cx="${20+rn(i+5)*(w-40)}" cy="${34+rn(i+77)*(h-46)}" rx="${5+rn(i)*9}" ry="${3+rn(i+3)*5}" fill="${i%3?K.soilD:'#E0AE85'}" opacity=".5"/>`).join('')}`;
+// 20-year-old building: ground y 0, left x 0, 270 wide, 300 high
+const BLDG=(c1,c2,o={})=>{const W=270,H=300;return `<path d="M${W} ${-H} l40 -34 V-34 L${W} 0z" fill="${c2}"/><rect y="${-H}" width="${W}" height="${H}" fill="${c1}"/><path d="M-8 ${-H} L32 ${-H-34} H${W+46} L${W+8} ${-H}z" fill="#F7F1E6"/><rect x="-8" y="${-H}" width="${W+16}" height="14" fill="#E3D8C4"/><rect x="70" y="${-H-72}" width="62" height="46" rx="6" fill="#3A5876"/><rect x="70" y="${-H-72}" width="62" height="11" rx="5" fill="#54789C"/>`
+ +[0,1,2].map(r=>[0,1,2].map(c=>{const x=22+c*84,y=-H+34+r*76;return `<rect x="${x-5}" y="${y-5}" width="68" height="54" rx="4" fill="#fff" opacity=".85"/><rect x="${x}" y="${y}" width="58" height="44" fill="url(#gls)"/><path d="M${x+29} ${y} v44" stroke="#fff" stroke-width="4"/>${(r*3+c)%4==1?`<path d="M${x} ${y} h20 q-4 24 -20 30z" fill="#F2B38A"/>`:''}<rect x="${x-7}" y="${y+48}" width="72" height="9" rx="2" fill="${c2}"/>`}).join('')).join('')
+ +`<path d="M40 ${-H+96} l10 16 l-6 12 l9 18 M226 ${-H+168} l-9 14 l7 12 l-5 14" stroke="${c2}" stroke-width="3" fill="none" opacity=".8"/><rect x="102" y="-60" width="66" height="60" rx="4" fill="#7C4726"/><rect x="108" y="-54" width="25" height="54" fill="#FFE59A"/><rect x="137" y="-54" width="25" height="54" fill="#FFE59A"/><rect x="18" y="-48" width="64" height="48" fill="${K.ink}" opacity=".25"/><rect x="188" y="-48" width="64" height="48" fill="${K.ink}" opacity=".25"/>`};
+const COLA=['#F3D9A0','#C9A765'],COLB=['#EDB79A','#BF7D5E'];
+// twisted rope along a path
+const ROPE=(d,w=16)=>`<path d="${d}" fill="none" stroke="${K.ropeD}" stroke-width="${w+6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${K.rope}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F2D49A" stroke-width="${w*.62}" stroke-dasharray="5 15" stroke-linecap="butt"/>`;
+const RING=(x,y)=>`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#4A5566" stroke-width="10"/><path d="M${x-5} ${y-14} a16 16 0 0 1 14 2" stroke="#C7D0DB" stroke-width="4" fill="none"/>`;
+// owner board on the front of the land
+const BOARD=(x,y,l,v,col,w=420,s=46)=>`<g filter="url(#sh)"><rect x="${x}" y="${y}" width="${w}" height="78" rx="12" fill="#fff"/></g><path d="M${x} ${y+12} a12 12 0 0 1 12 -12 h10 v78 h-10 a12 12 0 0 1 -12 -12z" fill="${col}"/><text x="${x+w/2+11}" y="${y+55}" text-anchor="middle" font-family="M" font-weight="800" font-size="${s}" fill="${K.ink}">${l} <tspan fill="${col}">${v}</tspan></text>`;
+const HAT=`<path d="M-62 -548 q4 -66 62 -66 q58 0 62 66z" fill="${K.sun}"/><path d="M-10 -612 h20 v62 h-20z" fill="#E59E12"/><rect x="-74" y="-556" width="148" height="15" rx="7" fill="#E59E12"/>`;
+const BUILDER=(o={})=>PERSON({top:K.bld,topD:K.bldD,bot:'#39435A',hair:'#2B2622',mou:1,look:-1,...o,over:HAT+(o.over||'')});
+const KAKU=(o={})=>PERSON({top:K.soc,topD:K.socD,bot:'#F3E3EA',long:1,kurta:1,...o});
+const KAKA=(o={})=>PERSON({top:'#F4F0E4',topD:'#DDD5C0',bot:'#6D5B48',hair:'#B9BFC8',brow:'#8D97A5',glasses:1,...o});
+const DDR=(o={})=>PERSON({top:'#F7F4EC',topD:'#D8D2C2',bot:'#39435A',hair:'#3A332E',glasses:1,col:'#8F1F2B',...o});
+const PILL=(x,y,w,t,bg,fg='#fff',s=44,h=72)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>${T(x+w/2,y+h/2+s*.34,s,t,fg)}`;
+const SIGN=(x,y,s=1,c=K.bld)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 q14 -44 28 -30 q8 12 -12 34 q24 -30 36 -18 q4 10 -6 18 q20 -22 32 -10 q8 10 26 -4 q14 -8 34 2" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+// paper, centre 0,0: title, kind of proof at the bottom (signature or seal)
+const PAPER=(w,h,t,s,foot='',col=K.soc)=>`<g filter="url(#sh2)"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10" fill="${K.cream}"/></g><rect x="${-w/2}" y="${-h/2}" width="${w}" height="16" rx="8" fill="${col}"/>${t.map((l,i)=>T(0,-h/2+s*1.5+i*s*1.2,s,l)).join('')}${LINES(-w*.38,-h/2+s*(1.9+t.length*1.1),[w*.76,w*.68,w*.72].slice(0,Math.max(0,Math.floor((h-s*(1.9+t.length*1.1)-96)/24))),'#D5CDB8',24)}${foot}`;
+const ENV=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g filter="url(#sh)"><rect x="-62" y="-40" width="124" height="80" rx="8" fill="#FFF6DC"/></g><path d="M-60 -36 L0 12 L60 -36" fill="none" stroke="#C9A765" stroke-width="5"/><circle cy="10" r="11" fill="${K.soc}"/></g>`;
