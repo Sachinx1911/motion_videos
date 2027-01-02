@@ -1,4 +1,4 @@
-# Ep 10: खरा की खोटा Breakout? (Day 10 of 20) 2 Jan 2027: script OK (user, 2 Jan 2027), waiting for the voice
+# Ep 10: खरा की खोटा Breakout? (Day 10 of 20) 2 Jan 2027: script OK (user, 2 Jan 2027), voice in, storyboard waiting for the user's OK
 
 Look: Paper Market (series rule): cream graph paper, ink drawings in code, highlighter on the key word. This episode's own idea (proposal, decided at the storyboard) = THE FOLDED STRIP: the bottom of the chart sheet is folded up, so at first only the price is seen. The fold opens and the volume bars appear under the candles. The same price chart comes twice; only the bars at the bottom differ. Earlier days: day 1 chocolate bar, ep02 chain, ep03 left / right page, ep04 one big candle, ep05 two sheets + dial, ep06 mountain trail, ep07 house, ep08 tug of war, ep09 cover test. Tone: informal "तुम्ही", calm, teacher with a pencil.
 
@@ -20,6 +20,11 @@ Wording (user, 25 Dec 2026): technical words are the main words (breakout, resis
 
 ## Length
 Words: 152 (counted), 2473 bytes without tags. Same voice after the pause trim: ep08 2503 bytes = 70.5 s, ep09 2587 = 70.9 s, so this block is about 69 s of voice + 3 s end card = about 72 s. The plan asks for 50-60 s; Studio QC range is 30-90 s. Voice never sped up; only pauses trimmed.
+
+## Voice
+- `vo.mp3` = ElevenLabs Bunty (PVC, stability 50, similarity 75, v4), file of 2 Jan 2027. Raw 72.4 s, pause trim `vo_t.wav` 61.4 s, so the reel is about 64.4 s with the end card (the estimate above was too high).
+- Whisper ran on the GPU on ~10 s pieces. Numbers checked again on short cuts: 120, 124, 200, 100, 20, 50, 12, 30, 18 thousand. "पन्नास हजार" was written as 15,000 in the long piece, but the short Marathi cut gives "पनना सजार" = पन्नास हजार.
+- Words after a pause are snapped to the real sound start (block at the end of `site/cues.js`).
 
 ## HOLD check
 1. H, hook question in the viewer's mind: "भाव वर गेला होता, मग परत खाली का आला, आणि ते आधी दिसलं असतं का?"
