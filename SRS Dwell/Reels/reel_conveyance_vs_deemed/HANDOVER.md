@@ -1,6 +1,6 @@
 # reel_conveyance_vs_deemed (topic t0212x) - planning handover, 2 Jan 2027
 User decision: reel on the DIFFERENCE between conveyance and deemed conveyance (not only "builder conveyance करत नाही").
-Done: topic picked, first web research. Nothing scripted yet.
+Done: topic picked, first web research. Script draft 1 is in script.md (not approved yet); its fact table replaces the draft comparison below.
 
 ## Working title / hook (draft, not approved)
 - Title: Conveyance आणि Deemed Conveyance मध्ये फरक काय?
@@ -27,4 +27,4 @@ Done: topic picked, first web research. Nothing scripted yet.
 A vs B layout: A on top, B below, same size and spot. One lesson, no list of terms. No purple. No legal advice; end card "माहितीसाठी, कायदेशीर सल्ला नाही".
 
 ## Next step
-Check the facts, then give the script for approval (docs/WORKFLOW_SIMPLE.md).
+Get the user's OK on script.md, finish its "Before the voice" checks, then voice (docs/WORKFLOW_SIMPLE.md).
