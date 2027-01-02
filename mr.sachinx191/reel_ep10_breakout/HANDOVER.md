@@ -15,7 +15,7 @@
 - Cover = thumbnail: `../brand/series_cover/DAY_10.jpg`. On Windows make.py first needs copies of a reel's `site/a`, `site/data.js` and `site/paper.js` inside `brand/series_cover/` (they are not in git there); remove them afterwards.
 
 ## Open
-- The user has not yet seen the final video and the cover. Not posted, not pushed: only on the user's word, and only after days 1-9 are on the page (the voice says "पहिल्या दिवसापासून बघा").
+- Video and cover APPROVED by the user (2 Jan 2027). Not posted, not pushed: only on the user's word, and only after days 1-9 are on the page (the voice says "पहिल्या दिवसापासून बघा").
 
 ## Next
 - Day 11 (moving average) = a new session, start from this reel's paper.js and scenes.js.
